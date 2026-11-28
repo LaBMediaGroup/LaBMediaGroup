@@ -346,7 +346,8 @@ films.forEach((f) => {
   title.textContent = f.title;
   const year = document.createElement("small");
   year.textContent = f.year + "　▶";
-  row.append(still(f.img), title, year);
+  const poster = f.id === "gone" ? "/edition/doorway/open.webp" : f.img;
+  row.append(still(poster), title, year);
   $("#film-list").append(row);
 });
 all("[data-film]").forEach(

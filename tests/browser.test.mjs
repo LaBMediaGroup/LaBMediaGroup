@@ -901,12 +901,12 @@ test('mobile Gone opens and reverses when the doorway video is unavailable', asy
   }
 });
 
-test('the Gone frame lands in the film bench and manual scrubbing keeps the chosen film', async () => {
+test('the Gone frame lands in its playable index row on mobile', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await page.goto(baseURL + '/#gone');
-    const reel = page.getByRole('slider', { name: 'Scrub the seven films' });
-    await reel.waitFor({ state: 'attached' });
+    const row = page.locator('#film-list [data-film="gone"]');
+    await row.waitFor({ state: 'attached' });
     await page.evaluate(() => {
       const section = document.querySelector('#gone');
       const header = document.querySelector('.mast').offsetHeight;
@@ -914,18 +914,13 @@ test('the Gone frame lands in the film bench and manual scrubbing keeps the chos
       scrollBy({ top: exit + 160, behavior: 'instant' });
     });
     await page.waitForSelector('.giving-frame .cut-carried:visible');
-    await reel.focus();
-    await reel.press('Home');
-    await reel.press('PageDown');
-    assert.equal(await reel.getAttribute('aria-valuetext'), 'Scattered, frame 1 of 24');
-    await page.evaluate(() => scrollBy({ top: 120, behavior: 'instant' }));
+    await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForFunction(() => document.querySelector('.cut-carried').hidden);
-    const watch = page.locator('.cut-screen');
-    assert.equal(await watch.getAttribute('aria-label'), 'Watch Scattered');
-    await watch.tap();
-    await page.waitForSelector('#viewer[open] .scattered-film video');
+    assert.match(await row.locator('img').getAttribute('src'), /doorway\/open\.webp$/);
+    await row.tap();
+    await page.waitForSelector('#viewer[open] .gone-film video');
     await page.locator('#close-viewer').tap();
-    await page.waitForFunction(() => document.activeElement === document.querySelector('.cut-screen'));
+    await page.waitForFunction(() => document.activeElement.matches('#film-list [data-film="gone"]'));
   } finally {
     await page.close();
   }
