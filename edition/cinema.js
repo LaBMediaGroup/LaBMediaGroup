@@ -131,9 +131,9 @@
       l.setTransform(dpr, 0, 0, dpr, 0, 0);
       l.fillStyle = "#fff";
       for (const a of letters) {
-        const st = 0.05 + a.k * 0.052,
-          k = clamp((p - st) / 0.2),
-          e = k * k * k;
+        const st = 0.10 + a.k * 0.053,
+          k = clamp((p - st) / 0.42),
+          e = k * k;
         if (e >= 1) continue;
         const dir = a.k % 2 ? 1 : -1;
         l.save();
@@ -162,7 +162,7 @@
       l.drawImage(M, 0, 0);
       // lift the shadows inside the glyphs so dark footage still reads as letters
       l.globalCompositeOperation = "source-atop";
-      l.fillStyle = "rgba(243,235,221,.14)";
+      l.fillStyle = `rgba(243,235,221,${0.17 + 0.18 * clamp((gain - 1) / 0.7)})`;
       l.fillRect(0, 0, L.width, L.height);
       l.globalCompositeOperation = "source-over";
       // the frame: black, then the full shot rising behind as the letters fall away
@@ -170,7 +170,7 @@
       m.globalAlpha = 1;
       m.fillStyle = "#0b0a09";
       m.fillRect(0, 0, M.width, M.height);
-      const a = smooth(0.16, 0.62, p);
+      const a = smooth(0.43, 0.89, p);
       if (a > 0) {
         m.globalAlpha = a;
         cover(m, src, 1.18 - 0.18 * a);
@@ -191,9 +191,9 @@
         return;
       }
       if (video.paused) video.play().catch(() => {});
-      pin.style.setProperty("--lb", smooth(0.56, 0.8, p).toFixed(3));
-      pin.style.setProperty("--endA", smooth(0.72, 0.86, p).toFixed(3));
-      const fade = (1 - smooth(0.01, 0.12, p)).toFixed(3);
+      pin.style.setProperty("--lb", smooth(0.78, 0.94, p).toFixed(3));
+      pin.style.setProperty("--endA", smooth(0.88, 0.98, p).toFixed(3));
+      const fade = (1 - smooth(0.08, 0.23, p)).toFixed(3);
       for (const el of $$(".open-h1, .open-now, .open-cue, .open-slug", pin))
         el.style.opacity = fade;
       if (ink.ok) {
