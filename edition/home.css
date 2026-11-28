@@ -501,6 +501,7 @@ footer {
   border-top: 1px solid #454437;
 }
 footer nav {
+  flex-wrap: wrap;
   font-size: 12px;
 }
 html:has(dialog[open]) {
@@ -890,6 +891,11 @@ video.site-frame {
   .room video {
     object-position: 67% center;
   }
+}
+@media (min-width: 351px) and (max-width: 405px) {
+  .mast { gap: 6px; }
+  .mast nav { gap: 6px; }
+  .mast .brand img { width: 66px; }
 }
 @media (max-width: 365px) {
   .mast .reach span {

@@ -158,6 +158,14 @@
 .open-end-m {
   margin-top: 12px;
 }
+@media (max-width: 720px) and (orientation: portrait) {
+  .title-reel .pin { --caption-band: clamp(106px, 16svh, 148px); }
+  #openGL { transform: translateY(calc(-1 * var(--lb, 0) * var(--caption-band))); }
+  .open-letterbox i + i { height: var(--caption-band); }
+  .open-end { bottom: 0; height: var(--caption-band); display: grid; align-content: center; }
+  .open-end-t { margin: 0; font-size: clamp(48px, 14vw, 76px); }
+  .open-end-m { margin: 6px 0 0; }
+}
 .studio-sheet {
   overflow: hidden;
   background: var(--night);

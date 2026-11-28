@@ -36,7 +36,9 @@
     let source = "", activePlane;
     cases.forEach((el,i) => {
       const rect = bounds[i];
-      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      // Switching motion modes can move a chapter offscreen before its captions update.
+      const offscreen = rect.bottom < 0 || rect.top > innerHeight;
+      if (offscreen && el.classList.contains("case-static") === off) return;
       const stage = el.querySelector(".case-stage");
       const plane = el.querySelector(".case-plane");
       const travel = Math.max(1, rect.height - stage.offsetHeight);

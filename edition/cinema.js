@@ -220,7 +220,7 @@
     };
   }
   const email = $(".contact-email");
-  email.href = "mailto:" + email.dataset.user + "@" + email.dataset.domain;
+  email.href = "mailto:" + email.dataset.user + "@" + email.dataset.domain + "." + email.dataset.tld;
   const reel = $("#open"),
     studio = $(".studio-sheet"),
     portrait = $(".director-portrait");
