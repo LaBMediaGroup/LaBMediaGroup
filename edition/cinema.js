@@ -599,7 +599,62 @@
   // This silent edit is photographed at 24 fps. Seek only after the decoder
   // finishes its last request, always using the latest scroll position.
   const gone = $("#gone"), gonePin = $(".gone-pin"), door = $("#door-shot");
-  let doorNearby = false, doorRequested = false;
+  const frames = $("#door-frames"), room = door.parentElement, doorToggle = $("#door-toggle");
+  const useFilmStills = matchMedia("(pointer: coarse), (hover: none), (max-width: 720px)");
+  const sheets = new Map();
+  let doorNearby = false, doorRequested = false, stillsFailed = false;
+  let stillDoorOpen = false;
+
+  // Each sheet contains 24 sampled frames in six columns. The last sheet
+  // ends with frame 66, the same landing as the desktop edit.
+  function loadSheet(index) {
+    let image = sheets.get(index);
+    if (!image) {
+      image = new Image();
+      sheets.set(index, image);
+      image.onload = requestSync;
+      image.onerror = () => {
+        stillsFailed = true;
+        requestSync();
+      };
+      image.src = "/edition/doorway/door-" + index + ".webp";
+    }
+    return image;
+  }
+
+  function paintDoorFrame(progress) {
+    const frame = Math.round(progress * 66);
+    const sheet = Math.floor(frame / 24);
+    const image = loadSheet(sheet);
+    if (!image.naturalWidth) return;
+    const width = room.clientWidth, height = room.clientHeight;
+    const frameWidth = Math.max(width, height * 16 / 9);
+    const frameHeight = frameWidth * 9 / 16;
+    const tile = frame % 24;
+    const left = (width - frameWidth) * 0.6 - (tile % 6) * frameWidth;
+    const top = (height - frameHeight) / 2 - Math.floor(tile / 6) * frameHeight;
+    frames.style.backgroundImage = 'url("' + image.src + '")';
+    frames.style.backgroundSize = (frameWidth * 6) + "px " + (frameHeight * 4) + "px";
+    frames.style.backgroundPosition = left + "px " + top + "px";
+    frames.hidden = false;
+    if (tile >= 12 && sheet < 2) loadSheet(sheet + 1);
+    if (tile < 12 && sheet > 0) loadSheet(sheet - 1);
+  }
+
+  doorToggle.addEventListener("click", () => {
+    if (motionOff()) {
+      stillDoorOpen = !stillDoorOpen;
+      room.classList.toggle("door-open", stillDoorOpen);
+      doorToggle.textContent = stillDoorOpen ? "Close door" : "Open door";
+      return;
+    }
+    const bounds = gone.getBoundingClientRect();
+    const travel = bounds.height - gonePin.offsetHeight;
+    const start = window.scrollY + bounds.top - headerHeight();
+    const open = (headerHeight() - bounds.top) < travel * 0.5;
+    window.scrollTo({ top: start + (open ? travel : 0), behavior: "smooth" });
+  });
+  useFilmStills.addEventListener("change", requestSync);
 
   async function loadDoor() {
     doorRequested = true;
@@ -616,15 +671,28 @@
   }
 
   function syncDoor() {
-    if (!doorNearby || motionOff() || document.hidden || viewerOpen()) return;
+    const paused = motionOff();
+    doorToggle.hidden = !paused && !useFilmStills.matches;
+    if (paused) {
+      doorToggle.textContent = stillDoorOpen ? "Close door" : "Open door";
+      return;
+    }
+    if (!doorNearby || document.hidden || viewerOpen()) return;
+    const bounds = gone.getBoundingClientRect();
+    const travel = Math.max(1, bounds.height - gonePin.offsetHeight);
+    const progress = clamp((headerHeight() - bounds.top) / travel);
+    const label = progress < 0.5 ? "Open door" : "Close door";
+    if (doorToggle.textContent !== label) doorToggle.textContent = label;
+    if (useFilmStills.matches && !stillsFailed) {
+      paintDoorFrame(progress);
+      return;
+    }
+    frames.hidden = true;
     if (!doorRequested) {
       loadDoor();
       return;
     }
     if (!Number.isFinite(door.duration) || door.readyState < 1 || door.seeking) return;
-    const bounds = gone.getBoundingClientRect();
-    const travel = Math.max(1, bounds.height - gonePin.offsetHeight);
-    const progress = clamp((headerHeight() - bounds.top) / travel);
     const lastFrame = Math.max(0, Math.round(door.duration * 24) - 1);
     const time = Math.round(progress * lastFrame) / 24;
     if (Math.abs(door.currentTime - time) > 1 / 48) door.currentTime = time;

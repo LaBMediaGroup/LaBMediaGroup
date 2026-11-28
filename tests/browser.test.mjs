@@ -874,3 +874,29 @@ test('a mobile shed arrival gives the fridge a usable scroll hold', async t => {
     await page.waitForSelector('#briefSheet[open]');
   }finally{await page.close();}
 });
+
+test('mobile Gone opens and reverses when the doorway video is unavailable', async () => {
+  const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
+  let videoRequests = 0;
+  try {
+    await page.route('**/edition/gone-door.mp4', route => {
+      videoRequests++;
+      return route.abort();
+    });
+    await page.goto(baseURL + '/#gone');
+    const toggle = page.locator('#door-toggle');
+    const room = page.locator('#gone .room');
+    await page.waitForFunction(() => !document.querySelector('#door-frames').hidden);
+    await toggle.tap();
+    await page.waitForFunction(() => document.querySelector('#door-frames').style.backgroundImage.includes('door-2.webp'));
+    // Compare the actual paint with the stationary poster at the same scroll position.
+    const open = await room.screenshot();
+    const poster = await room.screenshot({style:'#door-frames { visibility:hidden !important }'});
+    assert.ok(!open.equals(poster), 'the doorway must visibly change');
+    await toggle.tap();
+    await page.waitForFunction(() => document.querySelector('#door-frames').style.backgroundImage.includes('door-0.webp'));
+    assert.equal(videoRequests, 0);
+  } finally {
+    await page.close();
+  }
+});

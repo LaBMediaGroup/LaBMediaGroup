@@ -566,3 +566,24 @@
 }
 .motion-paused #door-shot { visibility: hidden; }
 .motion-paused .gone .room { background-image: url(/images/gone/gone-door-11.jpg); background-position: center 44%; }
+
+#door-frames {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+#door-toggle {
+  margin-inline-start: 12px;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #door-frames { visibility: hidden; }
+  .gone .room.door-open { background: #191916 url(/edition/doorway/open.webp) 60% center / cover; }
+}
+.motion-paused #door-frames { visibility: hidden; }
+.motion-paused .gone .room.door-open { background: #191916 url(/edition/doorway/open.webp) 60% center / cover; }
