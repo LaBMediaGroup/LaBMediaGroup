@@ -12,7 +12,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const headerHeight = () => $(".mast").offsetHeight;
 const viewer = $("#viewer"),
   viewerBody = $("#viewer-body");
-const films = window.LAB_WORK.films;
+const films = window.LAB_WORK.films.filter(film => ["moz", "brass"].includes(film.id));
 const sites = ["sweetbabe", "ballcap", "sideways", "splitbone"].map((id) =>
   window.LAB_WORK.websites.find((site) => site.id === id),
 );
@@ -267,11 +267,6 @@ for (const project of all("[data-site]")) {
     });
   };
 }
-const extras = {
-  scattered: "/assets/scattered-poster.webp",
-  brass: "/assets/hero-v4/AnthonyBrass-Paintingclip.jpg",
-  trail: "/assets/trail-on-set.webp",
-};
 function openFilm(id, trigger) {
   const f = films.find((f) => f.id === id);
   if (!f) return;
@@ -292,18 +287,10 @@ function openFilm(id, trigger) {
   const line = document.createElement("p");
   line.textContent = f.line;
   aside.append(meta, title, line);
-  if (extras[id]) {
-    const art = still(extras[id]);
+  if (id === "brass") {
+    const art = still(f.img);
     art.className = "film-detail";
     aside.prepend(art);
-  }
-  if (id === "boy") {
-    const strip = document.createElement("div");
-    strip.className = "strip";
-    ["boy-img_3354.jpg", "boy-test-3.jpg", "boy-text-2.jpg"].forEach((src) =>
-      strip.append(still("/assets/" + src)),
-    );
-    aside.prepend(strip);
   }
   const credit = document.createElement("dl");
   f.cred.forEach(([k, v]) => {
@@ -318,16 +305,10 @@ function openFilm(id, trigger) {
   viewerBody.append(section);
   player.play().catch(() => {});
   const starts = {
-    gone: "inset(32% 32% 35% 32% round 12px)",
-    scattered: "circle(2% at 50% 35%)",
-    trail: "inset(48% 9% 46% 9%)",
-    lookout: "inset(0 0 95% 0)",
-    boy: "inset(20% 80% 40% 0)",
     moz: "inset(0 0 0 92%)",
     brass: "polygon(0 0, 5% 0, 0 100%, 0 100%)",
   };
   const ends = {
-    scattered: "circle(150% at 50% 35%)",
     brass: "polygon(0 0,100% 0,100% 100%,0 100%)",
   };
   if (!stopMotion())
@@ -346,8 +327,7 @@ films.forEach((f) => {
   title.textContent = f.title;
   const year = document.createElement("small");
   year.textContent = f.year + "　▶";
-  const poster = f.id === "gone" ? "/edition/doorway/open.webp" : f.img;
-  row.append(still(poster), title, year);
+  row.append(still(f.img), title, year);
   $("#film-list").append(row);
 });
 all("[data-film]").forEach(

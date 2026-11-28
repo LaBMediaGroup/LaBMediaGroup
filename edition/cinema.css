@@ -17,7 +17,7 @@
 }
 #open {
   display: block;
-  height: 200svh;
+  height: 148svh;
   overflow: visible;
   background: var(--night);
   color: #f3ebdd;
@@ -49,7 +49,7 @@
   font: 26vw/0.83 var(--title-font);
   letter-spacing: -0.015em;
   color: #f4eddd;
-  background: url(/assets/scattered-still.webp) center/cover;
+  background: url(/edition/projects/kyle.webp) center/cover;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

@@ -875,52 +875,35 @@ test('a mobile shed arrival gives the fridge a usable scroll hold', async t => {
   }finally{await page.close();}
 });
 
-test('mobile Gone opens and reverses when the doorway video is unavailable', async () => {
-  const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
-  let videoRequests = 0;
+test('mobile homepage leads with the websites and working tools', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
-    await page.route('**/edition/gone-door.mp4', route => {
-      videoRequests++;
-      return route.abort();
-    });
-    await page.goto(baseURL + '/#gone');
-    const toggle = page.locator('#door-toggle');
-    const room = page.locator('#gone .room');
-    await page.waitForFunction(() => !document.querySelector('#door-frames').hidden);
-    await toggle.tap();
-    await page.waitForFunction(() => document.querySelector('#door-frames').style.backgroundImage.includes('door-2.webp'));
-    // Compare the actual paint with the stationary poster at the same scroll position.
-    const open = await room.screenshot();
-    const poster = await room.screenshot({style:'#door-frames { visibility:hidden !important }'});
-    assert.ok(!open.equals(poster), 'the doorway must visibly change');
-    await toggle.tap();
-    await page.waitForFunction(() => document.querySelector('#door-frames').style.backgroundImage.includes('door-0.webp'));
-    assert.equal(videoRequests, 0);
+    await page.goto(baseURL + '/');
+    const sections = await page.locator('main > section').evaluateAll(items => items.map(item => item.id));
+    assert.deepEqual(sections.slice(0, 3), ['open', 'sites', 'tools']);
+    assert.ok(sections.indexOf('films') > sections.indexOf('tools'));
+    assert.deepEqual(await page.locator('[data-site]').evaluateAll(items => items.map(item => item.dataset.site)),
+      ['sweetbabe', 'ballcap', 'sideways', 'splitbone']);
+    assert.match(await page.locator('[data-site="ballcap"]').innerText(), /short films/i);
+    assert.equal(await page.locator('#tools a').count(), 5);
   } finally {
     await page.close();
   }
 });
 
-test('the Gone frame lands in its playable index row on mobile', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+test('both selected films open in place and return to their row', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
-    await page.goto(baseURL + '/#gone');
-    const row = page.locator('#film-list [data-film="gone"]');
-    await row.waitFor({ state: 'attached' });
-    await page.evaluate(() => {
-      const section = document.querySelector('#gone');
-      const header = document.querySelector('.mast').offsetHeight;
-      const exit = section.getBoundingClientRect().bottom - section.firstElementChild.offsetHeight - header;
-      scrollBy({ top: exit + 160, behavior: 'instant' });
-    });
-    await page.waitForSelector('.giving-frame .cut-carried:visible');
-    await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await page.waitForFunction(() => document.querySelector('.cut-carried').hidden);
-    assert.match(await row.locator('img').getAttribute('src'), /doorway\/open\.webp$/);
-    await row.tap();
-    await page.waitForSelector('#viewer[open] .gone-film video');
-    await page.locator('#close-viewer').tap();
-    await page.waitForFunction(() => document.activeElement.matches('#film-list [data-film="gone"]'));
+    await page.goto(baseURL + '/#films');
+    const rows = page.locator('#film-list [data-film]');
+    await rows.first().waitFor();
+    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), ['moz', 'brass']);
+    for (const id of ['moz', 'brass']) {
+      await page.locator('[data-film="' + id + '"]').click();
+      assert.equal(await page.locator('#viewer[open] video').getAttribute('src'), '/pond/film-full/' + id + '.mp4');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(id => document.activeElement.dataset.film === id, id);
+    }
   } finally {
     await page.close();
   }
