@@ -257,8 +257,8 @@ function openSite(i, trigger) {
   show(false);
 
 }
-for (const project of all("[data-site]")) {
-  const i = sites.findIndex((site) => site.id === project.dataset.site);
+for (const project of all("[data-site], [data-tour-open]")) {
+  const i = sites.findIndex((site) => site.id === (project.dataset.site || project.dataset.tourOpen));
   project.onclick = () => {
     if (viewer.open) return;
     transferProject(project, viewer, () => {

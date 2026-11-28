@@ -884,6 +884,8 @@ test('mobile homepage leads with the websites and working tools', async () => {
     assert.ok(sections.indexOf('films') > sections.indexOf('tools'));
     assert.deepEqual(await page.locator('[data-site]').evaluateAll(items => items.map(item => item.dataset.site)),
       ['sweetbabe', 'ballcap', 'sideways', 'splitbone']);
+    assert.match(await page.locator('.case-ballcap .case-copy').innerText(), /short films/i);
+    await page.locator('.site-picker summary').tap();
     assert.match(await page.locator('[data-site="ballcap"]').innerText(), /short films/i);
     assert.equal(await page.locator('#tools a').count(), 5);
   } finally {
@@ -904,6 +906,31 @@ test('both selected films open in place and return to their row', async () => {
       await page.keyboard.press('Escape');
       await page.waitForFunction(id => document.activeElement.dataset.film === id, id);
     }
+  } finally {
+    await page.close();
+  }
+});
+
+test('the Sweet Babe walkthrough follows the scroll in both directions and offers a still version', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    await page.goto(baseURL);
+    const chapter = page.locator('.case-sweetbabe');
+    for (const [progress, title] of [[0.1, 'Scratch the record'], [0.8, 'Hear the room'], [0.1, 'Scratch the record']]) {
+      await chapter.evaluate((el, progress) => {
+        const stage = el.querySelector('.case-stage');
+        const travel = el.offsetHeight - stage.offsetHeight;
+        const top = el.getBoundingClientRect().top - document.querySelector('.mast').offsetHeight;
+        window.scrollBy({ top: top + progress * travel, behavior: 'instant' });
+      }, progress);
+      const caption = chapter.locator('.case-caption p:visible strong');
+      await caption.filter({ hasText: title }).waitFor();
+      await chapter.locator('.case-plane video').waitFor({ state: 'attached' });
+      assert.equal(await page.locator('.case-plane video').count(), 1);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => !document.querySelector('.case-plane video'));
+    assert.equal(await chapter.locator('.case-caption p:visible').count(), 2);
   } finally {
     await page.close();
   }

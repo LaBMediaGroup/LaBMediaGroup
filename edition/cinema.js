@@ -458,6 +458,7 @@
     filmVideo.play().catch(() => {});
   }
   function touchProject() {
+    if (!$(".site-picker").open) return null;
     const r = $(".project-wall").getBoundingClientRect(),
       axis = innerHeight * 0.54;
     if (r.bottom < axis || r.top > axis) return null;

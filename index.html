@@ -10,12 +10,13 @@
 <script>if(['#gone','#scattered'].includes(location.hash))location.replace('/portfolio.html'+location.search+location.hash);if(location.hash==='#directory')location.replace('/directory/index.html'+location.search+location.hash);if(['#work','#make','#golden-hour','#wind','#drone-school'].includes(location.hash))location.replace('/field.html'+location.search+location.hash);</script>
 <script defer src="/edition/beaker.js?v=77e4a7a4f5d9"></script>
 <script defer src="/edition/vendor/gsap.min.js"></script><script defer src="/edition/vendor/ScrollTrigger.min.js"></script>
-<script defer src="/title-sequence/shared/work.js"></script><script defer src="/edition/forecast.js"></script><script defer src="/edition/home.js?v=1965d414cc50"></script>
+<script defer src="/title-sequence/shared/work.js"></script><script defer src="/edition/forecast.js"></script><script defer src="/edition/home.js?v=98bcc7a8b12b"></script>
 <script defer src="/edition/field.js"></script><link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/edition/cinema.css?v=1c317974fe93">
-<script defer src="/title-sequence/ink.js"></script><script defer src="/edition/cinema.js?v=dc50760b82d8"></script>
+<script defer src="/title-sequence/ink.js"></script><script defer src="/edition/cinema.js?v=b54b2dc82c78"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
+<link rel="stylesheet" href="/edition/site-tour/tour.css"><script defer src="/edition/site-tour/tour.js"></script>
 <script defer src="/contact-form.js?v=1bf2bbe790dd"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,8 +37,9 @@
     </div>
   </div>
 </section>
-<section id="sites" class="projects" aria-labelledby="sites-heading">
+<section id="sites" class="projects with-tour" aria-labelledby="sites-heading">
   <header class="projects-head"><h2 id="sites-heading">The websites<span>.</span></h2><button class="motion-toggle" id="motion" aria-pressed="false">Pause motion</button></header>
+  <details class="site-picker"><summary>Browse the site index</summary>
   <div class="project-wall">
     <button type="button" class="project sweetbabe" data-site="sweetbabe">
       <img src="/edition/projects/kyle.webp" alt="" loading="lazy">
@@ -61,6 +63,75 @@
       <span class="project-link" aria-label="Open site">↗</span>
     </button>
   </div>
+  </details>
+  <article class="site-case case-sweetbabe" aria-labelledby="case-sweetbabe">
+    <div class="case-stage">
+      <div class="case-copy"><small>Kyle Keaser · Live music</small><h3 class="case-title" id="case-sweetbabe">Sweet Babe</h3>
+        <button type="button" class="case-open" data-tour-open="sweetbabe">Try Sweet Babe <span aria-hidden="true">↗</span></button>
+      </div>
+      <figure class="case-figure">
+        <button type="button" class="case-plane" data-tour-open="sweetbabe" aria-label="Open the Sweet Babe live site">
+          <img src="/edition/site-tour/sweetbabe-1.webp" loading="lazy" width="390" height="550" alt="">
+          <svg viewBox="0 0 390 550" aria-hidden="true"><path pathLength="1"/><circle r="13"/></svg>
+        </button>
+        <figcaption class="case-caption">
+          <p data-stem="/edition/site-tour/sweetbabe-1" data-point="120 172"><strong>Scratch the record</strong><span>Drag the vinyl back and forth. The scratches come from Kyle’s own song.</span></p>
+          <p data-stem="/edition/site-tour/sweetbabe-2" data-point="225 253" hidden><strong>Hear the room</strong><span>Pick a live take to hear Kyle playing at the Stray Cat Lounge.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="site-case case-ballcap" aria-labelledby="case-ballcap">
+    <div class="case-stage">
+      <div class="case-copy"><small>Ballcap Productions · Short films</small><h3 class="case-title" id="case-ballcap">Ballcap</h3>
+        <button type="button" class="case-open" data-tour-open="ballcap">Try Ballcap <span aria-hidden="true">↗</span></button>
+      </div>
+      <figure class="case-figure">
+        <button type="button" class="case-plane" data-tour-open="ballcap" aria-label="Open the Ballcap live site">
+          <img src="/edition/site-tour/ballcap-1.webp" loading="lazy" width="390" height="550" alt="">
+          <svg viewBox="0 0 390 550" aria-hidden="true"><path pathLength="1"/><circle r="13"/></svg>
+        </button>
+        <figcaption class="case-caption">
+          <p data-stem="/edition/site-tour/ballcap-1" data-point="166 390"><strong>Inside Scattered</strong><span>The opening shot takes you into the tunnel from the film.</span></p>
+          <p data-stem="/edition/site-tour/ballcap-2" data-point="126 131" hidden><strong>Between takes</strong><span>Choose a film to see its production photos and the people behind it.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="site-case case-sideways" aria-labelledby="case-sideways">
+    <div class="case-stage">
+      <div class="case-copy"><small>Al & Joe · Animation</small><h3 class="case-title" id="case-sideways">Sideways Studios</h3>
+        <button type="button" class="case-open" data-tour-open="sideways">Try Sideways <span aria-hidden="true">↗</span></button>
+      </div>
+      <figure class="case-figure">
+        <button type="button" class="case-plane" data-tour-open="sideways" aria-label="Open the Sideways Studios live site">
+          <img src="/edition/site-tour/sideways-1.webp" loading="lazy" width="390" height="550" alt="">
+          <svg viewBox="0 0 390 550" aria-hidden="true"><path pathLength="1"/><circle r="13"/></svg>
+        </button>
+        <figcaption class="case-caption">
+          <p data-stem="/edition/site-tour/sideways-1" data-point="193 122"><strong>The moving wordmark</strong><span>A pencil and a play button share the studio’s lettering.</span></p>
+          <p data-stem="/edition/site-tour/sideways-2" data-point="190 163" hidden><strong>Pick a kind of work</strong><span>Tap Games to pull the studio’s game spots out of the full animation archive.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="site-case case-splitbone" aria-labelledby="case-splitbone">
+    <div class="case-stage">
+      <div class="case-copy"><small>Recording studio · Concept</small><h3 class="case-title" id="case-splitbone">Splitbone</h3>
+        <button type="button" class="case-open" data-tour-open="splitbone">Try Splitbone <span aria-hidden="true">↗</span></button>
+      </div>
+      <figure class="case-figure">
+        <button type="button" class="case-plane" data-tour-open="splitbone" aria-label="Open the Splitbone live site">
+          <img src="/edition/site-tour/splitbone-1.webp" loading="lazy" width="390" height="550" alt="">
+          <svg viewBox="0 0 390 550" aria-hidden="true"><path pathLength="1"/><circle r="13"/></svg>
+        </button>
+        <figcaption class="case-caption">
+          <p data-stem="/edition/site-tour/splitbone-1" data-point="178 351"><strong>Walk into the garage</strong><span>“Look around” takes you from the studio introduction onto the tracking floor.</span></p>
+          <p data-stem="/edition/site-tour/splitbone-2" data-point="204 387" hidden><strong>From the room to a rate</strong><span>Explore the desks and drums. Each station brings its services and prices into view.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
 </section>
 <section id="tools" class="tool-section"><div><p class="byline">From my kit</p><h2>Working<br><em>tools.</em></h2></div><div class="tool-index">
 <a href="/sun.html"><span>Golden hour</span><small>Plan the light</small><b>↗</b></a><a href="/ideas.html"><span>Story generator</span><small>Build a brief</small><b>↗</b></a><a href="/droneweather.html"><span>Drone weather</span><small>Read the field</small><b>↗</b></a><a href="/skybound.html"><span>Drone guide</span><small>Learn to fly</small><b>↗</b></a><a href="/assistant.html"><span>LaB Assistant</span><small>Find a resource</small><b>↗</b></a></div></section>
