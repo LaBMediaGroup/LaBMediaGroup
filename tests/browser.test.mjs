@@ -900,3 +900,33 @@ test('mobile Gone opens and reverses when the doorway video is unavailable', asy
     await page.close();
   }
 });
+
+test('the Gone frame lands in the film bench and manual scrubbing keeps the chosen film', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  try {
+    await page.goto(baseURL + '/#gone');
+    const reel = page.getByRole('slider', { name: 'Scrub the seven films' });
+    await reel.waitFor({ state: 'attached' });
+    await page.evaluate(() => {
+      const section = document.querySelector('#gone');
+      const header = document.querySelector('.mast').offsetHeight;
+      const exit = section.getBoundingClientRect().bottom - section.firstElementChild.offsetHeight - header;
+      scrollBy({ top: exit + 160, behavior: 'instant' });
+    });
+    await page.waitForSelector('.giving-frame .cut-carried:visible');
+    await reel.focus();
+    await reel.press('Home');
+    await reel.press('PageDown');
+    assert.equal(await reel.getAttribute('aria-valuetext'), 'Scattered, frame 1 of 24');
+    await page.evaluate(() => scrollBy({ top: 120, behavior: 'instant' }));
+    await page.waitForFunction(() => document.querySelector('.cut-carried').hidden);
+    const watch = page.locator('.cut-screen');
+    assert.equal(await watch.getAttribute('aria-label'), 'Watch Scattered');
+    await watch.tap();
+    await page.waitForSelector('#viewer[open] .scattered-film video');
+    await page.locator('#close-viewer').tap();
+    await page.waitForFunction(() => document.activeElement === document.querySelector('.cut-screen'));
+  } finally {
+    await page.close();
+  }
+});

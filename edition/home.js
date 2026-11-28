@@ -141,9 +141,44 @@ function openViewer(title) {
   media();
   $("#close-viewer").focus({ preventScroll: true });
 }
-function closeViewer() {
-  viewer.close();
+// Name just the selected card and the live viewer for the two snapshots.
+let projectTransfer;
+function transferProject(from, to, update, returning = false) {
+  projectTransfer?.skipTransition();
+  if (stopMotion() || !document.startViewTransition || document.hidden) {
+    update();
+    return;
+  }
+  const root = document.documentElement;
+  root.classList.add("project-transfer");
+  root.classList.toggle("project-return", returning);
+  from.style.viewTransitionName = "lab-project";
+  const transition = document.startViewTransition(() => {
+    from.style.viewTransitionName = "";
+    update();
+    to.style.viewTransitionName = "lab-project";
+  });
+  projectTransfer = transition;
+  transition.finished.finally(() => {
+    if (projectTransfer !== transition) return;
+    projectTransfer = null;
+    from.style.viewTransitionName = to.style.viewTransitionName = "";
+    root.classList.remove("project-transfer", "project-return");
+  });
 }
+let siteTrigger = null;
+let closingProject = false;
+function closeViewer() {
+  if (!siteTrigger) return viewer.close();
+  if (closingProject) return;
+  closingProject = true;
+  transferProject(viewer, siteTrigger, () => viewer.close(), true);
+}
+viewer.addEventListener("cancel", event => {
+  if (!siteTrigger) return;
+  event.preventDefault();
+  closeViewer();
+});
 $("#close-viewer").onclick = closeViewer;
 viewer.addEventListener("click", (e) => {
   if (e.target === viewer) {
@@ -159,6 +194,8 @@ viewer.addEventListener("click", (e) => {
 });
 viewer.addEventListener("close", () => {
   if (viewer.open) return;
+  siteTrigger = null;
+  closingProject = false;
   clearTimeout(viewerTimer);
   viewerBody.querySelectorAll("video").forEach((v) => {
     v.pause();
@@ -218,31 +255,17 @@ function openSite(i, trigger) {
     mode.onclick = () => show(!recorded);
   }
   show(false);
-  if (!stopMotion()) {
-    const from = trigger.getBoundingClientRect();
-    const to = viewer.getBoundingClientRect();
-    const x = Math.max(
-      0,
-      Math.min(to.width, from.left + from.width / 2 - to.left),
-    );
-    const y = Math.max(
-      0,
-      Math.min(to.height, from.top + from.height / 2 - to.top),
-    );
-    viewer.animate(
-      [
-        {
-          clipPath: `inset(${y * 0.8}px ${(to.width - x) * 0.8}px ${(to.height - y) * 0.8}px ${x * 0.8}px)`,
-        },
-        { clipPath: "inset(0px 0px 0px 0px)" },
-      ],
-      { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" },
-    );
-  }
+
 }
 for (const project of all("[data-site]")) {
   const i = sites.findIndex((site) => site.id === project.dataset.site);
-  project.onclick = () => openSite(i, project);
+  project.onclick = () => {
+    if (viewer.open) return;
+    transferProject(project, viewer, () => {
+      siteTrigger = project;
+      openSite(i, project);
+    });
+  };
 }
 const extras = {
   scattered: "/assets/scattered-poster.webp",
