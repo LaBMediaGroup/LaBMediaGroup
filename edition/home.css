@@ -227,7 +227,6 @@ footer nav {
   margin-bottom: 3vh;
 }
 .projects-head h2 span,
-.catalog h2 span,
 .field-info h2 span {
   color: #a95428;
 }
@@ -300,6 +299,9 @@ footer nav {
 .catalog {
   background: #171916;
   padding: 10vh var(--gutter);
+}
+.catalog h2 span {
+  color: #f2a33a;
 }
 .catalog-head p,
 .dot-caption > span {
