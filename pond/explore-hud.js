@@ -304,7 +304,12 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
 
   /* ---------- his things: art, songs, journal ---------- */
   async function load(kind) {
-    if (api) { try { const r = await api('/art?kind=' + kind); if (r.items?.length) return r.items; } catch {} }
+    if (live) {
+      try {
+        const catalog = await api('/art?kind=' + kind);
+        return Array.isArray(catalog?.items) ? catalog.items : null;
+      } catch { return null; }
+    }
     try { const s = await (await fetch('/pond/labcoon/art-sample.json')).json(); return s[kind] || []; } catch { return []; }
   }
   let artLoad = 0;
@@ -314,6 +319,7 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
     grid.innerHTML = '<div class="empty">Looking in the art shed…</div>';
     const items = await load('drawing');
     if (revision !== artLoad) return;
+    if (!items) { grid.textContent = 'Couldn’t load his drawings. Open Art again to retry.'; return; }
     grid.innerHTML = items.length ? '' : '<div class="empty">Nothing pinned up yet. He draws when the itch hits.</div>';
     if (!items.length) return;
     const wallBtn = document.createElement('button'); wallBtn.type = 'button'; wallBtn.className = 'st-pill dark gal-open';
@@ -354,6 +360,7 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
   onTab.songs = async () => {
     const list = $('#songList'); list.innerHTML = '<div class="empty">Finding his tunes…</div>';
     const items = await load('song');
+    if (!items) { list.textContent = 'Couldn’t load his songs. Open Songs again to retry.'; return; }
     list.innerHTML = items.length ? '' : '<div class="empty">No tunes yet. He plays his ocarina when he feels like it.</div>';
     for (const s of items) {
       const row = document.createElement('div'); row.className = 'song st-card';
