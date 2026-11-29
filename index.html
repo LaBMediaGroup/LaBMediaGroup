@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain">
 <title>LaB Media · Custom websites and tools by Bobby Baldwin</title>
 <meta name="description" content="I’m Bobby. I build custom websites and tools in Shelby Township, Michigan. Try a site, plan a shoot, or tell me what you have in mind.">
 <meta name="theme-color" content="#0b0a09"><link rel="canonical" href="https://labmedia.work/">
@@ -18,9 +18,9 @@
 <script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=phase2-v1"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=studio-visits-1"><script defer src="/edition/site-tour/tour.js?v=studio-visits-1"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=frame-cut-2"><script defer src="/edition/site-tour/tour.js?v=frame-cut-2"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=studio-visits-1">
+<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=frame-cut-2">
 </head>
 <body>
 <script>
@@ -261,6 +261,12 @@ if (location.hash === "#from-ballcap") {
           </div>
         </div>
       </div>
+      <div class="frame-gate" aria-hidden="true" hidden>
+        <div class="film-wipe">
+          <img src="/assets/hero-v4/SCATTERED-TUNNELWALK.jpg" alt="" loading="lazy">
+          <div class="set-layer"><img src="/edition/site-tour/scattered-set.webp" alt="" loading="lazy"></div>
+        </div>
+      </div>
       <div class="sw-fracture" aria-hidden="true" hidden>
         <div class="fracture-paper"></div>
         <div class="fracture-bone">
@@ -274,11 +280,24 @@ if (location.hash === "#from-ballcap") {
             </defs>
             <g class="bone-left"><use href="#fracture-print" clip-path="url(#fracture-left)"/></g>
             <g class="bone-right"><use href="#fracture-print" clip-path="url(#fracture-right)"/></g>
+            <polyline class="fracture-score" fill="none" stroke="#453123" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
       </div>
       <div class="case-actions"><button type="button" class="case-open sw-cta" data-tour-open="sideways">Try Sideways Studio ↗</button><button type="button" class="watch-demo" data-demo="sideways">See full tour (7s)</button></div>
-    </div><canvas class="storyboard-pencil" aria-hidden="true" hidden></canvas></div>
+      <div class="exit-pencil" aria-hidden="true" hidden>
+        <svg viewBox="-2 -16 133 32" focusable="false">
+          <path fill="#efb52d" stroke="#24201c" stroke-width="2.5" stroke-linejoin="round" d="M0 0 25-11h78v22H25Z"/>
+          <path fill="#ffd569" d="M25-9.7h77v4H25z"/>
+          <path fill="#cc851d" d="M25 4.5h77v5.2H25z"/>
+          <path fill="#d89c68" d="m2 0 23-10 3 7-4 4 2 9Z"/>
+          <path fill="#f3c798" d="m2 0 23-10 3 7Z"/>
+          <path fill="#27231f" d="m0 0 8-3.5 2 3.3L8 3.5Z"/>
+          <path fill="#4969d6" stroke="#24201c" stroke-width="2.5" d="M102-11h17q9 0 9 11t-9 11h-17z"/>
+          <path fill="#7897ed" d="M104-9h15q4 0 6 3h-21z"/>
+        </svg>
+      </div>
+    </div></div>
   </article>
   <article id="splitbone-exhibit" class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
     <div class="case-stage"><div class="work-panel">

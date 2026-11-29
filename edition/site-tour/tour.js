@@ -603,7 +603,12 @@
   const rim = find(".glass-rim");
   const fracture = find(".sw-fracture");
   const paper = fracture.querySelector(".fracture-paper");
-  const pencil = find(".storyboard-pencil");
+  const frameGate = find(".frame-gate");
+  const filmFrame = frameGate.querySelector(".film-wipe");
+  const pencil = find(".exit-pencil");
+  const score = fracture.querySelector(".fracture-score");
+  const stages = surfaces.map(panel => panel.parentElement);
+  const touchScreen = matchMedia("(pointer:coarse)");
   let boardBox;
   const bone = fracture.querySelector(".fracture-bone");
   const halves = [bone.querySelector(".bone-left"), bone.querySelector(".bone-right")];
@@ -791,75 +796,67 @@
     return {x:frame.left-panel.left, y:frame.top-panel.top, w:frame.width, h:frame.height};
   }
 
-  // The pencil in the Sideways reel has one 63-frame turn on a 9 × 7 sheet.
-  // Crop a single frame into a viewport-sized canvas, even at the closest pass.
-  const pencilSheet = new Image();
-  const pencilContext = pencil.getContext("2d");
-  pencilSheet.addEventListener("load", () => { progress[2] = undefined; scheduleJourney(); });
-  function loadPencil() {
-    if (!pencilSheet.src) pencilSheet.src = "/edition/site-tour/sideways-pencil-turn.webp";
-  }
-  const nearBallcap = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting) && active && !preview) loadPencil();
-  }, {rootMargin:"75% 0px"});
-  nearBallcap.observe(chapters[1]);
-
   function paintStoryboard(t, width) {
     const between = t > 0 && t < 1;
+    const panel = surfaces[2];
     swCase.classList.toggle("is-boarding", between);
-    swCase.style.setProperty("--board-ui",easeRange(.78,.98,t));
-    pencil.hidden = !between || t >= .88;
+    swCase.style.setProperty("--board-ui",easeRange(.77,.96,t));
+    frameGate.hidden = !between || t >= .78;
     if (!between) {
-      surfaces[2].style.removeProperty("opacity");
+      panel.style.removeProperty("opacity");
       return t >= 1 ? "none" : "inset(100% 0 0)";
     }
-    loadPencil();
-    if (!pencilContext || !pencilSheet.naturalWidth) {
-      pencil.hidden = true;
-      surfaces[2].style.opacity = easeRange(.36,.72,t);
-      return "none";
+    panel.style.opacity = easeRange(.025,.13,t);
+    if (!frameGate.hidden) {
+      const f = boardBox;
+      const crop = easeRange(.12,.47,t);
+      frameGate.style.inset = [f.y,width-f.x-f.w,height-f.y-f.h,f.x].map(v=>px(v*crop)).join(" ");
+      frameGate.style.borderRadius = px(10*crop);
+      filmFrame.style.setProperty("--divide",wipe.value+"%");
+      const advance = easeRange(.49,.78,t);
+      filmFrame.style.transform = `translateY(calc(${-100*advance}% - ${px(4*advance)}))`;
     }
-    surfaces[2].style.removeProperty("opacity");
-    if (!pencil.hidden) {
-      const ctx = pencilContext;
-      const ratio = Math.min(devicePixelRatio || 1,2);
-      const w = Math.round(width*ratio), h = Math.round(height*ratio);
-      if (pencil.width !== w || pencil.height !== h) { pencil.width=w; pencil.height=h; }
-      ctx.setTransform(ratio,0,0,ratio,0,0);
-      ctx.clearRect(0,0,width,height);
-      const lift = easeRange(0,.19,t), approach = easeRange(.14,.61,t), passBy = easeRange(.61,.88,t);
-      const seam = Math.min(width-28,Math.max(28,width*Number(wipe.value)/100));
-      const far = Math.min(height*.00075,.58);
-      const near = Math.hypot(width,height)/42;
-      const scale = far*Math.pow(near/far,approach)*(1+.22*passBy);
-      const cx = blend(seam,width*.5,approach) - passBy*(width*.55 + near*195);
-      const cy = blend(height*.45,height*.50,approach) - height*.038*Math.sin(Math.PI*lift) - height*.14*passBy;
-      const turns = easeRange(.02,.61,t)*1.22;
-      const frame = (47+Math.floor(63*turns))%63;
-      ctx.translate(cx,cy);
-      ctx.rotate((14*lift-37*approach-8*passBy)*Math.PI/180);
-      ctx.scale(scale,scale*(1-.18*approach));
-      ctx.globalAlpha = lift;
-      ctx.drawImage(pencilSheet,(frame%9)*131,Math.floor(frame/9)*220,131,220,-65,-100,131,220);
-      ctx.globalAlpha = 1;
-    }
-    // The barrel covers all four corners at lens contact; exchange the scenes there.
-    return t < .60 ? "inset(100% 0 0)" : "none";
+    return "none";
   }
 
   // The last cel becomes the studio's bone title card. Hold the intact mark
   // before both halves and the room aperture travel along the same fracture.
   const boneSeam = [[186,75],[182,112],[193,134],[186,178],[184,204],[188,235],[194,271],
     [192,281],[196,293],[195,308],[201,321],[198,335],[203,351],[199,366],[202,376],[199,397]];
+  function drawBoneScore(t, width, scale) {
+    // The point of the pencil follows the same coordinates used to part the print.
+    const entry = easeRange(.035,.185,t);
+    const draw = easeRange(.185,.41,t);
+    const lift = easeRange(.41,.54,t);
+    const y = blend(boneSeam[0][1],boneSeam[boneSeam.length-1][1],draw);
+    let end = 1;
+    while (end < boneSeam.length-1 && boneSeam[end][1] < y) end++;
+    const [ax,ay] = boneSeam[end-1], [bx,by] = boneSeam[end];
+    const x = blend(ax,bx,(y-ay)/(by-ay));
+    const points = [...boneSeam.slice(0,end),[x,y]];
+    score.setAttribute("points",points.map(point=>point.join(",")).join(" "));
+    score.style.opacity = draw > 0 ? 1-easeRange(.41,.45,t) : 0;
+    const tipX = width*.5+(x-192)*scale;
+    const tipY = height*.48+(y-250.5)*scale;
+    const offscreen = width+12;
+    const screenX = blend(blend(offscreen,tipX,entry),offscreen,lift);
+    const screenY = tipY - (1-entry)*height*.10 - lift*height*.13;
+    const tilt = -19 - 9*(1-entry) + 8*draw - 14*lift;
+    pencil.style.transform = `translate(${px(screenX)},${px(screenY)}) rotate(${tilt}deg) translate(-1.504%,-50%)`;
+  }
+
   function paintFracture(t, width) {
     const finished = t >= .999;
     fracture.hidden = t <= 0 || t >= .67;
-    flight.hidden = t <= .34 || finished;
+    pencil.hidden = t <= .035 || t >= .54;
+    flight.hidden = t <= .41 || finished;
     if (t <= 0 || finished) return finished ? "none" : "inset(100% 0 0)";
 
-    const spread = easeRange(.34,.67,t);
+    const spread = easeRange(.41,.67,t);
     const distance = (width*.5 + Math.min(height*.48,350)*.24 + 4)*spread;
     const scale = Math.min(height*.48,350)/345;
+    if (!pencil.hidden) drawBoneScore(t,width,scale);
+    else score.style.opacity = 0;
     if (!fracture.hidden) {
       const inset = 1-easeRange(.09,.28,t);
       const f = boardBox;
@@ -908,6 +905,14 @@
     if (!active) return;
     const top = mast.offsetHeight;
     const distances = chapters.map(el => el.getBoundingClientRect().top-top);
+    if (touchScreen.matches && !preview) {
+      // Outgoing sticky stages can continue scrolling into Safari's obscured top inset.
+      const tops = stages.map(stage => stage.getBoundingClientRect().top);
+      stages.forEach((stage,i) => {
+        const cut = Math.min(height,Math.max(0,top-tops[i]));
+        stage.style.clipPath = cut ? `inset(${px(cut)} 0 0)` : "";
+      });
+    }
     if (preview) {
       paintPreview(distances, performance.now());
       return;
@@ -985,7 +990,9 @@
     swCase.classList.remove("is-boarding");
     swCase.style.removeProperty("--board-ui");
     swBoardFrame.style.removeProperty("transform");
+    frameGate.hidden = true;
     pencil.hidden = true;
+    stages.forEach(stage => stage.style.removeProperty("clip-path"));
     fracture.hidden = true;
     flight.hidden = true;
     if (active) {

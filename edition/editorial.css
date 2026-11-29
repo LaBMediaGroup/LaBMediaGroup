@@ -211,7 +211,8 @@
 #foot .crew-mark img {display:block;width:104px;height:auto}
 
 @media (pointer:coarse) {
-  .mast {background:#0b0a09;backdrop-filter:none;-webkit-backdrop-filter:none}
-  /* Cover the part Safari can expose above the sticky edge as its bars retract. */
-  .mast::before {content:"";position:absolute;inset:auto 0 100%;height:max(100%,env(safe-area-inset-top,0px));background:#0b0a09;pointer-events:none}
+  html,body {background-color:#0b0a09}
+  body {padding-top:var(--head)}
+  body::after {content:none}
+  .mast {position:fixed;inset:0 0 auto;background:#0b0a09;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
