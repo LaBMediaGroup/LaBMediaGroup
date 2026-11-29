@@ -20,8 +20,8 @@
 
 <link rel="stylesheet" href="/edition/site-tour/tour.css?v=slash-studio-3"><script defer src="/edition/site-tour/tour.js?v=slash-studio-3"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=guided-inquiry-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=frame-cut-2">
-<link rel="stylesheet" href="/edition/inquiry.css?v=guided-inquiry-1">
+<script defer src="/contact-form.js?v=floating-inquiry-2"></script><link rel="stylesheet" href="/edition/editorial.css?v=frame-cut-2">
+<link rel="stylesheet" href="/edition/inquiry.css?v=floating-inquiry-2">
 </head>
 <body>
 <script>
@@ -377,15 +377,18 @@ if (location.hash === "#from-ballcap") {
   <div id="film-list"></div>
 </section>
 <section id="contact" class="contact desk-card" aria-labelledby="contact-title">
-  <div class="card-copy"><p class="slate-line">Bobby Baldwin · LaB Media</p>
-  <h2 id="contact-title">What are<br><em>we making?</em></h2>
-  <p>Tell me what you have in mind. An early idea is enough.</p>
-  <a class="contact-email" href="/contact.html#emailLink" data-user="Bobby" data-domain="LaBMediadot" data-tld="com">Email Bobby ↗</a>
-  </div><form id="contactForm" class="inquiry" data-endpoint="https://sideways.labmedia.work/api/lab-contact" hidden>
+  <div class="inquiry-caption"><span>LaB Media / Project inquiry</span><a class="contact-email" href="/contact.html#emailLink" data-user="Bobby" data-domain="LaBMediadot" data-tld="com">Email Bobby ↗</a></div>
+  <form id="contactForm" class="inquiry" data-endpoint="https://sideways.labmedia.work/api/lab-contact" hidden>
     <fieldset class="inquiry-body" aria-label="Project inquiry">
-      <fieldset class="inquiry-types"><legend>What kind of project?</legend>
+      <div class="inquiry-scene">
+        <img class="inquiry-field" src="/edition/inquiry-field.webp" width="1024" height="704" alt="" loading="lazy">
+        <h2 id="contact-title">What are<br>we making?</h2>
+        <fieldset class="inquiry-types"><legend>What kind of project?</legend>
         <div class="type-options" role="group" aria-label="Project type, optional"></div>
       </fieldset>
+      </div>
+      <div class="inquiry-editor">
+      <div class="type-dock" hidden></div>
       <label class="inquiry-brief"><span id="brief-prompt">What would you like to make?</span>
         <textarea name="message" rows="3" maxlength="4500" required></textarea>
       </label>
@@ -396,9 +399,10 @@ if (location.hash === "#from-ballcap") {
       </div>
       <label class="contact-trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
       <button type="submit" class="inquiry-send"><span>Send to Bobby</span><i aria-hidden="true">↗</i></button>
+      </div>
     </fieldset>
     <div class="inquiry-receipt" hidden>
-      <div class="receipt-mark" aria-hidden="true">✓</div>
+      <div class="receipt-mark" aria-hidden="true"><img src="/edition/inquiry-field.webp" alt=""><b>✓</b></div>
       <h3 tabindex="-1">Inquiry sent.</h3><p class="receipt-copy"></p>
       <button type="button" class="inquiry-restart">Start another inquiry ↗</button>
     </div>

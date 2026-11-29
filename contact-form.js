@@ -27,6 +27,8 @@
   const body = form.querySelector('.inquiry-body');
   const options = form.querySelector('.type-options');
   const details = form.querySelector('.inquiry-details');
+  const dock = form.querySelector('.type-dock');
+  const editor = form.querySelector('.inquiry-editor');
   const prompt = form.querySelector('#brief-prompt');
   const originalPrompt = prompt.textContent;
   const send = form.querySelector('[type=submit]');
@@ -66,45 +68,56 @@
       group.append(label);
     });
     details.append(group);
-    if (motion()) group.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
+
   }
 
   function pick(choice) {
     if (selected) { change.click(); return; }
     const box = options.getBoundingClientRect();
     const origin = choice.getBoundingClientRect();
-    // Animate disposable copies so the controls and focus move into place immediately.
+    const positions = choices.map(button => button.getBoundingClientRect());
     choices.forEach((button,i) => {
       if (button === choice) return;
       if (motion()) {
-        const rect = button.getBoundingClientRect();
+        const rect = positions[i];
         const trail = button.cloneNode(true);
         trail.disabled = true;
+        trail.classList.add('type-trail');
         trail.setAttribute('aria-hidden','true');
-        Object.assign(trail.style,{position:'absolute',pointerEvents:'none',left:(rect.left-box.left)+'px',top:(rect.top-box.top)+'px',width:rect.width+'px'});
+        Object.assign(trail.style,{left:(rect.left-box.left)+'px',top:(rect.top-box.top)+'px',width:rect.width+'px'});
         options.append(trail);
-        const direction = rect.left < origin.left ? -1 : 1;
+        const x = rect.left+rect.width/2-box.left-box.width/2;
+        const y = rect.top+rect.height/2-box.top-box.height/2;
         const flight = trail.animate([{opacity:1,transform:'none'},
-          {opacity:0,transform:`translate(${direction*(46+11*i)}px,${i%2 ? -19:17}px) rotate(${direction*13}deg)`}],
-          {duration:245,easing:'cubic-bezier(.35,.02,.85,.4)',fill:'forwards'});
+          {opacity:0,transform:`translate(${x*.70}px,${y*.72}px) scale(.7) rotate(${x<0?-12:12}deg)`}],
+          {duration:355,easing:'cubic-bezier(.4,0,.9,.5)',fill:'forwards'});
         flight.finished.then(()=>trail.remove(),()=>trail.remove());
       }
-      button.hidden = true;
+      button.hidden=true;
     });
-    selected = choice.textContent;
+    selected=choice.textContent;
+    form.classList.add('has-type');
+    dock.hidden=change.hidden=false;
+    dock.prepend(choice);
     choice.setAttribute('aria-pressed','true');
-    change.hidden = false;
+    choice.focus({preventScroll:true});
     showDetails(selected);
     if (motion()) {
-      const dock = choice.getBoundingClientRect();
-      choice.animate([{transform:`translate(${origin.left-dock.left}px,${origin.top-dock.top}px)`},{transform:'none'}],
-        {duration:260,easing:'cubic-bezier(.2,.75,.25,1)'});
+      const target=choice.getBoundingClientRect();
+      choice.animate([{transform:`translate(${origin.left-target.left}px,${origin.top-target.top}px) scale(1.07)`},{transform:'none'}],
+        {duration:420,easing:'cubic-bezier(.2,.78,.23,1)'});
+      editor.querySelectorAll('label:not(.contact-trap)').forEach((field,i)=>{
+        field.animate([{opacity:0,transform:'translateY(13px) scale(.98)'},{opacity:1,transform:'none'}],
+          {duration:320,delay:45+i*30,fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'});
+      });
     }
   }
   function clearChoice() {
     selected = '';
     choices.forEach(button=>{button.hidden=false;button.setAttribute('aria-pressed','false');});
-    change.hidden=true;
+    options.append(...choices);
+    form.classList.remove('has-type');
+    dock.hidden=change.hidden=true;
     showDetails('');
   }
   for (const name of Object.keys(paths)) {
@@ -117,7 +130,10 @@
     const icon = document.createElementNS(svg.namespaceURI,'path');
     icon.setAttribute('d',paths[name].icon);
     svg.append(icon);
-    button.append(svg,name);
+    const skin = document.createElement('span');
+    skin.className = 'node-skin';
+    skin.append(svg,name);
+    button.append(skin);
     button.setAttribute('aria-pressed','false');
     button.addEventListener('click',()=>pick(button));
     options.append(button);
@@ -129,7 +145,10 @@
     clearChoice();
     previous?.focus({preventScroll:true});
   });
-  options.append(change);
+  dock.append(change);
+  new IntersectionObserver(entries=>{
+    form.classList.toggle('in-view',entries.some(entry=>entry.isIntersecting));
+  }).observe(form);
   form.hidden=false;
   form.querySelector('.inquiry-restart').addEventListener('click',()=>{
     receipt.hidden=true;
@@ -178,7 +197,7 @@
       receipt.querySelector('h3').focus({preventScroll:true});
       receipt.scrollIntoView({block:'nearest',behavior:'instant'});
       if (motion()) receipt.querySelector('.receipt-mark').animate([
-        {opacity:0,transform:'scale(1.4) rotate(-13deg)'},{opacity:1,transform:'scale(.94) rotate(-5deg)'},{transform:'scale(1) rotate(-5deg)'}
+        {opacity:0,transform:'translateY(22px) scale(.85)'},{opacity:1,transform:'translateY(0) scale(1)'}
       ],{duration:320,easing:'ease-out'});
     } catch {
       status.textContent=failure;
