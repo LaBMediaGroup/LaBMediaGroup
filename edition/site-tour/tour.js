@@ -167,16 +167,68 @@
       spinRaf = 0;
     }
   }
-  // Record-led entrance from Hero/Intro scroll: spin up -> reveal -> drop needle!
+  // Scroll-driven 3D Macro Showcase auto-demo:
+  // Beat 1 (0.00->0.34): Macro spinning grooves in 3D pitch
+  // Beat 2 (0.34->0.68): Tonearm drops & sweeps inward showing radius=song-time seek live
+  // Beat 3 (0.68->0.92): Tonearm resets to 0:00 while custom Detroit venue signs sweep in
+  // Beat 4 (0.92->1.00): Flat, ready, immediately playable!
+  const demoStep = find("#sbDemoCallout .sb-demo-step");
+  const demoBadge = find("#sbDemoCallout .sb-demo-badge");
+  const demoTitle = find("#sbDemoCallout .sb-demo-title");
+  const demoSub = find("#sbDemoCallout .sb-demo-sub");
+  let lastDemoBeat = -1;
   addEventListener("edition:stage-in", e => {
     stageInVal = typeof e.detail === "number" ? e.detail : (e.detail && typeof e.detail.progress === "number" ? e.detail.progress : 1);
-    entrySpin = 260 * stageInVal * stageInVal;
+    entrySpin = 420 * stageInVal * stageInVal;
     applyTurn();
     if (excerpt.paused && !armDrag) {
-      const dropT = Math.max(0, Math.min(1, (stageInVal - 0.62) / 0.34));
-      const eased = dropT * dropT * (3 - 2 * dropT);
-      setArm(ARM_REST + (ARM_START - ARM_REST) * eased, false);
-      updateGrooveVisual(0, eased > 0.72);
+      const beat = stageInVal < 0.34 ? 1 : stageInVal < 0.68 ? 2 : 3;
+      if (beat !== lastDemoBeat && demoStep && demoTitle && demoSub && demoBadge) {
+        lastDemoBeat = beat;
+        if (beat === 1) {
+          demoStep.textContent = "01 / 03";
+          demoBadge.textContent = "LIVE VINYL";
+          demoTitle.textContent = "Spin & scratch real grooves";
+          demoSub.textContent = "Built directly from sweetbabemusic.com";
+        } else if (beat === 2) {
+          demoStep.textContent = "02 / 03";
+          demoBadge.textContent = "SEEK 0:00 / 5:01";
+          demoTitle.textContent = "Needle radius = song time";
+          demoSub.textContent = "Drag closer to center to jump ahead";
+        } else {
+          demoStep.textContent = "03 / 03";
+          demoBadge.textContent = "LIVE ROOMS";
+          demoTitle.textContent = "Hand-built venue signs";
+          demoSub.textContent = "Tap any Detroit bar sign to inspect it";
+        }
+      }
+      if (stageInVal < 0.28) {
+        setArm(ARM_REST, false);
+        updateGrooveVisual(0, stageInVal > 0.12);
+      } else if (stageInVal < 0.40) {
+        const u = clamp01((stageInVal - 0.28) / 0.12);
+        const eased = u * u * (3 - 2 * u);
+        setArm(ARM_REST + (ARM_START - ARM_REST) * eased, false);
+        updateGrooveVisual(0, true);
+      } else if (stageInVal < 0.68) {
+        // Live radius-seek showcase: needle sweeps inward toward center label while groove ring contracts!
+        const u = clamp01((stageInVal - 0.40) / 0.28);
+        const eased = u * u * (3 - 2 * u);
+        const demoProg = 0.82 * eased;
+        setArm(armFor(demoProg), false);
+        updateGrooveVisual(demoProg, true);
+        if (demoBadge) demoBadge.textContent = "SEEK " + fmtTime(demoProg * songLength()) + " / " + fmtTime(songLength());
+      } else if (stageInVal < 0.90) {
+        // Glide cleanly back to 0:00 outer groove so turntable lands ready to play
+        const u = clamp01((stageInVal - 0.68) / 0.22);
+        const eased = u * u * (3 - 2 * u);
+        const demoProg = 0.82 * (1 - eased);
+        setArm(armFor(demoProg), false);
+        updateGrooveVisual(demoProg, eased < 0.75);
+      } else {
+        setArm(ARM_START, false);
+        updateGrooveVisual(0, false);
+      }
     }
   });
   function needle(e) {
@@ -727,9 +779,9 @@
       c.style.removeProperty("--overlap");
     });
     if (active && !preview && chapters[0]) {
-      // Sweet Babe shares the first 0.65H with #open's pinned Intro transition,
-      // then holds cleanly before Ballcap's diagonal parchment slash begins.
-      chapters[0].style.setProperty("--step", px(height * 1.98));
+      // Sweet Babe shares the first 0.95H with #open's pinned 3D Macro Showcase,
+      // then holds cleanly flat & playable before Ballcap's diagonal parchment slash begins.
+      chapters[0].style.setProperty("--step", px(height * 2.28));
     }
     if (!active) {
       section.classList.remove("pre-stage", "approaching");
