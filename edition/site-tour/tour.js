@@ -160,6 +160,8 @@
   const mast = find(".mast");
   const modes = { beaker: "Beaker cut", fly: "Fly-through", side: "Side door" };
   const requested = new URLSearchParams(location.search).get("motion");
+  const studio = requested === "studio";
+  let crossing, studioUnavailable = false;
   const comparing = Object.hasOwn(modes,requested);
   let preview = comparing && requested !== "beaker" ? requested : null;
   const glassMask = find("#glass-aperture use");
@@ -305,12 +307,27 @@
     const seam = width * Number(wipe.value) / 100;
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
-      const raw = unit(1-d/span);
+      const raw = unit(1-d/(studio && i===1 ? height*1.8 : span));
       const t = raw*raw*(3-2*raw);
       if (t === progress[i] && (i !== 2 || lastSeam === seam)) continue;
       progress[i] = t;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
-      if (i===1) {
+      const studioCut = studio && i === 1;
+      if (studioCut) {
+        if (!studioUnavailable) crossing?.paint(raw);
+        surfaces[0].toggleAttribute("data-past-record", raw > .30);
+        // The tunnel plate registers with the final camera frame. Give the
+        // still and its controls the last part of the scroll to take over.
+        const landed = easeRange(.84, .995, raw);
+        surfaces[1].style.opacity = landed;
+        surfaces[1].style.pointerEvents = raw < .98 ? "none" : "";
+        mask = landed > 0 ? "none" : "inset(100% 0 0)";
+        if (studioUnavailable) {
+          surfaces[1].style.opacity = 1;
+          mask = "inset(0 0 0 " + (100*(1-easeRange(.12,.92,raw))) + "%)";
+        }
+        if (raw > .34 && !excerpt.paused) silence();
+      } else if (i===1) {
         openGlass(t,center,width);
         if (t>.6 && !excerpt.paused) silence();
         if (t>0 && t<1) mask = 'url("#glass-aperture")';
@@ -324,8 +341,8 @@
         surfaces[i].style.setProperty("--room-entry",1+.085*(1-t));
       }
       const panel=surfaces[i];
-      panel.style.setProperty("--arrived",easeRange(.72,.98,t).toFixed(3));
-      surfaces[i-1].style.setProperty("--leaving", (1-easeRange(.02,.28,t)).toFixed(3));
+      panel.style.setProperty("--arrived",(studioCut ? easeRange(.91,1,raw) : easeRange(.72,.98,t)).toFixed(3));
+      surfaces[i-1].style.setProperty("--leaving", (studioCut ? 1 : 1-easeRange(.02,.28,t)).toFixed(3));
       panel.style.clipPath=mask;
 
     }
@@ -340,11 +357,16 @@
     run.style.setProperty("--panel-height",px(height));
     run.style.setProperty("--step",px(height*(preview ? 2.06 : 1.32)));
     run.style.setProperty("--overlap",px(preview ? previewSpan() : height*.86));
+    if (studio) {
+      chapters[0].style.setProperty("--step",px(height*2.56));
+      chapters[1].style.setProperty("--overlap",px(height*1.8));
+    }
+    crossing?.size(active && !studioUnavailable);
     progress.fill(undefined);
     cameraY = undefined;
     run.classList.toggle("with-camera",active);
     surfaces.forEach(panel=>{
-      for (const property of ["clip-path","transform","transform-origin","--arrived","--leaving","--room-entry"])
+      for (const property of ["opacity","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving","--room-entry"])
         panel.style.removeProperty(property);
     });
     deck.style.removeProperty("--exit-scale");
@@ -365,6 +387,20 @@
   addEventListener("resize",sizeJourney);
   addEventListener("edition:media",sizeJourney);
   new ResizeObserver(sizeJourney).observe(surfaces[0]);
+  if (studio) {
+    run.classList.add("studio-route");
+    const tunnelPoster = find(".film-wipe > img");
+    const originalPoster = tunnelPoster.getAttribute("src");
+    function useStillCut() {
+      studioUnavailable = true;
+      tunnelPoster.src = originalPoster;
+      sizeJourney();
+    }
+    import("./studio.js").then(({studioCrossing}) => {
+      crossing = studioCrossing(surfaces[0], useStillCut);
+      sizeJourney();
+    }).catch(useStillCut);
+  }
   if (comparing) installComparison();
   sizeJourney();
 })();

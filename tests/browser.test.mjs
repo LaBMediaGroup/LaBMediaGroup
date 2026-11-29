@@ -1136,3 +1136,50 @@ test('the Ballcap story returns to the open project index after a fresh scroll a
     assert.match(page.url(),/crossing\/index\.html#story$/);
   } finally {await page.close();}
 });
+
+test('the studio preview crosses a stationary record and returns to the same camera frame', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  try {
+    await page.goto(baseURL + '/?motion=studio', { waitUntil: 'domcontentloaded' });
+    const camera = page.locator('.studio-crossing');
+    await camera.waitFor({ state: 'attached' });
+    const record = page.locator('.record');
+    const ballcap = page.locator('.case-ballcap');
+    async function scrollCrossing(progress) {
+      await ballcap.evaluate((el, t) => {
+        const mast = document.querySelector('.mast').offsetHeight;
+        const overlap = parseFloat(getComputedStyle(el).getPropertyValue('--overlap'));
+        window.scrollBy({top: el.getBoundingClientRect().top - mast - (1-t)*overlap, behavior: 'instant'});
+      }, progress);
+    }
+    await scrollCrossing(-.1);
+    await record.tap();
+    const recordSize = await record.boundingBox();
+    async function middleFrame() {
+      await scrollCrossing(.47);
+      // A partial alpha here would expose Sweet Babe's title through the set.
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('.studio-crossing');
+        return canvas.getContext('2d').getImageData(canvas.width/2, canvas.height/2, 1, 1).data[3] === 255
+          && document.querySelector('.case-ballcap .work-panel').style.opacity === '0';
+      });
+      return camera.evaluate(c => c.toDataURL());
+    }
+    const middle = await middleFrame();
+    assert.deepEqual(await record.boundingBox(), recordSize);
+    await scrollCrossing(1);
+    const slider = ballcap.getByRole('slider');
+    await slider.focus();
+    await slider.press('ArrowRight');
+    assert.equal(await slider.inputValue(), '29');
+    // Wait for the camera to paint the actual return frame after the scroll.
+    await scrollCrossing(.47);
+    await page.waitForFunction(expected =>
+      document.querySelector('.studio-crossing').toDataURL() === expected, middle);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await camera.waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('.work-run.with-camera').count(), 0);
+  } finally {
+    await page.close();
+  }
+});

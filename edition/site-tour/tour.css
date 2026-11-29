@@ -150,3 +150,8 @@
 .glass-window {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .glass-rim {opacity:0;fill:none;stroke:#ffe9ba;stroke-linejoin:round;stroke-linecap:round}
 .with-camera .case-splitbone .room-frame {scale:var(--room-entry,1)}
+
+.studio-crossing {position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.work-run.studio-route.with-camera .case-ballcap .set-layer,
+.work-run.studio-route.with-camera .case-ballcap .wipe-line {opacity:var(--arrived,1)}
+.studio-route.with-camera .case-sweetbabe .work-panel[data-past-record] {pointer-events:none}
