@@ -261,8 +261,9 @@
   });
 
   // Draggable tonearm needle seek (exact sweetbabemusic.com behavior)
-  const armHit = sbArm?.querySelector(".sb-arm-hit");
-  if (armHit) {
+  // Both the arm tube and the enlarged headshell circle are grab targets.
+  const armHits = sbArm ? [...sbArm.querySelectorAll(".sb-arm-hit, .sb-arm-hit-head")] : [];
+  armHits.forEach(armHit => {
     armHit.addEventListener("pointerdown", e => {
       e.stopPropagation();
       e.preventDefault();
@@ -308,7 +309,7 @@
     armHit.addEventListener("pointerup", armUp);
     armHit.addEventListener("pointercancel", armUp);
     armHit.addEventListener("click", e => e.stopPropagation());
-  }
+  });
   sbArm?.addEventListener("keydown", e => {
     if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
     e.preventDefault();
@@ -403,7 +404,17 @@
   addEventListener("keydown", e => { if (e.key === "Escape") closeVenuePop(); });
 
   const wipe = find(".wipe-control");
-  wipe.addEventListener("input", () => wipe.parentElement.style.setProperty("--divide",wipe.value+"%"));
+  const bpFrame = wipe.parentElement;
+  const bpPresets = [...document.querySelectorAll("[data-bp-split]")];
+  function setBallcapSplit(pct, fromUser) {
+    const v = Math.max(0, Math.min(100, Number(pct)));
+    wipe.value = String(v);
+    bpFrame.style.setProperty("--divide", v + "%");
+    if (fromUser) bpFrame.classList.add("is-dragged");
+    bpPresets.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.bpSplit) === v)));
+  }
+  wipe.addEventListener("input", () => setBallcapSplit(wipe.value, true));
+  bpPresets.forEach(b => b.addEventListener("click", () => setBallcapSplit(b.dataset.bpSplit, true)));
 
   // Sideways Studio: Press ▶ to animate the Detroit 1800s street in -> live yellow-pencil comparison
   const swCase = find(".case-sideways");
@@ -478,22 +489,28 @@
     stations.forEach(b => b.setAttribute("aria-pressed",String(b===button)));
     find(".room-frame").dataset.view = button.dataset.station;
     find(".station-info").textContent = button.dataset.station === "kit"
-      ? "Recording · Track it in the workshop" : "Mixing & mastering · Bring your tracks to the desk";
+      ? "Tracking · Live pine workshop & drum room" : "Mixing & mastering · Bring your tracks to the desk";
   }));
 
-  // The full two-shot walkthroughs are available by choice. One decoder
-  // serves all four projects and is released as soon as the viewer closes.
+  // "See full tour": shot 1 is the full 7–11s phone walkthrough, shot 2 the feature close-up.
   const shots = {
-    sweetbabe:[["Scratch the record","Kyle’s own song supplies the scratches."],["Hear the room","Choose a take from the Stray Cat Lounge."]],
-    ballcap:[["Inside Scattered","The site opens in the tunnel from the film."],["Between takes","Every film has its own production photos."]],
-    sideways:[["The moving wordmark","A pencil and a play button share the studio lettering."],["Pick a kind of work","Games pulls the game spots out of the full archive."]],
-    splitbone:[["Walk into the garage","Look around to enter the tracking floor."],["From the room to a rate","The desks and drums lead to their services and prices."]]
+    sweetbabe:[["Full tour","A full pass through sweetbabemusic.com on a phone."],["Hear the room","Choose a take from the Stray Cat Lounge."]],
+    ballcap:[["Full tour","Scroll through bcp.labmedia.work, from the tunnel to the films."],["Between takes","Every film has its own production photos."]],
+    sideways:[["Full tour","The moving wordmark, the reel, and the games filter on ssa.labmedia.work."],["Pick a kind of work","Games pulls the game spots out of the full archive."]],
+    splitbone:[["Full tour","Walk from the garage into the tracking floor and the desk."],["From the room to a rate","The desks and drums lead to their services and prices."]]
+  };
+  const liveUrls = {
+    sweetbabe:"https://sweetbabemusic.com",
+    ballcap:"https://bcp.labmedia.work/",
+    sideways:"https://ssa.labmedia.work",
+    splitbone:"https://splitbone-room.labmedia.work"
   };
   const dialog = find("#feature-viewer"), clip = dialog.querySelector("video");
   const choices = [...dialog.querySelectorAll("[data-shot]")];
+  const demoVisit = find("#demoVisit");
   let project, trigger;
   function shot(i) {
-    const stem = "/edition/site-tour/"+project+"-"+(i+1);
+    const stem = i === 0 ? "/title-sequence/previews/"+project : "/edition/site-tour/"+project+"-2";
     clip.poster = stem+".webp";
     clip.src = stem+".mp4";
     choices.forEach((button,j) => {
@@ -510,6 +527,7 @@
     window.dispatchEvent(new Event("edition:media"));
   });
   choices.forEach((button,i) => button.onclick = () => shot(i));
+  if (demoVisit) demoVisit.onclick = () => { if (project && liveUrls[project]) window.open(liveUrls[project], "_blank", "noopener"); };
   find("#close-demo").onclick = () => dialog.close();
   dialog.addEventListener("close",() => {
     if (dialog.open) return;
