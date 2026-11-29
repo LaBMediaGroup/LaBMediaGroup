@@ -44,10 +44,10 @@
     video.loop = true;
     video.src = "/edition/projects/sweetbabe-live.mp4";
     const sites = $("#sites");
-    const outline = "M620 24H693C733 24 733 80.5 693 80.5H675.5V173L814 401Q857 471 777 471H463Q392 471 428 402L567.5 173V80.5H548C506 80.5 506 24 548 24Z";
+    const outline = $("#lab-glass").getAttribute("d");
     const fill = "M620 277C644 257 667 247 691 260L778 404Q798 440 766 440H472Q438 439 460 403L524 298Q546 310 569 307Q594 305 620 277Z";
     const glass = new Path2D(outline), liquid = new Path2D(fill);
-    const graduations = new Path2D("M548 80.5H693 M568 109H601 M568 137H593 M568 165H605");
+    const graduations = new Path2D($("#lab-ticks").getAttribute("d"));
     let w, h, dpr, markScale, focusX, focusY, p = 0;
     let lines = [], introX, introY, introScale;
     const statement = $(".studio-intro", pin);
@@ -93,7 +93,11 @@
         k = Math.max(W2 / sw, H2 / sh) * s;
       ctx.drawImage(src, (W2 - sw * k) / 2, (H2 - sh * k) / 2, sw * k, sh * k);
     }
+    let targetFill = 0, pullFill = 0;
+    sec.addEventListener("edition:pull", event => {targetFill=event.detail;});
     function draw(t) {
+      pullFill += (targetFill-pullFill)*.3;
+
       const src = video.readyState >= 2 ? video : poster;
       const gather = smooth(.025,.22,p);
       const scale = lerp(markScale,introScale,gather);
@@ -119,6 +123,16 @@
       l.scale(scale,scale);
       l.translate(-620,-366);
       l.fill(liquid);
+      if (pullFill > .002) {
+        l.save();
+        l.clip(glass);
+        // Extend the original filmed liquid up the glass as the finger pulls.
+        const level = 290 - 202*pullFill;
+        l.translate(0,level-290);
+        l.fill(liquid);
+        l.fillRect(425,318,400,420);
+        l.restore();
+      }
       l.strokeStyle = "#fff";
       l.lineWidth = 15;
       l.lineJoin = "round";

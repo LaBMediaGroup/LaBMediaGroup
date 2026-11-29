@@ -145,3 +145,8 @@
 
 .motion-compare {font:12px var(--mono);min-height:44px;pointer-events:auto;color:inherit;background:var(--paper,#0b0a09);border:0;border-bottom:1px solid currentColor;max-width:10em;cursor:pointer}
 .case-copy small .motion-compare {margin-left:4px}
+
+.glass-template {position:absolute;pointer-events:none}
+.glass-window {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.glass-rim {opacity:0;fill:none;stroke:#ffe9ba;stroke-linejoin:round;stroke-linecap:round}
+.with-camera .case-splitbone .room-frame {scale:var(--room-entry,1)}

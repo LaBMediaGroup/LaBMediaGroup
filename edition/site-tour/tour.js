@@ -152,9 +152,14 @@
   const chapters = [...run.querySelectorAll(".site-case")];
   const surfaces = chapters.map(chapter => chapter.querySelector(".work-panel"));
   const mast = find(".mast");
-  const modes = { fly: "Fly-through", side: "Side door" };
+  const modes = { beaker: "Beaker cut", fly: "Fly-through", side: "Side door" };
   const requested = new URLSearchParams(location.search).get("motion");
-  let preview = Object.hasOwn(modes,requested) ? requested : null;
+  const comparing = Object.hasOwn(modes,requested);
+  let preview = comparing && requested !== "beaker" ? requested : null;
+  const glassMask = find("#glass-aperture use");
+  const rim = find(".glass-rim");
+  const cel = find(".animation-cel");
+  let artworkBox;
   let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
   const previousLeave = new Array(chapters.length);
@@ -214,18 +219,70 @@
       select.className="motion-compare";
       select.setAttribute("aria-label","Compare project transitions");
       for (const [id,name] of Object.entries(modes)) select.add(new Option(name,id));
-      select.value=preview;
+      select.value=preview || "beaker";
       select.addEventListener("change",()=>{
-        preview=select.value;
+        const oldStep = parseFloat(run.style.getPropertyValue("--step"));
+        const start = run.getBoundingClientRect().top + scrollY - mast.offsetHeight;
+        const chapterPosition = (scrollY-start)/oldStep;
+        const selected = select.value;
+        preview = selected === "beaker" ? null : selected;
         const url=new URL(location.href);
-        url.searchParams.set("motion",preview);
+        url.searchParams.set("motion",selected);
         history.replaceState(history.state,"",url);
-        menus.forEach(m=>m.value=preview);
+        menus.forEach(m=>m.value=selected);
         sizeJourney();
+        if (active && chapterPosition > 0 && chapterPosition < chapters.length-1) {
+          scrollTo({top:start+chapterPosition*parseFloat(run.style.getPropertyValue("--step")), behavior:"instant"});
+        }
       });
       host.append(select);
       menus.push(select);
     }
+  }
+  // Light from the tunnel appears in a glass silhouette at the spindle.
+  function openGlass(t, center, width) {
+    const reach = Math.hypot(Math.max(center.x,width-center.x),Math.max(center.y,height-center.y));
+    const mark = deck.offsetWidth*.67/440;
+    const scale = mark*easeRange(0,.30,t) + (reach/85)*easeRange(.31,1,t)**2;
+    const pose = `translate(${center.x} ${center.y}) scale(${scale}) translate(-620 -355)`;
+    glassMask.setAttribute("transform",pose);
+    rim.setAttribute("transform",pose);
+    rim.setAttribute("stroke-width",1.8/Math.max(.001,scale));
+    rim.style.opacity = easeRange(0,.12,t)*(1-easeRange(.47,.78,t));
+    deck.style.setProperty("--exit-scale",1+.18*t);
+  }
+  // The two image edges break apart at the visitor's last slider position.
+  function splitSeam(t,seam,width) {
+    const points = [];
+    const amplitude = Math.min(width*.046, width*t*.36)*Math.sin(Math.PI*t);
+    for (const side of [0,1]) {
+      const x = blend(seam,side*width,t);
+      for (let j=0;j<=16;j++) {
+        const y = side ? 1-j/16 : j/16;
+        const wave = Math.sin((y*1.25-t*.85+side*.22)*2*Math.PI);
+        points.push(px(x+amplitude*wave)+" "+px(y*height));
+      }
+    }
+    return "polygon("+points.join(",")+")";
+  }
+  function measureArtwork() {
+    const img = cel.querySelector("img"), box = img.getBoundingClientRect();
+    const panel = surfaces[2].getBoundingClientRect();
+    const rot = new DOMMatrix(getComputedStyle(cel).transform);
+    return {x:box.left+box.width/2-panel.left, y:box.top+box.height/2-panel.top,
+      w:img.offsetWidth,h:img.offsetHeight,cos:rot.a,sin:rot.b};
+  }
+  // A slit across the printed cel opens to its four corners, then the room
+  // carries those corners to the edges of the viewport.
+  function unfoldRoom(t,width) {
+    const b = artworkBox;
+    const unfold = easeRange(0,.42,t), expand = easeRange(.32,1,t);
+    const points = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy]) => {
+      const x = sx*b.w/2, y = sy*b.h/2*unfold;
+      return px(blend(b.x+x*b.cos-y*b.sin,sx>0?width:0,expand))+" "+
+        px(blend(b.y+x*b.sin+y*b.cos,sy>0?height:0,expand));
+    });
+    return "polygon("+points.join(",")+")";
   }
   function paintJourney() {
     frame = 0;
@@ -239,7 +296,6 @@
     const width = run.clientWidth;
     const span = height*.86;
     const center = {x:deck.offsetLeft,y:deck.offsetTop};
-    const radius = deck.offsetWidth / 2;
     const seam = width * Number(wipe.value) / 100;
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
@@ -249,25 +305,17 @@
       progress[i] = t;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
-        // The first light in the tunnel grows out of the record's spindle.
-        const far = Math.hypot(Math.max(center.x,width-center.x),Math.max(center.y,height-center.y))+2;
-
+        openGlass(t,center,width);
         if (t>.6 && !excerpt.paused) silence();
-        deck.style.setProperty("--exit-scale", String(blend(1,far/radius,t)));
-        if (t>0 && t<1) mask = "circle("+px(far*t)+" at "+px(center.x)+" "+px(center.y)+")";
+        if (t>0 && t<1) mask = 'url("#glass-aperture")';
       }
       if (i===2) {
         lastSeam = seam;
-        if (t>0 && t<1) {
-          // Unthread the two sides of Ballcap's comparison along its actual seam.
-          const a=seam*(1-t), b=blend(seam,width,t);
-          mask="polygon("+px(a)+" 0,"+px(b)+" 0,"+px(b)+" 100%,"+px(a)+" 100%)";
-        }
+        if (t>0 && t<1) mask = splitSeam(t,seam,width);
       }
-      if (i===3 && t>0 && t<1) {
-        // Pull the illustrated sheet up from one corner to uncover the studio.
-        const left = height*(1-t), tilt = height*.21*Math.sin(Math.PI*t);
-        mask="polygon(0 "+px(left)+",100% "+px(left-tilt)+",100% 100%,0 100%)";
+      if (i===3) {
+        if (t>0 && t<1) mask = unfoldRoom(t,width);
+        surfaces[i].style.setProperty("--room-entry",1+.085*(1-t));
       }
       const panel=surfaces[i];
       panel.style.setProperty("--arrived",easeRange(.72,.98,t).toFixed(3));
@@ -289,13 +337,15 @@
     progress.fill(undefined);
     cameraY = undefined;
     run.classList.toggle("with-camera",active);
-    if (active) paintJourney();
-    else {
-      surfaces.forEach(panel=>{
-        for (const property of ["clip-path","transform","transform-origin","--arrived","--leaving"])
-          panel.style.removeProperty(property);
-      });
-      deck.style.removeProperty("--exit-scale");
+    surfaces.forEach(panel=>{
+      for (const property of ["clip-path","transform","transform-origin","--arrived","--leaving","--room-entry"])
+        panel.style.removeProperty(property);
+    });
+    deck.style.removeProperty("--exit-scale");
+    rim.style.opacity = 0;
+    if (active) {
+      artworkBox = measureArtwork();
+      paintJourney();
     }
   }
   run.addEventListener("focusin",event=>{
@@ -309,6 +359,6 @@
   addEventListener("resize",sizeJourney);
   addEventListener("edition:media",sizeJourney);
   new ResizeObserver(sizeJourney).observe(surfaces[0]);
-  if (preview) installComparison();
+  if (comparing) installComparison();
   sizeJourney();
 })();

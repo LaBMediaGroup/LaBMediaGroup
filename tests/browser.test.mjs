@@ -960,6 +960,33 @@ test('the homepage displays the LaB beaker and links directly to projects with m
   }
 });
 
+test('pulling the filmed title drains on early release and refreshes after a full pull', async () => {
+  const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  try {
+    await page.goto(baseURL);
+    await page.waitForSelector('#open.has-frame');
+    const input = await page.context().newCDPSession(page);
+    const touch = (type,y) => input.send('Input.dispatchTouchEvent',{
+      type, touchPoints:y ? [{x:120,y}] : []
+    });
+    const cue = page.locator('#pull-status');
+    for (const distance of [50,145]) {
+      await touch('touchStart',240);
+      for (let d=10;d<=distance;d+=5) await touch('touchMove',240+d);
+      if (distance === 50) {
+        assert.equal(await cue.textContent(),'Pull to refresh');
+        await touch('touchEnd');
+        assert.equal(await cue.textContent(),'');
+      } else {
+        assert.equal(await cue.textContent(),'Release to refresh');
+        assert.equal(await page.locator('.open-slug').isVisible(),false);
+        await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),touch('touchEnd')]);
+        assert.equal(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type),'reload');
+      }
+    }
+  } finally {await page.close();}
+});
+
 test('the mobile intro leads into three reversible project handoffs and ends with the film credit', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   try {
@@ -979,7 +1006,7 @@ test('the mobile intro leads into three reversible project handoffs and ends wit
       const halfway = document.querySelector('.work-panel').offsetHeight * .43;
       return chapters.map(ch => ch.getBoundingClientRect().top + scrollY - mast - halfway);
     });
-    const shapes = ['', 'circle(', 'polygon(', 'polygon('];
+    const shapes = ['', 'url(', 'polygon(', 'polygon('];
     let firstSplit;
     for (const i of [1, 2, 3, 2]) {
       await page.evaluate(y => scrollTo(0, y), stops[i]);
