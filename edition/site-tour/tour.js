@@ -39,7 +39,7 @@
   // outer groove = 0:00 (-12deg), inner groove near label = 5:01 (+6.5deg), rest = -28deg.
   const ARM_REST = -28, ARM_START = -12, ARM_END = 6.5;
   let armAngle = ARM_REST, armDrag = null, lifted = false, stageInVal = 1, pendingSeek = null;
-  let angle = 0, entrySpin = 0, exitSpin = 0, vel = 0.042, lastSound = -Infinity;
+  let angle = 0, entrySpin = 0, vel = 0.042, lastSound = -Infinity;
   let drag = null, dragged = false, lastDragT = 0, sbInView = true, spinRaf = 0, lastSpinT = 0;
   const BASE_RPM = 0.042;
   const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -111,7 +111,7 @@
     needleDrop.pause();
   }
   function applyTurn() {
-    deck.style.setProperty("--turn", ((angle + entrySpin + exitSpin) % 360).toFixed(2) + "deg");
+    deck.style.setProperty("--turn", ((angle + entrySpin) % 360).toFixed(2) + "deg");
   }
   function turn(degrees) {
     angle = (angle + degrees) % 360;
@@ -644,30 +644,41 @@
       menus.push(select);
     }
   }
-  // Ballcap's own warm-parchment diagonal slash slices across Sweet Babe while
-  // Sweet Babe's turntable accelerates its spin and pushes past the camera left.
-  function paintDiagonalSlash(t, width) {
-    const tilt = Math.min(130, width * 0.24);
-    const sweep = easeRange(0.06, 0.96, t);
-    const edgeTop = blend(width + tilt + 36, -36, sweep);
-    const edgeBot = edgeTop - tilt;
-    const barW = Math.max(18, width * 0.085) * Math.sin(Math.PI * sweep);
-    if (sbTurntable) {
-      const drift = easeRange(0, 0.88, t);
-      exitSpin = 140 * drift;
-      applyTurn();
-      sbTurntable.style.setProperty("--sb-exit-x", px(-width * 0.46 * drift));
-      sbTurntable.style.setProperty("--sb-exit-y", px(-height * 0.06 * drift));
-      sbTurntable.style.setProperty("--exit-scale", (1 + 0.42 * drift).toFixed(3));
-    }
-    if (barW > 1 && sweep > 0 && sweep < 1) {
-      slashBar.style.clipPath = `polygon(${px(edgeTop)} -2px, ${px(edgeTop + barW)} -2px, ${px(edgeBot + barW)} ${px(height + 2)}, ${px(edgeBot)} ${px(height + 2)})`;
-    } else {
+  const stylus = sbArm.querySelector(".sb-stylus-pulse");
+
+  // The camera stays on the deck. The stylus scores a line, then the two
+  // edges part along that same line to expose the tunnel underneath.
+  function paintNeedleCut(t, width) {
+    const cutting = t > 0 && t < .98;
+    sbCase.classList.toggle("needle-cutting", cutting);
+    if (!cutting) {
+      sbArm.style.removeProperty("--cut-angle");
       slashBar.style.clipPath = "inset(100% 0 0)";
+      return t >= .98 ? "none" : "inset(100% 0 0)";
     }
-    if (sweep <= 0) return "inset(100% 0 0)";
-    if (sweep >= 1) return "none";
-    return `polygon(${px(edgeTop)} -2px, ${px(width + 2)} -2px, ${px(width + 2)} ${px(height + 2)}, ${px(edgeBot)} ${px(height + 2)})`;
+    const drop = easeRange(0, .16, t);
+    sbArm.style.setProperty("--cut-angle", blend(armAngle, ARM_END, drop) + "deg");
+
+    // Both panels are pinned during the overlap. Measure the rendered tip
+    // so the cut stays registered across deck sizes, zoom and orientation.
+    const tip = stylus.getBoundingClientRect();
+    const frameBox = surfaces[1].getBoundingClientRect();
+    const x = tip.left + tip.width / 2 - frameBox.left;
+    const y = tip.top + tip.height / 2 - frameBox.top;
+    const trace = easeRange(.12, .48, t);
+    const spread = easeRange(.39, .98, t);
+    const top = blend(y, -2, trace);
+    const bottom = blend(y, height + 2, trace);
+    const lineAt = row => x + (y - row) * .34;
+    const half = 2.5 * trace;
+    const leftAt = row => blend(lineAt(row) - half, -2, spread);
+    const rightAt = row => blend(lineAt(row) + half, width + 2, spread);
+    const shape = (lt, rt, rb, lb) =>
+      `polygon(${px(lt)} ${px(top)}, ${px(rt)} ${px(top)}, ${px(rb)} ${px(bottom)}, ${px(lb)} ${px(bottom)})`;
+    const lt = leftAt(top), lb = leftAt(bottom);
+    const lip = (2 * half + 9 * Math.sin(Math.PI * spread)) * (1 - spread);
+    slashBar.style.clipPath = shape(lt, lt + lip, lb + lip, lb);
+    return shape(lt, rightAt(top), rightAt(bottom), lb);
   }
   // The two image edges break apart at the visitor's last slider position.
   function splitSeam(t,seam,width) {
@@ -762,7 +773,7 @@
       progress[i] = raw;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
-        mask = paintDiagonalSlash(t, width);
+        mask = paintNeedleCut(t, width);
         if (t>.42 && !excerpt.paused) silence();
         if (t>.12) closeVenuePop();
       }
@@ -817,13 +828,8 @@
       for (const property of ["opacity","visibility","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving","--room-entry"])
         panel.style.removeProperty(property);
     });
-    if (sbTurntable) {
-      exitSpin = 0;
-      applyTurn();
-      sbTurntable.style.removeProperty("--sb-exit-x");
-      sbTurntable.style.removeProperty("--sb-exit-y");
-      sbTurntable.style.removeProperty("--exit-scale");
-    }
+    sbCase.classList.remove("needle-cutting");
+    sbArm.style.removeProperty("--cut-angle");
     slashBar.style.clipPath = "inset(100% 0 0)";
     rim.style.opacity = 0;
     if (active) {
