@@ -991,7 +991,7 @@ test('the mobile intro leads into three reversible project handoffs and ends wit
         firstSplit = mask;
       }
     }
-    assert.equal(await page.locator('#contact ~ #films').count(), 1);
+    assert.equal(await page.locator('main > #films + #contact:last-of-type').count(), 1);
     assert.equal(await page.locator('footer > a:last-child').getAttribute('href'), 'https://bcp.labmedia.work/');
     await page.setViewportSize({ width: 320, height: 568 });
     await page.evaluate(() => {
@@ -1003,5 +1003,35 @@ test('the mobile intro leads into three reversible project handoffs and ends wit
       const rect = title.getBoundingClientRect();
       return Number(getComputedStyle(title).opacity) === 1 && rect.width > 200 && rect.right <= innerWidth;
     });
+  } finally { await page.close(); }
+});
+
+test('the Ballcap footer link opens from its mark or name and Back restores the homepage', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const cutStarted = [];
+  await page.exposeFunction('trackBallcapCut', () => cutStarted.push(true));
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('.ballcap-cut')) {
+        window.trackBallcapCut();
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  const destination = 'https://bcp.labmedia.work/';
+  await page.route(destination, route => route.fulfill({ contentType: 'text/html', body: '<title>Ballcap</title>' }));
+  try {
+    await page.goto(baseURL);
+    for (const [target, reducedMotion] of [['.bp-mark', 'no-preference'], ['strong', 'reduce']]) {
+      await page.emulateMedia({ reducedMotion });
+      cutStarted.length = 0;
+      await Promise.all([
+        page.waitForURL(destination),
+        page.locator('.film-credit ' + target).tap(),
+      ]);
+      assert.equal(cutStarted.length > 0, reducedMotion === 'no-preference');
+      await page.goBack();
+      assert.equal(await page.locator('.ballcap-cut').count(), 0);
+      assert.equal(await page.locator('.film-credit').getAttribute('href'), destination);
+    }
   } finally { await page.close(); }
 });

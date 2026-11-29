@@ -307,6 +307,53 @@ films.forEach((f) => {
 all("[data-film]").forEach(
   (el) => (el.onclick = () => openFilm(el.dataset.film, el)),
 );
+// Open the footer slash into the Scattered tunnel, then follow the real link.
+const ballcapCredit = $(".film-credit");
+let ballcapCut;
+function clearBallcapCut() {
+  ballcapCut?.remove();
+  ballcapCut = null;
+}
+window.addEventListener("pagehide", clearBallcapCut);
+window.addEventListener("pageshow", clearBallcapCut);
+ballcapCredit.addEventListener("click", event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || stopMotion() || !Element.prototype.animate) return;
+  event.preventDefault();
+  if (ballcapCut) return;
+
+  const slash = ballcapCredit.querySelector(".bp-mark i").getBoundingClientRect();
+  const x = slash.left + slash.width / 2;
+  const y = slash.top + slash.height / 2;
+  const tilt = .27;
+  function aperture(top, bottom, halfWidth) {
+    const a = x + (y - top) * tilt, b = x + (y - bottom) * tilt;
+    return `polygon(${a-halfWidth}px ${top}px,${a+halfWidth}px ${top}px,${b+halfWidth}px ${bottom}px,${b-halfWidth}px ${bottom}px)`;
+  }
+  const fullWidth = Math.max(x, innerWidth - x) + innerHeight * tilt + 2;
+  const frames = [
+    { clipPath: aperture(slash.top, slash.bottom, 2) },
+    { clipPath: aperture(0, innerHeight, 13), offset: .38 },
+    { clipPath: aperture(0, innerHeight, fullWidth) },
+  ];
+  const cut = document.createElement("div");
+  cut.className = "ballcap-cut";
+  cut.setAttribute("aria-hidden", "true");
+  const tunnel = document.createElement("div");
+  cut.append(tunnel);
+  document.body.append(cut);
+  ballcapCut = cut;
+  const timing = { duration: 340, easing: "cubic-bezier(.48,.02,.22,1)", fill: "both" };
+  cut.animate(frames, timing);
+  const photo = tunnel.animate(frames, { ...timing, delay: 38 });
+  function follow() {
+    if (ballcapCut !== cut) return;
+    location.assign(ballcapCredit.href);
+    // Restore the page if navigation is stopped while the destination loads.
+    setTimeout(() => { if (ballcapCut === cut) clearBallcapCut(); }, 1200);
+  }
+  photo.finished.then(follow, follow);
+});
 window.editionMotionOff = stopMotion;
 document.addEventListener("visibilitychange", media);
 media();
