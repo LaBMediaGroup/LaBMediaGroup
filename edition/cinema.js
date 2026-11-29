@@ -15,6 +15,21 @@
   const headerHeight = () => $(".mast").offsetHeight;
   const motionOff = () => window.editionMotionOff();
   const viewerOpen = () => $("#viewer").open || $("#feature-viewer").open;
+  const mastEl = $(".mast");
+  const sitesEl = $("#sites");
+  const VALID_ENTRIES = ["sleeve", "wipe", "macro"];
+  const VALID_NAVS = ["rail", "ticker"];
+  const urlParams = new URLSearchParams(location.search);
+  let entryMode = VALID_ENTRIES.includes(urlParams.get("entry"))
+    ? urlParams.get("entry")
+    : (sitesEl?.dataset.entryMode || "sleeve");
+  let navMode = VALID_NAVS.includes(urlParams.get("nav"))
+    ? urlParams.get("nav")
+    : (mastEl?.dataset.navMode || "rail");
+  if (sitesEl) sitesEl.dataset.entryMode = entryMode;
+  if (mastEl) mastEl.dataset.navMode = navMode;
+  let currentStageIn = 0;
+
   function createHero() {
     const sec = $("#open"),
       pin = $(".pin", sec),
@@ -44,6 +59,7 @@
     video.loop = true;
     video.src = "/edition/projects/sweetbabe-live.mp4";
     const sites = $("#sites");
+    const sbBackdrop = $(".sb-backdrop", sites);
     let w = 0, h = 0, dpr = 1, letters = [], p = 0;
     const statement = $(".studio-intro", pin);
     const gasCanvas = $("#introGas", pin);
@@ -285,8 +301,8 @@
       l.setTransform(dpr, 0, 0, dpr, 0, 0);
       l.fillStyle = "#fff";
       for (const a of letters) {
-        const st = 0.04 + a.k * 0.036;
-        const k = clamp((p - st) / 0.28);
+        const st = 0.025 + a.k * 0.026;
+        const k = clamp((p - st) / 0.21);
         const e = k * k;
         if (e >= 1) continue;
         const dir = a.k % 2 ? 1 : -1;
@@ -325,45 +341,162 @@
         ScrollTrigger.refresh();
       }
     }
-    let lastProgress;
+    let lastProgress, lastEntryKey;
     const heroLabels = $$(".open-h1, .open-now, .open-cue, .open-slug, .film-project-link", pin);
-    function update(t, scrollV) {
+    function clearSeamVars() {
+      lastEntryKey = undefined;
+      sites.classList.remove("pre-stage", "approaching");
+      for (const prop of ["--stage-in", "--sb-stage-alpha", "--sb-in-x", "--sb-in-y", "--sb-in-scale", "--sb-light-alpha", "--sb-ui-alpha"]) {
+        sites.style.removeProperty(prop);
+      }
+      if (sbBackdrop) {
+        sbBackdrop.style.removeProperty("--sb-bg-alpha");
+        sbBackdrop.style.removeProperty("--sb-bg-clip");
+      }
+      currentStageIn = 1;
+      window.dispatchEvent(new CustomEvent("edition:stage-in", { detail: { progress: 1, mode: entryMode } }));
+    }
+    function applySeam(stageIn, enterIntro) {
+      currentStageIn = stageIn;
+      const pre = stageIn <= 0.002;
+      const approaching = stageIn < 0.992;
+      sites.classList.toggle("pre-stage", pre);
+      sites.classList.toggle("approaching", approaching);
+      sites.style.setProperty("--stage-in", stageIn.toFixed(3));
+      let introAlpha = enterIntro;
+      let introX = "0px";
+      let introY = (22 * (1 - enterIntro)).toFixed(1) + "px";
+      let introScale = "1";
+      let introRot = "0deg";
+      if (pre) {
+        sites.style.setProperty("--sb-stage-alpha", "0");
+        sites.style.setProperty("--sb-light-alpha", "0");
+        sites.style.setProperty("--sb-ui-alpha", "0");
+        if (sbBackdrop) {
+          sbBackdrop.style.setProperty("--sb-bg-alpha", "0");
+          sbBackdrop.style.setProperty("--sb-bg-clip", "none");
+        }
+      } else if (approaching) {
+        if (entryMode === "sleeve") {
+          // 1 · LP Sleeve Pull: Intro frame slides left like a record jacket while vinyl slides out to center
+          const slideOut = smooth(0.02, 0.68, stageIn);
+          const discIn = smooth(0.0, 0.72, stageIn);
+          introAlpha = enterIntro * (1 - smooth(0.42, 0.74, stageIn));
+          introX = (-104 * slideOut).toFixed(2) + "vw";
+          introY = "0px";
+          introScale = (1 - 0.05 * slideOut).toFixed(3);
+          introRot = (-3.6 * slideOut).toFixed(2) + "deg";
+          sites.style.setProperty("--sb-in-x", (46 * (1 - discIn)).toFixed(2) + "vw");
+          sites.style.setProperty("--sb-in-y", "0px");
+          sites.style.setProperty("--sb-in-scale", (0.76 + 0.24 * discIn).toFixed(3));
+          sites.style.setProperty("--sb-stage-alpha", smooth(0.0, 0.16, stageIn).toFixed(3));
+          if (sbBackdrop) {
+            sbBackdrop.style.setProperty("--sb-bg-alpha", smooth(0.22, 0.72, stageIn).toFixed(3));
+            sbBackdrop.style.setProperty("--sb-bg-clip", "none");
+          }
+          sites.style.setProperty("--sb-light-alpha", smooth(0.54, 0.95, stageIn).toFixed(3));
+          sites.style.setProperty("--sb-ui-alpha", smooth(0.68, 0.96, stageIn).toFixed(3));
+        } else if (entryMode === "wipe") {
+          // 2 · Vinyl Wipe-Up: Spinning vinyl rises directly over Intro with a circular darkroom iris wipe
+          const rise = smooth(0.0, 0.74, stageIn);
+          const recede = smooth(0.04, 0.66, stageIn);
+          introAlpha = enterIntro * (1 - smooth(0.26, 0.62, stageIn));
+          introY = (-26 * recede).toFixed(1) + "px";
+          introScale = (1 - 0.08 * recede).toFixed(3);
+          sites.style.setProperty("--sb-in-x", "0px");
+          sites.style.setProperty("--sb-in-y", (86 * (1 - rise)).toFixed(2) + "svh");
+          sites.style.setProperty("--sb-in-scale", (1.26 - 0.26 * rise).toFixed(3));
+          sites.style.setProperty("--sb-stage-alpha", smooth(0.0, 0.10, stageIn).toFixed(3));
+          if (sbBackdrop) {
+            const irisR = stageIn * 145;
+            const irisY = 104 - rise * 54;
+            sbBackdrop.style.setProperty("--sb-bg-alpha", "1");
+            sbBackdrop.style.setProperty("--sb-bg-clip", `circle(${irisR.toFixed(1)}% at 50% ${irisY.toFixed(1)}%)`);
+          }
+          sites.style.setProperty("--sb-light-alpha", smooth(0.56, 0.95, stageIn).toFixed(3));
+          sites.style.setProperty("--sb-ui-alpha", smooth(0.68, 0.96, stageIn).toFixed(3));
+        } else {
+          // 3 · Macro Grooves Pull-Back: Close-up spinning vinyl grooves pull back to reveal the turntable
+          const pull = smooth(0.04, 0.80, stageIn);
+          introAlpha = enterIntro * (1 - smooth(0.0, 0.44, stageIn));
+          introY = "0px";
+          introScale = (1 - 0.14 * smooth(0.0, 0.48, stageIn)).toFixed(3);
+          sites.style.setProperty("--sb-in-x", "0px");
+          sites.style.setProperty("--sb-in-y", "0px");
+          sites.style.setProperty("--sb-in-scale", (2.35 - 1.35 * pull).toFixed(3));
+          sites.style.setProperty("--sb-stage-alpha", smooth(0.03, 0.34, stageIn).toFixed(3));
+          if (sbBackdrop) {
+            sbBackdrop.style.setProperty("--sb-bg-alpha", smooth(0.08, 0.50, stageIn).toFixed(3));
+            sbBackdrop.style.setProperty("--sb-bg-clip", "none");
+          }
+          sites.style.setProperty("--sb-light-alpha", smooth(0.54, 0.95, stageIn).toFixed(3));
+          sites.style.setProperty("--sb-ui-alpha", smooth(0.68, 0.96, stageIn).toFixed(3));
+        }
+      } else {
+        introAlpha = 0;
+        sites.style.setProperty("--sb-in-x", "0px");
+        sites.style.setProperty("--sb-in-y", "0px");
+        sites.style.setProperty("--sb-in-scale", "1");
+        sites.style.setProperty("--sb-stage-alpha", "1");
+        sites.style.setProperty("--sb-light-alpha", "1");
+        sites.style.setProperty("--sb-ui-alpha", "1");
+        if (sbBackdrop) {
+          sbBackdrop.style.setProperty("--sb-bg-alpha", "1");
+          sbBackdrop.style.setProperty("--sb-bg-clip", "none");
+        }
+      }
+      statement.style.setProperty("--reveal", introAlpha.toFixed(3));
+      statement.style.setProperty("--intro-x", introX);
+      statement.style.setProperty("--rise", introY);
+      statement.style.setProperty("--intro-scale", introScale);
+      statement.style.setProperty("--intro-rot", introRot);
+      statement.dataset.interactive = String(introAlpha > 0.55 && stageIn < 0.08);
+      if (introAlpha < 0.25 && (holdTarget > 0 || lockedFlip)) {
+        lockedFlip = false;
+        holdDown = false;
+        setHoldTarget(0);
+        holdCue?.setAttribute("aria-pressed", "false");
+      }
+      window.dispatchEvent(new CustomEvent("edition:stage-in", { detail: { progress: stageIn, mode: entryMode } }));
+    }
+    function syncSeam(force) {
+      if (motionOff()) {
+        clearSeamVars();
+        return { visible: false, stageIn: 1, gasVis: 0 };
+      }
+      const head = headerHeight();
       const r = sec.getBoundingClientRect();
+      const sr = sites.getBoundingClientRect();
+      const pinH = h || pin.clientHeight || Math.max(1, vh() - head);
       const visible = r.bottom > 0 && r.top < vh();
-      p = clamp((headerHeight() - r.top) / Math.max(1, r.height - h));
+      p = clamp((head - r.top) / Math.max(1, r.height - pinH));
+      const overlapSpan = Math.max(1, (r.bottom - pinH) - sr.top);
+      const sitesPast = head - sr.top;
+      const stageIn = r.bottom <= head + 2 ? 1 : sr.top >= head ? 0 : clamp(sitesPast / overlapSpan, 0, 1);
+      const enterIntro = smooth(0.22, 0.36, p);
+      const gasVis = smooth(0.16, 0.34, p) * (1 - smooth(0.10, 0.72, stageIn));
+      const key = `${p.toFixed(4)}|${stageIn.toFixed(4)}|${entryMode}`;
+      if (force || key !== lastEntryKey) {
+        applySeam(stageIn, enterIntro);
+        pin.style.setProperty("--gas-vis", gasVis.toFixed(3));
+        const lettersOpacity = (1 - smooth(0.30, 0.42, p)).toFixed(3);
+        out.style.opacity = lettersOpacity;
+        if (!ink.ok) M.style.opacity = lettersOpacity;
+        const labelFade = (1 - smooth(0.02, 0.13, p)).toFixed(3);
+        for (const el of heroLabels) el.style.opacity = labelFade;
+        lastProgress = p;
+        lastEntryKey = key;
+      }
+      return { visible, stageIn, gasVis };
+    }
+    function update(t, scrollV) {
+      const { visible, gasVis } = syncSeam(false);
       if (!visible || motionOff() || document.hidden || viewerOpen()) {
         video.pause();
         return;
       }
-      const reading = smooth(0.24, 0.42, p) * (1 - smooth(0.76, 0.94, p));
-      const gasVis = smooth(0.16, 0.36, p) * (1 - smooth(0.84, 0.99, p));
-      if (p !== lastProgress) {
-        statement.style.setProperty("--reveal", reading.toFixed(3));
-        statement.style.setProperty(
-          "--rise",
-          (22 * (1 - smooth(0.24, 0.42, p)) - h * 0.18 * smooth(0.76, 0.95, p)).toFixed(1) + "px"
-        );
-        statement.dataset.interactive = String(reading > 0.55);
-        if (reading < 0.25 && (holdTarget > 0 || lockedFlip)) {
-          lockedFlip = false;
-          holdDown = false;
-          setHoldTarget(0);
-          holdCue?.setAttribute("aria-pressed", "false");
-        }
-        pin.style.setProperty("--gas-vis", gasVis.toFixed(3));
-        const lettersOpacity = (1 - smooth(0.42, 0.56, p)).toFixed(3);
-        out.style.opacity = lettersOpacity;
-        if (!ink.ok) M.style.opacity = lettersOpacity;
-        const stageIn = smooth(0.68, 0.99, p);
-        sites.style.setProperty("--stage-in", stageIn.toFixed(3));
-        sites.classList.toggle("approaching", p < 0.985);
-        window.dispatchEvent(new CustomEvent("edition:stage-in", { detail: stageIn }));
-        const labelFade = (1 - smooth(0.03, 0.15, p)).toFixed(3);
-        for (const el of heroLabels) el.style.opacity = labelFade;
-        lastProgress = p;
-      }
       if (gasVis > 0.01) paintGas(t);
-      if (p >= 0.58 && sec.classList.contains("has-frame")) {
+      if (p >= 0.44 && sec.classList.contains("has-frame")) {
         video.pause();
         return gasVis > 0.01;
       }
@@ -379,11 +512,24 @@
     layout();
     new ResizeObserver(layout).observe(pin);
     addEventListener("resize", layout);
+    syncSeam(true);
     return {
       update,
+      syncSeam,
       landingBox() {
         const rect = pin.getBoundingClientRect();
         return { x: rect.left + w * 0.5, y: rect.top + h * 0.42, height: Math.min(w, h) * 0.3 };
+      },
+      settledSitesY() {
+        const head = headerHeight();
+        const pinH = h || pin.clientHeight || Math.max(1, vh() - head);
+        const docTop = sec.getBoundingClientRect().top + scrollY;
+        return Math.max(0, Math.round(docTop + sec.offsetHeight - pinH - head + 4));
+      },
+      introReadyY() {
+        const head = headerHeight();
+        const sitesDocTop = sites.getBoundingClientRect().top + scrollY;
+        return Math.max(0, Math.round(sitesDocTop - head - 72));
       },
       ink,
       video,
@@ -414,11 +560,209 @@
     mark.animate([{transform:"none"},{transform:pose}], {duration,fill:"both",easing:"cubic-bezier(.2,.7,.25,1)"});
     arrival.animate([{opacity:1},{opacity:1,offset:.46},{opacity:0}],{duration,fill:"both"}).finished.then(finishArrival,finishArrival);
   }
+  // Custom camera glide + Nav Option 1 (Magnetic Rail + beaker flash) & Option 2 (Studio Ticker + beaker slosh)
   const navBrand = $("#navBrand");
+  const navBar = $(".mast nav");
+  const navRail = $("#navRail");
+  const navLinks = $$(".mast nav a[data-sec]");
+  const navTickerSlot = $("#navTicker .ticker-slot");
+  const navTickerCode = $("#navTicker .ticker-code");
+  const navTickerName = $("#navTicker .ticker-name");
+  const SECTION_META = {
+    hero: ["00", "HERO"],
+    sites: ["01", "SITES"],
+    tools: ["02", "TOOLS"],
+    films: ["03", "FILMS"],
+    contact: ["04", "TALK"],
+  };
+  let activeNavSec = "hero";
+  let glideRaf = 0, glideBlurTimer = 0;
+  function cancelGlide() {
+    if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; }
+    if (glideBlurTimer) { clearTimeout(glideBlurTimer); glideBlurTimer = 0; }
+    document.documentElement.classList.remove("nav-gliding");
+  }
+  addEventListener("wheel", cancelGlide, { passive: true });
+  addEventListener("touchstart", cancelGlide, { passive: true });
+  function glideTo(targetY, duration = 540, useLens = false) {
+    cancelGlide();
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const dest = clamp(Math.round(targetY), 0, maxScroll);
+    if (motionOff() || Math.abs(dest - scrollY) < 4) {
+      window.scrollTo({ top: dest, behavior: "auto" });
+      hero?.syncSeam?.(true);
+      syncNavState();
+      return;
+    }
+    const startY = scrollY;
+    const delta = dest - startY;
+    const t0 = performance.now();
+    if (useLens) {
+      document.documentElement.classList.add("nav-gliding");
+      glideBlurTimer = setTimeout(() => document.documentElement.classList.remove("nav-gliding"), Math.min(180, duration * 0.45));
+    }
+    function step(now) {
+      const u = clamp((now - t0) / duration, 0, 1);
+      // Cubic ease-in-out with crisp arrival
+      const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      window.scrollTo(0, startY + delta * e);
+      if (u < 1) glideRaf = requestAnimationFrame(step);
+      else {
+        glideRaf = 0;
+        document.documentElement.classList.remove("nav-gliding");
+        hero?.syncSeam?.(true);
+        syncNavState();
+      }
+    }
+    glideRaf = requestAnimationFrame(step);
+  }
+  function paintRail(secKey) {
+    navLinks.forEach(a => a.classList.toggle("is-active", a.dataset.sec === secKey));
+    if (!navRail || !navBar) return;
+    const activeLink = navLinks.find(a => a.dataset.sec === secKey);
+    if (!activeLink) {
+      navRail.style.setProperty("--rail-o", "0");
+      return;
+    }
+    const barW = Math.max(1, navBar.offsetWidth);
+    const x = activeLink.offsetLeft;
+    const s = activeLink.offsetWidth / barW;
+    navRail.style.setProperty("--rail-x", x.toFixed(1) + "px");
+    navRail.style.setProperty("--rail-s", s.toFixed(4));
+    navRail.style.setProperty("--rail-o", "1");
+  }
+  function flipTicker(secKey, forceFlip = false) {
+    const meta = SECTION_META[secKey] || SECTION_META.hero;
+    if (!navTickerCode || !navTickerName || !navTickerSlot) return;
+    const changed = navTickerCode.textContent !== meta[0] || navTickerName.textContent !== meta[1];
+    if (!changed && !forceFlip) return;
+    navTickerCode.textContent = meta[0];
+    navTickerName.textContent = meta[1];
+    if (motionOff()) return;
+    navTickerSlot.classList.remove("is-flipping");
+    void navTickerSlot.offsetWidth;
+    navTickerSlot.classList.add("is-flipping");
+  }
+  function triggerBrandReaction() {
+    if (!navBrand || motionOff()) return;
+    const cls = navMode === "ticker" ? "is-sloshing" : "is-flashing";
+    navBrand.classList.remove("is-flashing", "is-sloshing");
+    void navBrand.offsetWidth;
+    navBrand.classList.add(cls);
+  }
+  function detectActiveSection() {
+    const head = headerHeight();
+    const probe = head + innerHeight * 0.28;
+    const contactEl = $("#contact");
+    const filmsEl = $("#films");
+    const toolsEl = $("#tools");
+    if (contactEl && contactEl.getBoundingClientRect().top <= probe) return "contact";
+    if (filmsEl && filmsEl.getBoundingClientRect().top <= probe) return "films";
+    if (toolsEl && toolsEl.getBoundingClientRect().top <= probe) return "tools";
+    if (sitesEl) {
+      const sr = sitesEl.getBoundingClientRect();
+      if (motionOff() ? sr.top <= probe : (sr.top <= head + 4 && currentStageIn >= 0.45)) return "sites";
+    }
+    return "hero";
+  }
+  function syncNavState(force = false) {
+    const next = detectActiveSection();
+    if (force || next !== activeNavSec) {
+      activeNavSec = next;
+      paintRail(next);
+      flipTicker(next, false);
+    }
+  }
+  function targetYForHash(hash) {
+    const head = headerHeight();
+    if (hash === "#sites") {
+      if (!motionOff() && hero?.settledSitesY) return hero.settledSitesY();
+      if (sitesEl) return sitesEl.getBoundingClientRect().top + scrollY - head;
+    }
+    const target = hash ? $(hash) : null;
+    if (!target) return 0;
+    return target.getBoundingClientRect().top + scrollY - head;
+  }
   navBrand?.addEventListener("click", event => {
     event.preventDefault();
-    window.scrollTo({ top: 0, behavior: motionOff() ? "auto" : "smooth" });
+    triggerBrandReaction();
+    activeNavSec = "hero";
+    paintRail("hero");
+    if (navMode === "ticker") flipTicker("hero", true);
+    glideTo(0, 560, navMode === "rail");
   });
+  for (const link of $$(".mast nav a[href^='#'], .mast a.reach[href^='#'], .intro-next[href='#sites'], .film-project-link[href='#sites']")) {
+    link.addEventListener("click", event => {
+      const hash = link.getAttribute("href");
+      if (!hash || !hash.startsWith("#")) return;
+      event.preventDefault();
+      const secKey = link.dataset.sec || hash.slice(1);
+      if (SECTION_META[secKey]) {
+        activeNavSec = secKey;
+        paintRail(secKey);
+        if (navMode === "ticker") flipTicker(secKey, true);
+      }
+      glideTo(targetYForHash(hash), 560, navMode === "rail");
+    });
+  }
+  addEventListener("scroll", () => syncNavState(false), { passive: true });
+  addEventListener("resize", () => paintRail(activeNavSec));
+
+  // Prototype switcher dock (compare all 3 record entrances + both nav styles live)
+  const protoToggle = $("#protoToggle");
+  const protoPanel = $("#protoPanel");
+  const protoReplay = $("#protoReplay");
+  const entryBtns = $$("[data-pick-entry]");
+  const navBtns = $$("[data-pick-nav]");
+  function syncProtoButtons() {
+    entryBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pickEntry === entryMode)));
+    navBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pickNav === navMode)));
+  }
+  protoToggle?.addEventListener("click", () => {
+    const open = protoPanel.hidden;
+    protoPanel.hidden = !open;
+    protoToggle.setAttribute("aria-expanded", String(open));
+  });
+  entryBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.pickEntry;
+      if (!VALID_ENTRIES.includes(next)) return;
+      entryMode = next;
+      if (sitesEl) sitesEl.dataset.entryMode = entryMode;
+      const u = new URL(location.href);
+      u.searchParams.set("entry", entryMode);
+      history.replaceState(history.state, "", u);
+      syncProtoButtons();
+      hero?.syncSeam?.(true);
+    });
+  });
+  navBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.pickNav;
+      if (!VALID_NAVS.includes(next)) return;
+      navMode = next;
+      if (mastEl) mastEl.dataset.navMode = navMode;
+      const u = new URL(location.href);
+      u.searchParams.set("nav", navMode);
+      history.replaceState(history.state, "", u);
+      syncProtoButtons();
+      paintRail(activeNavSec);
+      if (navMode === "ticker") flipTicker(activeNavSec, true);
+      triggerBrandReaction();
+    });
+  });
+  protoReplay?.addEventListener("click", () => {
+    if (!hero) hero = createHero();
+    if (motionOff()) return;
+    cancelGlide();
+    const startY = hero.introReadyY();
+    const endY = hero.settledSitesY();
+    window.scrollTo({ top: startY, behavior: "auto" });
+    hero.syncSeam(true);
+    requestAnimationFrame(() => glideTo(endY, 1250, false));
+  });
+  syncProtoButtons();
+
   const email = $(".contact-email");
   email.href = "mailto:" + email.dataset.user + "@" + email.dataset.domain + "." + email.dataset.tld;
   const reel = $("#open");
@@ -446,6 +790,7 @@
     if (active !== false) heroFrame = requestAnimationFrame(runHero);
   }
   function syncHero() {
+    hero?.syncSeam?.(false);
     if (
       heroVisible &&
       !heroFrame &&
@@ -469,6 +814,11 @@
     }, {rootMargin: "-" + headerHeight() + "px 0px 0px", threshold: [0, .002]});
     heroObserver.observe(reel);
   }).observe($(".mast"));
+  requestAnimationFrame(() => {
+    if (!hero && !motionOff()) hero = createHero();
+    hero?.syncSeam?.(true);
+    syncNavState(true);
+  });
 
   const heads = new Map();
   let inkFrame = 0;

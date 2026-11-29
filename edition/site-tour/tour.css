@@ -26,11 +26,28 @@
 .case-sweetbabe {--paper:#0b0a08;--type:#f2eedf;--sun:#DED63D}
 .case-sweetbabe .work-panel {
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(10px,1.8svh,22px) 0 clamp(12px,2svh,20px);
-  background:var(--paper);color:var(--type);
+  padding:0 0 clamp(12px,2svh,20px);
+  background:transparent;color:var(--type);
 }
+.sb-backdrop {
+  position:absolute;inset:0;z-index:0;background:var(--paper);pointer-events:none;
+  opacity:var(--sb-bg-alpha,1);
+  clip-path:var(--sb-bg-clip,none);
+  will-change:opacity,clip-path;
+}
+.case-sweetbabe .projects-head {
+  position:relative;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;gap:14px;
+  min-height:38px;padding:2px var(--g);background:transparent;
+  border-top:0;border-bottom:1px solid rgba(242,238,223,.1);color:#a59f8d;
+}
+.case-sweetbabe .projects-head h2 {
+  flex:0 0 auto;margin-right:auto;
+  font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e7e1d0;
+}
+.case-sweetbabe .projects-head .index-shortcut,
+.case-sweetbabe .projects-head .motion-toggle {min-height:36px;font-size:11px;color:#b8b2a0}
 .case-sweetbabe .case-copy,.case-sweetbabe .case-actions {position:relative;inset:auto;left:auto;right:auto;bottom:auto;padding:0 var(--g)}
-.case-sweetbabe .case-copy {pointer-events:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.case-sweetbabe .case-copy {pointer-events:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin-top:clamp(6px,1.2svh,14px)}
 .case-sweetbabe .case-copy small {color:#9e9885;letter-spacing:.08em;text-transform:uppercase;font-size:11px;flex:0 0 100%}
 .case-sweetbabe .case-title {font:italic 400 clamp(36px,5.2vw,74px)/.92 var(--serif);letter-spacing:-.025em;color:var(--type);margin:2px 0 0;max-width:none}
 .sb-beam {
@@ -428,34 +445,43 @@
 .motion-paused .detroit-stage,.motion-paused .case-sideways .title-period {display:none !important}
 .motion-paused .case-sideways .title-site {opacity:1 !important;transform:none !important}
 .motion-paused .animation-strip {opacity:1 !important}
-.with-tour .projects-head {
-  position:relative;inset:auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;
-  align-items:center;gap:16px;min-height:48px;
-  padding:4px var(--gutter);background:#0b0a08;
-  border-top:1px solid rgba(242,238,223,.12);
-  border-bottom:1px solid rgba(242,238,223,.08);
-  color:#c7c1b0;
+.with-tour .case-sweetbabe .projects-head {
+  position:relative;inset:auto;z-index:2;display:flex;flex-wrap:nowrap;justify-content:flex-start;
+  align-items:center;gap:14px;min-height:38px;
+  padding:2px var(--g);background:transparent;
+  border-top:0;
+  border-bottom:1px solid rgba(242,238,223,.1);
+  color:#a59f8d;
 }
-.with-tour .projects-head h2 {
+.with-tour .case-sweetbabe .projects-head h2 {
   flex:0 0 auto;margin-right:auto;
-  font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#f2eedf;
+  font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e7e1d0;
 }
-.with-tour .index-shortcut {margin:0;color:#c7c1b0}
-.with-tour .motion-toggle {color:#c7c1b0}
+.with-tour .index-shortcut {margin:0;color:#b8b2a0}
+.with-tour .motion-toggle {color:#b8b2a0}
 .case-sweetbabe .case-copy {top:auto}
 @media(prefers-reduced-motion:no-preference) {
-  /* Record-led entrance: the turntable punches up & revs in first; spotlight, title & marquee wake up as the needle drops */
-  html:not(.motion-paused) #sites.approaching .sb-stage {
-    opacity:calc(.25 + .75 * min(1, var(--stage-in,1) * 1.35));
-    transform:translateY(calc((1 - var(--stage-in,1)) * 96px)) scale(calc(.74 + .26 * var(--stage-in,1)));
+  /* Shared pinned viewport overlap between #open (Intro) and #sites (Sweet Babe) — ZERO black gap! */
+  html.work-sequence:not(.motion-paused) #open + #sites {
+    margin-top:calc((100svh - var(--head)) * -1.65);
+    position:relative;z-index:4;
   }
-  html:not(.motion-paused) #sites.approaching .sb-beam,
-  html:not(.motion-paused) #sites.approaching .deck-light {
-    opacity:calc(.08 + .92 * clamp(0, (var(--stage-in,1) - .45) / .55, 1));
+  html.work-sequence:not(.motion-paused) #sites.pre-stage {
+    pointer-events:none;
   }
-  html:not(.motion-paused) #sites.approaching .case-sweetbabe :is(.case-copy,.sb-marquee,.case-actions,.sb-caption),
-  html:not(.motion-paused) #sites.approaching .projects-head {
-    opacity:clamp(0, (var(--stage-in,1) - .68) / .32, 1);
+  html.work-sequence:not(.motion-paused) #sites.pre-stage .case-sweetbabe {
+    visibility:hidden;opacity:0;pointer-events:none;
+  }
+  html.work-sequence:not(.motion-paused) #sites.approaching .sb-stage {
+    opacity:var(--sb-stage-alpha,1);
+    transform:translate3d(var(--sb-in-x,0px), var(--sb-in-y,0px), 0) scale(var(--sb-in-scale,1));
+  }
+  html.work-sequence:not(.motion-paused) #sites.approaching .sb-beam,
+  html.work-sequence:not(.motion-paused) #sites.approaching .deck-light {
+    opacity:var(--sb-light-alpha,1);
+  }
+  html.work-sequence:not(.motion-paused) #sites.approaching .case-sweetbabe :is(.projects-head,.case-copy,.sb-marquee,.case-actions,.sb-caption) {
+    opacity:var(--sb-ui-alpha,1);
   }
 }
 

@@ -167,16 +167,16 @@
       spinRaf = 0;
     }
   }
-  // Record-led entrance from Hero/Intro scroll: spin up -> punch in -> drop needle!
+  // Record-led entrance from Hero/Intro scroll: spin up -> reveal -> drop needle!
   addEventListener("edition:stage-in", e => {
-    stageInVal = typeof e.detail === "number" ? e.detail : 1;
-    entrySpin = 240 * stageInVal * stageInVal;
+    stageInVal = typeof e.detail === "number" ? e.detail : (e.detail && typeof e.detail.progress === "number" ? e.detail.progress : 1);
+    entrySpin = 260 * stageInVal * stageInVal;
     applyTurn();
     if (excerpt.paused && !armDrag) {
-      const dropT = Math.max(0, Math.min(1, (stageInVal - 0.66) / 0.30));
+      const dropT = Math.max(0, Math.min(1, (stageInVal - 0.62) / 0.34));
       const eased = dropT * dropT * (3 - 2 * dropT);
       setArm(ARM_REST + (ARM_START - ARM_REST) * eased, false);
-      updateGrooveVisual(0, eased > 0.75);
+      updateGrooveVisual(0, eased > 0.72);
     }
   });
   function needle(e) {
@@ -726,6 +726,14 @@
       c.style.removeProperty("--step");
       c.style.removeProperty("--overlap");
     });
+    if (active && !preview && chapters[0]) {
+      // Sweet Babe shares the first 0.65H with #open's pinned Intro transition,
+      // then holds cleanly before Ballcap's diagonal parchment slash begins.
+      chapters[0].style.setProperty("--step", px(height * 1.98));
+    }
+    if (!active) {
+      section.classList.remove("pre-stage", "approaching");
+    }
     progress.fill(undefined);
     cameraY = undefined;
     run.classList.toggle("with-camera",active);
