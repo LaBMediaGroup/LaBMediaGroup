@@ -1,16 +1,29 @@
 import {makeScene, focal} from './geometry.js';
 
+import {assemblePoints, firstEntrance} from './intro.js';
+
 const vert = `
 attribute vec3 position, normal, tint;
 attribute vec2 uv;
 attribute float material;
 uniform vec3 eye;
 uniform vec2 turn, projection;
+uniform float intro, density;
 varying vec3 vNormal, vTint, vPosition;
 varying vec2 vUv;
 varying float vMaterial, vDepth;
 void main() {
-  vec3 p=position-eye;
+  vec3 pos=position;
+  if(material>3.5 && material<4.5){
+    float delay=tint.x*.12;
+    float gather=smoothstep(delay,.36+delay,intro);
+    float release=smoothstep(.47+delay,.93+delay*.5,intro);
+    vec3 scatter=(tint-.5)*vec3(5.1,3.8,3.);
+    pos=mix(normal+scatter*(1.-gather),position,release);
+    pos.y+=sin(release*3.14159)*(.25+tint.y*.3);
+    gl_PointSize=density*(1.0+tint.z*1.15);
+  }
+  vec3 p=pos-eye;
   float c=cos(turn.x),s=sin(turn.x);
   p.xz=mat2(c,s,-s,c)*p.xz;
   c=cos(turn.y);s=sin(turn.y);
@@ -23,13 +36,22 @@ void main() {
 const frag = `
 precision mediump float;
 uniform sampler2D film;
-uniform float moving;
+uniform float moving, intro;
 uniform vec2 filmCrop;
 uniform vec3 eye;
 varying vec3 vNormal, vTint, vPosition;
 varying vec2 vUv;
 varying float vMaterial, vDepth;
 void main() {
+  if(vMaterial>3.5 && vMaterial<4.5){
+    float alpha=(1.-smoothstep(.24,.5,length(gl_PointCoord-.5)))*(1.-smoothstep(.79,1.,intro));
+    gl_FragColor=vec4(mix(vec3(.74,.50,.23),vec3(1.,.96,.82),vTint.y),alpha);return;
+  }
+  if((vMaterial<-.5 || (vMaterial>.5 && vMaterial<1.5)) && intro<1.){
+    float reveal=smoothstep(.72,.97,intro);
+    float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.99,78.23)))*43.73);
+    if(reveal<=grain)discard;
+  }
   vec3 n=normalize(vNormal);
   float light=.32+.68*max(0.,dot(n,normalize(vec3(-.55,.72,.60))));
   float skim=pow(max(0.,dot(n,normalize(vec3(.83,.32,.43)))),4.);
@@ -87,6 +109,14 @@ async function start() {
   const response=await fetch(new URL('./title-mesh.json',import.meta.url));
   if(!response.ok)throw Error('Title mesh unavailable');
   const glyphs=await response.json();await poster.decode();
+  let mark=null;
+  if(firstEntrance()){
+    try {
+      const res=await fetch(new URL('./beaker-points.bin',import.meta.url));
+      if(res.ok)mark=new Uint8Array(await res.arrayBuffer());
+    }catch{}
+  }
+  let introStart=0,introProgress=mark?.length?0:1;
   if(lost)return;
   const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   const layout=[['position',3],['normal',3],['tint',3],['uv',2],['material',1]];
@@ -96,24 +126,30 @@ async function start() {
     if(loc>=0){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,width,gl.FLOAT,false,48,offset*4);}
     offset+=width;
   }
-  const uniforms=Object.fromEntries(['eye','turn','projection','film','moving','filmCrop'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(['eye','turn','projection','film','moving','filmCrop','intro','density'].map(name=>[name,gl.getUniformLocation(program,name)]));
   gl.enable(gl.DEPTH_TEST);
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
   for(const [key,val] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,val);
   const upload=source=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
   upload(poster);
-  let count=0,w=0,h=0,startY=0,heroTravel=1,textureTime=-1;
+  let count=0,pointCount=0,w=0,h=0,startY=0,heroTravel=1,textureTime=-1;
   function resolution() {
     const ceiling=[1.5,1,.72][qualityLevel], dpr=Math.min(devicePixelRatio||1,ceiling);
     canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
-    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(uniforms.density,dpr);
   }
   function layoutScene() {
     const box=canvas.getBoundingClientRect(); w=box.width;h=box.height;
     if(!w||!h)return;
     resolution();
     const data=makeScene(glyphs,w/h);
-    count=data.length/12;gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    count=data.length/12;pointCount=0;
+    if(mark && introProgress<1){
+      const points=assemblePoints(data,mark,w/h);
+      pointCount=points.length/12;
+      gl.bufferData(gl.ARRAY_BUFFER,data.byteLength+points.byteLength,gl.STATIC_DRAW);
+      gl.bufferSubData(gl.ARRAY_BUFFER,0,data);gl.bufferSubData(gl.ARRAY_BUFFER,data.byteLength,points);
+    }else gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
     gl.uniform2f(uniforms.projection,focal*h/w,focal);
     const ratio=(w/h)/(poster.width/poster.height);
     gl.uniform2f(uniforms.filmCrop,Math.min(ratio,1),Math.min(1/ratio,1));
@@ -144,6 +180,12 @@ async function start() {
       if(slow>9 && qualityLevel<2){qualityLevel++;resolution();slow=0;}
     }
     lastTime=now;lastY=y;
+    if(introProgress<1){
+      introStart ||= now;
+      introProgress=p>.008?1:Math.min(1,(now-introStart)/1410);
+      if(introProgress<1)schedule();else mark=null;
+    }
+    gl.uniform1f(uniforms.intro,introProgress);
     filmPlayback(p<.98);
     const travel=p*2.45;
     gl.uniform3f(uniforms.eye,.18+.14*Math.sin(p*2.3),.10*Math.sin(p*2.7),-travel);
@@ -151,6 +193,11 @@ async function start() {
     gl.uniform1f(uniforms.moving,window.editionFilmFinish.strength);
     gl.clearColor(.072,.088,.090,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES,0,count);
+    if(introProgress<1 && pointCount){
+      gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+      gl.drawArrays(gl.POINTS,count,pointCount);
+      gl.depthMask(true);gl.disable(gl.BLEND);
+    }
     pin.style.setProperty('--world-copy',String(1-Math.min(1,p*2.2)));
   }
   function sync() {
@@ -162,6 +209,8 @@ async function start() {
   window.editionWorld={get active(){return active;}};
   new IntersectionObserver(([e])=>{inRange=e.isIntersecting;sync();}).observe(hero);
   new ResizeObserver(()=>{if(active){layoutScene();schedule();}}).observe(canvas);
+  function interrupt(){if(introProgress<1){introProgress=1;mark=null;schedule();}}
+  for(const event of ['pointerdown','wheel','keydown'])addEventListener(event,interrupt,{passive:true});
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('edition:media',sync);
   document.addEventListener('visibilitychange',sync);

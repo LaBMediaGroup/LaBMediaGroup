@@ -40,7 +40,7 @@ export function makeScene(glyphs, aspect) {
           const k=index*6;
           const pos=[x+vertices[k]/4096*size, y+vertices[k+1]/4096*size,titleZ+(vertices[k+2]/4096-.107)*size*2.55];
           const n=vertices.slice(k+3,k+6).map(v=>v/127);
-          point(pos,n,n[2]>.999?bone:brass,(pos[0]/halfWidth+1)/2,(1-pos[1]/halfHeight)/2,n[2]>.999?1:0);
+          point(pos,n,n[2]>.999?bone:brass,(pos[0]/halfWidth+1)/2,(1-pos[1]/halfHeight)/2,n[2]>.999?1:-1);
         }
       }
       x+=advance(c)*size;
