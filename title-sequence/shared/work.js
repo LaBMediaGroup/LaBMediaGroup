@@ -188,6 +188,20 @@ window.LAB_WORK = {
      "https://www.youtube.com/watch?v=CPvxM8GrCg8"
     ]
    ]
+  },
+  {
+   "type": "Film",
+   "id": "lejuice",
+   "title": "LéJuice",
+   "year": "2026",
+   "img": "/assets/selected-work/lejuice-rochester.jpg",
+   "vid": "/pond/film-clips/lejuice.mp4",
+   "full": "/pond/film-full/lejuice.mp4",
+   "w": "#33473d",
+   "tag": "Brand film",
+   "line": "We filmed LéJuice the week before it opened. A minute inside the juice bar that MOZ Interiors designed in downtown Rochester, Michigan.",
+   "cred": [["Interior design", "Lyzz, MOZ Interiors"], ["Crew", "Bobby, Veda and Al"], ["Edit", "Bobby Baldwin"]],
+   "links": [["Watch ↗", "/pond/film-full/lejuice.mp4"]]
   }
  ],
  "websites": [

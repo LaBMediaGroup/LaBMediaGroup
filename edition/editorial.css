@@ -1,4 +1,4 @@
-#open {height: 205svh}
+#open {height: 305svh}
 #open .open-h1 {color:#f3ebdd; font-size:clamp(24px,3.6vw,63px)}
 #open .open-now b {margin-left:.6em}
 #open .still-title {
@@ -28,3 +28,37 @@
 }
 @media(prefers-reduced-motion:reduce) {#open {height:auto}}
 .motion-paused #open {height:auto}
+.studio-intro {
+  position:absolute;top:37%;left:clamp(22px,8vw,160px);right:var(--gutter);
+  opacity:var(--reveal,0);transform:translateY(var(--rise,0px));pointer-events:none;
+}
+.studio-line {max-width:18ch;font:400 clamp(46px,6.2vw,114px)/.96 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.studio-line em {color:#efba82}
+.studio-detail {max-width:43ch;font-size:clamp(15px,1.4vw,22px);line-height:1.45;margin:clamp(15px,2.2vh,26px) 0 0;color:#e4dcca}
+#foot {display:grid;grid-template-columns:1fr auto auto;align-items:center}
+.film-credit {grid-column:1/-1;display:flex;align-items:center;gap:clamp(15px,3vw,40px);padding-top:24px;border-top:1px solid #938a762f;color:#f2ecdb}
+.bp-mark {font:900 clamp(43px,5vw,85px)/.85 Arial,sans-serif;letter-spacing:-.08em}
+.bp-mark i {font-style:normal;color:#e9fb56}
+.film-credit strong {display:block;font:400 clamp(25px,3vw,48px)/1.12 var(--serif)}
+.film-credit b {margin-left:auto;font-size:26px}
+@media(max-width:720px) {
+  .studio-intro {top:34%}
+  .studio-line {font-size:clamp(37px,10.8vw,62px)}
+  #foot {grid-template-columns:1fr}.film-credit {font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .studio-intro {top:28%;left:14%}
+  .studio-line {font-size:clamp(30px,5vw,48px);max-width:30ch}
+}
+@media(prefers-reduced-motion:reduce) {
+  #open .pin {height:auto;padding-top:calc(100svh - var(--head))}
+  #open .studio-intro {position:relative;inset:auto;transform:none;opacity:1;padding:28px var(--gutter) 74px}
+  #open .still-title {height:42svh;inset:6svh 5% auto}
+  #open .open-h1 {top:52svh}
+}
+.motion-paused #open .pin {height:auto;padding-top:calc(100svh - var(--head))}
+.motion-paused #open .studio-intro {position:relative;inset:auto;transform:none;opacity:1;padding:28px var(--gutter) 74px}
+.motion-paused #open .still-title {height:42svh;inset:6svh 5% auto}
+.motion-paused #open .open-h1 {top:52svh}
+
+.lejuice-film video {width:auto;max-width:100%;max-height:65svh;aspect-ratio:9/16;justify-self:center}

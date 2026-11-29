@@ -146,50 +146,98 @@
     if (find("#viewer").open) silence();
   });
 
-  const panels = [...document.querySelectorAll(".site-case:not(.case-sweetbabe) .work-panel")];
-  // The camera is square by the time a visitor reaches a control.
-  const entrances = [[-12,9],[10,-11],[-7,-6]];
-  const motion = gsap.matchMedia();
-  function mountPanels() {
-    motion.revert();
-    if (off()) return;
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      panels.forEach((panel,i) => {
-        const heading = panel.querySelector("h3");
-        const slice = document.createElement("span");
-        slice.className = "title-slice";
-        slice.setAttribute("aria-hidden","true");
-        slice.textContent = heading.textContent;
-        heading.append(slice);
-        const [yaw, roll] = entrances[i];
-        gsap.fromTo(panel, {rotationY:yaw,rotationZ:roll,scale:.84,transformPerspective:1200},
-          {rotationY:0,rotationZ:0,scale:1,ease:"none",
-           scrollTrigger:{trigger:panel.parentElement,start:"top 98%",end:"top 27%",scrub:true,invalidateOnRefresh:true,
-             onUpdate:({progress}) => {
-               const flash = Math.max(0,1 - Math.abs(progress - .48) / .17);
-               panel.style.setProperty("--slice",Math.round(8*flash)+"px");
-               panel.style.setProperty("--scan",(.22*flash).toFixed(2));
-             }}});
-      });
-      return () => panels.forEach(panel => {
-        panel.querySelector(".title-slice")?.remove();
-        panel.style.removeProperty("--scan");
-        panel.style.removeProperty("--slice");
-      });
-    });
-  }
-  let wasOff = off(); mountPanels();
-  addEventListener("edition:media",() => {
-    if (wasOff !== off()) {wasOff=off();mountPanels()}
-  });
-  const pond = find("#pondWord");
-  function lightPond(e) {
-    if (off()) return;
-    const b=pond.getBoundingClientRect();
-    pond.style.setProperty("--pond-x",100*(e.clientX-b.left)/b.width+"%");
-    pond.style.setProperty("--pond-y",100*(e.clientY-b.top)/b.height+"%");
-  }
-  pond.addEventListener("pointerdown",lightPond,{passive:true});
-  pond.addEventListener("pointermove",lightPond,{passive:true});
+  // The articles stay in document order. During each overlap, the next
+  // panel occupies the same screen as the outgoing project's control.
+  const run = find(".work-run");
+  const chapters = [...run.querySelectorAll(".site-case")];
+  const surfaces = chapters.map(chapter => chapter.querySelector(".work-panel"));
+  const mast = find(".mast");
+  const sheet = find(".animation-cel");
+  let frame = 0, active = false, height = 0;
 
+  const unit = x => Math.max(0, Math.min(1,x));
+  const blend = (a,b,t) => a+(b-a)*t;
+  const px = n => n.toFixed(2)+"px";
+  function easeRange(a,b,t) {
+    const k=unit((t-a)/(b-a));
+    return k*k*(3-2*k);
+  }
+  function paintJourney() {
+    frame = 0;
+    if (!active) return;
+    const top = mast.offsetHeight;
+    const distances = chapters.map(el => el.getBoundingClientRect().top-top);
+    const width = run.clientWidth;
+    const span = height*.86;
+    const center = {x:deck.offsetLeft,y:deck.offsetTop};
+    for (let i=1; i<chapters.length; i++) {
+      const d = distances[i];
+      const raw = unit(1-d/span);
+      const t = raw*raw*(3-2*raw);
+      let mask = d>0 ? "inset(100% 0 0)" : "none";
+      if (i===1) {
+        // The first light in the tunnel grows out of the record's spindle.
+        const far = Math.hypot(Math.max(center.x,width-center.x),Math.max(center.y,height-center.y))+2;
+        const radius = deck.offsetWidth/2;
+        if (t>.6 && !excerpt.paused) silence();
+        deck.style.setProperty("--exit-scale", String(blend(1,far/radius,t)));
+        if (t>0 && t<1) mask = "circle("+px(far*t)+" at "+px(center.x)+" "+px(center.y)+")";
+      }
+      if (i===2 && t>0 && t<1) {
+        // Both sides of the comparison split at the visitor's last slider position.
+        const seam = width*Number(wipe.value)/100;
+        const a=seam*(1-t), b=blend(seam,width,t), skew=width*.035*Math.sin(t*Math.PI);
+        mask="polygon("+px(a+skew)+" 0,"+px(b+skew)+" 0,"+px(b-skew)+" 100%,"+px(a-skew)+" 100%)";
+      }
+      if (i===3 && t>0 && t<1) {
+        // The artwork's tilted centerline opens into a view of the studio.
+        const card=sheet.getBoundingClientRect(), panel=surfaces[2].getBoundingClientRect();
+        const cx=card.left-panel.left+card.width/2, cy=card.top-panel.top+card.height/2;
+        const half=sheet.offsetWidth*.48, angle=-4*Math.PI/180;
+        const corners=[[-1,0,0],[1,width,0],[1,width,height],[-1,0,height]];
+        mask="polygon("+corners.map(([side,x,y]) =>
+          px(blend(cx+side*half*Math.cos(angle),x,t))+" "+px(blend(cy+side*half*Math.sin(angle),y,t))).join(",")+")";
+      }
+      const panel=surfaces[i];
+      panel.style.setProperty("--arrived",easeRange(.72,.98,t).toFixed(3));
+      panel.style.setProperty("--camera-scale",String(blend(1.19,1,t)));
+      panel.style.setProperty("--camera-yaw", ((i===2 ? 12 : -8)*(1-t)).toFixed(2)+"deg");
+      surfaces[i-1].style.setProperty("--out-scale",String(1+t*(i===3 ? .6 : .15)));
+      surfaces[i-1].style.setProperty("--out-roll",String((i===3 ? 4 : 0)*t)+"deg");
+      surfaces[i-1].style.setProperty("--leaving", (1-easeRange(.02,.28,t)).toFixed(3));
+      panel.style.clipPath=mask;
+      panel.style.transform=(d>0 && d<span) ? "translateY("+px(-d)+")" : "";
+    }
+  }
+  function scheduleJourney() {
+    if (active && !frame) frame=requestAnimationFrame(paintJourney);
+  }
+  function sizeJourney() {
+    height=surfaces[0].offsetHeight;
+    // A short screen needs ordinary scroll travel to reach every control.
+    active=!off() && height<=innerHeight-mast.offsetHeight+2;
+    run.style.setProperty("--panel-height",px(height));
+    run.style.setProperty("--step",px(height*1.32));
+    run.classList.toggle("with-camera",active);
+    if (active) paintJourney();
+    else {
+      surfaces.forEach(panel=>{
+        for (const property of ["clip-path","transform","--arrived","--leaving","--camera-scale","--camera-yaw","--out-scale","--out-roll"])
+          panel.style.removeProperty(property);
+      });
+      deck.style.removeProperty("--exit-scale");
+    }
+  }
+  run.addEventListener("focusin",event=>{
+    if (!active || !event.target.matches(":focus-visible")) return;
+    const chapter=event.target.closest(".site-case");
+    const d=chapter.getBoundingClientRect().top-mast.offsetHeight;
+    if (Math.abs(d)>height*.32) window.scrollBy({top:d,behavior:"instant"});
+  });
+  addEventListener("scroll",scheduleJourney,{passive:true});
+  wipe.addEventListener("input",scheduleJourney);
+  addEventListener("resize",sizeJourney);
+  addEventListener("edition:media",sizeJourney);
+  new ResizeObserver(sizeJourney).observe(surfaces[0]);
+  sizeJourney();
 })();

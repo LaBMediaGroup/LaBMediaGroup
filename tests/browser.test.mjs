@@ -893,14 +893,14 @@ test('mobile homepage leads with the websites and working tools', async () => {
   }
 });
 
-test('both selected films open in place and return to their row', async () => {
+test('all three selected films open in place and return to their row', async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
     await page.goto(baseURL + '/#films');
     const rows = page.locator('#film-list [data-film]');
     await rows.first().waitFor();
-    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), ['moz', 'brass']);
-    for (const id of ['moz', 'brass']) {
+    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), ['moz', 'brass', 'lejuice']);
+    for (const id of ['moz', 'brass', 'lejuice']) {
       await page.locator('[data-film="' + id + '"]').click();
       assert.equal(await page.locator('#viewer[open] video').getAttribute('src'), '/pond/film-full/' + id + '.mp4');
       await page.keyboard.press('Escape');
@@ -951,11 +951,57 @@ test('the homepage displays the LaB beaker and links directly to projects with m
     assert.equal(await mark.getAttribute('src'), '/images/WhiteBeakerLogo.png');
     assert.equal(await page.locator('#openGL').isVisible(), false);
     await page.getByRole('link', { name: 'View websites' }).click();
-    assert.ok(await page.getByRole('heading', { name: 'A few sites I’ve made.' }).isVisible());
+    assert.ok(await page.getByRole('heading', { name: 'Selected sites.' }).isVisible());
     assert.equal(await page.locator('#sites > .projects-head:first-child').count(), 1);
     await page.locator('.case-sweetbabe .case-open').click();
     assert.ok(await page.locator('#viewer[open]').isVisible());
   } finally {
     await page.close();
   }
+});
+
+test('the mobile intro leads into three reversible project handoffs and ends with the film credit', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    await page.goto(baseURL);
+    await page.waitForSelector('#open.has-frame');
+    const run = page.locator('.work-run.with-camera');
+    await run.waitFor();
+    await page.evaluate(() => {
+      const travel = document.querySelector('#open').offsetHeight - document.querySelector('.pin').offsetHeight;
+      scrollTo(0, travel * .38);
+    });
+    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.studio-intro')).opacity) > .99);
+    assert.match(await page.locator('.studio-intro').innerText(), /I’m Bobby/);
+    const panels = run.locator('.work-panel');
+    const stops = await run.locator('.site-case').evaluateAll(chapters => {
+      const mast = document.querySelector('.mast').offsetHeight;
+      const halfway = document.querySelector('.work-panel').offsetHeight * .43;
+      return chapters.map(ch => ch.getBoundingClientRect().top + scrollY - mast - halfway);
+    });
+    const shapes = ['', 'circle(', 'polygon(', 'polygon('];
+    let firstSplit;
+    for (const i of [1, 2, 3, 2]) {
+      await page.evaluate(y => scrollTo(0, y), stops[i]);
+      await page.waitForFunction(({ i, shape }) =>
+        getComputedStyle(document.querySelectorAll('.work-panel')[i]).clipPath.startsWith(shape), { i, shape: shapes[i] });
+      if (i === 2) {
+        const mask = await panels.nth(i).evaluate(el => getComputedStyle(el).clipPath);
+        if (firstSplit) assert.equal(mask, firstSplit);
+        firstSplit = mask;
+      }
+    }
+    assert.equal(await page.locator('#contact ~ #films').count(), 1);
+    assert.equal(await page.locator('footer > a:last-child').getAttribute('href'), 'https://bcp.labmedia.work/');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() => {
+      const travel = document.querySelector('#open').offsetHeight - document.querySelector('.pin').offsetHeight;
+      scrollTo(0, travel * .70);
+    });
+    await page.waitForFunction(() => {
+      const title = document.querySelector('#sites-heading');
+      const rect = title.getBoundingClientRect();
+      return Number(getComputedStyle(title).opacity) === 1 && rect.width > 200 && rect.right <= innerWidth;
+    });
+  } finally { await page.close(); }
 });

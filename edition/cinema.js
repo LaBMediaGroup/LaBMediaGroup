@@ -63,7 +63,9 @@
     });
     const graduations = new Path2D("M548 80.5H693 M568 109H601 M568 137H593 M568 165H605");
     let w, h, dpr, markScale, focusX, focusY, radius, landX, landY, p = 0;
-    let lines = [];
+    let lines = [], introX, introY, introScale, chapterScale;
+    const chapterHeading = $("#sites-heading", sites);
+    const statement = $(".studio-intro", pin);
     function layout() {
       w = pin.clientWidth;
       h = pin.clientHeight;
@@ -76,6 +78,7 @@
       if (ink.ok) ink.size(w, h, dpr);
       const gutter = w * .045;
       const usable = w - 2 * gutter;
+      chapterScale = Math.min(3.6, (w - 2 * chapterHeading.offsetLeft) / Math.max(1, chapterHeading.offsetWidth));
       l.font = '100px "Bebas Neue"';
       const cap = l.measureText("H").actualBoundingBoxAscent / 100 || .71;
       const widthOf = text => l.measureText(text).width / 100;
@@ -87,6 +90,9 @@
       const top = (h - rowH - gap - mediaSize * cap) * .41;
       const left = (w - size * (widthOf(rowText) + cap * 1.03)) / 2;
       markScale = rowH / 460;
+      introScale = Math.min(w*.16,h*.12,92)/460;
+      introX = statement.offsetLeft + 210*introScale;
+      introY = statement.offsetTop - 18 - 105*introScale;
       focusX = left + 210 * markScale;
       focusY = top + 342 * markScale;
       radius = record.offsetWidth / 2;
@@ -108,15 +114,18 @@
     }
     function draw(t) {
       const src = video.readyState >= 2 ? video : poster;
-      const travel = smooth(.06, .84, p);
-      const form = smooth(.12, .79, p);
-      const cx = lerp(focusX, landX, travel), cy = lerp(focusY, landY, travel);
-      const r = lerp(165 * markScale, radius, travel);
+      const gather = smooth(.025,.22,p);
+      const travel = smooth(.53,.91,p);
+      const form = smooth(.56,.89,p);
+      const scale = lerp(markScale,introScale,gather);
+      const cx = lerp(lerp(focusX,introX,gather),landX,travel);
+      const cy = lerp(lerp(focusY,introY,gather),landY,travel);
+      const r = lerp(165*scale,radius,travel);
       function contour(points) {
         l.beginPath();
         points.forEach((pt,i) => {
-          const x = cx + lerp((pt.x-620)*markScale, rim[i].x*r, form);
-          const y = cy + lerp((pt.y-366)*markScale, rim[i].y*r, form);
+          const x = cx + lerp((pt.x-620)*scale, rim[i].x*r, form);
+          const y = cy + lerp((pt.y-366)*scale, rim[i].y*r, form);
           if (i) l.lineTo(x,y); else l.moveTo(x,y);
         });
         l.closePath();
@@ -127,7 +136,7 @@
       l.setTransform(dpr,0,0,dpr,0,0);
       l.fillStyle = "#fff";
       l.save();
-      const exit = smooth(.06,.44,p);
+      const exit = smooth(.015,.18,p);
       l.globalAlpha = 1-exit;
       l.translate(w*.18*exit,-h*.14*exit);
       l.rotate(-.12*exit);
@@ -140,14 +149,14 @@
       l.fill();
       contour(glass);
       l.strokeStyle = "#fff";
-      l.lineWidth = lerp(15*markScale,1.5,form);
+      l.lineWidth = lerp(15*scale,1.5,form);
       l.lineJoin = "round";
       l.stroke();
       l.save();
       l.translate(cx,cy);
-      l.scale(markScale*(1+form*.8),markScale*(1-form*.98));
+      l.scale(scale*(1+form*.8),scale*(1-form*.98));
       l.translate(-620,-366);
-      l.globalAlpha = 1-smooth(.08,.53,p);
+      l.globalAlpha = 1-smooth(.53,.76,p);
       l.lineWidth=15;
       l.stroke(graduations);
       l.restore();
@@ -158,6 +167,16 @@
       m.fillStyle = "#0b0a09";
       m.fillRect(0, 0, M.width, M.height);
       cover(m, src, 1.02);
+      // Keep the performer inside the small mark while it sits by the intro.
+      if (gather > 0 && form < 1 && (src.videoWidth || src.naturalWidth)) {
+        const sw = src.videoWidth || src.naturalWidth;
+        const sh = src.videoHeight || src.naturalHeight;
+        const size = Math.min(sw,sh);
+        m.globalAlpha = gather*(1-form);
+        m.drawImage(src,(sw-size)*.50,0,size,size,
+          (cx-235*scale)*dpr,(cy-350*scale)*dpr,480*scale*dpr,480*scale*dpr);
+        m.globalAlpha = 1;
+      }
       l.setTransform(1, 0, 0, 1, 0, 0);
       l.globalCompositeOperation = "source-in";
       l.drawImage(M, 0, 0);
@@ -167,8 +186,8 @@
       l.fillRect(0, 0, L.width, L.height);
       // The site's own record artwork replaces the filmed interior. The DOM
       // uses this same texture at the same center and diameter for the handoff.
-      if (disc.complete && disc.naturalWidth && p>.48) {
-        l.globalAlpha = smooth(.48,.82,p);
+      if (disc.complete && disc.naturalWidth && p>.69) {
+        l.globalAlpha = smooth(.69,.91,p);
         l.save();
         l.translate(cx*dpr,cy*dpr);
         l.rotate((parseFloat(record.style.getPropertyValue("--turn")) || 0) * Math.PI / 180);
@@ -196,7 +215,13 @@
         video.pause();
         return;
       }
-      const dock = smooth(.83, .99, p);
+      statement.style.setProperty("--reveal",(smooth(.12,.25,p)*(1-smooth(.49,.62,p))).toFixed(3));
+      statement.style.setProperty("--rise",(18*(1-smooth(.12,.25,p))-12*smooth(.49,.62,p)).toFixed(1)+"px");
+      const settle = smooth(.73,.95,p);
+      sites.style.setProperty("--chapter-label",smooth(.57,.68,p).toFixed(3));
+      sites.style.setProperty("--chapter-zoom",lerp(chapterScale,1,settle).toFixed(3));
+      sites.style.setProperty("--chapter-y",((1-settle)*h*.13).toFixed(1)+"px");
+      const dock = smooth(.90, .99, p);
       const shift = Math.min(0, headerHeight() - sites.getBoundingClientRect().top);
       sites.style.setProperty("--dock", dock.toFixed(3));
       sites.style.setProperty("--dock-shift", shift.toFixed(1) + "px");
@@ -206,14 +231,14 @@
         return false;
       }
       if (video.paused) video.play().catch(() => {});
-      const fade = (1 - smooth(0.08, 0.23, p)).toFixed(3);
+      const fade = (1 - smooth(.025,.14,p)).toFixed(3);
       for (const el of $$(".open-h1, .open-now, .open-cue, .open-slug", pin))
         el.style.opacity = fade;
       if (ink.ok) {
-        if (throughSurface !== (p >= .4)) {
-          throughSurface = p >= .4;
-          const travel = smooth(.06, .94, p);
-          ink.poke(lerp(focusX, landX, travel), lerp(focusY, landY, travel), .9);
+        if (throughSurface !== (p >= .66)) {
+          throughSurface = p >= .66;
+          const travel = smooth(.53,.91,p);
+          ink.poke(lerp(introX, landX, travel), lerp(introY, landY, travel), .9);
         }
         ink.lens = Math.min(.32, Math.abs(scrollV) / 7500);
         ink.turb = lerp(
@@ -237,10 +262,7 @@
   }
   const email = $(".contact-email");
   email.href = "mailto:" + email.dataset.user + "@" + email.dataset.domain + "." + email.dataset.tld;
-  const reel = $("#open"),
-    studio = $(".studio-sheet"),
-    portrait = $(".director-portrait");
-  const strip = $("video", portrait);
+  const reel = $("#open");
   let hero,
     heroFrame = 0,
     previousY = scrollY,
@@ -338,28 +360,6 @@
   addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => heads.forEach((item) => item?.build()), 160);
-  });
-
-  let portraitOn = false;
-  function syncPortrait() {
-    const on = portraitOn && !motionOff() && !viewerOpen() && !document.hidden;
-    if (on) {
-      if (!strip.src) strip.src = strip.dataset.src;
-      strip.play().catch(() => {});
-    } else strip.pause();
-  }
-  new IntersectionObserver(([e]) => {
-    portraitOn = e.isIntersecting;
-    syncPortrait();
-    if (portraitOn) studio.classList.add("signed");
-  }).observe(portrait);
-  function positionStrip(p) {
-    portrait.style.setProperty("--strip", clamp(p, 0.04, 0.74) * 100 + "%");
-  }
-  portrait.addEventListener("pointermove", (e) => {
-    if (motionOff() || e.pointerType !== "mouse") return;
-    const r = portrait.getBoundingClientRect();
-    positionStrip((e.clientX - r.left) / r.width - 0.14);
   });
 
   const projects = $$(".project[data-site]"),
@@ -503,10 +503,6 @@
       play ? (pointer.matches ? hoverProject : touchProject()) : null,
     );
     changeRow(play ? (pointer.matches ? hoverRow : touchRow()) : null);
-    if (portraitOn && play && !portrait.matches(":hover")) {
-      const r = portrait.getBoundingClientRect();
-      positionStrip((0.75 * (innerHeight - r.top)) / (innerHeight + r.height));
-    }
   }
   function requestSync() {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(syncPreviews);
@@ -543,7 +539,6 @@
   });
   function syncAll() {
     syncHero();
-    syncPortrait();
     cancelAnimationFrame(scrollFrame);
     syncPreviews();
   }

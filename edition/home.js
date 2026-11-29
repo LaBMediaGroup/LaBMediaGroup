@@ -3,16 +3,9 @@ const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const phone = matchMedia("(max-width:720px)");
-const clamp = (value) => Math.min(1, Math.max(0, value));
-const smooth = (value) => {
-  const t = clamp(value);
-  return t * t * (3 - 2 * t);
-};
-const mix = (a, b, t) => a + (b - a) * t;
-const headerHeight = () => $(".mast").offsetHeight;
 const viewer = $("#viewer"),
   viewerBody = $("#viewer-body");
-const films = window.LAB_WORK.films.filter(film => ["moz", "brass"].includes(film.id));
+const films = window.LAB_WORK.films.filter(film => ["moz", "brass", "lejuice"].includes(film.id));
 const sites = ["sweetbabe", "ballcap", "sideways", "splitbone"].map((id) =>
   window.LAB_WORK.websites.find((site) => site.id === id),
 );
@@ -26,8 +19,7 @@ let paused = false,
   soundOn = false,
   audioContext,
   lastTrigger,
-  viewerTimer,
-  fieldNoise;
+  viewerTimer;
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 const stopMotion = () => reduced.matches || paused;
@@ -45,10 +37,10 @@ function still(src, alt = "") {
   img.src = src;
   return img;
 }
-function cue(kind) {
+function cue() {
   if (!soundOn || !audioContext || viewer.open || document.hidden) return;
   const ctx = audioContext,
-    length = kind === "field" ? 1.55 : 0.045;
+    length = 0.045;
   const data = ctx.createBuffer(
     1,
     Math.ceil(ctx.sampleRate * length),
@@ -60,13 +52,13 @@ function cue(kind) {
     filter = ctx.createBiquadFilter(),
     gain = ctx.createGain();
   filter.type = "lowpass";
-  filter.frequency.value = kind === "type" ? 2700 : 460;
+  filter.frequency.value = 2700;
   source.buffer = data;
   source.connect(filter).connect(gain).connect(ctx.destination);
   const now = ctx.currentTime;
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.exponentialRampToValueAtTime(
-    kind === "type" ? 0.12 : 0.045,
+    0.12,
     now + Math.min(0.12, length * 0.1),
   );
   gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
@@ -75,7 +67,6 @@ function cue(kind) {
     filter.disconnect();
     gain.disconnect();
   };
-  if (kind === "field") fieldNoise = source;
   source.start();
   source.stop(now + length);
 }
@@ -88,7 +79,7 @@ $("#sound").onclick = async () => {
   soundOn = !soundOn;
   if (soundOn) {
     await audioContext.resume();
-    cue("type");
+    cue();
   } else {
     await audioContext.suspend();
   }
@@ -99,19 +90,6 @@ $("#sound").onclick = async () => {
     soundOn ? "Mute sound" : "Enable sound",
   );
 };
-function watchVisibility(el, callback, margin = "0px") {
-  new IntersectionObserver((entries) => callback(entries[0].isIntersecting), {
-    rootMargin: margin,
-  }).observe(el);
-}
-function setVideo(video, src, active) {
-  if (!active) {
-    video.pause();
-    return;
-  }
-  if (!video.getAttribute("src")) video.src = src;
-  if (video.paused) video.play().catch(() => {});
-}
 function media() {
   window.dispatchEvent(new Event("edition:media"));
 }
@@ -133,11 +111,6 @@ function openViewer(title) {
   $("#viewer-title").textContent = title;
   viewerBody.replaceChildren();
   viewer.showModal();
-  if (fieldNoise) {
-    try {
-      fieldNoise.stop();
-    } catch {}
-  }
   media();
   $("#close-viewer").focus({ preventScroll: true });
 }
@@ -305,6 +278,7 @@ function openFilm(id, trigger) {
   viewerBody.append(section);
   player.play().catch(() => {});
   const starts = {
+    lejuice: "inset(0 30% 0 30%)",
     moz: "inset(0 0 0 92%)",
     brass: "polygon(0 0, 5% 0, 0 100%, 0 100%)",
   };
@@ -333,86 +307,7 @@ films.forEach((f) => {
 all("[data-film]").forEach(
   (el) => (el.onclick = () => openFilm(el.dataset.film, el)),
 );
-const field = $("#fly");
-function fieldProgress(p) {
-  const t = stopMotion() ? 1 : smooth((p - 0.08) / 0.7);
-  gsap.set(".field-mask", {
-    scale: 1 + 8 * t,
-    opacity: 1 - smooth((t - 0.35) / 0.65),
-  });
-  gsap.set(".field-info", {
-    y: 30 * (1 - t),
-    opacity: stopMotion() ? 1 : clamp(0.05 + t * 1.6),
-  });
-}
-ScrollTrigger.create({
-  trigger: field,
-  start: () => "top top+=" + headerHeight(),
-  end: () =>
-    "+=" + Math.max(1, field.offsetHeight - $(".field-pin").offsetHeight),
-  onUpdate: (t) => fieldProgress(t.progress),
-  onEnter: () => cue("field"),
-});
-function sceneFrame(title, src) {
-  const f = document.createElement("iframe");
-  f.title = title;
-  f.tabIndex = -1;
-  f.setAttribute("aria-hidden", "true");
-  f.src = src;
-  return f;
-}
-let forecastTimer;
-async function fieldReading() {
-  try {
-    const { current: w, stale } = await LaBFieldForecast.load();
-    window.dispatchEvent(new CustomEvent("edition:wind", { detail: w }));
-    $("#speed").textContent = Math.round(w.wind_speed_10m);
-    $("#gust").textContent = Math.round(w.wind_gusts_10m) + " mph";
-    $("#bearing").textContent = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][
-      Math.round(w.wind_direction_10m / 45) % 8
-    ];
-    $("#wx-time").textContent =
-      (stale ? "Last available · " : "Open-Meteo · ") +
-      w.time.replace("T", " ") +
-      " · Michigan time";
-  } catch {
-    $("#wx-time").textContent = "Live readings unavailable";
-    ["#speed", "#gust", "#bearing"].forEach((k) => ($(k).textContent = "—"));
-  }
-}
-watchVisibility(
-  field,
-  (on) => {
-    clearInterval(forecastTimer);
-    if (on) {
-      fieldReading();
-      forecastTimer = setInterval(() => {
-        if (!document.hidden) fieldReading();
-      }, 600000);
-    }
-  },
-  "280px",
-);
-watchVisibility(
-  $("#pond"),
-  (on) => {
-    const mask = $(".pond-aperture");
-    if (!on || stopMotion()) {
-      mask.replaceChildren();
-      return;
-    }
-    if (!mask.firstChild)
-      mask.append(
-        sceneFrame(
-          "Labcoon at the pond",
-          "/title-sequence/peek/explore.html?shot=coon",
-        ),
-      );
-  },
-  "150px",
-);
 window.editionMotionOff = stopMotion;
 document.addEventListener("visibilitychange", media);
 media();
-fieldProgress(0);
 window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
