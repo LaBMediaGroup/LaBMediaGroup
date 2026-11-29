@@ -412,6 +412,81 @@
     mark.animate([{transform:"none"},{transform:pose}], {duration,fill:"both",easing:"cubic-bezier(.2,.7,.25,1)"});
     arrival.animate([{opacity:1},{opacity:1,offset:.46},{opacity:0}],{duration,fill:"both"}).finished.then(finishArrival,finishArrival);
   }
+  const navBrand = $("#navBrand");
+  let brandTimer = 0;
+  navBrand?.addEventListener("click", event => {
+    event.preventDefault();
+    if (!motionOff()) {
+      navBrand.classList.remove("is-tumbling");
+      void navBrand.offsetWidth;
+      navBrand.classList.add("is-tumbling");
+      clearTimeout(brandTimer);
+      brandTimer = setTimeout(() => navBrand.classList.remove("is-tumbling"), 960);
+    }
+    if (scrollY > 8) {
+      window.scrollTo({ top: 0, behavior: motionOff() ? "auto" : "smooth" });
+    }
+  });
+  // Tailored chapter cuts for Websites / Tools / Films / Contact nav links
+  const navCuts = {
+    "#sites": {
+      cls: "cut-sites",
+      label: "Some sites I made",
+      inFrames: [{ clipPath: "circle(0% at var(--cx) var(--cy))" }, { clipPath: "circle(145% at var(--cx) var(--cy))" }],
+      outFrames: [{ clipPath: "circle(145% at 50% 50%)", opacity: 1 }, { clipPath: "circle(0% at 50% 50%)", opacity: 0.4 }],
+    },
+    "#tools": {
+      cls: "cut-tools",
+      label: "Working tools",
+      inFrames: [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      outFrames: [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 0 100%)" }],
+    },
+    "#films": {
+      cls: "cut-films",
+      label: "Three films",
+      inFrames: [{ clipPath: "inset(50% 0 50% 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      outFrames: [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(50% 0 50% 0)" }],
+    },
+    "#contact": {
+      cls: "cut-contact",
+      label: "Tell me about your project",
+      inFrames: [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      outFrames: [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }],
+    },
+  };
+  let navBusy = false;
+  $$(".mast nav a, .mast a.reach").forEach(link => {
+    const hash = link.getAttribute("href");
+    const spec = navCuts[hash];
+    if (!spec) return;
+    link.addEventListener("click", event => {
+      const target = $(hash);
+      if (!target || motionOff() || !Element.prototype.animate || navBusy) return;
+      event.preventDefault();
+      navBusy = true;
+      const b = link.getBoundingClientRect();
+      const cut = document.createElement("div");
+      cut.className = "nav-cut " + spec.cls;
+      cut.setAttribute("aria-hidden", "true");
+      cut.style.setProperty("--cx", Math.round(b.left + b.width / 2) + "px");
+      cut.style.setProperty("--cy", Math.round(b.top + b.height / 2) + "px");
+      const lbl = document.createElement("span");
+      lbl.className = "nav-cut-label";
+      lbl.textContent = spec.label;
+      cut.append(lbl);
+      document.body.append(cut);
+      const aIn = cut.animate(spec.inFrames, { duration: 220, easing: "cubic-bezier(.42,0,.2,1)", fill: "both" });
+      aIn.finished.then(() => {
+        const y = target.getBoundingClientRect().top + scrollY - headerHeight();
+        window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+        const aOut = cut.animate(spec.outFrames, { duration: 250, delay: 45, easing: "cubic-bezier(.22,.7,.25,1)", fill: "both" });
+        return aOut.finished;
+      }).catch(() => {}).finally(() => {
+        cut.remove();
+        navBusy = false;
+      });
+    });
+  });
   const email = $(".contact-email");
   email.href = "mailto:" + email.dataset.user + "@" + email.dataset.domain + "." + email.dataset.tld;
   const reel = $("#open");

@@ -28,11 +28,15 @@
     sample.src = "/edition/site-tour/scratch-" + name + ".mp3";
     return sample;
   });
-  let angle = 0, lastSound = -Infinity, drag = null, dragged = false, spinRaf = 0, lastSpinT = 0;
+  let angle = 0, exitSpin = 0, vel = 0.042, lastSound = -Infinity, drag = null, dragged = false, lastDragT = 0, sbInView = true, spinRaf = 0, lastSpinT = 0;
+  const BASE_RPM = 0.042; // smooth 33⅓ RPM ambient spin so the record is visibly alive on arrival
+  function applyTurn() {
+    deck.style.setProperty("--turn", ((angle + exitSpin) % 360).toFixed(2) + "deg");
+  }
   function turn(degrees) {
     angle = (angle + degrees) % 360;
-    deck.style.setProperty("--turn", angle + "deg");
-    if (sound.getAttribute("aria-pressed") !== "true" || performance.now()-lastSound < 95) return;
+    applyTurn();
+    if (sound.getAttribute("aria-pressed") !== "true" || performance.now()-lastSound < 85) return;
     const sample = scratches[Number(degrees > 0)];
     sample.currentTime = 0;
     sample.play().catch(() => {});
@@ -40,20 +44,32 @@
   }
   function spinTick(now) {
     spinRaf = 0;
-    if (excerpt.paused || drag !== null || off()) return;
+    if (!sbInView || off() || document.hidden) return;
     const dt = lastSpinT ? Math.min(50, now - lastSpinT) : 16.7;
     lastSpinT = now;
-    angle = (angle + dt * 0.045) % 360;
-    deck.style.setProperty("--turn", angle + "deg");
+    if (drag === null) {
+      const targetVel = excerpt.paused ? BASE_RPM : 0.062;
+      vel += (targetVel - vel) * Math.min(1, dt * 0.0045);
+      angle = (angle + vel * dt) % 360;
+      applyTurn();
+    }
     spinRaf = requestAnimationFrame(spinTick);
   }
   function syncTurntableState() {
     const engaged = !excerpt.paused || drag !== null;
     sbCase?.classList.toggle("is-engaged", engaged);
-    if (sbStatus) sbStatus.textContent = !excerpt.paused ? "Now playing" : "Drag the vinyl or tap play";
-    if (!excerpt.paused && drag === null && !off()) {
-      lastSpinT = performance.now();
-      if (!spinRaf) spinRaf = requestAnimationFrame(spinTick);
+    if (sbStatus) {
+      sbStatus.textContent = !excerpt.paused
+        ? "Now playing"
+        : drag !== null
+          ? "Scratching live"
+          : "Spinning live · drag to scratch";
+    }
+    if (sbInView && !off() && !document.hidden) {
+      if (!spinRaf) {
+        lastSpinT = performance.now();
+        spinRaf = requestAnimationFrame(spinTick);
+      }
     } else if (spinRaf) {
       cancelAnimationFrame(spinRaf);
       spinRaf = 0;
@@ -67,21 +83,27 @@
     if (!e.isPrimary || e.button !== 0) return;
     drag = needle(e);
     dragged = false;
+    lastDragT = performance.now();
     deck.setPointerCapture(e.pointerId);
     syncTurntableState();
   });
   deck.addEventListener("pointermove", e => {
     if (drag === null || !deck.hasPointerCapture(e.pointerId)) return;
+    const now = performance.now();
     const next = needle(e), delta = (next-drag+540)%360-180;
-    if (Math.abs(delta) < 1) return;
+    if (Math.abs(delta) < 0.6) return;
+    const dt = Math.max(8, now - lastDragT);
+    vel = Math.max(-1.4, Math.min(1.4, delta / dt));
+    lastDragT = now;
     drag = next; dragged = true; turn(delta);
   });
   deck.addEventListener("lostpointercapture", () => {drag = null; syncTurntableState();});
-  deck.addEventListener("click", () => {if (!dragged) turn(28); dragged=false});
+  deck.addEventListener("click", () => {if (!dragged) { vel = 0.55; turn(24); } dragged=false});
   deck.addEventListener("keydown", e => {
     if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
-    e.preventDefault(); turn(e.key === "ArrowLeft" ? -18 : 18);
+    e.preventDefault(); vel = e.key === "ArrowLeft" ? -0.45 : 0.45; turn(e.key === "ArrowLeft" ? -18 : 18);
   });
+  find(".sb-arm-hit")?.addEventListener("click", () => play.click());
   function showPlayback() {
     play.setAttribute("aria-pressed", String(!excerpt.paused));
     play.setAttribute("aria-label", excerpt.paused ? "Play Beautiful Girl live excerpt" : "Pause Beautiful Girl live excerpt");
@@ -99,8 +121,13 @@
   new MutationObserver(() => {
     if (sound.getAttribute("aria-pressed") !== "true") silence();
   }).observe(sound,{attributes:true,attributeFilter:["aria-pressed"]});
-  new IntersectionObserver(([e]) => {if (!e.isIntersecting) silence()}).observe(deck);
-  document.addEventListener("visibilitychange", () => {if (document.hidden) silence()});
+  new IntersectionObserver(([e]) => {
+    sbInView = e.isIntersecting;
+    if (!sbInView) silence();
+    else syncTurntableState();
+  }).observe(deck);
+  document.addEventListener("visibilitychange", () => {if (document.hidden) silence(); else syncTurntableState();});
+  syncTurntableState();
 
   // Sweet Babe bespoke bar-sign venue popover (direct showcase of sweetbabemusic.com detail)
   const venueInfo = {
@@ -157,56 +184,61 @@
   const wipe = find(".wipe-control");
   wipe.addEventListener("input", () => wipe.parentElement.style.setProperty("--divide",wipe.value+"%"));
 
-  const archive = {
-    story:[
-      ["detroit-street-final","Detroit Chinatown · 1800s","detroit-street-rough"],
-      ["ghostdrive","Ghost Drive",null]
-    ],
-    games:[
-      ["jokesonwho","Jokes on Who",null],
-      ["the-ultimate-pregame-board-game","The Ultimate Pre-Game Board Game",null]
-    ]
+  // Sideways Studio live full-frame "It starts on paper" + Option A/B transition switcher
+  const swCase = find(".case-sideways");
+  const swPaperStage = find(".sw-paper-stage");
+  const swBoardFrame = find(".sw-board-frame");
+  const swImgFinal = find(".sw-img-final");
+  const swWipeInput = find(".sw-wipe-input");
+  const swGhost = find(".sw-ghost");
+  const swReelCaption = find(".sw-reel-caption");
+  const swModeButtons = [...document.querySelectorAll("[data-sw-opt]")];
+  const swPieceButtons = [...document.querySelectorAll("[data-sw-piece]")];
+  const swPieces = {
+    detroit: { src: "/edition/site-tour/detroit-street-final.webp", caption: "It starts on paper · Drag the pencil across" },
+    jokes: { src: "/edition/site-tour/jokesonwho.webp", caption: "Game spot · Joke’s On Who" },
+    ghost: { src: "/edition/site-tour/ghostdrive.webp", caption: "Character short · Ghost Drive" }
   };
-  let category = "story", artwork = 0, paperStage = "final", turnPage;
-  const stageToggle = find(".cel-stage-toggle");
-  const stageButtons = [...document.querySelectorAll("[data-paper-stage]")];
-  function applyStageButtons(hasRough) {
-    if (!stageToggle) return;
-    stageToggle.hidden = !hasRough;
-    stageButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.paperStage === paperStage)));
+  let swMode = new URLSearchParams(location.search).get("sideways") === "b" ? "b" : "a";
+  let swUserDraggedWipe = false;
+  let swUserWipePct = 36;
+  function setSwMode(next) {
+    swMode = next === "b" ? "b" : "a";
+    swCase?.setAttribute("data-sw-mode", swMode);
+    swModeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.swOpt === swMode)));
+    progress[2] = undefined;
+    scheduleJourney();
   }
-  function flip() {
-    const frames = archive[category];
-    const [slug,title,roughSlug] = frames[artwork];
-    const celEl = find(".animation-cel");
-    const activeSlug = roughSlug && paperStage === "rough" ? roughSlug : slug;
-    celEl.dataset.stage = roughSlug ? paperStage : "final";
-    celEl.querySelector(".cel-media img").src = "/edition/site-tour/"+activeSlug+".webp";
-    celEl.querySelector("figcaption").textContent = roughSlug
-      ? (paperStage === "rough" ? "Detroit Chinatown · Pencil board" : title)
-      : title;
-    const echoSlug = category === "story" && artwork === 0 ? "jokesonwho" : frames[1-artwork][0];
-    find(".strip-echo").src = "/edition/site-tour/"+echoSlug+".webp";
-    applyStageButtons(Boolean(roughSlug));
-    turnPage?.cancel();
-    if (!off()) turnPage = celEl.animate([
-      {transform:"rotate(-5deg) translateX(6%) rotateY(-12deg)"},
-      {transform:matchMedia("(max-width:720px) and (orientation:portrait)").matches ? "rotate(-2deg)" : "rotate(-3deg)"}
-    ],{duration:280,easing:"cubic-bezier(.16,.7,.3,1)"});
+  swModeButtons.forEach(btn => btn.addEventListener("click", () => setSwMode(btn.dataset.swOpt)));
+  if (swMode === "b") setSwMode("b");
+
+  function setSwPiece(key) {
+    const piece = swPieces[key];
+    if (!piece || !swPaperStage || !swImgFinal) return;
+    swPaperStage.dataset.swPieceActive = key;
+    swImgFinal.src = piece.src;
+    if (swReelCaption) swReelCaption.textContent = piece.caption;
+    swPieceButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.swPiece === key)));
+    if (key === "detroit" && swBoardFrame) {
+      swImgFinal.style.clipPath = "";
+      swBoardFrame.style.setProperty("--sw-wipe", swUserWipePct + "%");
+      if (swWipeInput) swWipeInput.value = String(Math.round(swUserWipePct));
+    }
   }
-  stageButtons.forEach(button => button.addEventListener("click", () => {
-    if (paperStage === button.dataset.paperStage) return;
-    paperStage = button.dataset.paperStage;
-    flip();
-  }));
-  const categories = [...document.querySelectorAll("[data-category]")];
-  categories.forEach(button => button.addEventListener("click", () => {
-    if (category === button.dataset.category) return;
-    category = button.dataset.category; artwork = 0; paperStage = "final";
-    categories.forEach(b => b.setAttribute("aria-pressed",String(b===button)));
-    flip();
-  }));
-  find(".next-art").addEventListener("click",() => {artwork=1-artwork;paperStage="final";flip()});
+  swPieceButtons.forEach(btn => btn.addEventListener("click", () => setSwPiece(btn.dataset.swPiece)));
+
+  swWipeInput?.addEventListener("input", () => {
+    swUserDraggedWipe = true;
+    swUserWipePct = Number(swWipeInput.value);
+    swBoardFrame?.style.setProperty("--sw-wipe", swUserWipePct + "%");
+    if (swImgFinal) swImgFinal.style.clipPath = "";
+  });
+
+  swGhost?.addEventListener("click", () => {
+    const activeGhost = swPaperStage?.dataset.swPieceActive === "ghost";
+    swGhost.setAttribute("aria-expanded", String(!activeGhost));
+    setSwPiece(activeGhost ? "detroit" : "ghost");
+  });
   const stations = [...document.querySelectorAll("[data-station]")];
   stations.forEach(button => button.addEventListener("click", () => {
     stations.forEach(b => b.setAttribute("aria-pressed",String(b===button)));
@@ -274,10 +306,7 @@
   surfaces[1].append(slashBar);
   const glassMask = find("#glass-aperture use");
   const rim = find(".glass-rim");
-  const cel = find(".animation-cel");
-  const detroitStage = find(".detroit-stage");
-  const detroitFinal = find(".detroit-final");
-  let artworkBox, detroitTarget;
+  let artworkBox;
   let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
   const previousLeave = new Array(chapters.length);
@@ -358,7 +387,7 @@
     }
   }
   // Ballcap's own warm-parchment diagonal slash slices across Sweet Babe while
-  // Sweet Babe's turntable slides off left as a close foreground object.
+  // Sweet Babe's turntable accelerates its spin and pushes past the camera left.
   function paintDiagonalSlash(t, width) {
     const tilt = Math.min(130, width * 0.24);
     const sweep = easeRange(0.06, 0.96, t);
@@ -366,10 +395,12 @@
     const edgeBot = edgeTop - tilt;
     const barW = Math.max(18, width * 0.085) * Math.sin(Math.PI * sweep);
     if (sbTurntable) {
-      const drift = easeRange(0, 0.85, t);
-      sbTurntable.style.setProperty("--sb-exit-x", px(-width * 0.34 * drift));
-      sbTurntable.style.setProperty("--sb-exit-y", px(-height * 0.04 * drift));
-      sbTurntable.style.setProperty("--exit-scale", (1 + 0.16 * drift).toFixed(3));
+      const drift = easeRange(0, 0.88, t);
+      exitSpin = 140 * drift;
+      applyTurn();
+      sbTurntable.style.setProperty("--sb-exit-x", px(-width * 0.46 * drift));
+      sbTurntable.style.setProperty("--sb-exit-y", px(-height * 0.06 * drift));
+      sbTurntable.style.setProperty("--exit-scale", (1 + 0.42 * drift).toFixed(3));
     }
     if (barW > 1 && sweep > 0 && sweep < 1) {
       slashBar.style.clipPath = `polygon(${px(edgeTop)} -2px, ${px(edgeTop + barW)} -2px, ${px(edgeBot + barW)} ${px(height + 2)}, ${px(edgeBot)} ${px(height + 2)})`;
@@ -411,21 +442,13 @@
     return "polygon(" + pts.join(",") + ")";
   }
   function measureArtwork() {
-    const img = cel.querySelector(".cel-media img"), box = img.getBoundingClientRect();
+    const frameEl = swBoardFrame || surfaces[2];
+    const box = frameEl.getBoundingClientRect();
     const panel = surfaces[2].getBoundingClientRect();
-    const rot = new DOMMatrix(getComputedStyle(cel).transform);
-    return {x:box.left+box.width/2-panel.left, y:box.top+box.height/2-panel.top,
-      w:img.offsetWidth,h:img.offsetHeight,cos:rot.a,sin:rot.b};
-  }
-  function measureDetroitTarget() {
-    const media = cel.querySelector(".cel-media");
-    const mBox = media.getBoundingClientRect();
-    const pBox = surfaces[2].getBoundingClientRect();
     return {
-      x: mBox.left - pBox.left,
-      y: mBox.top - pBox.top,
-      w: Math.max(1, mBox.width),
-      h: Math.max(1, mBox.height),
+      x: box.left + box.width / 2 - panel.left,
+      y: box.top + box.height / 2 - panel.top,
+      w: box.width, h: box.height, cos: 1, sin: 0
     };
   }
   // A slit across the printed cel opens to its four corners, then the room
@@ -485,12 +508,10 @@
       progress[i] = raw;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       const studioCut = studio && i === 1;
-      const detroitCut = i === 2 && detroitStage && detroitFinal;
+      const detroitCut = i === 2 && swBoardFrame && swImgFinal;
       if (studioCut) {
         if (!studioUnavailable) crossing?.paint(raw);
         surfaces[0].toggleAttribute("data-past-record", raw > .30);
-        // The tunnel plate registers with the final camera frame. Give the
-        // still and its controls the last part of the scroll to take over.
         const landed = easeRange(.84, .995, raw);
         surfaces[1].style.opacity = landed;
         surfaces[1].style.pointerEvents = raw < .98 ? "none" : "";
@@ -509,40 +530,72 @@
         lastSeam = seam;
         lastDetroitRaw = raw;
         const panel = surfaces[2];
-        // Beat 1 (0..0.30): wavy breakaway opens from the Ballcap slider position onto pencil street.
-        const waveT = easeRange(0, .30, raw);
-        mask = waveT <= 0 ? "inset(100% 0 0)" : waveT < 1 ? splitSeam(waveT, seam, width) : "none";
-        // Beat 2 (0.20..0.84): downward tilt + traced Detroit 1800s SVG headline on same baseline.
-        const tilt = blend(20, 0, easeRange(.06, .44, raw));
-        const periodIn = easeRange(.20, .36, raw);
-        const periodOut = easeRange(.70, .84, raw);
-        const periodVis = periodIn * (1 - periodOut);
-        const siteTitleVis = easeRange(.76, .91, raw);
-        const scrim = easeRange(.16, .34, raw) * (1 - easeRange(.76, .92, raw));
-        // Beat 3 (0.42..0.78): scroll-driven organic ink-wash from pencil to finished color.
-        const washT = easeRange(.42, .78, raw);
-        detroitFinal.style.clipPath = washT <= 0 ? "inset(100% 0 0)" : washT >= 1 ? "none" : washMask(washT, width, height);
-        // Beat 4 (0.76..0.98): full-bleed color shot settles smoothly into Sideways website card.
-        const settleT = easeRange(.76, .96, raw);
-        const cardVis = easeRange(.82, .95, raw);
-        const stageFade = 1 - easeRange(.91, .985, raw);
-        if (detroitTarget && width > 0 && height > 0) {
-          const sx = blend(1, detroitTarget.w / width, settleT);
-          const sy = blend(1, detroitTarget.h / height, settleT);
-          const tx = blend(0, detroitTarget.x, settleT);
-          const ty = blend(0, detroitTarget.y, settleT);
-          detroitStage.style.transform = `translate3d(${px(tx)},${px(ty)},0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
-          detroitStage.style.borderRadius = (settleT * 4).toFixed(1) + "px";
+        const isDetroit = swPaperStage?.dataset.swPieceActive === "detroit";
+        const waveT = easeRange(0, .28, raw);
+        const effectiveSeam = seam < 12 ? width * 0.5 : seam;
+        mask = waveT <= 0 ? "inset(100% 0 0)" : waveT < 1 ? splitSeam(waveT, effectiveSeam, width) : "none";
+
+        if (swMode === "a") {
+          // Option A — Full-Frame Pencil Wipe ("It starts on paper" live, zero card-shrink!)
+          const tilt = blend(16, 0, easeRange(.06, .38, raw));
+          const zoomIn = blend(1.12, 1.0, easeRange(.16, .88, raw));
+          const periodVis = easeRange(.18, .34, raw) * (1 - easeRange(.72, .86, raw));
+          const siteTitleVis = easeRange(.78, .92, raw);
+          const wipeProgress = easeRange(.32, .86, raw);
+          // Wipe sweeps right->left across Detroit (100% = full pencil, 28% = mostly color with pencil edge ready to drag!)
+          const autoWipePct = blend(100, 26, wipeProgress);
+          const finalWipePct = raw >= 0.96 && swUserDraggedWipe ? swUserWipePct : autoWipePct;
+          if (raw < 0.92) swUserDraggedWipe = false;
+          if (isDetroit) {
+            swImgFinal.style.clipPath = "";
+            swBoardFrame.style.setProperty("--sw-wipe", finalWipePct.toFixed(1) + "%");
+            if (swWipeInput && !swUserDraggedWipe) swWipeInput.value = String(Math.round(finalWipePct));
+          }
+          panel.style.setProperty("--wm-vis", "0");
+          panel.style.setProperty("--wm-scale", "1");
+          panel.style.setProperty("--sw-board-vis", "1");
+          panel.style.setProperty("--sw-zoom", zoomIn.toFixed(4));
+          panel.style.setProperty("--sw-pencil-vis", easeRange(.24, .38, raw).toFixed(3));
+          panel.style.setProperty("--detroit-tilt", px(tilt));
+          panel.style.setProperty("--period-vis", periodVis.toFixed(3));
+          panel.style.setProperty("--site-title-vis", siteTitleVis.toFixed(3));
+          panel.style.setProperty("--arrived", easeRange(.76, .94, raw).toFixed(3));
+        } else {
+          // Option B — sidew▶ys Wordmark Punch-In -> Full-Frame Organic Ink-to-Color Wash!
+          const wmZoom = easeRange(.24, .56, raw);
+          const wmScale = 1 + 13 * wmZoom * wmZoom;
+          const wmVis = easeRange(.04, .18, raw) * (1 - easeRange(.44, .58, raw));
+          const boardVis = easeRange(.44, .56, raw);
+          const zoomIn = blend(1.18, 1.0, easeRange(.46, .94, raw));
+          const periodVis = easeRange(.46, .58, raw) * (1 - easeRange(.80, .92, raw));
+          const siteTitleVis = easeRange(.84, .95, raw);
+          const washT = easeRange(.54, .88, raw);
+          if (isDetroit) {
+            if (raw < 0.94) {
+              swUserDraggedWipe = false;
+              const bw = swBoardFrame.clientWidth || width;
+              const bh = swBoardFrame.clientHeight || height * 0.55;
+              swImgFinal.style.clipPath = washT <= 0 ? "inset(100% 0 0)" : washT >= 1 ? "none" : washMask(washT, bw, bh);
+              swBoardFrame.style.setProperty("--sw-wipe", "26%");
+            } else if (swUserDraggedWipe) {
+              swImgFinal.style.clipPath = "";
+              swBoardFrame.style.setProperty("--sw-wipe", swUserWipePct + "%");
+            } else {
+              swImgFinal.style.clipPath = "none";
+              swBoardFrame.style.setProperty("--sw-wipe", "0%");
+            }
+          }
+          panel.style.setProperty("--wm-vis", wmVis.toFixed(3));
+          panel.style.setProperty("--wm-scale", wmScale.toFixed(3));
+          panel.style.setProperty("--sw-board-vis", boardVis.toFixed(3));
+          panel.style.setProperty("--sw-zoom", zoomIn.toFixed(4));
+          panel.style.setProperty("--sw-pencil-vis", easeRange(.90, .98, raw).toFixed(3));
+          panel.style.setProperty("--detroit-tilt", px(blend(14, 0, easeRange(.46, .76, raw))));
+          panel.style.setProperty("--period-vis", periodVis.toFixed(3));
+          panel.style.setProperty("--site-title-vis", siteTitleVis.toFixed(3));
+          panel.style.setProperty("--arrived", easeRange(.86, .97, raw).toFixed(3));
         }
-        detroitStage.style.opacity = stageFade.toFixed(3);
-        detroitStage.style.visibility = raw <= 0 || raw >= .99 ? "hidden" : "visible";
-        panel.style.setProperty("--detroit-tilt", px(tilt));
-        panel.style.setProperty("--detroit-scrim", scrim.toFixed(3));
-        panel.style.setProperty("--period-vis", periodVis.toFixed(3));
-        panel.style.setProperty("--site-title-vis", siteTitleVis.toFixed(3));
-        panel.style.setProperty("--card-vis", cardVis.toFixed(3));
-        panel.style.setProperty("--arrived", easeRange(.84, .98, raw).toFixed(3));
-        surfaces[1].style.setProperty("--leaving", (1 - easeRange(.02, .22, raw)).toFixed(3));
+        surfaces[1].style.setProperty("--leaving", (1 - easeRange(.02, .20, raw)).toFixed(3));
         panel.style.clipPath = mask;
         scheduleDetroitSettle(raw, detroitOverlap);
         continue;
@@ -584,7 +637,7 @@
       chapters[0].style.setProperty("--step",px(height*2.56));
       chapters[1].style.setProperty("--overlap",px(height*1.8));
     }
-    if (!preview && detroitStage) {
+    if (!preview && swBoardFrame) {
       chapters[1].style.setProperty("--step",px(height*2.24));
       chapters[2].style.setProperty("--overlap",px(height*1.6));
     }
@@ -593,14 +646,13 @@
     cameraY = undefined;
     run.classList.toggle("with-camera",active);
     surfaces.forEach(panel=>{
-      for (const property of ["opacity","visibility","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving","--room-entry","--detroit-tilt","--detroit-scrim","--period-vis","--site-title-vis","--card-vis"])
+      for (const property of ["opacity","visibility","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving","--room-entry","--detroit-tilt","--period-vis","--site-title-vis","--wm-vis","--wm-scale","--sw-board-vis","--sw-zoom","--sw-pencil-vis"])
         panel.style.removeProperty(property);
     });
-    if (detroitStage) {
-      for (const prop of ["transform","opacity","visibility","border-radius"]) detroitStage.style.removeProperty(prop);
-    }
-    if (detroitFinal) detroitFinal.style.removeProperty("clip-path");
+    if (swImgFinal) swImgFinal.style.removeProperty("clip-path");
     if (sbTurntable) {
+      exitSpin = 0;
+      applyTurn();
       sbTurntable.style.removeProperty("--sb-exit-x");
       sbTurntable.style.removeProperty("--sb-exit-y");
       sbTurntable.style.removeProperty("--exit-scale");
@@ -609,7 +661,6 @@
     rim.style.opacity = 0;
     if (active) {
       artworkBox = measureArtwork();
-      if (detroitStage) detroitTarget = measureDetroitTarget();
       paintJourney();
     }
   }
@@ -619,7 +670,7 @@
   for (const ev of ["touchend","touchcancel","pointerup","pointercancel"]) {
     addEventListener(ev, () => {
       pointerHeld = false;
-      if (active && !preview && detroitStage) scheduleDetroitSettle(lastDetroitRaw, height * 1.6);
+      if (active && !preview && swBoardFrame) scheduleDetroitSettle(lastDetroitRaw, height * 1.6);
     }, {passive:true});
   }
   for (const ev of ["wheel","keydown"]) {
