@@ -560,7 +560,7 @@ test('owner build notes are unlisted and the crew entrance uses the discreet mar
     if(file==='colophon.html')continue;
     assert.doesNotMatch(read(file),/href="(?:https:\/\/labmedia.work\/)?colophon\.html/);
   }
-  assert.match(read('index.html'),/class="crew-mark"[^>]*aria-label="Crew access"/);
+  assert.match(read('index.html'),/class="crew-mark" href="https:\/\/crew\.labmedia\.work" aria-label="LaB Crew Room"><img src="\/assets\/lab-crew-room\.webp"/);
 });
 
 test('reel projection track has valid low-frequency color samples for the real reel',()=>{

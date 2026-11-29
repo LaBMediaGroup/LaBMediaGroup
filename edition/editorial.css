@@ -74,3 +74,7 @@
 #pull-status:not(:empty)::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:currentColor;transform-origin:left;transform:scaleX(var(--fill,0))}
 
 #open .pin:has(#pull-status:not(:empty)) .open-slug {visibility:hidden}
+
+#foot .crew-mark {display:inline-flex;align-items:center;min-height:44px;opacity:.75}
+#foot .crew-mark:is(:hover,:focus-visible) {opacity:1}
+#foot .crew-mark img {display:block;width:104px;height:auto}
