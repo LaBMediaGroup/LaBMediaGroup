@@ -44,7 +44,11 @@
       const plane = el.querySelector(".case-plane");
       const travel = Math.max(1, rect.height - stage.offsetHeight);
       const progress = clamp((top - rect.top) / travel);
-      const beat = off || progress < .51 ? 0 : 1;
+      const throughDoor = window.editionWorld?.active && !off;
+      const handoff = throughDoor ? ease(clamp((progress - .16)/.19)) : 1;
+      stage.style.setProperty("--handoff", handoff.toFixed(3));
+      stage.classList.toggle("entering-door", throughDoor && handoff<.35);
+      const beat = off || progress < (throughDoor ? .65 : .51) ? 0 : 1;
       const notes = [...el.querySelectorAll(".case-caption p")];
       const note = notes[beat];
       if (el.dataset.beat !== String(beat) || el.classList.contains("case-static") !== off) {
@@ -83,6 +87,7 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
   addEventListener("scroll",schedule,{passive:true});
   addEventListener("resize",schedule);
+  addEventListener("edition:world",schedule);
   // A paused/background tab can suspend rAF. Release the decoder and expose
   // both static captions as soon as the motion preference changes.
   function syncMedia() { cancelAnimationFrame(frame); update(); }

@@ -1,5 +1,6 @@
 import {makeScene, focal} from './geometry.js';
 
+import {measureRoute, railX, railY} from './route.js';
 import {assemblePoints, firstEntrance} from './intro.js';
 
 const vert = `
@@ -34,10 +35,11 @@ void main() {
   vMaterial=material; vDepth=depth;
 }`;
 const frag = `
-precision mediump float;
-uniform sampler2D film;
+precision highp float;
+uniform sampler2D film, screens;
 uniform float moving, intro;
 uniform vec2 filmCrop;
+uniform vec3 bayTint;
 uniform vec3 eye;
 varying vec3 vNormal, vTint, vPosition;
 varying vec2 vUv;
@@ -51,6 +53,22 @@ void main() {
     float reveal=smoothstep(.72,.97,intro);
     float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.99,78.23)))*43.73);
     if(reveal<=grain)discard;
+  }
+  // Crossing a glyph releases its face into grain before it reaches the near plane.
+  if((vMaterial<-.5 || (vMaterial>.5 && vMaterial<1.5)) && vDepth<2.45){
+    float coverage=smoothstep(.85,2.45,vDepth);
+    float grain=fract(sin(dot(floor(gl_FragCoord.xy*.66),vec2(.0671,.00584)))*437.1);
+    if(coverage<=grain)discard;
+  }
+  if(vMaterial>4.5){
+    vec2 local=vec2(fract(vUv.x*4.),vUv.y)*2.-1.;
+    float iris=(1.-smoothstep(.45,3.65,vDepth))*1.52;
+    if(length(local*vec2(.90,1.))<iris || vDepth<.42)discard;
+    vec3 image=texture2D(screens,vUv).rgb;
+    float edge=1.-smoothstep(0.,.045,abs(length(local*vec2(.90,1.))-iris));
+    float transmission=1.-smoothstep(6.,19.,vDepth);
+    image=mix(vec3(.076,.088,.085),image,transmission);
+    gl_FragColor=vec4(mix(image,vTint,.38*edge*step(.02,iris)),1.);return;
   }
   vec3 n=normalize(vNormal);
   float light=.32+.68*max(0.,dot(n,normalize(vec3(-.55,.72,.60))));
@@ -71,7 +89,8 @@ void main() {
     vec3 image=vec3(texture2D(film,q+f).r,texture2D(film,q).g,texture2D(film,q-f).b);
     color=vec3(.36,.34,.285)+image*.76;
   }
-  if(vMaterial>1.5) color=vTint;
+  if(vMaterial>1.5) color=mix(vTint,bayTint,.46);
+  if(vMaterial<.5)color+=bayTint*lamp*.095;
   float haze=1.-exp(-max(vDepth-5.,0.)*.046);
   color=mix(color,vec3(.074,.092,.094),haze);
   gl_FragColor=vec4(color,1.);
@@ -87,6 +106,7 @@ async function start() {
   let lastTime=0,lastY=scrollY,slow=0,qualityLevel=0;
   const video=document.createElement('video');
   video.muted=true;video.playsInline=true;video.loop=true;video.preload='none';
+  const doorsImage=new Image();doorsImage.src='/edition/world/doors.webp';
   const poster=new Image();poster.src='/title-sequence/previews/sweetbabe.webp';
   const stopVideo=()=>{ if(!video.paused)video.pause(); };
   function flat() {
@@ -108,7 +128,7 @@ async function start() {
   gl.useProgram(program);
   const response=await fetch(new URL('./title-mesh.json',import.meta.url));
   if(!response.ok)throw Error('Title mesh unavailable');
-  const glyphs=await response.json();await poster.decode();
+  const glyphs=await response.json();await Promise.all([poster.decode(),doorsImage.decode()]);
   let mark=null;
   if(firstEntrance()){
     try {
@@ -126,12 +146,19 @@ async function start() {
     if(loc>=0){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,width,gl.FLOAT,false,48,offset*4);}
     offset+=width;
   }
-  const uniforms=Object.fromEntries(['eye','turn','projection','film','moving','filmCrop','intro','density'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(['eye','turn','projection','film','moving','filmCrop','intro','density','screens','bayTint'].map(name=>[name,gl.getUniformLocation(program,name)]));
   gl.enable(gl.DEPTH_TEST);
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
   for(const [key,val] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,val);
   const upload=source=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
   upload(poster);
+  const screenTexture=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,screenTexture);
+  for(const [param,val] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,param,val);
+  upload(doorsImage);gl.uniform1i(uniforms.screens,1);gl.activeTexture(gl.TEXTURE0);
+  const cases=[...document.querySelectorAll('.site-case')],siteSection=document.querySelector('#sites');
+  let route;
+  function measure(){route=measureRoute(hero,cases,document.querySelector('.mast').offsetHeight);}
   let count=0,pointCount=0,w=0,h=0,startY=0,heroTravel=1,textureTime=-1;
   function resolution() {
     const ceiling=[1.5,1,.72][qualityLevel], dpr=Math.min(devicePixelRatio||1,ceiling);
@@ -154,7 +181,7 @@ async function start() {
     const ratio=(w/h)/(poster.width/poster.height);
     gl.uniform2f(uniforms.filmCrop,Math.min(ratio,1),Math.min(1/ratio,1));
     const rect=hero.getBoundingClientRect();startY=rect.top+scrollY;
-    heroTravel=Math.max(1,hero.offsetHeight-pin.offsetHeight);
+    heroTravel=Math.max(1,hero.offsetHeight-pin.offsetHeight);measure();
   }
   function schedule(){if(active && inRange && !document.hidden && !viewer.open && !tick)tick=requestAnimationFrame(draw);}
   function onFilm(){filmFrame=0;schedule();}
@@ -187,9 +214,17 @@ async function start() {
     }
     gl.uniform1f(uniforms.intro,introProgress);
     filmPlayback(p<.98);
-    const travel=p*2.45;
-    gl.uniform3f(uniforms.eye,.18+.14*Math.sin(p*2.3),.10*Math.sin(p*2.7),-travel);
-    gl.uniform2f(uniforms.turn,.028-.038*Math.sin(p*2.3),0);
+    const travel=route(y);
+    const entrance=Math.min(1,travel/5);
+    const blend=entrance*entrance*(3-2*entrance);
+    const x=railX(travel)*blend, cy=railY(travel)*blend;
+    const lead=4.0, yaw=Math.atan((x-railX(travel+lead))/lead), pitch=Math.atan((cy-railY(travel+lead))/lead);
+    gl.uniform3f(uniforms.eye,x,cy,-travel);
+    gl.uniform2f(uniforms.turn,yaw*blend,pitch*blend);
+    const palettes=[[.79,.50,.24],[.93,.78,.25],[.65,.84,.38],[.39,.75,.86],[.96,.51,.28]];
+    const chapter=Math.min(4,Math.max(0,(travel+6)/22)), lo=Math.floor(chapter), hi=Math.min(4,lo+1);
+    const t=chapter-lo;
+    gl.uniform3fv(uniforms.bayTint,palettes[lo].map((v,i)=>v+(palettes[hi][i]-v)*t));
     gl.uniform1f(uniforms.moving,window.editionFilmFinish.strength);
     gl.clearColor(.072,.088,.090,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES,0,count);
@@ -207,7 +242,15 @@ async function start() {
     schedule();
   }
   window.editionWorld={get active(){return active;}};
-  new IntersectionObserver(([e])=>{inRange=e.isIntersecting;sync();}).observe(hero);
+  const visibleSections=new Set([hero]);
+  const rangeObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting)visibleSections.add(entry.target);else visibleSections.delete(entry.target);
+    }
+    inRange=visibleSections.size>0;sync();
+  });
+  rangeObserver.observe(hero);rangeObserver.observe(siteSection);
+  new ResizeObserver(()=>{if(active){measure();schedule();}}).observe(siteSection);
   new ResizeObserver(()=>{if(active){layoutScene();schedule();}}).observe(canvas);
   function interrupt(){if(introProgress<1){introProgress=1;mark=null;schedule();}}
   for(const event of ['pointerdown','wheel','keydown'])addEventListener(event,interrupt,{passive:true});
@@ -220,4 +263,4 @@ async function start() {
   sync();
 }
 // Give the HTML, image-backed lettering and controls a first paint before allocating a context.
-requestAnimationFrame(()=>requestAnimationFrame(()=>start().catch(()=>{})));
+requestAnimationFrame(()=>requestAnimationFrame(()=>start().catch(error=>console.warn("3D gallery unavailable:",error.message))));

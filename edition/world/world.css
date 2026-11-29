@@ -25,3 +25,37 @@
   background: linear-gradient(0deg, rgb(8 9 9 / .77), transparent 28%, transparent 82%, rgb(8 9 9 / .36));
   z-index: 0;
 }
+
+.world-on #sites, .world-on .site-case { background: transparent; }
+.world-on .with-tour .projects-head,
+.world-on .site-picker { color: #f5ecda; background: rgb(13 15 14 / .88); }
+.world-on .site-case { height: 218svh; }
+.world-on .case-stage::before { opacity: 0; }
+.world-on .case-stage::after {
+  background: linear-gradient(90deg, var(--paper) 2%, color-mix(in srgb,var(--paper) 86%,transparent) 40%, color-mix(in srgb,var(--paper) 57%,transparent) 100%);
+  opacity: var(--handoff,0);
+}
+.world-on :is(.case-copy,.case-figure) { opacity: var(--handoff,0); }
+.world-on .case-stage:focus-within { --handoff: 1 !important; }
+@media (max-width:720px) {
+  .world-on .case-stage::after {
+    background: linear-gradient(180deg,color-mix(in srgb,var(--paper) 95%,transparent),color-mix(in srgb,var(--paper) 55%,transparent) 36%,var(--paper));
+  }
+}
+
+.world-on .entering-door:not(:focus-within) :is(.case-copy,.case-figure) { pointer-events: none; }
+
+/* First paint already carries the point mark. The HTML introduction stays readable
+   while the gallery loads, and the normal title returns if enhancement is slow. */
+.world-entrance-pending:not(.world-on) #open :is(#openGL,.still-title) { visibility: hidden; }
+.world-entrance-pending:not(.world-on) #open .pin::before {
+  content: "";
+  position: absolute;
+  width: min(30vw,152px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle,#e7d5ad 1px, transparent 1.25px) 0 0 / 3px 3px;
+  mask: url("/images/WhiteBeakerLogo.png") center / contain no-repeat;
+}

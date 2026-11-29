@@ -1,5 +1,7 @@
 // Model space follows the optical axis: the camera travels toward negative Z.
 // Each interleaved vertex stores position, normal, linear tint, image UV and surface type.
+import {doors, railX, railY} from './route.js';
+
 const brass = [.59, .40, .20], ink = [.11, .14, .145], bone = [.68, .63, .52];
 const guide = [.95, .61, .28];
 export const focal = 1.9;
@@ -70,5 +72,25 @@ export function makeScene(glyphs, aspect) {
     block(x,-4.95,-57,.66,.12,117, i%4===0?brass:ink);
     block(x,5.55,-60,.62,.35,125,ink);
   }
+  const accents=[[.95,.86,.24],[.72,.82,.38],[.58,.81,.88],[.88,.54,.31]];
+  doors.forEach((distance,i)=>{
+    const x=railX(distance), y=railY(distance), z=-distance, halfW=1.50, halfH=2.12;
+    const col=accents[i], seam=.075;
+    // The image is mounted inside a deep, open frame. Close to the glass
+    // its aperture opens onto the next bay, so the camera physically passes through.
+    for(const sign of [-1,1]){
+      block(x+sign*(halfW+.13),y,z,.26,halfH*2+.52,.52,ink);
+      block(x+sign*(halfW+.035),y,z+.27,seam,halfH*2+.10,.035,col,2);
+      block(x,y+sign*(halfH+.13),z,halfW*2,.26,.52,brass);
+      block(x,y+sign*(halfH+.035),z+.27,halfW*2+.08,seam,.035,col,2);
+      for(let j=0;j<6;j++){
+        const span=2.62+.16*j;
+        block(x+sign*span, y, z-j*.58, .08, 4.7+j*.25,.32, j%3===0?col:ink);
+      }
+    }
+    const u0=(i+.003)/4,u1=(i+.997)/4;
+    quad([[x-halfW,y-halfH,z],[x+halfW,y-halfH,z],[x+halfW,y+halfH,z],[x-halfW,y+halfH,z]],
+      [0,0,1],col,5+i,[[u0,1],[u1,1],[u1,0],[u0,0]]);
+  });
   return new Float32Array(mesh);
 }
