@@ -13,6 +13,7 @@
   const ease = n => n * n * (3 - 2 * n);
   function changeShot(src, plane) {
     if (src === currentSource) return;
+    window.editionFilmFinish.setClip(src ? video : null);
     currentSource = src;
     video.pause();
     video.remove();

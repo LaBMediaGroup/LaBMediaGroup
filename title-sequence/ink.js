@@ -9,11 +9,40 @@
    const t = Ink.text(headingEl);  t.reveal();   (returns null without WebGL) */
 (() => {
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  // The center of the lens stays registered. Only its outer field bends
+  // and separates into colour channels as scroll velocity rises.
+  const lens = `
+uniform float uLens;
+vec2 bend(vec2 uv) {
+  vec2 radius = 2.0 * uv - 1.0;
+  return uv + radius * dot(radius, radius) * (.024 * uLens);
+}
+vec2 fringe(vec2 uv) {
+  vec2 radius = uv - .5;
+  return radius * dot(radius, radius) * (.035 * uLens);
+}
+float glassEdge(vec2 uv) {
+  vec2 border = min(uv, 1.0 - uv);
+  return smoothstep(-.008, .002, min(border.x, border.y));
+}`;
+  const clipFS = `precision mediump float;
+varying vec2 v;
+uniform sampler2D uSrc;
+${lens}
+void main() {
+  vec2 uv = vec2(v.x, 1.0 - v.y);
+  vec2 q = bend(uv), split = fringe(uv);
+  vec3 colour = vec3(texture2D(uSrc, q + split).r,
+                     texture2D(uSrc, q).g,
+                     texture2D(uSrc, q - split).b);
+  gl_FragColor = vec4(colour * glassEdge(q), 1.0);
+}`;
   const FS = `precision mediump float;
 varying vec2 v;
 uniform sampler2D uSrc, uRip;
 uniform vec2 uTexel;
 uniform float uTime, uTurb, uSmear, uAmp;
+${lens}
 float h(vec2 q){ return texture2D(uRip, q).r - .5; }
 void main(){
   vec2 uv = vec2(v.x, 1. - v.y);
@@ -21,11 +50,17 @@ void main(){
   float d = h(uv - vec2(0., uTexel.y)), u = h(uv + vec2(0., uTexel.y));
   vec2 g = vec2(r - l, u - d) * uAmp * .05;
   vec2 w = vec2(sin(uv.y * 31. + uTime * 2.1) * sin(uv.x * 7. - uTime * 1.3), sin(uv.x * 19. - uTime * 1.7) * sin(uv.y * 11. + uTime));
-  vec2 q = uv + g + w * uTurb * .006;
-  // ink drags along the wave's slope and the scroll: four taps, no colour split, so the type stays calm
+  vec2 q = bend(uv) + g + w * uTurb * .006;
+  // Keep the native ink trail for touch as the film passes through the lens.
   vec4 c = vec4(0.);
   for (int i = 0; i < 4; i++) { float f = float(i); c += texture2D(uSrc, q + g * f * .45 + vec2(0., uSmear * f * .007)); }
   c *= .25;
+  if (uLens > 0.001) {
+    vec2 split = fringe(uv);
+    c.r = texture2D(uSrc, q + split).r;
+    c.b = texture2D(uSrc, q - split).b;
+    c.rgb *= glassEdge(q);
+  }
   gl_FragColor = c;
 }`;
 
@@ -51,21 +86,23 @@ void main(){
   }
 
   class Ink {
-    constructor(canvas, {src, dynamic = false, res = 112, amp = 1, damp = .972} = {}) {
+    constructor(canvas, {src, dynamic = false, res = 112, amp = 1, damp = .972, clipOnly = false} = {}) {
       this.canvas = canvas; this.src = src; this.dynamic = dynamic; this.res = res; this.amp = amp; this.damp = damp;
-      this.turb = 0; this.smear = 0; this.dirty = true; this.ok = false;
+      this.lens = 0; this.turb = 0; this.smear = 0; this.dirty = true; this.ok = false;
       let gl = null;
       try { gl = canvas.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false}); } catch {}
       if (!gl) return;
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
       try {
-        const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+        const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, clipOnly ? clipFS : FS)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+        gl.useProgram(pr);
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
         const tex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
           for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val); return t; };
-        this.tSrc = tex(0); this.tRip = tex(1);
-        this.u = {}; for (const n of ['uSrc', 'uRip', 'uTexel', 'uTime', 'uTurb', 'uSmear', 'uAmp']) this.u[n] = gl.getUniformLocation(pr, n);
+        this.tSrc = tex(0); if (!clipOnly) this.tRip = tex(1);
+        this.u = {}; for (const n of ['uSrc', 'uRip', 'uTexel', 'uTime', 'uTurb', 'uSmear', 'uAmp', 'uLens']) this.u[n] = gl.getUniformLocation(pr, n);
         gl.uniform1i(this.u.uSrc, 0); gl.uniform1i(this.u.uRip, 1);
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
         gl.clearColor(0, 0, 0, 0);
@@ -83,6 +120,20 @@ void main(){
     }
     poke(x, y, s = 1) { if (!this.rip) return; this.rip.drop(x / this.cw, y / this.ch, 2.2 + Math.min(3, s * 1.6), Math.min(1.1, s) * .9); this.dirty = true; }
     upload() { const gl = this.gl; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tSrc); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.src); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
+    drawClip(video, strength) {
+      if (!this.ok || video.readyState < 2 || !video.videoWidth) return false;
+      const gl = this.gl;
+      if (this.canvas.width !== video.videoWidth || this.canvas.height !== video.videoHeight) {
+        this.canvas.width = video.videoWidth;
+        this.canvas.height = video.videoHeight;
+        gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      }
+      this.src = video;
+      this.upload();
+      gl.uniform1f(this.u.uLens, strength);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      return true;
+    }
     frame(t) {
       if (!this.ok || !this.rip) return false;
       const calm = this.rip.energy < 2e-5 && this.turb < .004 && Math.abs(this.smear) < .004;
@@ -93,7 +144,7 @@ void main(){
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tRip);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, this.rip.w, this.rip.h, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.rip.bytes);
       gl.uniform2f(this.u.uTexel, 1.5 / this.rip.w, 1.5 / this.rip.h);
-      gl.uniform1f(this.u.uTime, t / 1000); gl.uniform1f(this.u.uTurb, this.turb); gl.uniform1f(this.u.uSmear, this.smear); gl.uniform1f(this.u.uAmp, this.amp);
+      gl.uniform1f(this.u.uLens, this.lens); gl.uniform1f(this.u.uTime, t / 1000); gl.uniform1f(this.u.uTurb, this.turb); gl.uniform1f(this.u.uSmear, this.smear); gl.uniform1f(this.u.uAmp, this.amp);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       this.dirty = false;
       return true;

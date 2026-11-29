@@ -197,6 +197,7 @@
       for (const el of $$(".open-h1, .open-now, .open-cue, .open-slug", pin))
         el.style.opacity = fade;
       if (ink.ok) {
+        ink.lens = window.editionFilmFinish.strength;
         ink.turb = lerp(
           ink.turb,
           Math.min(0.4, Math.abs(scrollV) / 6000),

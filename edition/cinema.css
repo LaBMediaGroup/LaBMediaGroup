@@ -595,3 +595,27 @@
 }
 .motion-paused #door-frames { visibility: hidden; }
 .motion-paused .gone .room.door-open { background: #191916 url(/edition/doorway/open.webp) 60% center / cover; }
+
+/* The stock texture stays on its own composited sheet. Type remains native. */
+.film-glass {
+  position: fixed;
+  inset: var(--head) 0 0;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  background:
+    url("/edition/film-grain.png") repeat,
+    radial-gradient(ellipse at 50% 48%, transparent 42%, rgb(15 8 5 / .14) 76%, rgb(10 6 5 / .43) 100%);
+}
+.clip-lens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.motion-paused .film-glass,
+.motion-paused .clip-lens { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .film-glass, .clip-lens { display: none; }
+}
