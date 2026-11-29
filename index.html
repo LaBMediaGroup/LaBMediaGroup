@@ -15,13 +15,28 @@
 <script defer src="/title-sequence/shared/work.js?v=4317998cd7cb"></script><script defer src="/edition/home.js?v=37065bd94193"></script>
 <link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
-<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=a49d457d8311"></script>
+<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=acabcdc4f2e0"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=510c2d5ccdfe"><script defer src="/edition/site-tour/tour.js?v=12f52208007b"></script>
-<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=0a7e4f4a1c6c">
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=da73936b634a"><script defer src="/edition/site-tour/tour.js?v=912adf3e9563"></script>
+<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=7b3cc2e8ce45">
 </head>
 <body>
+<script>
+if (location.hash === "#from-ballcap") {
+  history.replaceState(history.state, "", location.pathname + location.search);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const layer = document.createElement("div");
+    layer.className = "beaker-arrival";
+    layer.setAttribute("aria-hidden","true");
+    const mark = new Image();
+    mark.src = "/edition/beaker-arrival.svg";
+    layer.append(mark);
+    document.body.append(layer);
+    setTimeout(() => layer.remove(), 1400);
+  }
+}
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a class="brand" href="#main" aria-label="LaB Media home"><img src="/assets/LaBMedia-mark.png" alt="LaB Media" width="1200" height="230"></a><nav aria-label="Sections"><a href="#sites">Websites</a><a href="#tools">Tools</a><a href="#films">Films</a></nav><button id="sound" aria-pressed="false" aria-label="Enable sound" title="Sound"><span aria-hidden="true">◖))</span><small>Off</small></button><a class="reach" href="#contact">Contact Bobby <span>↗</span></a></header>
 <main id="main">

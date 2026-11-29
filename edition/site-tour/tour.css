@@ -92,20 +92,11 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   html.work-sequence:not(.motion-paused) #open + #sites {margin-top:calc(var(--head) - 100svh)}
-  html:not(.motion-paused) #open.has-frame + #sites .case-sweetbabe .case-stage,
-  html:not(.motion-paused) #open.has-frame + #sites .projects-head {
-    transform:translateY(var(--dock-shift,0px));opacity:var(--dock,1)
-  }
+
 }
 @media(prefers-reduced-motion:reduce) {.room-frame img {transition:none}}
 .motion-paused .room-frame img {transition:none}
 #sites.with-tour {background:transparent}
-@media(prefers-reduced-motion:no-preference) {
-  html:not(.motion-paused) #open.has-frame + #sites.approaching .case-sweetbabe,
-  html:not(.motion-paused) #open.has-frame + #sites.approaching .projects-head {pointer-events:none}
-  html:not(.motion-paused) #open.has-frame + #sites.approaching {pointer-events:none}
-  html:not(.motion-paused) #open.has-frame + #sites.approaching :is(.site-case:not(.case-sweetbabe), .site-picker) {pointer-events:auto}
-}
 #main {overflow-x:clip}
 .case-title {position:relative;width:fit-content}
 .room-frame .kit-shot {transition:opacity .25s}
@@ -120,29 +111,34 @@
 @media(prefers-reduced-motion:reduce) {.room-frame .kit-shot {transition:none}}
 .motion-paused .room-frame .kit-shot {transition:none}
 .index-shortcut {margin-left:auto;margin-right:12px;display:grid;align-content:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font:12px var(--mono)}
-.work-run.with-camera .site-case {perspective:none;padding:0}
-.work-run.with-camera .site-case:not(:last-child) {height:calc(var(--panel-height) + var(--step));margin-bottom:calc(-1 * var(--panel-height))}
-.work-run.with-camera .case-stage {position:sticky;top:var(--head)}
-.work-run.with-camera .work-panel {overflow:clip}
+.work-run.with-camera .site-case {perspective:none;padding:0;pointer-events:none}
+.work-run.with-camera .site-case:not(:last-child) {height:calc(var(--panel-height) + var(--step));margin-bottom:calc(0px - var(--panel-height))}
+.work-run.with-camera .case-stage {position:sticky;top:var(--head);pointer-events:none}
+.work-run.with-camera .work-panel {overflow:clip;pointer-events:auto}
+/* Pin the incoming panel before the cut starts. Native sticky positioning
+   keeps both pictures registered during asynchronous touch scrolling. */
+.work-run.with-camera .site-case:not(:first-child) .case-stage {
+  top:calc(var(--head) + var(--overlap));transform:translateY(calc(0px - var(--overlap)))
+}
+.work-run.with-camera .site-case:not(:first-child):not(:last-child) {
+  height:calc(var(--panel-height) + var(--step) + var(--overlap));margin-bottom:calc(0px - var(--panel-height) - var(--overlap))
+}
+.work-run.with-camera .site-case:last-child {height:calc(var(--panel-height) + var(--overlap));margin-bottom:calc(0px - var(--overlap))}
 .work-run.with-camera .case-sweetbabe .record img {transform:scale(var(--exit-scale,1)) rotate(var(--turn,0deg))}
-.work-run.with-camera .case-stage {pointer-events:none}
-.work-run.with-camera .work-panel {pointer-events:auto}
-.work-run.with-camera .site-case {pointer-events:none}
 .work-run.with-camera .work-panel :is(.case-copy,.feature-copy,.case-actions,.station,.wipe-line i,.animation-cel figcaption) {
   opacity:min(var(--arrived,1),var(--leaving,1))
 }
-.work-run.with-camera .work-panel :is(.film-wipe,.animation-strip,.room-frame) {scale:var(--camera-scale,1)}
-.with-tour .projects-head h2 {font:normal 20px/1.1 var(--serif);white-space:nowrap;transform-origin:0 0}
+.with-tour .projects-head {
+  position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:flex-start;
+  align-content:center;gap:0 18px;min-height:clamp(135px,23svh,215px);
+  padding:16px var(--gutter);background:#0b0a09
+}
+.with-tour .projects-head h2 {flex:0 0 100%;font:normal clamp(46px,9vw,110px)/1 var(--serif);white-space:nowrap}
+.with-tour .index-shortcut {margin:0}
+.case-sweetbabe .case-copy {top:var(--g)}
 @media(prefers-reduced-motion:no-preference) {
-  html:not(.motion-paused) #open.has-frame + #sites .projects-head {opacity:1}
-  html:not(.motion-paused) #open.has-frame + #sites .projects-head :is(a,button) {opacity:var(--dock,1)}
-  html:not(.motion-paused) #open.has-frame + #sites .projects-head h2 {
-    opacity:var(--chapter-label,1);
-    transform:translateY(var(--chapter-y,0px)) scale(var(--chapter-zoom,1))
+  html:not(.motion-paused) #sites.approaching .record {
+    clip-path:inset(0 0 0 calc((1 - var(--sleeve,1)) * 100%));
+    translate:calc((1 - var(--sleeve,1)) * 12vw) 0;
   }
 }
-.work-run.with-camera .work-panel :is(.film-wipe,.animation-strip,.room-frame) {
-  transform:perspective(1100px) rotateY(var(--camera-yaw,0deg))
-}
-.work-run.with-camera .film-wipe {transform-origin:var(--divide) 50%;scale:calc(var(--camera-scale,1) * var(--out-scale,1))}
-.work-run.with-camera .animation-cel {scale:var(--out-scale,1);rotate:var(--out-roll,0deg)}

@@ -985,6 +985,9 @@ test('the mobile intro leads into three reversible project handoffs and ends wit
       await page.evaluate(y => scrollTo(0, y), stops[i]);
       await page.waitForFunction(({ i, shape }) =>
         getComputedStyle(document.querySelectorAll('.work-panel')[i]).clipPath.startsWith(shape), { i, shape: shapes[i] });
+      const panelTop = await panels.nth(i).evaluate(el => el.getBoundingClientRect().top);
+      const headerBottom = await page.locator('.mast').evaluate(el => el.getBoundingClientRect().bottom);
+      assert.ok(Math.abs(panelTop-headerBottom)<2, 'incoming project stays pinned during the reveal');
       if (i === 2) {
         const mask = await panels.nth(i).evaluate(el => getComputedStyle(el).clipPath);
         if (firstSplit) assert.equal(mask, firstSplit);
@@ -1034,4 +1037,28 @@ test('the Ballcap footer link opens from its mark or name and Back restores the 
       assert.equal(await page.locator('.film-credit').getAttribute('href'), destination);
     }
   } finally { await page.close(); }
+});
+
+test('the Ballcap arrival settles into the filmed title and only plays on the return link', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+  await page.addInitScript(() => {
+    window.sawBeakerArrival = false;
+    new MutationObserver(records => {
+      if (records.some(r => [...r.addedNodes].some(n => n.classList?.contains('beaker-arrival'))))
+        window.sawBeakerArrival = true;
+    }).observe(document, {childList:true, subtree:true});
+  });
+  try {
+    await page.goto(baseURL + '/#from-ballcap');
+    await page.waitForSelector('#open.has-frame');
+    assert.ok(await page.evaluate(() => window.sawBeakerArrival));
+    await page.waitForSelector('.beaker-arrival', {state:'detached'});
+    assert.equal(new URL(page.url()).hash, '');
+    await page.reload();
+    assert.equal(await page.evaluate(() => window.sawBeakerArrival), false);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(baseURL + '/?still#from-ballcap');
+    assert.equal(await page.evaluate(() => window.sawBeakerArrival), false);
+    assert.ok(await page.locator('.still-title').isVisible());
+  } finally {await page.close();}
 });

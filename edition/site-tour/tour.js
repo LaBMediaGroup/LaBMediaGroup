@@ -152,7 +152,8 @@
   const chapters = [...run.querySelectorAll(".site-case")];
   const surfaces = chapters.map(chapter => chapter.querySelector(".work-panel"));
   const mast = find(".mast");
-  const sheet = find(".animation-cel");
+  const progress = new Array(chapters.length);
+  let lastSeam;
   let frame = 0, active = false, height = 0;
 
   const unit = x => Math.max(0, Math.min(1,x));
@@ -170,43 +171,41 @@
     const width = run.clientWidth;
     const span = height*.86;
     const center = {x:deck.offsetLeft,y:deck.offsetTop};
+    const radius = deck.offsetWidth / 2;
+    const seam = width * Number(wipe.value) / 100;
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/span);
       const t = raw*raw*(3-2*raw);
+      if (t === progress[i] && (i !== 2 || lastSeam === seam)) continue;
+      progress[i] = t;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
         // The first light in the tunnel grows out of the record's spindle.
         const far = Math.hypot(Math.max(center.x,width-center.x),Math.max(center.y,height-center.y))+2;
-        const radius = deck.offsetWidth/2;
+
         if (t>.6 && !excerpt.paused) silence();
         deck.style.setProperty("--exit-scale", String(blend(1,far/radius,t)));
         if (t>0 && t<1) mask = "circle("+px(far*t)+" at "+px(center.x)+" "+px(center.y)+")";
       }
-      if (i===2 && t>0 && t<1) {
-        // Both sides of the comparison split at the visitor's last slider position.
-        const seam = width*Number(wipe.value)/100;
-        const a=seam*(1-t), b=blend(seam,width,t), skew=width*.035*Math.sin(t*Math.PI);
-        mask="polygon("+px(a+skew)+" 0,"+px(b+skew)+" 0,"+px(b-skew)+" 100%,"+px(a-skew)+" 100%)";
+      if (i===2) {
+        lastSeam = seam;
+        if (t>0 && t<1) {
+          // Unthread the two sides of Ballcap's comparison along its actual seam.
+          const a=seam*(1-t), b=blend(seam,width,t);
+          mask="polygon("+px(a)+" 0,"+px(b)+" 0,"+px(b)+" 100%,"+px(a)+" 100%)";
+        }
       }
       if (i===3 && t>0 && t<1) {
-        // The artwork's tilted centerline opens into a view of the studio.
-        const card=sheet.getBoundingClientRect(), panel=surfaces[2].getBoundingClientRect();
-        const cx=card.left-panel.left+card.width/2, cy=card.top-panel.top+card.height/2;
-        const half=sheet.offsetWidth*.48, angle=-4*Math.PI/180;
-        const corners=[[-1,0,0],[1,width,0],[1,width,height],[-1,0,height]];
-        mask="polygon("+corners.map(([side,x,y]) =>
-          px(blend(cx+side*half*Math.cos(angle),x,t))+" "+px(blend(cy+side*half*Math.sin(angle),y,t))).join(",")+")";
+        // Pull the illustrated sheet up from one corner to uncover the studio.
+        const left = height*(1-t), tilt = height*.21*Math.sin(Math.PI*t);
+        mask="polygon(0 "+px(left)+",100% "+px(left-tilt)+",100% 100%,0 100%)";
       }
       const panel=surfaces[i];
       panel.style.setProperty("--arrived",easeRange(.72,.98,t).toFixed(3));
-      panel.style.setProperty("--camera-scale",String(blend(1.19,1,t)));
-      panel.style.setProperty("--camera-yaw", ((i===2 ? 12 : -8)*(1-t)).toFixed(2)+"deg");
-      surfaces[i-1].style.setProperty("--out-scale",String(1+t*(i===3 ? .6 : .15)));
-      surfaces[i-1].style.setProperty("--out-roll",String((i===3 ? 4 : 0)*t)+"deg");
       surfaces[i-1].style.setProperty("--leaving", (1-easeRange(.02,.28,t)).toFixed(3));
       panel.style.clipPath=mask;
-      panel.style.transform=(d>0 && d<span) ? "translateY("+px(-d)+")" : "";
+
     }
   }
   function scheduleJourney() {
@@ -218,11 +217,13 @@
     active=!off() && height<=innerHeight-mast.offsetHeight+2;
     run.style.setProperty("--panel-height",px(height));
     run.style.setProperty("--step",px(height*1.32));
+    run.style.setProperty("--overlap",px(height*.86));
+    progress.fill(undefined);
     run.classList.toggle("with-camera",active);
     if (active) paintJourney();
     else {
       surfaces.forEach(panel=>{
-        for (const property of ["clip-path","transform","--arrived","--leaving","--camera-scale","--camera-yaw","--out-scale","--out-roll"])
+        for (const property of ["clip-path","--arrived","--leaving"])
           panel.style.removeProperty(property);
       });
       deck.style.removeProperty("--exit-scale");
