@@ -454,8 +454,8 @@
 .case-sideways .watch-demo {font:500 12px/1 var(--mono);color:#2d2b25}
 .case-splitbone {--type:#fff1d0;--paper:#221912;--amber:#ffbe55}
 .case-splitbone .case-title {font-style:italic}
-.room-frame,.room-frame > .kit-shot,.station-visit,.station-still,.station-move {position:absolute;inset:0;width:100%;height:100%}
-.room-frame > .kit-shot,.station-still,.station-move {object-fit:cover;object-position:center}
+.room-frame,.room-frame .kit-shot,.station-visit,.station-still,.station-move {position:absolute;inset:0;width:100%;height:100%}
+.room-frame .kit-shot,.station-still,.station-move {object-fit:cover;object-position:center}
 .room-frame::after {z-index:0}
 .station {position:absolute;z-index:1;color:#fff6dc;font:600 12px/1.2 var(--mono)}
 .station span,.station-return {
@@ -630,10 +630,10 @@
 .glass-template {position:absolute;pointer-events:none}
 .glass-window {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .glass-rim {opacity:0;fill:none;stroke:#ffe9ba;stroke-linejoin:round;stroke-linecap:round}
-/* A single film frame feeds out of the storyboard aperture. */
+/* The cream edge of the Ballcap slash leads the cut inside the storyboard frame. */
 .frame-gate {position:absolute;inset:0;overflow:hidden;z-index:6;pointer-events:none}
-.frame-gate .film-wipe {box-shadow:0 3px 0 #191714}
-.exit-pencil {position:absolute;left:0;top:0;width:clamp(100px,22vw,175px);z-index:9;transform-origin:0 0;pointer-events:none}
+.frame-gate::after {content:"";position:absolute;inset:0;background:#eee9df;clip-path:var(--splice,inset(100% 0 0));pointer-events:none}
+.exit-pencil {position:absolute;left:0;top:0;width:clamp(53px,12vw,86px);z-index:9;transform-origin:0 0;pointer-events:none}
 .exit-pencil svg {display:block;width:100%;height:auto;overflow:visible}
 .work-run.with-camera .case-sideways :is(.sw-ghost,.sw-reel-bar,.sw-pill,.sw-play-trigger,.sw-pencil-line) {
   filter:opacity(var(--leaving,1))
@@ -652,7 +652,7 @@
 .fracture-bone {position:absolute;left:50%;top:48%;transform-origin:center}
 .fracture-bone {height:min(48%,350px);transform:translate(-50%,-50%);aspect-ratio:144/345}
 .fracture-bone svg {display:block;width:100%;height:100%;overflow:visible}
-.room-flythrough {z-index:3;background:#1c1712 url('/edition/site-tour/splitbone-room-pass.webp') center/cover no-repeat}
+.room-flythrough {z-index:3;background:#1c1712 url('/edition/site-tour/workshop-wide-entry.webp') center/cover no-repeat}
 .room-flythrough video {display:block;width:100%;height:100%;object-fit:cover}
 
 
@@ -660,3 +660,5 @@
 .work-run.studio-route.with-camera .case-ballcap .set-layer,
 .work-run.studio-route.with-camera .case-ballcap .wipe-line {opacity:var(--arrived,1)}
 .studio-route.with-camera .case-sweetbabe .work-panel[data-past-record] {pointer-events:none}
+
+@media (orientation:portrait) {.room-flythrough {background-image:url("/edition/site-tour/workshop-phone-entry.webp")}}

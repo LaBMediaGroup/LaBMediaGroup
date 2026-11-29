@@ -614,6 +614,10 @@
   const halves = [bone.querySelector(".bone-left"), bone.querySelector(".bone-right")];
   const flight = find(".room-flythrough");
   const pass = flight.querySelector("video");
+  // Both copies share one pose across the aperture, which clips the incoming room.
+  const roomPencil = pencil.cloneNode(true);
+  flight.append(roomPencil);
+  const portrait = matchMedia("(orientation:portrait)");
   let passTime = 0;
 
   // The room pass is captured from the deployed workshop, including its actual
@@ -624,23 +628,28 @@
   }
   pass.addEventListener("loadeddata", syncRoomFrame);
   pass.addEventListener("seeked", syncRoomFrame);
-  let roomPassRequested = false;
+  let requestedPass;
+  let pendingPass;
   async function loadRoomPass() {
-    if (roomPassRequested) return;
-    roomPassRequested = true;
+    const src = portrait.matches ? pass.dataset.portrait : pass.dataset.src;
+    if (requestedPass === src) return;
+    requestedPass = src;
+    pendingPass?.abort();
+    pendingPass = new AbortController();
     try {
-      // A complete local media source also supports backward seeks on previews
-      // served without byte ranges. Keep the poster if the download fails.
-      const response = await fetch(pass.dataset.src);
+      const response = await fetch(src,{signal:pendingPass.signal});
       if (!response.ok) return;
-      const url = URL.createObjectURL(await response.blob());
+      const blob = await response.blob();
+      if (requestedPass !== src) return;
+      const url = URL.createObjectURL(blob);
       pass.addEventListener("loadeddata", () => URL.revokeObjectURL(url), {once:true});
       pass.preload = "auto";
       pass.src = url;
     } catch {
-      // The static workshop view remains available on a poor connection.
+      // The still from the same camera remains available on a poor connection.
     }
   }
+  portrait.addEventListener("change",()=>{ if (requestedPass && active && !preview) loadRoomPass(); });
   const nearRoom = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting) && active && !preview) loadRoomPass();
   }, {rootMargin:"100% 0px"});
@@ -801,7 +810,7 @@
     const panel = surfaces[2];
     swCase.classList.toggle("is-boarding", between);
     swCase.style.setProperty("--board-ui",easeRange(.77,.96,t));
-    frameGate.hidden = !between || t >= .78;
+    frameGate.hidden = !between || t >= .79;
     if (!between) {
       panel.style.removeProperty("opacity");
       return t >= 1 ? "none" : "inset(100% 0 0)";
@@ -813,21 +822,29 @@
       frameGate.style.inset = [f.y,width-f.x-f.w,height-f.y-f.h,f.x].map(v=>px(v*crop)).join(" ");
       frameGate.style.borderRadius = px(10*crop);
       filmFrame.style.setProperty("--divide",wipe.value+"%");
-      const advance = easeRange(.49,.78,t);
-      filmFrame.style.transform = `translateY(calc(${-100*advance}% - ${px(4*advance)}))`;
+      // Open the rough drawing along Ballcap's forward slash. Measure it in pixels
+      // so its angle matches the stylus cut on both a tall phone and a wide screen.
+      const gateW = blend(width,f.w,crop), gateH = blend(height,f.h,crop);
+      const lean = .34*gateH;
+      const advance = easeRange(.41,.79,t);
+      const edge = blend(-lean-10,gateW+10,advance);
+      const tip = edge+lean;
+      const lip = (4+5*Math.sin(Math.PI*advance))*Math.sin(Math.PI*advance);
+      filmFrame.style.clipPath = `polygon(${px(tip)} 0,100% 0,100% 100%,${px(edge)} 100%)`;
+      frameGate.style.setProperty("--splice",`polygon(${px(tip-lip)} 0,${px(tip)} 0,${px(edge)} 100%,${px(edge-lip)} 100%)`);
     }
     return "none";
   }
 
   // The last cel becomes the studio's bone title card. Hold the intact mark
   // before both halves and the room aperture travel along the same fracture.
-  const boneSeam = [[186,75],[182,112],[193,134],[186,178],[184,204],[188,235],[194,271],
+  const boneSeam = [[196,100],[192,113],[193,134],[186,178],[184,204],[188,235],[194,271],
     [192,281],[196,293],[195,308],[201,321],[198,335],[203,351],[199,366],[202,376],[199,397]];
   function drawBoneScore(t, width, scale) {
     // The point of the pencil follows the same coordinates used to part the print.
     const entry = easeRange(.035,.185,t);
     const draw = easeRange(.185,.41,t);
-    const lift = easeRange(.41,.54,t);
+    const dive = easeRange(.415,.69,t);
     const y = blend(boneSeam[0][1],boneSeam[boneSeam.length-1][1],draw);
     let end = 1;
     while (end < boneSeam.length-1 && boneSeam[end][1] < y) end++;
@@ -839,16 +856,20 @@
     const tipX = width*.5+(x-192)*scale;
     const tipY = height*.48+(y-250.5)*scale;
     const offscreen = width+12;
-    const screenX = blend(blend(offscreen,tipX,entry),offscreen,lift);
-    const screenY = tipY - (1-entry)*height*.10 - lift*height*.13;
-    const tilt = -19 - 9*(1-entry) + 8*draw - 14*lift;
-    pencil.style.transform = `translate(${px(screenX)},${px(screenY)}) rotate(${tilt}deg) translate(-1.504%,-50%)`;
+    const screenX = blend(blend(offscreen,tipX,entry),width*.48,dive);
+    const screenY = blend(tipY-(1-entry)*height*.09,height*.46,dive);
+    const tilt = 34-12*entry+6*draw-47*dive;
+    // Pin rotation to the graphite point, then send it into the vanishing point.
+    const pose = `translate(${px(screenX)},${px(screenY)}) rotate(${tilt}deg) scale(${1-.95*dive}) translate(-18.32%,-95.45%)`;
+    pencil.style.transform = roomPencil.style.transform = pose;
+    pencil.style.opacity = roomPencil.style.opacity = 1-easeRange(.60,.69,t);
   }
 
   function paintFracture(t, width) {
     const finished = t >= .999;
     fracture.hidden = t <= 0 || t >= .67;
-    pencil.hidden = t <= .035 || t >= .54;
+    pencil.hidden = t <= .035 || t >= .69;
+    roomPencil.hidden = t <= .41 || t >= .69;
     flight.hidden = t <= .41 || finished;
     if (t <= 0 || finished) return finished ? "none" : "inset(100% 0 0)";
 
@@ -867,12 +888,12 @@
     }
     if (flight.hidden) return "inset(100% 0 0)";
     loadRoomPass();
-    passTime = easeRange(.58,.91,t)*(63/30);
+    passTime = easeRange(.45,.93,t)*(63/30);
     syncRoomFrame();
     flight.style.opacity = 1-easeRange(.93,.995,t);
     if (spread >= 1) return "none";
     const center = width/2, midY = height*.48;
-    const seam = [[center+(186-192)*scale,-2],
+    const seam = [[center+(boneSeam[0][0]-192)*scale,-2],
       ...boneSeam.map(([x,y]) => [center+(x-192)*scale,midY+(y-250.5)*scale]),
       [center+(199-192)*scale,height+2]];
     const side = (point,offset) => px(point[0]+offset)+" "+px(point[1]);
@@ -991,7 +1012,7 @@
     swCase.style.removeProperty("--board-ui");
     swBoardFrame.style.removeProperty("transform");
     frameGate.hidden = true;
-    pencil.hidden = true;
+    pencil.hidden = roomPencil.hidden = true;
     stages.forEach(stage => stage.style.removeProperty("clip-path"));
     fracture.hidden = true;
     flight.hidden = true;
