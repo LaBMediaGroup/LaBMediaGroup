@@ -71,11 +71,25 @@
 
   }
 
+  // Use the same path in both directions, measured against the open arrangement.
+  function scatteredPose(rect,box) {
+    const x = rect.left+rect.width/2-box.left-box.width/2;
+    const y = rect.top+rect.height/2-box.top-box.height/2;
+    return {opacity:0,transform:`translate(${x*.70}px,${y*.72}px) scale(.7) rotate(${x<0?-12:12}deg)`};
+  }
+
+  function cancelFlights() {
+    options.querySelectorAll('.type-trail').forEach(trail=>trail.remove());
+    form.getAnimations({subtree:true}).filter(animation=>animation.id==='inquiry-flight')
+      .forEach(animation=>animation.cancel());
+  }
+
   function pick(choice) {
     if (selected) { change.click(); return; }
     const box = options.getBoundingClientRect();
     const origin = choice.getBoundingClientRect();
     const positions = choices.map(button => button.getBoundingClientRect());
+    cancelFlights();
     choices.forEach((button,i) => {
       if (button === choice) return;
       if (motion()) {
@@ -86,11 +100,8 @@
         trail.setAttribute('aria-hidden','true');
         Object.assign(trail.style,{left:(rect.left-box.left)+'px',top:(rect.top-box.top)+'px',width:rect.width+'px'});
         options.append(trail);
-        const x = rect.left+rect.width/2-box.left-box.width/2;
-        const y = rect.top+rect.height/2-box.top-box.height/2;
-        const flight = trail.animate([{opacity:1,transform:'none'},
-          {opacity:0,transform:`translate(${x*.70}px,${y*.72}px) scale(.7) rotate(${x<0?-12:12}deg)`}],
-          {duration:355,easing:'cubic-bezier(.4,0,.9,.5)',fill:'forwards'});
+        const flight = trail.animate([{opacity:1,transform:'none'},scatteredPose(rect,box)],
+          {id:'inquiry-flight',duration:355,easing:'cubic-bezier(.4,0,.9,.5)',fill:'forwards'});
         flight.finished.then(()=>trail.remove(),()=>trail.remove());
       }
       button.hidden=true;
@@ -105,10 +116,10 @@
     if (motion()) {
       const target=choice.getBoundingClientRect();
       choice.animate([{transform:`translate(${origin.left-target.left}px,${origin.top-target.top}px) scale(1.07)`},{transform:'none'}],
-        {duration:420,easing:'cubic-bezier(.2,.78,.23,1)'});
+        {id:'inquiry-flight',duration:420,easing:'cubic-bezier(.2,.78,.23,1)'});
       editor.querySelectorAll('label:not(.contact-trap)').forEach((field,i)=>{
         field.animate([{opacity:0,transform:'translateY(13px) scale(.98)'},{opacity:1,transform:'none'}],
-          {duration:320,delay:45+i*30,fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'});
+          {id:'inquiry-flight',duration:320,delay:45+i*30,fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'});
       });
     }
   }
@@ -141,10 +152,38 @@
     choices.push(button);
   }
   change.addEventListener('click',()=>{
-    const previous = choices.find(button=>button.textContent===selected);
+    const previous = dock.querySelector('.type-choice');
+    if (!previous) return;
     saveDetails();
+    const animate = motion();
+    // On phones the photo grows again and the brief moves below it.
+    const moving = animate ? [previous,...form.querySelectorAll(
+      '.inquiry-print,.inquiry-scene h2,.inquiry-brief,.inquiry-person,.inquiry-send'
+    )] : [];
+    const before = moving.map(el=>el.getBoundingClientRect());
+    cancelFlights();
     clearChoice();
-    previous?.focus({preventScroll:true});
+    previous.focus({preventScroll:true});
+    if (!animate) return;
+
+    const after = moving.map(el=>el.getBoundingClientRect());
+    const box = options.getBoundingClientRect();
+    const homes = choices.map(button=>button.getBoundingClientRect());
+    const timing = {id:'inquiry-flight',duration:440,easing:'cubic-bezier(.18,.77,.22,1)'};
+    moving.forEach((el,i)=>{
+      const from = before[i], to = after[i];
+      const dx = from.left-to.left+(from.width-to.width)/2;
+      const dy = from.top-to.top+(from.height-to.height)/2;
+      el.animate([
+        {translate:`${dx}px ${dy}px`,scale:`${from.width/to.width} ${from.height/to.height}`},
+        {translate:'0px 0px',scale:'1'}
+      ],timing);
+    });
+    choices.forEach((button,i)=>{
+      if (button===previous) return;
+      button.animate([scatteredPose(homes[i],box),{opacity:1,transform:'none'}],
+        {...timing,duration:360,delay:40+i*22,fill:'backwards'});
+    });
   });
   dock.append(change);
   new IntersectionObserver(entries=>{
