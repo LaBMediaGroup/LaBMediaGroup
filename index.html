@@ -9,18 +9,18 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LaB Media · Custom websites and tools by Bobby Baldwin">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/images/WhiteBeakerLogo.png"><link rel="preload" href="/assets/regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Rye&display=swap&text=EAGLS" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=UnifrakturMaguntia&family=Yellowtail&family=Tilt+Neon&family=Oswald:wght@600;700&display=swap&text=.ABCDEFGHIJLMNOPQRSTUVWYabcdefgilmnoprstuvwy%C2%B7" rel="stylesheet"><link rel="stylesheet" href="/edition/home.css?v=phase1-v2">
+<link rel="icon" href="/images/WhiteBeakerLogo.png"><link rel="preload" href="/assets/regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Rye&display=swap&text=EAGLS" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=UnifrakturMaguntia&family=Yellowtail&family=Tilt+Neon&family=Oswald:wght@600;700&display=swap&text=.ABCDEFGHIJLMNOPQRSTUVWYabcdefgilmnoprstuvwy%C2%B7" rel="stylesheet"><link rel="stylesheet" href="/edition/home.css?v=phase1-v4">
 <script>document.documentElement.classList.add("work-sequence");if(location.hash==="#fly")location.replace("/skybound.html");if(location.hash==="#pond")location.replace("/explore.html");if(['#gone','#scattered'].includes(location.hash))location.replace('/portfolio.html'+location.search+location.hash);if(location.hash==='#directory')location.replace('/directory/index.html'+location.search+location.hash);if(['#work','#make','#golden-hour','#wind','#drone-school'].includes(location.hash))location.replace('/field.html'+location.search+location.hash);</script>
 <script defer src="/edition/vendor/gsap.min.js?v=a54d1eac0991"></script><script defer src="/edition/vendor/ScrollTrigger.min.js?v=a3c80b659767"></script>
 <script defer src="/title-sequence/shared/work.js?v=4317998cd7cb"></script><script defer src="/edition/home.js?v=37065bd94193"></script>
 <link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
-<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=phase1-v2"></script>
+<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=phase1-v4"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=phase1-v3"><script defer src="/edition/site-tour/tour.js?v=phase1-v3"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=phase1-v5"><script defer src="/edition/site-tour/tour.js?v=phase1-v5"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=phase1-v3">
+<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=phase1-v4">
 </head>
 <body>
 <script>
@@ -94,24 +94,26 @@ if (location.hash === "#from-ballcap") {
         <div class="sb-turntable">
           <div class="sb-deck">
             <button class="record sb-disc" type="button" aria-label="Spin or scratch the Sweet Babe record. Drag, flick, tap or use arrow keys.">
+              <span class="sb-groove-ring" aria-hidden="true"></span>
               <span class="sb-label"><img src="/edition/site-tour/sweetbabe-label.webp" alt="" width="600" height="599"></span>
               <span class="sb-spindle" aria-hidden="true"></span>
             </button>
             <div class="sb-sheen" aria-hidden="true"></div>
-            <svg class="sb-arm" viewBox="0 0 200 260" fill="none" aria-hidden="true">
+            <svg class="sb-arm" viewBox="0 0 200 260" fill="none" role="slider" tabindex="0" aria-label="Tonearm needle position in Beautiful Girl, Live. Drag inward toward center to seek ahead." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <circle cx="164" cy="31" r="22" fill="#24211a" stroke="#3a362b" stroke-width="2"/>
               <circle cx="164" cy="31" r="8" fill="#DED63D"/>
               <path d="M164 31 L150 190 Q148 214 128 226" stroke="#cfcab8" stroke-width="7" stroke-linecap="round"/>
               <rect x="104" y="218" width="34" height="20" rx="4" transform="rotate(-30 121 228)" fill="#2a271f" stroke="#DED63D" stroke-width="2"/>
-              <path class="sb-arm-hit" d="M164 31 L150 190 Q148 214 124 230" stroke="transparent" stroke-width="46" stroke-linecap="round" fill="none"/>
+              <circle class="sb-stylus-pulse" cx="114" cy="233" r="5" fill="#DED63D"/>
+              <path class="sb-arm-hit" d="M164 31 L150 190 Q148 214 114 234" stroke="transparent" stroke-width="58" stroke-linecap="round" fill="none"/>
             </svg>
           </div>
-          <button class="sb-play listen" type="button" aria-pressed="false" aria-label="Play Beautiful Girl live excerpt">
+          <button class="sb-play listen" type="button" aria-pressed="false" aria-label="Play Beautiful Girl live">
             <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
             <svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
           </button>
         </div>
-        <p class="sb-caption"><i class="sb-live-dot" aria-hidden="true"></i><span class="sb-status">Spinning live · drag to scratch</span></p>
+        <p class="sb-caption"><i class="sb-live-dot" aria-hidden="true"></i><span class="sb-status">Drop the needle anywhere to seek</span><span class="sb-time" aria-live="off">0:00 / 5:01</span></p>
       </div>
       <div class="sb-marquee" aria-label="Metro Detroit rooms featured on sweetbabemusic.com. Tap a sign to inspect it.">
         <div class="sb-track">
@@ -153,29 +155,10 @@ if (location.hash === "#from-ballcap") {
       <div class="case-actions"><button type="button" class="case-open" data-tour-open="ballcap">Try Ballcap ↗</button><button type="button" class="watch-demo" data-demo="ballcap">See it in action</button></div>
     </div></div>
   </article>
-  <article class="site-case case-sideways" data-exhibit="sideways" data-sw-mode="a" aria-labelledby="case-sideways">
+  <article class="site-case case-sideways" data-exhibit="sideways" data-sw-state="idle" aria-labelledby="case-sideways">
     <div class="case-stage"><div class="work-panel">
-      <div class="sw-wordmark-stage" aria-hidden="true">
-        <div class="sw-wm-lockup">
-          <span class="sw-wm-left">sidew</span><span class="sw-wm-play">▶</span><span class="sw-wm-right">ys</span>
-          <svg class="sw-wm-pencil" viewBox="0 0 64 90" fill="none">
-            <path d="M16 14 L46 14 L46 58 L31 82 L16 58 Z" fill="#F2B830" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
-            <rect x="16" y="6" width="30" height="12" rx="4" fill="#4E6EF2" stroke="#141414" stroke-width="4"/>
-            <rect x="16" y="16" width="30" height="6" fill="#E5E1D4" stroke="#141414" stroke-width="3"/>
-            <path d="M25 69 L37 69 L31 82 Z" fill="#141414"/>
-            <path class="sw-squiggle" d="M31 84 Q42 89 48 80 T61 83" stroke="#E85A42" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <p class="sw-wm-sub">Animation &amp; motion design · Drawn by hand in Metro Detroit</p>
-      </div>
       <div class="case-copy">
-        <small>
-          <span>03 / 04</span> Al &amp; Joe · Animation
-          <span class="sw-mode-switch" role="group" aria-label="Compare Sideways transition options">
-            <button type="button" data-sw-opt="a" aria-pressed="true">A · Pencil wipe</button>
-            <button type="button" data-sw-opt="b" aria-pressed="false">B · Wordmark zoom</button>
-          </span>
-        </small>
+        <small><span>03 / 04</span> Al &amp; Joe · Animation</small>
         <h3 class="case-title" id="case-sideways">
           <span class="title-site">sidew<i class="sw-tri" aria-hidden="true">▶</i>ys</span>
           <span class="title-period" aria-hidden="true"><img src="/edition/site-tour/detroit-masthead.svg" alt="" width="540" height="141"></span>
@@ -195,6 +178,13 @@ if (location.hash === "#from-ballcap") {
           <span class="sw-pill sw-pill-right">PICTURE</span>
           <img class="sw-img-rough" src="/edition/site-tour/detroit-street-rough.webp" alt="Detroit Chinatown 1800s storyboard pencil sketch" width="1280" height="720" loading="lazy">
           <img class="sw-img-final" src="/edition/site-tour/detroit-street-final.webp" alt="Detroit Chinatown 1800s finished color animation" width="1280" height="720" loading="lazy">
+          <video class="sw-anim-video" src="/edition/site-tour/detroit-street-anim.mp4" poster="/edition/site-tour/detroit-street-rough.webp" playsinline muted preload="metadata"></video>
+          <button type="button" class="sw-play-trigger" id="swPlayTrigger" aria-label="Press play to animate the Detroit Chinatown 1800s street">
+            <span class="sw-play-badge">
+              <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v17l15-8.5z"/></svg>
+            </span>
+            <span class="sw-play-label">Press ▶ to animate Detroit</span>
+          </button>
           <div class="sw-pencil-line" aria-hidden="true">
             <span class="sw-pencil-knob">
               <svg class="sw-pencil-tip" viewBox="0 0 46 68" fill="none">
@@ -205,11 +195,11 @@ if (location.hash === "#from-ballcap") {
               <i>◀ ▶</i>
             </span>
           </div>
-          <input class="sw-wipe-input" type="range" min="0" max="100" value="72" aria-label="Drag the yellow pencil to compare storyboard pencil and finished picture">
+          <input class="sw-wipe-input" type="range" min="0" max="100" value="28" aria-label="Drag the yellow pencil to compare storyboard pencil and finished picture">
         </div>
         <div class="sw-reel-bar">
-          <span class="sw-reel-caption">It starts on paper · Drag the pencil across</span>
           <div class="sw-reel-pills" role="group" aria-label="Switch Sideways piece">
+            <button type="button" class="sw-replay-btn" id="swReplayBtn" hidden>↺ Replay ▶</button>
             <button type="button" data-sw-piece="detroit" aria-pressed="true">Detroit Chinatown</button>
             <button type="button" data-sw-piece="jokes" aria-pressed="false">Joke’s On Who</button>
             <button type="button" data-sw-piece="ghost" aria-pressed="false">Ghost Drive</button>

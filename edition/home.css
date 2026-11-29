@@ -136,30 +136,7 @@ button:disabled {
   width: 0.24em;
 }
 .brand:hover .brand-flask {
-  transform: rotate(-10deg) scale(1.08);
-  filter: drop-shadow(0 0 8px rgba(222, 214, 61, 0.55));
-}
-.brand.is-tumbling .brand-flask {
-  animation: brandFlaskPop 0.62s cubic-bezier(.22, 1.45, .36, 1);
-}
-.brand.is-tumbling .brand-word i {
-  animation: brandLetterTumble 0.64s cubic-bezier(.2, 1.28, .34, 1) calc(var(--k, 0) * 32ms);
-}
-@keyframes brandFlaskPop {
-  0% { transform: rotate(0) scale(1); filter: none; }
-  28% { transform: rotate(-18deg) translateY(-3px) scale(1.18); filter: drop-shadow(0 0 12px #DED63D); }
-  65% { transform: rotate(9deg) translateY(1px) scale(0.96); filter: drop-shadow(0 0 6px rgba(222, 214, 61, 0.4)); }
-  100% { transform: rotate(0) scale(1); filter: none; }
-}
-@keyframes brandLetterTumble {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); color: var(--cream); }
-  34% { transform: translate3d(calc(var(--d, 1) * 3px), 15px, 0) rotate(calc(var(--d, 1) * 20deg)); opacity: 0.35; color: #DED63D; }
-  68% { transform: translate3d(0, -4px, 0) rotate(calc(var(--d, 1) * -5deg)); opacity: 1; color: #DED63D; }
-  100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; color: var(--cream); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .brand.is-tumbling .brand-flask,
-  .brand.is-tumbling .brand-word i { animation: none; }
+  transform: scale(1.06);
 }
 footer img {
   width: clamp(110px, 12vw, 165px);
