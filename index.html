@@ -4,56 +4,41 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LaB Media · Custom websites and tools by Bobby Baldwin</title>
 <meta name="description" content="I’m Bobby. I build custom websites and tools in Shelby Township, Michigan. Try a site, plan a shoot, or tell me what you have in mind.">
-<script>
-  try {
-    const entrance = !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !navigator.connection?.saveData && !localStorage.getItem("lab-world-entrance-v1");
-    if (entrance) {
-      document.documentElement.classList.add("world-entrance-pending");
-      setTimeout(() => document.documentElement.classList.remove("world-entrance-pending"), 1450);
-    }
-  } catch {}
-</script>
-<meta name="theme-color" content="#151610"><link rel="canonical" href="https://labmedia.work/">
+<meta name="theme-color" content="#f2f2e9"><link rel="canonical" href="https://labmedia.work/">
 <meta property="og:title" content="LaB Media · Bobby Baldwin"><meta property="og:description" content="Custom websites and hands-on tools from Shelby Township, Michigan."><meta property="og:image" content="https://labmedia.work/assets/lab-media-share.jpg"><meta property="og:url" content="https://labmedia.work/"><meta property="og:type" content="website">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LaB Media · Custom websites and tools by Bobby Baldwin">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/WhiteBeakerLogo.png"><link rel="preload" href="/assets/regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/edition/home.css?v=a4c5d7de2978">
 <script>if(['#gone','#scattered'].includes(location.hash))location.replace('/portfolio.html'+location.search+location.hash);if(location.hash==='#directory')location.replace('/directory/index.html'+location.search+location.hash);if(['#work','#make','#golden-hour','#wind','#drone-school'].includes(location.hash))location.replace('/field.html'+location.search+location.hash);</script>
-<script defer src="/edition/beaker.js?v=d712fbada245"></script>
 <script defer src="/edition/vendor/gsap.min.js?v=a54d1eac0991"></script><script defer src="/edition/vendor/ScrollTrigger.min.js?v=a3c80b659767"></script>
 <script defer src="/title-sequence/shared/work.js?v=ca74070ca360"></script><script defer src="/edition/forecast.js?v=baa8c7957255"></script><script defer src="/edition/home.js?v=98bcc7a8b12b"></script>
 <script defer src="/edition/field.js?v=08a7e1276b4f"></script><link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
-<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/film-finish.js?v=93d0ec1c7dbf"></script><script defer src="/edition/cinema.js?v=53f419c75aca"></script>
+<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=1384deb5c9f4"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=6436c3cef8e2"><script defer src="/edition/site-tour/tour.js?v=6cbf2b5f1819"></script>
-<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/world/world.css?v=12a236967cb7">
-<script type="module" src="/edition/world/world.js?v=e294f3e6d634"></script></head>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=6436c3cef8e2"><script defer src="/edition/site-tour/tour.js?v=f23c509bd425"></script>
+<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/waterline/waterline.css?v=2daa1a28a105">
+<script defer src="/edition/waterline/waterline.js?v=efdf9ced34b5"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a class="brand" href="#main" aria-label="LaB Media home"><img src="/assets/LaBMedia-mark.png" alt="LaB Media" width="1200" height="230"></a><nav aria-label="Sections"><a href="#sites">Websites</a><a href="#tools">Tools</a><a href="#films">Films</a></nav><button id="sound" aria-pressed="false" aria-label="Enable sound" title="Sound"><span aria-hidden="true">◖))</span><small>Off</small></button><a class="reach" href="#contact">Contact Bobby <span>↗</span></a></header>
-<canvas id="edition-world" aria-hidden="true"></canvas>
 <main id="main">
-<section id="open" class="welcome title-reel" aria-labelledby="open-h">
-  <div class="pin">
-    <div class="still-title" aria-hidden="true">LaB Media</div>
-    <canvas id="openGL" aria-hidden="true"></canvas>
-    <div class="open-letterbox" aria-hidden="true"><i></i><i></i></div>
-    <p class="slug mono open-slug">Ext. Shelby Township · Michigan</p>
-    <h1 id="open-h" class="open-h1"><span class="vh">LaB Media: </span><em>Hey, I’m Bobby.</em> <em>I build custom websites and tools.</em></h1>
-    <p class="open-now mono" aria-live="off"><span class="dot"></span>Website by LaB · <b>Sweet Babe</b></p>
-    <p class="open-cue mono" aria-hidden="true">Scroll to explore</p>
-    <div class="open-end" aria-hidden="true">
-      <p class="open-end-t">Sweet Babe</p>
-      <p class="open-end-m mono">Kyle Keaser · Live music</p>
-    </div>
+<section id="open" class="editorial-open" aria-labelledby="open-h">
+  <div class="opening-copy">
+    <h1 id="open-h">Websites &amp;<br><em>working tools.</em></h1>
+    <p>I’m Bobby Baldwin, a web builder and filmmaker in Shelby Township, Michigan.</p>
+    <div class="opening-links"><a href="#sites">View websites <span aria-hidden="true">↓</span></a><a href="#tools">Browse tools</a></div>
   </div>
+  <figure class="opening-photo"><img src="/assets/bobby.webp" alt="Bobby checking his camera on set" width="1600" height="1094" fetchpriority="high"></figure>
 </section>
 <section id="sites" class="projects with-tour" aria-labelledby="sites-heading">
-  <header class="projects-head"><h2 id="sites-heading">The websites<span>.</span></h2><button class="motion-toggle" id="motion" aria-pressed="false">Pause motion</button></header>
+  <div class="water-backdrop" aria-hidden="true">
+    <img src="/edition/waterline/lake.webp" alt="" width="1536" height="1024" loading="lazy">
+    <canvas></canvas>
+  </div>
+  <header class="projects-head"><h2 id="sites-heading">Selected<br><em>websites.</em></h2><button class="motion-toggle" id="motion" aria-pressed="false">Pause motion</button></header>
   <details class="site-picker"><summary>Browse the site index</summary>
   <div class="project-wall">
     <button type="button" class="project sweetbabe" data-site="sweetbabe">

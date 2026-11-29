@@ -4,270 +4,18 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const W = window.LAB_WORK;
   const pointer = matchMedia("(hover: hover) and (pointer: fine)");
-  const fine = pointer.matches;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (a, b, v) => {
     const p = clamp((v - a) / (b - a));
     return p * p * (3 - 2 * p);
   };
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const vh = () => innerHeight;
-  const headerHeight = () => $(".mast").offsetHeight;
   const motionOff = () => window.editionMotionOff();
   const viewerOpen = () => $("#viewer").open;
-  function createHero() {
-    const sec = $("#open"),
-      pin = $(".pin", sec),
-      out = $("#openGL");
-    const M = document.createElement("canvas"),
-      L = document.createElement("canvas");
-    const m = M.getContext("2d"),
-      l = L.getContext("2d");
-    const ink = new Ink(out, {
-      src: M,
-      dynamic: true,
-      res: fine ? 150 : 100,
-      amp: 0.75,
-    });
-    let view = out;
-    if (!ink.ok) {
-      view = M;
-      M.id = "openGL";
-      M.setAttribute("aria-hidden", "true");
-      out.replaceWith(M);
-    }
-    const site = W.websites.find(project => project.id === "sweetbabe");
-    const poster = new Image();
-    poster.src = "/edition/projects/kyle.webp";
-    const video = document.createElement("video");
-    video.muted = true;
-    video.playsInline = true;
-    video.loop = true;
-    video.src = pointer.matches ? site.vid : "/title-sequence/previews/sweetbabe.mp4";
-    let w = 0, h = 0, dpr = 1, letters = [], cap = 0, p = 0, visible = true;
-    function layout() {
-      w = pin.clientWidth;
-      h = pin.clientHeight;
-      dpr = Math.min(devicePixelRatio || 1, w < 760 ? 1.6 : 1.25);
-      for (const c of [M, L]) {
-        c.width = Math.round(w * dpr);
-        c.height = Math.round(h * dpr);
-      }
-      if (ink.ok) ink.size(w, h, dpr);
-      else {
-        M.style.width = "100%";
-        M.style.height = "100%";
-      }
-      const g = w < 760 ? 16 : 40,
-        F = '"Bebas Neue"';
-      l.font = `400 100px ${F}`;
-      const capH = l.measureText("H").actualBoundingBoxAscent / 100 || 0.7;
-      const lines = w < 760 ? ["LAB", "MEDIA"] : ["LAB MEDIA"];
-      const sizes = lines.map(
-        (t) => (w - g * 2) / (l.measureText(t).width / 100),
-      );
-      if (w < 760) sizes[0] = Math.min(sizes[0], (h * 0.28) / capH);
-      letters = [];
-      let y =
-        w < 760 ? Math.max(50, h * 0.105) : h * 0.5 - sizes[0] * capH * 0.62;
-      lines.forEach((t, li) => {
-        const s = sizes[li];
-        l.font = `400 ${s}px ${F}`;
-        y += s * capH;
-        const x0 = g - s * 0.012;
-        for (let i = 0; i < t.length; i++)
-          if (t[i] !== " ") {
-            const x = x0 + l.measureText(t.slice(0, i)).width,
-              cw = l.measureText(t[i]).width;
-            letters.push({ ch: t[i], x, cw, base: y, s, capH: s * capH });
-          }
-        y += s * 0.06;
-      });
-      cap = y;
-      // the order they fall: the A goes first, Warhol-style ("L B"), then the rest
-      const order = [1, 6, 3, 0, 7, 4, 2, 5];
-      order.forEach((li, k) => letters[li] && (letters[li].k = k));
-      pin.style.setProperty(
-        "--h1y",
-        `${Math.round(y + (w < 760 ? 18 : 34))}px`,
-      );
-    }
-    function cover(ctx, src, s = 1) {
-      const sw = src.videoWidth || src.naturalWidth,
-        sh = src.videoHeight || src.naturalHeight;
-      if (!sw) return;
-      const W2 = ctx.canvas.width,
-        H2 = ctx.canvas.height,
-        k = Math.max(W2 / sw, H2 / sh) * s;
-      ctx.drawImage(src, (W2 - sw * k) / 2, (H2 - sh * k) / 2, sw * k, sh * k);
-    }
-    // a tiny light meter: night footage gets pushed, bright footage is left alone
-    const LM = document.createElement("canvas");
-    LM.width = LM.height = 8;
-    const lm = LM.getContext("2d", { willReadFrequently: true });
-    let gain = 1.3,
-      gainT = 1.3,
-      metered = 0;
-    function meter(src, t) {
-      if (t - metered >= 400) {
-        metered = t;
-        try {
-          lm.drawImage(src, 0, 0, 8, 8);
-          const d = lm.getImageData(0, 0, 8, 8).data;
-          let y = 0;
-          for (let i = 0; i < d.length; i += 4)
-            y += d[i] * 0.2126 + d[i + 1] * 0.7152 + d[i + 2] * 0.0722;
-          gainT = clamp(118 / Math.max(20, y / 64), 0.95, 1.7);
-        } catch {}
-      }
-      gain = lerp(gain, gainT, 0.1);
-    }
-    function draw(t) {
-      const src = video.readyState >= 2 ? video : poster;
-      // letters: white glyphs, then the film poured in (source-in)
-      l.setTransform(1, 0, 0, 1, 0, 0);
-      l.globalCompositeOperation = "source-over";
-      l.clearRect(0, 0, L.width, L.height);
-      l.setTransform(dpr, 0, 0, dpr, 0, 0);
-      l.fillStyle = "#fff";
-      for (const a of letters) {
-        const st = 0.10 + a.k * 0.053,
-          k = clamp((p - st) / 0.42),
-          e = k * k;
-        if (e >= 1) continue;
-        const dir = a.k % 2 ? 1 : -1;
-        l.save();
-        l.font = `400 ${a.s}px "Bebas Neue"`;
-        l.translate(
-          a.x + a.cw / 2 + dir * e * 40,
-          a.base - a.capH / 2 + e * h * 1.1,
-        );
-        l.rotate(dir * e * 0.5);
-        l.fillText(a.ch, -a.cw / 2, a.capH / 2);
-        l.restore();
-      }
-      // Rasterize the video before compositing. WebKit can paint an accelerated
-      // video draw outside a source-in mask; canvas-to-canvas preserves the glyph alpha.
-      meter(src, t);
-      m.setTransform(1, 0, 0, 1, 0, 0);
-      m.globalAlpha = 1;
-      m.fillStyle = "#0b0a09";
-      m.fillRect(0, 0, M.width, M.height);
-      if ("filter" in m)
-        m.filter = `brightness(${gain.toFixed(2)}) contrast(1.06) saturate(1.15)`;
-      cover(m, src, 1.02);
-      if ("filter" in m) m.filter = "none";
-      l.setTransform(1, 0, 0, 1, 0, 0);
-      l.globalCompositeOperation = "source-in";
-      l.drawImage(M, 0, 0);
-      // lift the shadows inside the glyphs so dark footage still reads as letters
-      l.globalCompositeOperation = "source-atop";
-      l.fillStyle = `rgba(243,235,221,${0.17 + 0.18 * clamp((gain - 1) / 0.7)})`;
-      l.fillRect(0, 0, L.width, L.height);
-      l.globalCompositeOperation = "source-over";
-      // the frame: black, then the full shot rising behind as the letters fall away
-      m.setTransform(1, 0, 0, 1, 0, 0);
-      m.globalAlpha = 1;
-      m.fillStyle = "#0b0a09";
-      m.fillRect(0, 0, M.width, M.height);
-      const a = smooth(0.43, 0.89, p);
-      if (a > 0) {
-        m.globalAlpha = a;
-        cover(m, src, 1.18 - 0.18 * a);
-        m.globalAlpha = 1;
-        m.fillStyle = `rgba(11,10,9,${0.5 - 0.32 * a})`;
-        m.fillRect(0, 0, M.width, M.height);
-      }
-      m.drawImage(L, 0, 0);
-      if (ink.ok) ink.frame(t);
-      if (src.videoWidth || src.naturalWidth) sec.classList.add("has-frame");
-    }
-    function update(t, scrollV) {
-      const r = sec.getBoundingClientRect();
-      visible = r.bottom > 0 && r.top < vh();
-      p = clamp((headerHeight() - r.top) / Math.max(1, r.height - h));
-      if (!visible || motionOff() || document.hidden || viewerOpen()) {
-        video.pause();
-        return;
-      }
-      if (video.paused) video.play().catch(() => {});
-      pin.style.setProperty("--lb", smooth(0.78, 0.94, p).toFixed(3));
-      pin.style.setProperty("--endA", smooth(0.88, 0.98, p).toFixed(3));
-      const fade = (1 - smooth(0.08, 0.23, p)).toFixed(3);
-      for (const el of $$(".open-h1, .open-now, .open-cue, .open-slug", pin))
-        el.style.opacity = fade;
-      if (ink.ok) {
-        ink.lens = window.editionFilmFinish.strength;
-        ink.turb = lerp(
-          ink.turb,
-          Math.min(0.4, Math.abs(scrollV) / 6000),
-          0.15,
-        );
-        ink.smear = lerp(ink.smear, clamp(scrollV / 6000, -0.5, 0.5), 0.2);
-      }
-      draw(t);
-    }
-    document.fonts.load('400 100px "Bebas Neue"').then(layout);
-    layout();
-    addEventListener("resize", layout);
-    return {
-      update,
-      ink,
-      get view() {
-        return view;
-      },
-      sec,
-      video,
-    };
-  }
   const email = $(".contact-email");
   email.href = "mailto:" + email.dataset.user + "@" + email.dataset.domain + "." + email.dataset.tld;
-  const reel = $("#open"),
-    studio = $(".studio-sheet"),
+  const studio = $(".studio-sheet"),
     portrait = $(".director-portrait");
   const strip = $("video", portrait);
-  let hero,
-    heroFrame = 0,
-    previousY = scrollY,
-    previousTime = 0,
-    heroVisible = false;
-  function stopHero() {
-    cancelAnimationFrame(heroFrame);
-    heroFrame = 0;
-    hero?.video.pause();
-  }
-  function runHero(now) {
-    heroFrame = 0;
-    if (window.editionWorld?.active || !heroVisible || document.hidden || motionOff() || viewerOpen())
-      return stopHero();
-    if (!hero) hero = createHero();
-    const speed =
-      ((scrollY - previousY) * 1000) / Math.max(16, now - previousTime);
-    hero.update(now, speed);
-    previousY = scrollY;
-    previousTime = now;
-    heroFrame = requestAnimationFrame(runHero);
-  }
-  function syncHero() {
-    if (
-      !window.editionWorld?.active && heroVisible &&
-      !heroFrame &&
-      !motionOff() &&
-      !document.hidden &&
-      !viewerOpen()
-    ) {
-      previousY = scrollY;
-      previousTime = performance.now();
-      heroFrame = requestAnimationFrame(runHero);
-    } else if (window.editionWorld?.active || !heroVisible || motionOff() || document.hidden || viewerOpen())
-      stopHero();
-  }
-  addEventListener("edition:world", syncHero);
-  new IntersectionObserver(([e]) => {
-    heroVisible = e.isIntersecting;
-    syncHero();
-  }).observe(reel);
-
   const heads = new Map();
   let inkFrame = 0;
   function paintInk(t) {
@@ -285,14 +33,10 @@
   }
   function touchInk(e) {
     const finger = e.touches?.[0] || e;
-    if (reel.contains(e.target))
-      ripple(hero?.ink, finger.clientX, finger.clientY);
-    else {
-      const headline = e.target.closest("[data-ink]");
-      if (!headline) return;
-      ripple(heads.get(headline)?.ink, finger.clientX, finger.clientY);
-      if (!inkFrame) inkFrame = requestAnimationFrame(paintInk);
-    }
+    const headline = e.target.closest("[data-ink]");
+    if (!headline) return;
+    ripple(heads.get(headline)?.ink, finger.clientX, finger.clientY);
+    if (!inkFrame) inkFrame = requestAnimationFrame(paintInk);
   }
   document.addEventListener("pointermove", touchInk, { passive: true });
   document.addEventListener("touchmove", touchInk, { passive: true });
@@ -522,7 +266,6 @@
     requestSync();
   });
   function syncAll() {
-    syncHero();
     syncPortrait();
     cancelAnimationFrame(scrollFrame);
     syncPreviews();

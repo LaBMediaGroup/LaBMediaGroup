@@ -935,3 +935,23 @@ test('the Sweet Babe walkthrough follows the scroll in both directions and offer
     await page.close();
   }
 });
+
+test('the homepage opens on the portrait and the water chapter works with motion reduced', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(baseURL);
+    const portrait = page.locator('#open img');
+    await portrait.evaluate(img => img.decode());
+    assert.ok(await portrait.isVisible());
+    assert.equal(await page.locator('#open canvas').count(), 0);
+    await page.getByRole('link', { name: 'View websites' }).click();
+    const lake = page.locator('#sites .water-backdrop img');
+    await lake.evaluate(img => img.decode());
+    assert.ok(await lake.isVisible());
+    assert.equal(await page.locator('.water-backdrop canvas').isVisible(), false);
+    await page.locator('.case-sweetbabe .case-open').click();
+    assert.ok(await page.locator('#viewer[open]').isVisible());
+  } finally {
+    await page.close();
+  }
+});

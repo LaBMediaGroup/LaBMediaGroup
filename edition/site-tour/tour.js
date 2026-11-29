@@ -13,7 +13,6 @@
   const ease = n => n * n * (3 - 2 * n);
   function changeShot(src, plane) {
     if (src === currentSource) return;
-    window.editionFilmFinish.setClip(src ? video : null);
     currentSource = src;
     video.pause();
     video.remove();
@@ -44,11 +43,7 @@
       const plane = el.querySelector(".case-plane");
       const travel = Math.max(1, rect.height - stage.offsetHeight);
       const progress = clamp((top - rect.top) / travel);
-      const throughDoor = window.editionWorld?.active && !off;
-      const handoff = throughDoor ? ease(clamp((progress - .16)/.19)) : 1;
-      stage.style.setProperty("--handoff", handoff.toFixed(3));
-      stage.classList.toggle("entering-door", throughDoor && handoff<.35);
-      const beat = off || progress < (throughDoor ? .65 : .51) ? 0 : 1;
+      const beat = off || progress < .51 ? 0 : 1;
       const notes = [...el.querySelectorAll(".case-caption p")];
       const note = notes[beat];
       if (el.dataset.beat !== String(beat) || el.classList.contains("case-static") !== off) {
@@ -65,17 +60,6 @@
         plane.querySelector("svg").style.display = off ? "none" : "";
       }
       const entry = ease(clamp((rect.top - top) / (innerHeight*.92)));
-      const exit = ease(clamp((innerHeight - rect.bottom) / innerHeight));
-      // Come closer for the second detail, with the cut at the apex of the turn.
-      const approach = ease(clamp((progress - .24) / .27));
-      const settle = ease(clamp((progress - .51) / .31));
-      const pivot = approach - settle;
-      const turn = (i%2 ? -1 : 1) * (entry*25 - exit*16 + pivot*16);
-      stage.style.setProperty("--yaw", (off ? 0 : turn).toFixed(2)+"deg");
-      stage.style.setProperty("--pitch", (off ? 0 : entry*10-exit*6+pivot*4).toFixed(2)+"deg");
-      stage.style.setProperty("--scale", (off ? 1 : 1-entry*.19-exit*.07+pivot*.065).toFixed(3));
-      stage.style.setProperty("--rise", (off ? 0 : entry*35-exit*14).toFixed(1)+"px");
-      stage.style.setProperty("--drift", (off ? 0 : (progress-.5)*25).toFixed(1)+"px");
       const trace = beat ? (progress-.51)/.12 : (1-entry)*2-.65;
       stage.style.setProperty("--trace",(1-ease(clamp(trace))).toFixed(3));
       if (!off && !viewer.open && !document.hidden && rect.top <= line && rect.bottom > line) {
@@ -87,7 +71,6 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
   addEventListener("scroll",schedule,{passive:true});
   addEventListener("resize",schedule);
-  addEventListener("edition:world",schedule);
   // A paused/background tab can suspend rAF. Release the decoder and expose
   // both static captions as soon as the motion preference changes.
   function syncMedia() { cancelAnimationFrame(frame); update(); }
