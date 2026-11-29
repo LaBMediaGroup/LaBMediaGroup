@@ -936,14 +936,15 @@ test('the Sweet Babe walkthrough follows the scroll in both directions and offer
   }
 });
 
-test('the homepage opens on the portrait and links directly to projects with motion reduced', async () => {
+test('the homepage displays the LaB beaker and links directly to projects with motion reduced', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
     await page.goto(baseURL);
-    const portrait = page.locator('#open img');
-    await portrait.evaluate(img => img.decode());
-    assert.ok(await portrait.isVisible());
-    assert.equal(await page.locator('#open canvas').count(), 0);
+    const mark = page.locator('#open .still-title img');
+    await mark.evaluate(img => img.decode());
+    assert.ok(await mark.isVisible());
+    assert.equal(await mark.getAttribute('src'), '/images/WhiteBeakerLogo.png');
+    assert.equal(await page.locator('#openGL').isVisible(), false);
     await page.getByRole('link', { name: 'View websites' }).click();
     assert.ok(await page.getByRole('heading', { name: 'Selected websites.' }).isVisible());
     assert.equal(await page.locator('#sites > .projects-head:first-child').count(), 1);

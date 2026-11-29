@@ -1,74 +1,41 @@
-:root {
-  --page-paper: #f2f2e9;
-  --page-ink: #142b24;
-}
-.mast {
-  color: var(--page-ink);
-  background: var(--page-paper);
-  border-color: #233f302b;
-}
-.mast .brand img {filter: brightness(0)}
-.mast .reach {border-color: #233f3066}
-.mast .reach span {color: inherit}
-#open.editorial-open {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(22px, 4vw, 80px);
-  padding: clamp(42px, 7vw, 110px) var(--gutter);
-  height: auto;
-  background: var(--page-paper);
-  color: var(--page-ink);
-}
-.opening-copy h1 {
-  font: 400 clamp(76px, 7.8vw, 150px)/.92 var(--serif);
-  letter-spacing: -.048em;
-}
-.opening-copy h1 em {font-weight: 400}
-.opening-copy p {
-  margin: clamp(22px, 3vw, 46px) 0 20px;
-  max-width: 30ch;
-  font-size: clamp(16px, 1.3vw, 22px);
-  line-height: 1.5;
-}
-.opening-links {display: flex; align-items:center; gap: 22px; flex-wrap: wrap}
-.opening-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 15px;
-  text-decoration: underline;
-  text-underline-offset: .3em;
-}
-.opening-links a:first-child {
-  gap: 22px;
-  background: var(--page-ink);
-  color: var(--page-paper);
-  padding: 0 17px;
-  text-decoration: none;
-}
-.opening-links a:hover {text-decoration-thickness: 2px}
-.opening-links a:first-child:hover {background:#294638}
-.opening-photo {margin: 0; min-width: 0}
-.opening-photo img {
-  display: block;
-  width: 100%;
-  height: clamp(370px, 33vw, 660px);
-  object-fit: cover;
-  object-position: 49% 48%;
-}
 #sites.with-tour {
   border-top: 1px solid #233f3033;
-  background: var(--page-paper);
-  color: var(--page-ink);
+  background: #f2f2e9;
+  color: #142b24;
 }
 .with-tour .projects-head {padding-top: clamp(22px, 3vw, 48px)}
 .with-tour .case-stage::before, .with-tour .case-stage::after {content: none}
 .with-tour .case-plane {transform:none;box-shadow:0 10px 42px #05110f70}
 .with-tour .case-figure {max-width:390px}
-@media (max-width: 720px) {
-  #open.editorial-open {grid-template-columns:1fr; gap:28px; padding-block:38px 28px}
-  .opening-copy h1 {font-size:clamp(64px, 14.5vw, 102px)}
-  .opening-copy p {margin:19px 0 14px; max-width:37ch}
-  .opening-photo img {height:clamp(190px, 54vw, 350px);object-position:50% 41%}
+
+#open {height: 205svh}
+#open .open-h1 {color:#f3ebdd; font-size:clamp(24px,3.6vw,63px)}
+#open .open-now b {margin-left:.6em}
+#open .still-title {
+  inset:10% 4% 31%; display:flex; gap:.04em; align-items:center; justify-content:center;
+  font: 400 min(22vw,44svh)/.83 var(--title-font);
+  color:#eae2d2; background:none; -webkit-text-fill-color:currentColor;
 }
+.still-title img {width:min(20vw,35svh); height:auto}
+.still-title span {
+  background:linear-gradient(#fff5,#fff5),url(/edition/projects/sweetbabe-live.webp) center/cover;
+  background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.film-project-link {
+  position:absolute; right:var(--gutter); bottom:8px; z-index:2;
+  min-height:44px; display:flex; align-items:center; gap:12px;
+  color:#fff9e8; font-size:14px; text-decoration:underline; text-underline-offset:4px;
+  text-shadow:0 1px 4px #000;
+}
+#open .open-end {bottom:clamp(70px,14svh,155px);text-shadow:0 1px 16px #000}
+@media(max-width:720px) {
+  #open .still-title {
+    inset:9% 5% 30%; display:grid; grid-template-columns:36% 1fr;
+    align-content:center; gap:0; font-size:min(48vw,30svh);
+  }
+  .still-title img {width:126%;justify-self:center}
+  .still-title span:last-child {grid-column:1/-1}
+  #open .open-h1 {font-size:clamp(23px,6.7vw,45px)}
+}
+@media(prefers-reduced-motion:reduce) {#open {height:auto}}
+.motion-paused #open {height:auto}
