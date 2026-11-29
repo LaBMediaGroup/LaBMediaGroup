@@ -165,7 +165,15 @@
     wakes.set([(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height, elapsed], 3 * nextWake);
     nextWake = (nextWake + 1) % 3;
   }, {passive:true});
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(backdrop);
+  let visibilityObserver;
+  new ResizeObserver(() => {
+    visibilityObserver?.disconnect();
+    visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      sync();
+    }, {rootMargin: "-" + mast.offsetHeight + "px 0px 0px", threshold: [0, .001]});
+    visibilityObserver.observe(section);
+  }).observe(mast);
   new ResizeObserver(measure).observe(backdrop);
   addEventListener("scroll", measureDepth, {passive:true});
   addEventListener("edition:media", sync);

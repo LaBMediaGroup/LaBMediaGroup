@@ -60,6 +60,7 @@
 #sites.with-tour {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   margin-top: -20px;
   background: transparent;
   color: #fbfaf0;
