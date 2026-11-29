@@ -83,7 +83,11 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
   addEventListener("scroll",schedule,{passive:true});
   addEventListener("resize",schedule);
-  addEventListener("edition:media",schedule);
+  // A paused/background tab can suspend rAF. Release the decoder and expose
+  // both static captions as soon as the motion preference changes.
+  function syncMedia() { cancelAnimationFrame(frame); update(); }
+  addEventListener("edition:media", syncMedia);
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncMedia);
   document.querySelector(".site-picker").addEventListener("toggle",schedule);
   schedule();
 })();
