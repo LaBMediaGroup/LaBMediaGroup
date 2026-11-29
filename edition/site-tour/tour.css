@@ -322,10 +322,6 @@
 .case-sideways .case-title {font:800 clamp(38px,5.6vw,78px)/.9 var(--sans);letter-spacing:-.055em;margin:4px 0 0;max-width:none}
 .case-sideways .sw-tri {display:inline-block;font-style:normal;color:var(--gold);-webkit-text-stroke:1.5px #141414;font-size:.76em;margin:0 .03em;transform:translateY(-.04em)}
 .case-sideways .title-site {display:block;transition:opacity .32s,transform .32s}
-.case-sideways .title-period {position:absolute;left:0;bottom:0;display:block;height:1.38em;max-width:min(82vw,360px);opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .32s,transform .32s}
-.case-sideways .title-period img {display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left bottom}
-.case-sideways[data-sw-state="idle"] .title-site {opacity:0;transform:translateY(6px)}
-.case-sideways[data-sw-state="idle"] .title-period {opacity:1;transform:none}
 
 /* Full-frame close interactive "It starts on paper" board */
 .sw-paper-stage {
@@ -515,7 +511,6 @@
   .feature-copy p {font-size:14px;margin:.35em 0}
   .feature-controls {font-size:12px;gap:12px}
   .case-sideways .case-title {font-size:clamp(38px,10.5vw,60px);max-width:none}
-  .case-sideways .title-period {height:1.45em;max-width:min(82vw,280px)}
   .sw-board-frame {max-height:50svh}
   .sw-reel-pills button {min-height:32px;padding:0 9px;font-size:11px}
   .film-wipe > img {object-position:54% center}
@@ -571,7 +566,7 @@
   opacity:min(var(--arrived,1),var(--leaving,1))
 }
 .work-run.with-camera .case-ballcap :is(.bp-hud-rec,.bp-tag,.wipe-line) {
-  opacity:var(--arrived,1)
+  opacity:min(var(--arrived,1),var(--leaving,1))
 }
 .work-run.with-camera .case-sideways .case-copy {
   opacity:min(max(var(--arrived,1),var(--period-vis,0)),var(--leaving,1))
@@ -641,7 +636,31 @@
 .glass-template {position:absolute;pointer-events:none}
 .glass-window {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .glass-rim {opacity:0;fill:none;stroke:#ffe9ba;stroke-linejoin:round;stroke-linecap:round}
-.with-camera .case-splitbone .room-frame {scale:var(--room-entry,1)}
+/* The pencil tip tracks the border between the tunnel and the actual storyboard. */
+.storyboard-pencil {
+  position:absolute;z-index:7;pointer-events:none;height:clamp(70px,12svh,124px);
+  width:auto;left:0;top:0;transform-origin:0 0;
+}
+.work-run.with-camera .case-sideways :is(.sw-ghost,.sw-reel-bar,.sw-pill,.sw-play-trigger,.sw-pencil-line) {
+  filter:opacity(var(--leaving,1))
+}
+.work-run.with-camera .case-sideways.is-boarding :is(.sw-ghost,.sw-reel-bar,.sw-pill,.sw-play-trigger,.sw-pencil-line) {
+  filter:opacity(var(--board-ui,0))
+}
+.case-sideways.is-boarding .sw-board-frame {pointer-events:none}
+.case-sideways.is-boarding .sw-wipe-input {pointer-events:none}
+
+.sw-fracture,.room-flythrough,.fracture-paper {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sw-fracture {z-index:8;isolation:isolate}
+.fracture-paper {
+  background:radial-gradient(ellipse at 50% 54%,#554d3d 0%,#29251e 30%,#11100f 69%,#070707 100%);
+}
+.fracture-bone {position:absolute;left:50%;top:48%;transform-origin:center}
+.fracture-bone {height:min(48%,350px);transform:translate(-50%,-50%);aspect-ratio:144/345}
+.fracture-bone svg {display:block;width:100%;height:100%;overflow:visible}
+.room-flythrough {z-index:3;background:#1c1712 url('/edition/site-tour/splitbone-room-pass.webp') center/cover no-repeat}
+.room-flythrough video {display:block;width:100%;height:100%;object-fit:cover}
+
 
 .studio-crossing {position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
 .work-run.studio-route.with-camera .case-ballcap .set-layer,

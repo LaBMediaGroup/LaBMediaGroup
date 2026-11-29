@@ -541,7 +541,7 @@
     trigger?.focus({preventScroll:true});window.dispatchEvent(new Event("edition:media"));
   });
   addEventListener("edition:media",() => {
-    if (off()) {turnPage?.cancel(); if (dialog.open) clip.pause()}
+    if (off() && dialog.open) clip.pause();
     if (find("#viewer").open) silence();
   });
 
@@ -564,7 +564,45 @@
   surfaces[1].append(slashBar);
   const glassMask = find("#glass-aperture use");
   const rim = find(".glass-rim");
-  let artworkBox;
+  const fracture = find(".sw-fracture");
+  const paper = fracture.querySelector(".fracture-paper");
+  const pencil = find(".storyboard-pencil");
+  let boardBox;
+  const bone = fracture.querySelector(".fracture-bone");
+  const halves = [bone.querySelector(".bone-left"), bone.querySelector(".bone-right")];
+  const flight = find(".room-flythrough");
+  const pass = flight.querySelector("video");
+  let passTime = 0;
+
+  // The room pass is captured from the deployed workshop, including its actual
+  // mixing and recording camera positions. Seek only when the decoder is ready.
+  function syncRoomFrame() {
+    if (pass.readyState < 2 || pass.seeking || Math.abs(pass.currentTime - passTime) < 1 / 60) return;
+    pass.currentTime = passTime;
+  }
+  pass.addEventListener("loadeddata", syncRoomFrame);
+  pass.addEventListener("seeked", syncRoomFrame);
+  let roomPassRequested = false;
+  async function loadRoomPass() {
+    if (roomPassRequested) return;
+    roomPassRequested = true;
+    try {
+      // A complete local media source also supports backward seeks on previews
+      // served without byte ranges. Keep the poster if the download fails.
+      const response = await fetch(pass.dataset.src);
+      if (!response.ok) return;
+      const url = URL.createObjectURL(await response.blob());
+      pass.addEventListener("loadeddata", () => URL.revokeObjectURL(url), {once:true});
+      pass.preload = "auto";
+      pass.src = url;
+    } catch {
+      // The static workshop view remains available on a poor connection.
+    }
+  }
+  const nearRoom = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && active && !preview) loadRoomPass();
+  }, {rootMargin:"100% 0px"});
+  nearRoom.observe(chapters[2]);
   let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
   const previousLeave = new Array(chapters.length);
@@ -710,27 +748,79 @@
     pts.push(`${px(width + 2)} ${px(height + 2)}`);
     return "polygon(" + pts.join(",") + ")";
   }
-  function measureArtwork() {
-    const frameEl = swBoardFrame || surfaces[2];
-    const box = frameEl.getBoundingClientRect();
+  function measureBoard() {
+    const frame = swBoardFrame.getBoundingClientRect();
     const panel = surfaces[2].getBoundingClientRect();
-    return {
-      x: box.left + box.width / 2 - panel.left,
-      y: box.top + box.height / 2 - panel.top,
-      w: box.width, h: box.height, cos: 1, sin: 0
-    };
+    return {x:frame.left-panel.left, y:frame.top-panel.top, w:frame.width, h:frame.height};
   }
-  // A slit across the printed cel opens to its four corners, then the room
-  // carries those corners to the edges of the viewport.
-  function unfoldRoom(t,width) {
-    const b = artworkBox;
-    const unfold = easeRange(0,.42,t), expand = easeRange(.32,1,t);
-    const points = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy]) => {
-      const x = sx*b.w/2, y = sy*b.h/2*unfold;
-      return px(blend(b.x+x*b.cos-y*b.sin,sx>0?width+2:-2,expand))+" "+
-        px(blend(b.y+x*b.sin+y*b.cos,sy>0?height+2:-2,expand));
-    });
-    return "polygon("+points.join(",")+")";
+
+  // Pick up the live Ballcap divider, draw one stroke, then pull back to the
+  // playable storyboard. Its real artwork stays in register all the way in.
+  function paintStoryboard(t, width) {
+    const drawing = t > 0 && t < 1;
+    swCase.classList.toggle("is-boarding", drawing);
+    pencil.hidden = !drawing || t >= .70;
+    if (!drawing) {
+      swBoardFrame.style.removeProperty("transform");
+      surfaces[2].style.removeProperty("opacity");
+      return t >= 1 ? "none" : "inset(100% 0 0)";
+    }
+
+    const seam = Math.min(width-28, Math.max(28,width*Number(wipe.value)/100));
+    const towardsLeft = seam >= width/2;
+    const edge = blend(seam, towardsLeft ? -2 : width+2, easeRange(.14,.68,t));
+    const reveal = easeRange(.015,.16,t);
+    surfaces[2].style.opacity = reveal;
+    if (!pencil.hidden) {
+      pencil.style.opacity = 1-easeRange(.56,.69,t);
+      // Local tip of the client's pencil frame sits at 16% x, 96% y.
+      const mirror = towardsLeft ? 1 : -1;
+      pencil.style.transform = `translate(${px(edge)},${px(height*.45)}) scaleX(${mirror}) translate(-16%,-96%)`;
+    }
+    const frame = boardBox;
+    const pullback = 1-easeRange(.61,.95,t);
+    const cover = Math.max(width/frame.w,height/frame.h)*1.025;
+    const dx = width/2 - frame.x - frame.w/2;
+    const dy = height/2 - frame.y - frame.h/2;
+    swBoardFrame.style.transform = `translate(${px(dx*pullback)},${px(dy*pullback)}) scale(${blend(1,cover,pullback)})`;
+    swCase.style.setProperty("--board-ui",easeRange(.86,.99,t));
+    if (t >= .68) return "none";
+    return towardsLeft ? `inset(0 0 0 ${px(Math.max(0,edge))})` : `inset(0 ${px(Math.max(0,width-edge))} 0 0)`;
+  }
+
+  // The last cel becomes the studio's bone title card. Hold the intact mark
+  // before both halves and the room aperture travel along the same fracture.
+  const boneSeam = [[186,75],[182,112],[193,134],[186,178],[184,204],[188,235],[194,271],
+    [192,281],[196,293],[195,308],[201,321],[198,335],[203,351],[199,366],[202,376],[199,397]];
+  function paintFracture(t, width) {
+    const finished = t >= .999;
+    fracture.hidden = t <= 0 || t >= .67;
+    flight.hidden = t <= .34 || finished;
+    if (t <= 0 || finished) return finished ? "none" : "inset(100% 0 0)";
+
+    const spread = easeRange(.34,.67,t);
+    const distance = (width*.5 + Math.min(height*.48,350)*.24 + 4)*spread;
+    const scale = Math.min(height*.48,350)/345;
+    if (!fracture.hidden) {
+      const inset = 1-easeRange(.09,.28,t);
+      const f = boardBox;
+      fracture.style.clipPath = `inset(${px(f.y*inset)} ${px((width-f.x-f.w)*inset)} ${px((height-f.y-f.h)*inset)} ${px(f.x*inset)} round ${px(9*inset)})`;
+      paper.style.opacity = easeRange(0,.12,t);
+      bone.style.opacity = easeRange(.035,.16,t);
+      halves.forEach((half,i) => half.setAttribute("transform", `translate(${(i ? 1 : -1)*distance/scale} 0)`));
+    }
+    if (flight.hidden) return "inset(100% 0 0)";
+    loadRoomPass();
+    passTime = easeRange(.58,.91,t)*(63/30);
+    syncRoomFrame();
+    flight.style.opacity = 1-easeRange(.93,.995,t);
+    if (spread >= 1) return "none";
+    const center = width/2, midY = height*.48;
+    const seam = [[center+(186-192)*scale,-2],
+      ...boneSeam.map(([x,y]) => [center+(x-192)*scale,midY+(y-250.5)*scale]),
+      [center+(199-192)*scale,height+2]];
+    const side = (point,offset) => px(point[0]+offset)+" "+px(point[1]);
+    return "polygon("+[...seam.map(p=>side(p,-distance)),...seam.reverse().map(p=>side(p,distance))].join(",")+")";
   }
   function cancelDetroitSettle() {
     if (detroitSettleTimer) {
@@ -764,12 +854,11 @@
       return;
     }
     const width = run.clientWidth;
-    const span = height*.86;
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
-      const raw = unit(1-d/span);
+      const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
       const t = raw*raw*(3-2*raw);
-      if (raw === progress[i]) continue;
+      if (raw === progress[i] && (i !== 2 || lastSeam === wipe.value)) continue;
       progress[i] = raw;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
@@ -778,23 +867,22 @@
         if (t>.12) closeVenuePop();
       }
       if (i===2) {
-        // Wavy breakaway retired: crisp architectural upward drafting-paper reveal into Press-▶ Sideways!
-        mask = t <= 0 ? "inset(100% 0 0)" : t >= 1 ? "none" : `inset(${((1 - t) * 100).toFixed(2)}% 0 0 0)`;
+        lastSeam = wipe.value;
+        mask = paintStoryboard(raw,width);
         if (t <= 0.05 && swCase?.dataset.swState === "playing") {
           swAnimVideo?.pause();
           setSwState("idle");
         }
       }
       if (i===3) {
-        const closed = t >= .985 || d <= 2;
-        if (closed) mask = "none";
-        else if (t>0 && t<1) mask = unfoldRoom(t,width);
-        surfaces[i].style.setProperty("--room-entry",1+.085*(1-t));
-        surfaces[2].style.visibility = closed ? "hidden" : "";
+        mask = paintFracture(raw, width);
+        surfaces[2].style.visibility = raw >= .999 ? "hidden" : "";
       }
       const panel=surfaces[i];
-      panel.style.setProperty("--arrived",easeRange(.72,.98,t).toFixed(3));
-      surfaces[i-1].style.setProperty("--leaving", (1-easeRange(.02,.28,t)).toFixed(3));
+      const arrival = i === 1 ? easeRange(.72,.98,t) : easeRange(.88,1,raw);
+      const exit = i === 1 ? easeRange(.02,.28,t) : easeRange(0,.14,raw);
+      panel.style.setProperty("--arrived",arrival.toFixed(3));
+      surfaces[i-1].style.setProperty("--leaving",(1-exit).toFixed(3));
       panel.style.clipPath=mask;
 
     }
@@ -817,6 +905,8 @@
       // Sweet Babe shares the first 0.95H with #open's pinned 3D Macro Showcase,
       // then holds cleanly flat & playable before Ballcap's diagonal parchment slash begins.
       chapters[0].style.setProperty("--step", px(height * 2.28));
+      chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
+      chapters[3].style.setProperty("--overlap", px(height * 1.65));
     }
     if (!active) {
       section.classList.remove("pre-stage", "approaching");
@@ -825,15 +915,21 @@
     cameraY = undefined;
     run.classList.toggle("with-camera",active);
     surfaces.forEach(panel=>{
-      for (const property of ["opacity","visibility","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving","--room-entry"])
+      for (const property of ["opacity","visibility","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving"])
         panel.style.removeProperty(property);
     });
     sbCase.classList.remove("needle-cutting");
     sbArm.style.removeProperty("--cut-angle");
     slashBar.style.clipPath = "inset(100% 0 0)";
     rim.style.opacity = 0;
+    swCase.classList.remove("is-boarding");
+    swCase.style.removeProperty("--board-ui");
+    swBoardFrame.style.removeProperty("transform");
+    pencil.hidden = true;
+    fracture.hidden = true;
+    flight.hidden = true;
     if (active) {
-      artworkBox = measureArtwork();
+      boardBox = measureBoard();
       paintJourney();
     }
   }
@@ -847,7 +943,9 @@
   wipe.addEventListener("input",scheduleJourney);
   addEventListener("resize",sizeJourney);
   addEventListener("edition:media",sizeJourney);
-  new ResizeObserver(sizeJourney).observe(surfaces[0]);
+  const journeyResize = new ResizeObserver(sizeJourney);
+  journeyResize.observe(surfaces[0]);
+  journeyResize.observe(swBoardFrame);
   if (studio) {
     run.classList.add("studio-route");
     const tunnelPoster = find(".film-wipe > img");

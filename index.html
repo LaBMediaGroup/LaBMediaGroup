@@ -18,7 +18,7 @@
 <script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=phase2-v1"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=needle-cut-1"><script defer src="/edition/site-tour/tour.js?v=needle-cut-1"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=pencil-bone-2"><script defer src="/edition/site-tour/tour.js?v=pencil-bone-2"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
 <script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=phase2-v1">
 </head>
@@ -184,7 +184,7 @@ if (location.hash === "#from-ballcap") {
       <div class="case-actions"><button type="button" class="case-open sb-cta" data-tour-open="sweetbabe">Try Sweet Babe ↗</button><button type="button" class="watch-demo" data-demo="sweetbabe">See full tour (9s)</button></div>
     </div></div>
   </article>
-  <article class="site-case case-ballcap" data-exhibit="ballcap" aria-labelledby="case-ballcap">
+  <article id="ballcap-exhibit" class="site-case case-ballcap" data-exhibit="ballcap" aria-labelledby="case-ballcap">
     <div class="case-stage"><div class="work-panel">
       <div class="case-copy"><small><span>02 / 04</span> Ballcap Productions · Short films</small><h3 class="case-title" id="case-ballcap">Ballcap</h3></div>
       <div class="bp-hud-rec" aria-hidden="true"><i></i><span>SCATTERED · 24FPS</span></div>
@@ -211,13 +211,12 @@ if (location.hash === "#from-ballcap") {
       <div class="case-actions"><button type="button" class="case-open bp-cta" data-tour-open="ballcap">Try Ballcap ↗</button><button type="button" class="watch-demo" data-demo="ballcap">See full tour (7s)</button></div>
     </div></div>
   </article>
-  <article class="site-case case-sideways" data-exhibit="sideways" data-sw-state="idle" aria-labelledby="case-sideways">
+  <article id="sideways-exhibit" class="site-case case-sideways" data-exhibit="sideways" data-sw-state="idle" aria-labelledby="case-sideways">
     <div class="case-stage"><div class="work-panel">
       <div class="case-copy">
         <small><span>03 / 04</span> Al &amp; Joe · Animation</small>
         <h3 class="case-title" id="case-sideways">
           <span class="title-site">sidew<i class="sw-tri" aria-hidden="true">▶</i>ys</span>
-          <span class="title-period" aria-hidden="true"><img src="/edition/site-tour/detroit-masthead.svg" alt="" width="540" height="141"></span>
         </h3>
       </div>
       <div class="sw-paper-stage" data-sw-piece-active="detroit">
@@ -262,15 +261,35 @@ if (location.hash === "#from-ballcap") {
           </div>
         </div>
       </div>
+      <img class="storyboard-pencil" src="/edition/site-tour/sideways-pencil.webp" width="131" height="220" alt="" aria-hidden="true" hidden>
+      <div class="sw-fracture" aria-hidden="true" hidden>
+        <div class="fracture-paper"></div>
+        <div class="fracture-bone">
+          <svg viewBox="120 78 144 345" focusable="false">
+            <defs>
+              <image id="fracture-art" href="/edition/site-tour/splitbone-bone.webp" width="405" height="540"/>
+              <clipPath id="fracture-foot"><path d="M120 78H264V336H219Q222 354 236 370Q252 388 241 408Q235 420 226 417Q218 418 213 410Q206 397 200 398Q197 396 193 405Q185 422 174 419Q165 419 160 408Q154 397 160 377Q163 366 170 355L175 336H120Z"/></clipPath>
+              <clipPath id="fracture-left"><path d="M186 75L182 112 193 134 186 178 184 204 188 235 194 271l-2 10 4 12 -1 15 6 13 -3 14 5 16 -4 15 3 10 -3 21V465H80V75Z"/></clipPath>
+              <clipPath id="fracture-right"><path d="M186 75L182 112 193 134 186 178 184 204 188 235 194 271l-2 10 4 12 -1 15 6 13 -3 14 5 16 -4 15 3 10 -3 21V465H320V75Z"/></clipPath>
+              <g id="fracture-print" clip-path="url(#fracture-foot)"><use href="#fracture-art"/></g>
+            </defs>
+            <g class="bone-left"><use href="#fracture-print" clip-path="url(#fracture-left)"/></g>
+            <g class="bone-right"><use href="#fracture-print" clip-path="url(#fracture-right)"/></g>
+          </svg>
+        </div>
+      </div>
       <div class="case-actions"><button type="button" class="case-open sw-cta" data-tour-open="sideways">Try Sideways Studio ↗</button><button type="button" class="watch-demo" data-demo="sideways">See full tour (7s)</button></div>
     </div></div>
   </article>
   <article class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
     <div class="case-stage"><div class="work-panel">
       <div class="case-copy"><small><span>04 / 04</span> Splitbone Studios · Pine workshop</small><h3 class="case-title" id="case-splitbone">Splitbone</h3></div>
+      <div class="room-flythrough" aria-hidden="true" hidden>
+        <video muted playsinline preload="none" data-src="/edition/site-tour/splitbone-room-pass.mp4" tabindex="-1"></video>
+      </div>
       <div class="room-frame" data-view="kit">
-        <img class="desk-shot" src="/edition/projects/room.webp" alt="The mixing desk at Splitbone" loading="lazy">
-        <img class="kit-shot" src="/edition/site-tour/splitbone-kit.webp" alt="Tracking headphones resting on a cymbal at the red kit" loading="lazy">
+        <img class="desk-shot" src="/edition/site-tour/splitbone-mixing-view.webp" alt="The stacked mixing screens between the studio monitors at Splitbone" loading="lazy">
+        <img class="kit-shot" src="/edition/site-tour/splitbone-tracking-view.webp" alt="Splitbone’s red tracking kit, with headphones resting on a cymbal" loading="lazy">
         <button type="button" class="station kit" data-station="kit" aria-pressed="true"><i aria-hidden="true"></i><span>01 · Tracking kit</span></button>
         <button type="button" class="station desk" data-station="desk" aria-pressed="false"><i aria-hidden="true"></i><span>02 · Mixing desk</span></button>
       </div>
