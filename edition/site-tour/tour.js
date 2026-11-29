@@ -406,13 +406,19 @@
   const wipe = find(".wipe-control");
   const bpFrame = wipe.parentElement;
   const bpPresets = [...document.querySelectorAll("[data-bp-split]")];
+  const setTag = bpFrame.querySelector(".bp-tag-set");
+  const filmTag = bpFrame.querySelector(".bp-tag-film");
   function setBallcapSplit(pct, fromUser) {
     const v = Math.max(0, Math.min(100, Number(pct)));
     wipe.value = String(v);
     bpFrame.style.setProperty("--divide", v + "%");
+    wipe.setAttribute("aria-valuetext", v + "% in the film, " + (100 - v) + "% on set");
+    setTag.hidden = v === 100;
+    filmTag.hidden = v === 0;
     if (fromUser) bpFrame.classList.add("is-dragged");
     bpPresets.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.bpSplit) === v)));
   }
+  setBallcapSplit(wipe.value, false);
   wipe.addEventListener("input", () => setBallcapSplit(wipe.value, true));
   bpPresets.forEach(b => b.addEventListener("click", () => setBallcapSplit(b.dataset.bpSplit, true)));
 

@@ -245,8 +245,10 @@
 @keyframes bpRec {0%,100%{opacity:.4}50%{opacity:1}}
 .film-wipe,.film-wipe img,.set-layer {position:absolute;inset:0;width:100%;height:100%}
 .film-wipe img,.room-frame img {object-fit:cover}
-.film-wipe {--divide:28%;overflow:hidden;isolation:isolate}
-.set-layer {clip-path:inset(0 calc(100% - var(--divide)) 0 0)}
+.film-wipe {--divide:68%;overflow:hidden;isolation:isolate}
+.set-layer {clip-path:inset(0 0 0 var(--divide))}
+/* Pan the portrait crop from Joe to the camera operator as the set opens. */
+.set-layer img {object-position:min(81%,calc(32% + var(--divide) * .72)) center}
 .film-wipe::after,.room-frame::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#080a08f0 0%,rgba(8,10,8,.52) 32%,transparent 58%,rgba(6,8,7,.48) 100%)}
 .bp-tag {
   position:absolute;top:clamp(124px,22svh,210px);z-index:2;pointer-events:none;
@@ -254,8 +256,8 @@
   border:1px solid rgba(255,249,238,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   transition:opacity .2s;
 }
-.bp-tag-set {left:var(--g);background:rgba(233,251,86,.92);color:#101210;border-color:#e9fb56}
-.bp-tag-film {right:var(--g);background:rgba(16,18,16,.76);color:#fff9ee}
+.bp-tag-set {right:var(--g);background:rgba(233,251,86,.92);color:#101210;border-color:#e9fb56}
+.bp-tag-film {left:var(--g);background:rgba(16,18,16,.76);color:#fff9ee}
 .wipe-line {
   position:absolute;inset:0 auto 0 clamp(28px,var(--divide),calc(100% - 28px));z-index:3;
   width:2px;background:var(--acid);
@@ -515,9 +517,10 @@
   .case-sideways .title-period {height:1.45em;max-width:min(82vw,280px)}
   .sw-board-frame {max-height:50svh}
   .sw-reel-pills button {min-height:32px;padding:0 9px;font-size:11px}
-  .bp-hud-rec {top:14px;right:var(--g);font-size:9px;padding:5px 8px}
+  .film-wipe > img {object-position:54% center}
+  .bp-hud-rec {top:48px;right:var(--g);font-size:9px;padding:5px 8px}
   .bp-tag {top:114px;font-size:9px;padding:4px 7px}
-  .bp-presets button {min-height:34px;padding:0 11px;font-size:11px}
+  .bp-presets button {min-height:44px;padding:0 11px;font-size:11px}
   .station.kit {left:auto;right:var(--g);top:36%}.station.desk {left:auto;right:var(--g);top:calc(36% + 50px)}
 }
 @media(max-height:560px) and (orientation:landscape) {
