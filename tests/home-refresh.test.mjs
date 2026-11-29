@@ -43,3 +43,13 @@ test('canceled armed pull does not refresh',()=>{const h=harness();h.fire('touch
 test('horizontal swipe does not become refresh',()=>{const h=harness();h.fire('touchstart');h.fire('touchmove',190,30);h.fire('touchmove',190,240);h.fire('touchend');assert.equal(h.finish(),0)});
 test('dialogs, form controls, and scrolled pages block refresh',()=>{for(const options of [{dialog:true},{input:true},{scroll:100}]){const h=harness(options);h.fire('touchstart');h.fire('touchmove',10,190);h.fire('touchend');assert.equal(h.finish(),0)}});
 test('multi-touch cancels a pull',()=>{const h=harness();h.fire('touchstart');h.fire('touchmove',10,190,2);h.fire('touchend');assert.equal(h.finish(),0)});
+
+test('a pull begun while the opening loads survives its first pageshow',()=>{
+  const h=harness();
+  h.fire('touchstart');
+  h.fire('touchmove',10,50);
+  h.fire('pageshow');
+  h.fire('touchmove',10,190);
+  h.fire('touchend');
+  assert.equal(h.finish(),1);
+});

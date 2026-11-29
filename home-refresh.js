@@ -56,5 +56,10 @@
   }, {passive:true});
   opening.addEventListener("touchcancel", cancel, {passive:true});
   addEventListener("pagehide", cancel);
-  addEventListener("pageshow", () => { busy=false; gesture=null; paint(0); });
+  addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    busy=false;
+    gesture=null;
+    paint(0);
+  });
 })();
