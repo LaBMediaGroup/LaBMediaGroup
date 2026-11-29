@@ -145,7 +145,7 @@ function openViewer(title) {
 let projectTransfer;
 function transferProject(from, to, update, returning = false) {
   projectTransfer?.skipTransition();
-  if (stopMotion() || !document.startViewTransition || document.hidden) {
+  if (from.matches(".case-open") || to.matches(".case-open") || stopMotion() || !document.startViewTransition || document.hidden) {
     update();
     return;
   }

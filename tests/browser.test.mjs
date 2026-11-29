@@ -911,29 +911,34 @@ test('both selected films open in place and return to their row', async () => {
   }
 });
 
-test('the Sweet Babe walkthrough follows the scroll in both directions and offers a still version', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+test('the four exhibits respond directly and each site has two recorded details', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await page.goto(baseURL);
-    const chapter = page.locator('.case-sweetbabe');
-    for (const [progress, title] of [[0.1, 'Scratch the record'], [0.8, 'Hear the room'], [0.1, 'Scratch the record']]) {
-      await chapter.evaluate((el, progress) => {
-        const stage = el.querySelector('.case-stage');
-        const travel = el.offsetHeight - stage.offsetHeight;
-        const top = el.getBoundingClientRect().top - document.querySelector('.mast').offsetHeight;
-        window.scrollBy({ top: top + progress * travel, behavior: 'instant' });
-      }, progress);
-      const caption = chapter.locator('.case-caption p:visible strong');
-      await caption.filter({ hasText: title }).waitFor();
-      await chapter.locator('.case-plane video').waitFor({ state: 'attached' });
-      assert.equal(await page.locator('.case-plane video').count(), 1);
+    await page.getByRole('link', {name: 'View websites'}).click();
+    const record = page.locator('.record');
+    await record.press('ArrowRight');
+    assert.equal(await record.evaluate(el => el.style.getPropertyValue('--turn')), '18deg');
+    await page.locator('.wipe-control').press('ArrowRight');
+    assert.equal(await page.locator('.wipe-control').inputValue(), '29');
+    await page.locator('[data-category="story"]').click();
+    await page.locator('.next-art').click();
+    assert.equal(await page.locator('.animation-cel figcaption').textContent(), 'Ghost Drive');
+    await page.locator('.station.desk').click();
+    assert.match(await page.locator('.station-info').textContent(), /Mixing/);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    for (const key of ['sweetbabe','ballcap','sideways','splitbone']) {
+      const trigger = page.locator('[data-demo="'+key+'"]');
+      await trigger.click();
+      const clip = page.locator('#feature-viewer video');
+      assert.equal(await clip.getAttribute('src'), '/edition/site-tour/'+key+'-1.mp4');
+      assert.ok(await clip.evaluate(v=>v.paused));
+      await page.locator('[data-shot="1"]').click();
+      assert.equal(await clip.getAttribute('src'), '/edition/site-tour/'+key+'-2.mp4');
+      await page.locator('#close-demo').click();
+      await page.waitForFunction(() => !document.querySelector('#feature-viewer video').hasAttribute('src'));
     }
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.waitForFunction(() => !document.querySelector('.case-plane video'));
-    assert.equal(await chapter.locator('.case-caption p:visible').count(), 2);
-  } finally {
-    await page.close();
-  }
+  } finally { await page.close(); }
 });
 
 test('the homepage displays the LaB beaker and links directly to projects with motion reduced', async () => {
@@ -946,7 +951,7 @@ test('the homepage displays the LaB beaker and links directly to projects with m
     assert.equal(await mark.getAttribute('src'), '/images/WhiteBeakerLogo.png');
     assert.equal(await page.locator('#openGL').isVisible(), false);
     await page.getByRole('link', { name: 'View websites' }).click();
-    assert.ok(await page.getByRole('heading', { name: 'Selected websites.' }).isVisible());
+    assert.ok(await page.getByRole('heading', { name: 'A few sites I’ve made.' }).isVisible());
     assert.equal(await page.locator('#sites > .projects-head:first-child').count(), 1);
     await page.locator('.case-sweetbabe .case-open').click();
     assert.ok(await page.locator('#viewer[open]').isVisible());

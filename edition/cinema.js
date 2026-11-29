@@ -14,7 +14,7 @@
   const vh = () => innerHeight;
   const headerHeight = () => $(".mast").offsetHeight;
   const motionOff = () => window.editionMotionOff();
-  const viewerOpen = () => $("#viewer").open;
+  const viewerOpen = () => $("#viewer").open || $("#feature-viewer").open;
   function createHero() {
     const sec = $("#open"),
       pin = $(".pin", sec),
@@ -43,11 +43,26 @@
     video.playsInline = true;
     video.loop = true;
     video.src = "/edition/projects/sweetbabe-live.mp4";
-    // Original LaB logo coordinates from the brand entrance. Keep the glass
-    // outline separate from the liquid so the camera can enter the filled area.
-    const glass = new Path2D("M548 24H693C733 24 733 80.5 693 80.5H548C506 80.5 506 24 548 24Z M567.5 81V173L428 402C406 446 420 471 463 471H777C825 471 840 445 814 401L675.5 173V81 M568 109H601 M568 137H593 M568 165H605");
-    const liquid = new Path2D("M524 298Q546 310 569 307C605 302.3 638 231 691 260L778 404Q798 440 766 440H472Q438 439 460 403Z");
-    let w, h, dpr, markScale, focusX, focusY, finalZoom, p = 0;
+    const sites = $("#sites");
+    const disc = $(".record img", sites);
+    const record = disc.parentElement;
+    // Equal arc-length samples pair the brand outline and the rim. Both paths
+    // start at twelve o'clock and run clockwise, so the neck cannot twist.
+    const outline = "M620 24H693C733 24 733 80.5 693 80.5H675.5V173L814 401Q857 471 777 471H463Q392 471 428 402L567.5 173V80.5H548C506 80.5 506 24 548 24Z";
+    const fill = "M620 277C644 257 667 247 691 260L778 404Q798 440 766 440H472Q438 439 460 403L524 298Q546 310 569 307Q594 305 620 277Z";
+    function perimeter(d) {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      const length = path.getTotalLength();
+      return Array.from({length:160}, (_,i) => path.getPointAtLength(length*i/160));
+    }
+    const glass = perimeter(outline), liquid = perimeter(fill);
+    const rim = glass.map((_,i) => {
+      const theta = i * Math.PI * 2 / glass.length;
+      return {x:Math.sin(theta), y:-Math.cos(theta)};
+    });
+    const graduations = new Path2D("M548 80.5H693 M568 109H601 M568 137H593 M568 165H605");
+    let w, h, dpr, markScale, focusX, focusY, radius, landX, landY, p = 0;
     let lines = [];
     function layout() {
       w = pin.clientWidth;
@@ -74,7 +89,9 @@
       markScale = rowH / 460;
       focusX = left + 210 * markScale;
       focusY = top + 342 * markScale;
-      finalZoom = 1.15 * Math.max(w / (150 * markScale), h / (113 * markScale));
+      radius = record.offsetWidth / 2;
+      landX = record.offsetLeft;
+      landY = record.offsetTop;
       lines = [{text:rowText, size, x:left + rowH * 1.03, y:top + rowH}];
       if (mobile) lines.push({text:"MEDIA", size:mediaSize,
         x:(w - widthOf("MEDIA") * mediaSize) / 2, y:top + rowH + gap + mediaSize * cap});
@@ -91,30 +108,48 @@
     }
     function draw(t) {
       const src = video.readyState >= 2 ? video : poster;
-      const travel = smooth(.06, .94, p);
-      const zoom = Math.pow(finalZoom, travel);
-      const centerX = lerp(focusX, w/2, travel);
-      const centerY = lerp(focusY, h/2, travel);
+      const travel = smooth(.06, .84, p);
+      const form = smooth(.12, .79, p);
+      const cx = lerp(focusX, landX, travel), cy = lerp(focusY, landY, travel);
+      const r = lerp(165 * markScale, radius, travel);
+      function contour(points) {
+        l.beginPath();
+        points.forEach((pt,i) => {
+          const x = cx + lerp((pt.x-620)*markScale, rim[i].x*r, form);
+          const y = cy + lerp((pt.y-366)*markScale, rim[i].y*r, form);
+          if (i) l.lineTo(x,y); else l.moveTo(x,y);
+        });
+        l.closePath();
+      }
       l.resetTransform();
       l.globalCompositeOperation = "source-over";
       l.clearRect(0, 0, L.width, L.height);
-      l.setTransform(dpr * zoom, 0, 0, dpr * zoom,
-        dpr * (centerX - zoom * focusX), dpr * (centerY - zoom * focusY));
+      l.setTransform(dpr,0,0,dpr,0,0);
       l.fillStyle = "#fff";
+      l.save();
+      const exit = smooth(.06,.44,p);
+      l.globalAlpha = 1-exit;
+      l.translate(w*.18*exit,-h*.14*exit);
+      l.rotate(-.12*exit);
       for (const line of lines) {
         l.font = '400 ' + line.size + 'px "Bebas Neue"';
         l.fillText(line.text, line.x, line.y);
       }
-      l.save();
-      l.translate(focusX, focusY);
-      l.scale(markScale, markScale);
-      l.translate(-620, -366);
-      l.fill(liquid);
+      l.restore();
+      contour(liquid);
+      l.fill();
+      contour(glass);
       l.strokeStyle = "#fff";
-      l.lineWidth = 15;
-      l.lineCap = "round";
+      l.lineWidth = lerp(15*markScale,1.5,form);
       l.lineJoin = "round";
-      l.stroke(glass);
+      l.stroke();
+      l.save();
+      l.translate(cx,cy);
+      l.scale(markScale*(1+form*.8),markScale*(1-form*.98));
+      l.translate(-620,-366);
+      l.globalAlpha = 1-smooth(.08,.53,p);
+      l.lineWidth=15;
+      l.stroke(graduations);
       l.restore();
       // Rasterize the video before compositing. WebKit can paint an accelerated
       // video draw outside a source-in mask; canvas-to-canvas preserves the glyph alpha.
@@ -130,13 +165,27 @@
       l.globalCompositeOperation = "source-atop";
       l.fillStyle = `rgba(243,235,221,${(1 - travel) * .36})`;
       l.fillRect(0, 0, L.width, L.height);
+      // The site's own record artwork replaces the filmed interior. The DOM
+      // uses this same texture at the same center and diameter for the handoff.
+      if (disc.complete && disc.naturalWidth && p>.48) {
+        l.globalAlpha = smooth(.48,.82,p);
+        l.save();
+        l.translate(cx*dpr,cy*dpr);
+        l.rotate((parseFloat(record.style.getPropertyValue("--turn")) || 0) * Math.PI / 180);
+        l.drawImage(disc,-r*dpr,-r*dpr,2*r*dpr,2*r*dpr);
+        l.restore();
+        l.globalAlpha = 1;
+      }
       l.globalCompositeOperation = "source-over";
       m.setTransform(1, 0, 0, 1, 0, 0);
       m.fillStyle = "#0b0a09";
       m.fillRect(0, 0, M.width, M.height);
       m.drawImage(L, 0, 0);
       if (ink.ok) ink.frame(t);
-      if (src.videoWidth || src.naturalWidth) sec.classList.add("has-frame");
+      if ((src.videoWidth || src.naturalWidth) && !sec.classList.contains("has-frame")) {
+        sec.classList.add("has-frame");
+        ScrollTrigger.refresh();
+      }
     }
     let throughSurface = false;
     function update(t, scrollV) {
@@ -147,9 +196,16 @@
         video.pause();
         return;
       }
+      const dock = smooth(.83, .99, p);
+      const shift = Math.min(0, headerHeight() - sites.getBoundingClientRect().top);
+      sites.style.setProperty("--dock", dock.toFixed(3));
+      sites.style.setProperty("--dock-shift", shift.toFixed(1) + "px");
+      sites.classList.toggle("approaching", p < .985);
+      if (p >= .999 && sec.classList.contains("has-frame")) {
+        video.pause();
+        return false;
+      }
       if (video.paused) video.play().catch(() => {});
-
-      pin.style.setProperty("--endA", smooth(0.88, 0.98, p).toFixed(3));
       const fade = (1 - smooth(0.08, 0.23, p)).toFixed(3);
       for (const el of $$(".open-h1, .open-now, .open-cue, .open-slug", pin))
         el.style.opacity = fade;
@@ -157,7 +213,7 @@
         if (throughSurface !== (p >= .4)) {
           throughSurface = p >= .4;
           const travel = smooth(.06, .94, p);
-          ink.poke(lerp(focusX, w / 2, travel), lerp(focusY, h / 2, travel), .9);
+          ink.poke(lerp(focusX, landX, travel), lerp(focusY, landY, travel), .9);
         }
         ink.lens = Math.min(.32, Math.abs(scrollV) / 7500);
         ink.turb = lerp(
@@ -171,6 +227,7 @@
     }
     document.fonts.load('400 100px "Bebas Neue"').then(layout);
     layout();
+    new ResizeObserver(layout).observe(record);
     addEventListener("resize", layout);
     return {
       update,
@@ -201,10 +258,10 @@
     if (!hero) hero = createHero();
     const speed =
       ((scrollY - previousY) * 1000) / Math.max(16, now - previousTime);
-    hero.update(now, speed);
+    const active = hero.update(now, speed);
     previousY = scrollY;
     previousTime = now;
-    heroFrame = requestAnimationFrame(runHero);
+    if (active !== false) heroFrame = requestAnimationFrame(runHero);
   }
   function syncHero() {
     if (
@@ -220,6 +277,7 @@
     } else if (!heroVisible || motionOff() || document.hidden || viewerOpen())
       stopHero();
   }
+  addEventListener("scroll", syncHero, {passive:true});
   let heroObserver;
   new ResizeObserver(() => {
     heroObserver?.disconnect();
