@@ -936,7 +936,7 @@ test('the Sweet Babe walkthrough follows the scroll in both directions and offer
   }
 });
 
-test('the homepage opens on the portrait and the water chapter works with motion reduced', async () => {
+test('the homepage opens on the portrait and links directly to projects with motion reduced', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
     await page.goto(baseURL);
@@ -945,10 +945,8 @@ test('the homepage opens on the portrait and the water chapter works with motion
     assert.ok(await portrait.isVisible());
     assert.equal(await page.locator('#open canvas').count(), 0);
     await page.getByRole('link', { name: 'View websites' }).click();
-    const lake = page.locator('#sites .water-backdrop img');
-    await lake.evaluate(img => img.decode());
-    assert.ok(await lake.isVisible());
-    assert.equal(await page.locator('.water-backdrop canvas').isVisible(), false);
+    assert.ok(await page.getByRole('heading', { name: 'Selected websites.' }).isVisible());
+    assert.equal(await page.locator('#sites > .projects-head:first-child').count(), 1);
     await page.locator('.case-sweetbabe .case-open').click();
     assert.ok(await page.locator('#viewer[open]').isVisible());
   } finally {

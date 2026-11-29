@@ -58,65 +58,12 @@
   object-position: 49% 48%;
 }
 #sites.with-tour {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  margin-top: -20px;
-  background: transparent;
-  color: #fbfaf0;
+  border-top: 1px solid #233f3033;
+  background: var(--page-paper);
+  color: var(--page-ink);
 }
-.water-backdrop {
-  position: sticky;
-  top: var(--head);
-  height: calc(100svh - var(--head));
-  margin-bottom: calc(var(--head) - 100svh);
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-.water-backdrop img, .water-backdrop canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  object-position: 63% center;
-}
-.water-backdrop canvas {visibility: hidden}
-.water-backdrop.is-rendered img {visibility: hidden}
-.water-backdrop.is-rendered canvas {visibility: visible}
-.water-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, #03140feb, transparent 72%);
-}
-.with-tour .projects-head {
-  min-height: clamp(370px, 74svh, 880px);
-  padding: 35px var(--gutter) 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-}
-.with-tour .projects-head h2 {
-  color: inherit;
-  font: 400 clamp(78px, 9vw, 165px)/.84 var(--serif);
-  letter-spacing: -.05em;
-}
-.with-tour .motion-toggle {
-  color: inherit;
-  background: #091f1bbd;
-  border: 1px solid #dcebe0a1;
-  align-self: flex-end;
-  margin: 0;
-}
-.with-tour .site-picker {padding-block: 22px 32px}
-.with-tour .site-picker summary {min-height:44px}
-.with-tour .site-case {background:transparent;color: #fffdf4}
-.with-tour .case-stage::before {content:none}
-.with-tour .case-stage::after {background: linear-gradient(90deg, #061b18cb, #06191747 66%, #06191730)}
+.with-tour .projects-head {padding-top: clamp(22px, 3vw, 48px)}
+.with-tour .case-stage::before, .with-tour .case-stage::after {content: none}
 .with-tour .case-plane {transform:none;box-shadow:0 10px 42px #05110f70}
 .with-tour .case-figure {max-width:390px}
 @media (max-width: 720px) {
@@ -124,8 +71,4 @@
   .opening-copy h1 {font-size:clamp(64px, 14.5vw, 102px)}
   .opening-copy p {margin:19px 0 14px; max-width:37ch}
   .opening-photo img {height:clamp(190px, 54vw, 350px);object-position:50% 41%}
-  .with-tour .projects-head h2 {font-size:clamp(63px, 16vw, 106px)}
-  .with-tour .projects-head {align-items:flex-end}
-  .with-tour .site-picker {padding-block:20px}
-  .with-tour .case-stage::after {background:linear-gradient(to bottom, #041513c7, #071d1745 40%, #031410c7)}
 }
