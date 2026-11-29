@@ -18,9 +18,9 @@
 <script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=phase2-v1"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=pencil-bone-2"><script defer src="/edition/site-tour/tour.js?v=pencil-bone-2"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=studio-visits-1"><script defer src="/edition/site-tour/tour.js?v=studio-visits-1"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=phase2-v1">
+<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/editorial.css?v=studio-visits-1">
 </head>
 <body>
 <script>
@@ -261,7 +261,6 @@ if (location.hash === "#from-ballcap") {
           </div>
         </div>
       </div>
-      <img class="storyboard-pencil" src="/edition/site-tour/sideways-pencil.webp" width="131" height="220" alt="" aria-hidden="true" hidden>
       <div class="sw-fracture" aria-hidden="true" hidden>
         <div class="fracture-paper"></div>
         <div class="fracture-bone">
@@ -279,28 +278,41 @@ if (location.hash === "#from-ballcap") {
         </div>
       </div>
       <div class="case-actions"><button type="button" class="case-open sw-cta" data-tour-open="sideways">Try Sideways Studio ↗</button><button type="button" class="watch-demo" data-demo="sideways">See full tour (7s)</button></div>
-    </div></div>
+    </div><canvas class="storyboard-pencil" aria-hidden="true" hidden></canvas></div>
   </article>
-  <article class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
+  <article id="splitbone-exhibit" class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
     <div class="case-stage"><div class="work-panel">
       <div class="case-copy"><small><span>04 / 04</span> Splitbone Studios · Pine workshop</small><h3 class="case-title" id="case-splitbone">Splitbone</h3></div>
       <div class="room-flythrough" aria-hidden="true" hidden>
         <video muted playsinline preload="none" data-src="/edition/site-tour/splitbone-room-pass.mp4" tabindex="-1"></video>
       </div>
-      <div class="room-frame" data-view="kit">
-        <img class="desk-shot" src="/edition/site-tour/splitbone-mixing-view.webp" alt="The stacked mixing screens between the studio monitors at Splitbone" loading="lazy">
-        <img class="kit-shot" src="/edition/site-tour/splitbone-tracking-view.webp" alt="Splitbone’s red tracking kit, with headphones resting on a cymbal" loading="lazy">
-        <button type="button" class="station kit" data-station="kit" aria-pressed="true"><i aria-hidden="true"></i><span>01 · Tracking kit</span></button>
-        <button type="button" class="station desk" data-station="desk" aria-pressed="false"><i aria-hidden="true"></i><span>02 · Mixing desk</span></button>
+      <div class="room-frame">
+        <img class="kit-shot" src="/edition/site-tour/splitbone-tracking-view.webp" alt="The red tracking kit in Splitbone’s pine workshop" loading="lazy">
+        <button type="button" class="station kit" data-station="kit" aria-controls="station-visit"><span>Tracking kit ↗</span></button>
+        <button type="button" class="station desk" data-station="desk" aria-controls="station-visit">
+          <img src="/edition/site-tour/splitbone-mixing-view.webp" alt="" loading="lazy"><span>Mixing desk ↗</span>
+        </button>
       </div>
-      <div class="feature-copy">
-        <h4>Walk the room, pick a station.</h4>
-        <p>Tap the drums for live-room tracking or jump to the outboard desk for mixing &amp; mastering.</p>
-        <div class="sp-console-card" aria-live="polite">
-          <span class="sp-vu" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="station-info">Tracking · Live pine workshop &amp; drum room</span>
+      <div class="feature-copy"><h4>Where do you want to work?</h4><p>Tap the red kit or the mixing desk to explore sessions and rates.</p></div>
+      <section class="station-visit" id="station-visit" aria-labelledby="station-heading" hidden>
+        <img class="station-still" alt="">
+        <video class="station-move" muted playsinline preload="none" aria-hidden="true" hidden></video>
+        <button type="button" class="station-return">← Back to room</button>
+        <div class="station-sheet">
+          <h4 id="station-heading" tabindex="-1"></h4>
+          <div data-offer="kit">
+            <p>Track together in the pine room with Tanner engineering. Bring your instruments or use the studio’s gear.</p>
+            <dl><div><dt>Recording session</dt><dd>from $40 / hour</dd></div></dl>
+            <p class="rate-note">Full projects are quoted as a package.</p>
+            <a class="station-book" href="https://splitbone-room.labmedia.work/#l-book">Book studio time ↗</a>
+          </div>
+          <div data-offer="desk">
+            <dl><div><dt>Mixing</dt><dd>~$75–$300 / song</dd></div><div><dt>Mastering</dt><dd>$50–$100 / song</dd></div><div><dt>Production incl. mixing</dt><dd>~$300 / song</dd></div></dl>
+            <p class="rate-note">Tanner quotes the mix for your project.</p>
+            <a class="station-book" href="https://splitbone-room.labmedia.work/#l-book">Get a studio quote ↗</a>
+          </div>
         </div>
-      </div>
+      </section>
       <div class="case-actions"><button type="button" class="case-open sp-cta" data-tour-open="splitbone">Walk Splitbone ↗</button><button type="button" class="watch-demo" data-demo="splitbone">See full tour (11s)</button></div>
     </div></div>
   </article>

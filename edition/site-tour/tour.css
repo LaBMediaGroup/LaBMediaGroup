@@ -454,34 +454,34 @@
 .case-sideways .watch-demo {font:500 12px/1 var(--mono);color:#2d2b25}
 .case-splitbone {--type:#fff1d0;--paper:#221912;--amber:#ffbe55}
 .case-splitbone .case-title {font-style:italic}
-.room-frame,.room-frame img {position:absolute;inset:0;width:100%;height:100%}
-.room-frame img {object-position:center 48%;transition:transform .55s cubic-bezier(.2,.7,.25,1);transform-origin:68% 44%}
-.room-frame[data-view=desk] img {transform:scale(1.09)}
-.station {
-  position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;
-  color:#fff7da;background:rgba(28,18,10,.86);border:1.5px solid rgba(255,190,85,.55);
-  border-radius:999px;padding:6px 14px;font:600 11.5px/1 var(--mono);letter-spacing:.04em;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  box-shadow:0 8px 24px rgba(0,0,0,.55);
-  transition:background-color .2s,color .2s,transform .2s;
+.room-frame,.room-frame > .kit-shot,.station-visit,.station-still,.station-move {position:absolute;inset:0;width:100%;height:100%}
+.room-frame > .kit-shot,.station-still,.station-move {object-fit:cover;object-position:center}
+.room-frame::after {z-index:0}
+.station {position:absolute;z-index:1;color:#fff6dc;font:600 12px/1.2 var(--mono)}
+.station span,.station-return {
+  display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid #ffca77aa;
+  border-radius:24px;background:#201911ed;color:#fff5da
 }
-.station i {width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.station[aria-pressed=true] {background:var(--amber);color:#1f140a;border-color:var(--amber)}
-.station[aria-pressed=true] i {background:#1f140a;box-shadow:none}
-.station.kit {left:34%;top:50%}.station.desk {left:60%;top:37%}
-.sp-console-card {
-  display:inline-flex;align-items:center;gap:10px;margin-top:8px;
-  padding:8px 13px;border-radius:8px;
-  background:rgba(24,16,9,.78);border:1px solid rgba(255,190,85,.32);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-}
-.sp-vu {display:inline-flex;align-items:flex-end;gap:2.5px;height:14px}
-.sp-vu i {width:3px;border-radius:1px;background:var(--amber);animation:spVu 1.1s ease-in-out infinite alternate}
-.sp-vu i:nth-child(1) {height:6px;animation-delay:0s}
-.sp-vu i:nth-child(2) {height:13px;animation-delay:.22s}
-.sp-vu i:nth-child(3) {height:9px;animation-delay:.45s}
-@keyframes spVu {from{transform:scaleY(.45);opacity:.65}to{transform:scaleY(1);opacity:1}}
-.station-info {font:500 11.5px/1.3 var(--mono);color:#f7e8c6;border:0;padding:0}
+.station.kit {inset:20% 15% 28% 12%;display:grid;place-items:center;background:transparent;padding:0;border:0}
+.station.kit span {box-shadow:0 2px 10px #0008}
+.station.desk {right:var(--g);top:24%;display:flex;align-items:center;background:#201911ed;border:1px solid #ffca77aa;border-radius:6px;overflow:hidden;padding:0}
+.station.desk img {width:56px;height:46px;object-fit:cover}
+.station.desk span {min-height:46px;border:0;background:transparent;padding:0 10px}
+.station-visit {z-index:6;isolation:isolate;color:#fff2d9;background:#221912;overflow:hidden}
+.station-visit[hidden],.station-move[hidden] {display:none}
+.station-visit::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#100c09 0%,rgba(16,12,9,.93) 24%,rgba(16,12,9,.68) 42%,transparent 67%)}
+.station-return,.station-sheet {position:absolute;z-index:1;left:var(--g)}
+.station-return {top:var(--g);font:600 12px var(--mono);cursor:pointer}
+.station-sheet {right:var(--g);bottom:var(--g);max-width:450px;max-height:calc(100% - 78px - var(--g));overflow:auto}
+.station-sheet h4 {margin:0 0 8px;font:400 clamp(32px,4.2vw,64px)/1 var(--serif)}
+.station-sheet p {margin:0 0 12px;max-width:40ch;font:400 15px/1.4 var(--sans)}
+.station-sheet dl {margin:12px 0 8px}
+.station-sheet dl div {display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid #ffe8c14a}
+.station-sheet dt {font:500 14px/1.3 var(--sans)}
+.station-sheet dd {margin:0;text-align:right;color:#ffd394;font:500 12px/1.3 var(--mono)}
+.station-sheet p.rate-note {color:#dfd0ba;font-size:13px}
+.station-book {display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--amber);color:#21170a;font:700 14px var(--sans);text-decoration:none}
+@media (min-width:721px) {.station-visit::after {background:linear-gradient(75deg,#100c09ed,rgba(16,12,9,.7) 31%,transparent 67%)}}
 .case-splitbone .case-actions {border-top:1px solid rgba(255,241,208,.22);padding-top:10px;align-items:center}
 .case-splitbone .sp-cta {
   background:var(--amber);color:#1f140a;border-radius:999px;padding:0 20px;min-height:44px;
@@ -517,7 +517,6 @@
   .bp-hud-rec {top:48px;right:var(--g);font-size:9px;padding:5px 8px}
   .bp-tag {top:114px;font-size:9px;padding:4px 7px}
   .bp-presets button {min-height:44px;padding:0 11px;font-size:11px}
-  .station.kit {left:auto;right:var(--g);top:36%}.station.desk {left:auto;right:var(--g);top:calc(36% + 50px)}
 }
 @media(max-height:560px) and (orientation:landscape) {
   .work-panel {min-height:380px}.case-copy {top:12px}.case-title,.case-sideways .case-title {font-size:54px}
@@ -537,12 +536,7 @@
 #sites.with-tour {background:transparent}
 #main {overflow-x:clip}
 .case-title {position:relative;width:fit-content}
-.room-frame .kit-shot {transition:opacity .25s}
-.room-frame[data-view=desk] .kit-shot {opacity:0}
-.room-frame[data-view=desk] .desk-shot {transform:scale(1.04)}
 .room-frame::after {background:linear-gradient(0deg,#120a05f0,transparent 55%,#0e0806a1)}
-.station.kit,.station.desk {top:42%;left:auto;right:var(--g)}
-.station.desk {top:calc(42% + 52px)}
 @media(max-width:720px) and (orientation:portrait) {
   .case-sideways .case-title {font-size:clamp(41px,11.7vw,80px)}
 }
@@ -636,11 +630,8 @@
 .glass-template {position:absolute;pointer-events:none}
 .glass-window {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .glass-rim {opacity:0;fill:none;stroke:#ffe9ba;stroke-linejoin:round;stroke-linecap:round}
-/* The pencil tip tracks the border between the tunnel and the actual storyboard. */
-.storyboard-pencil {
-  position:absolute;z-index:7;pointer-events:none;height:clamp(70px,12svh,124px);
-  width:auto;left:0;top:0;transform-origin:0 0;
-}
+/* The Boundary between the two stages is a cut beneath the passing pencil. */
+.storyboard-pencil {position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 .work-run.with-camera .case-sideways :is(.sw-ghost,.sw-reel-bar,.sw-pill,.sw-play-trigger,.sw-pencil-line) {
   filter:opacity(var(--leaving,1))
 }

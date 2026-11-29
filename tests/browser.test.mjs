@@ -925,7 +925,10 @@ test('the four exhibits respond directly and each site has two recorded details'
     await page.locator('.next-art').click();
     assert.equal(await page.locator('.animation-cel figcaption').textContent(), 'Ghost Drive');
     await page.locator('.station.desk').click();
-    assert.match(await page.locator('.station-info').textContent(), /Mixing/);
+    const stationVisit = page.locator('#station-visit');
+    assert.equal(await stationVisit.locator('h4').textContent(), 'Mixing & mastering');
+    assert.equal(await stationVisit.getByRole('link', {name:'Get a studio quote'}).getAttribute('href'), 'https://splitbone-room.labmedia.work/#l-book');
+    await stationVisit.getByRole('button', {name:'Back to room'}).click();
     await page.emulateMedia({reducedMotion:'reduce'});
     for (const key of ['sweetbabe','ballcap','sideways','splitbone']) {
       const trigger = page.locator('[data-demo="'+key+'"]');

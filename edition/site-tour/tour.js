@@ -490,13 +490,50 @@
     swGhost.setAttribute("aria-expanded", String(!activeGhost));
     setSwPiece(activeGhost ? "detroit" : "ghost");
   });
-  const stations = [...document.querySelectorAll("[data-station]")];
-  stations.forEach(button => button.addEventListener("click", () => {
-    stations.forEach(b => b.setAttribute("aria-pressed",String(b===button)));
-    find(".room-frame").dataset.view = button.dataset.station;
-    find(".station-info").textContent = button.dataset.station === "kit"
-      ? "Tracking · Live pine workshop & drum room" : "Mixing & mastering · Bring your tracks to the desk";
-  }));
+  const roomPanel = find(".case-splitbone .work-panel");
+  const visit = find(".station-visit");
+  const stationHeading = find("#station-heading");
+  const move = find(".station-move");
+  const stationStill = find(".station-still");
+  const stationReturn = find(".station-return");
+  const offers = [...visit.querySelectorAll("[data-offer]")];
+  const roomControls = [...roomPanel.querySelectorAll(".room-frame,.case-actions,.case-copy,.feature-copy")];
+  let stationTrigger = null;
+
+  function finishStationMove() {
+    move.hidden = true;
+    move.pause();
+  }
+  move.addEventListener("ended", finishStationMove);
+  move.addEventListener("error", finishStationMove);
+  function leaveStation(restoreFocus) {
+    if (visit.hidden) return;
+    finishStationMove();
+    visit.hidden = true;
+    roomControls.forEach(el => { el.inert = false; });
+    if (restoreFocus) stationTrigger.focus({preventScroll:true});
+    stationTrigger = null;
+  }
+  function enterStation(button) {
+    const key = button.dataset.station, kit = key === "kit";
+    stationTrigger = button;
+    offers.forEach(el => { el.hidden = el.dataset.offer !== key; });
+    stationHeading.textContent = kit ? "Recording at the red kit" : "Mixing & mastering";
+    stationStill.src = "/edition/site-tour/" + (kit ? "splitbone-kit-close.webp" : "splitbone-mixing-view.webp");
+    stationStill.alt = kit ? "Inside the red tracking kit at Splitbone Studios" : "The mix session on Splitbone’s stacked monitors";
+    roomControls.forEach(el => { el.inert = true; });
+    visit.hidden = false;
+    stationHeading.focus({preventScroll:true});
+    if (off()) return;
+    move.poster = "/edition/site-tour/splitbone-tracking-view.webp";
+    move.hidden = false;
+    move.src = "/edition/site-tour/visit-" + key + ".mp4";
+    move.play().catch(() => { if (stationTrigger === button && move.paused) finishStationMove(); });
+  }
+  roomPanel.querySelectorAll("[data-station]").forEach(button => button.addEventListener("click", () => enterStation(button)));
+  stationReturn.addEventListener("click", () => leaveStation(true));
+  visit.addEventListener("keydown", e => { if (e.key === "Escape") leaveStation(true); });
+  addEventListener("edition:media", () => { if (off()) finishStationMove(); });
 
   // "See full tour": shot 1 is the full 7–11s phone walkthrough, shot 2 the feature close-up.
   const shots = {
@@ -754,38 +791,60 @@
     return {x:frame.left-panel.left, y:frame.top-panel.top, w:frame.width, h:frame.height};
   }
 
-  // Pick up the live Ballcap divider, draw one stroke, then pull back to the
-  // playable storyboard. Its real artwork stays in register all the way in.
+  // The pencil in the Sideways reel has one 63-frame turn on a 9 × 7 sheet.
+  // Crop a single frame into a viewport-sized canvas, even at the closest pass.
+  const pencilSheet = new Image();
+  const pencilContext = pencil.getContext("2d");
+  pencilSheet.addEventListener("load", () => { progress[2] = undefined; scheduleJourney(); });
+  function loadPencil() {
+    if (!pencilSheet.src) pencilSheet.src = "/edition/site-tour/sideways-pencil-turn.webp";
+  }
+  const nearBallcap = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting) && active && !preview) loadPencil();
+  }, {rootMargin:"75% 0px"});
+  nearBallcap.observe(chapters[1]);
+
   function paintStoryboard(t, width) {
-    const drawing = t > 0 && t < 1;
-    swCase.classList.toggle("is-boarding", drawing);
-    pencil.hidden = !drawing || t >= .70;
-    if (!drawing) {
-      swBoardFrame.style.removeProperty("transform");
+    const between = t > 0 && t < 1;
+    swCase.classList.toggle("is-boarding", between);
+    swCase.style.setProperty("--board-ui",easeRange(.78,.98,t));
+    pencil.hidden = !between || t >= .88;
+    if (!between) {
       surfaces[2].style.removeProperty("opacity");
       return t >= 1 ? "none" : "inset(100% 0 0)";
     }
-
-    const seam = Math.min(width-28, Math.max(28,width*Number(wipe.value)/100));
-    const towardsLeft = seam >= width/2;
-    const edge = blend(seam, towardsLeft ? -2 : width+2, easeRange(.14,.68,t));
-    const reveal = easeRange(.015,.16,t);
-    surfaces[2].style.opacity = reveal;
-    if (!pencil.hidden) {
-      pencil.style.opacity = 1-easeRange(.56,.69,t);
-      // Local tip of the client's pencil frame sits at 16% x, 96% y.
-      const mirror = towardsLeft ? 1 : -1;
-      pencil.style.transform = `translate(${px(edge)},${px(height*.45)}) scaleX(${mirror}) translate(-16%,-96%)`;
+    loadPencil();
+    if (!pencilContext || !pencilSheet.naturalWidth) {
+      pencil.hidden = true;
+      surfaces[2].style.opacity = easeRange(.36,.72,t);
+      return "none";
     }
-    const frame = boardBox;
-    const pullback = 1-easeRange(.61,.95,t);
-    const cover = Math.max(width/frame.w,height/frame.h)*1.025;
-    const dx = width/2 - frame.x - frame.w/2;
-    const dy = height/2 - frame.y - frame.h/2;
-    swBoardFrame.style.transform = `translate(${px(dx*pullback)},${px(dy*pullback)}) scale(${blend(1,cover,pullback)})`;
-    swCase.style.setProperty("--board-ui",easeRange(.86,.99,t));
-    if (t >= .68) return "none";
-    return towardsLeft ? `inset(0 0 0 ${px(Math.max(0,edge))})` : `inset(0 ${px(Math.max(0,width-edge))} 0 0)`;
+    surfaces[2].style.removeProperty("opacity");
+    if (!pencil.hidden) {
+      const ctx = pencilContext;
+      const ratio = Math.min(devicePixelRatio || 1,2);
+      const w = Math.round(width*ratio), h = Math.round(height*ratio);
+      if (pencil.width !== w || pencil.height !== h) { pencil.width=w; pencil.height=h; }
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      ctx.clearRect(0,0,width,height);
+      const lift = easeRange(0,.19,t), approach = easeRange(.14,.61,t), passBy = easeRange(.61,.88,t);
+      const seam = Math.min(width-28,Math.max(28,width*Number(wipe.value)/100));
+      const far = Math.min(height*.00075,.58);
+      const near = Math.hypot(width,height)/42;
+      const scale = far*Math.pow(near/far,approach)*(1+.22*passBy);
+      const cx = blend(seam,width*.5,approach) - passBy*(width*.55 + near*195);
+      const cy = blend(height*.45,height*.50,approach) - height*.038*Math.sin(Math.PI*lift) - height*.14*passBy;
+      const turns = easeRange(.02,.61,t)*1.22;
+      const frame = (47+Math.floor(63*turns))%63;
+      ctx.translate(cx,cy);
+      ctx.rotate((14*lift-37*approach-8*passBy)*Math.PI/180);
+      ctx.scale(scale,scale*(1-.18*approach));
+      ctx.globalAlpha = lift;
+      ctx.drawImage(pencilSheet,(frame%9)*131,Math.floor(frame/9)*220,131,220,-65,-100,131,220);
+      ctx.globalAlpha = 1;
+    }
+    // The barrel covers all four corners at lens contact; exchange the scenes there.
+    return t < .60 ? "inset(100% 0 0)" : "none";
   }
 
   // The last cel becomes the studio's bone title card. Hold the intact mark
@@ -875,6 +934,7 @@
         }
       }
       if (i===3) {
+        if (raw < .995 && !visit.hidden) leaveStation(false);
         mask = paintFracture(raw, width);
         surfaces[2].style.visibility = raw >= .999 ? "hidden" : "";
       }
