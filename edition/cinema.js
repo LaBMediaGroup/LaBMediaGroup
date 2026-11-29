@@ -44,45 +44,210 @@
     video.loop = true;
     video.src = "/edition/projects/sweetbabe-live.mp4";
     const sites = $("#sites");
-    const outline = $("#lab-glass").getAttribute("d");
-    const fill = "M620 277C644 257 667 247 691 260L778 404Q798 440 766 440H472Q438 439 460 403L524 298Q546 310 569 307Q594 305 620 277Z";
-    const glass = new Path2D(outline), liquid = new Path2D(fill);
-    const graduations = new Path2D($("#lab-ticks").getAttribute("d"));
-    let w, h, dpr, markScale, focusX, focusY, p = 0;
-    let lines = [], introX, introY, introScale;
+    let w = 0, h = 0, dpr = 1, letters = [], p = 0;
     const statement = $(".studio-intro", pin);
+    const gasCanvas = $("#introGas", pin);
+    const gasCtx = gasCanvas?.getContext("2d");
+    const puffs = [];
+    let gasW = 0, gasH = 0, lastGasX = null, lastGasY = null;
+
+    function spawnPuff(x, y, vx, vy, radius, hue) {
+      if (puffs.length > 36) puffs.shift();
+      puffs.push({ x, y, vx, vy, r: radius, life: 1, decay: 0.012 + Math.random() * 0.008, hue });
+    }
+    function seedGas() {
+      if (!gasW || !gasH) return;
+      puffs.length = 0;
+      for (let i = 0; i < 6; i++) {
+        spawnPuff(
+          gasW * (0.2 + 0.6 * Math.random()),
+          gasH * (0.25 + 0.55 * Math.random()),
+          (Math.random() - 0.5) * 0.35,
+          -0.18 - Math.random() * 0.2,
+          Math.min(gasW, gasH) * (0.26 + Math.random() * 0.16),
+          i % 2 ? "222,214,61" : "239,165,98"
+        );
+      }
+    }
+    function paintGas(t) {
+      if (!gasCtx || !gasW || !gasH) return;
+      gasCtx.clearRect(0, 0, gasW, gasH);
+      // Ambient gentle drift so the room breathes even before touch
+      if (puffs.length < 7 && Math.random() < 0.06) {
+        spawnPuff(
+          gasW * (0.18 + Math.random() * 0.64),
+          gasH * (0.55 + Math.random() * 0.35),
+          (Math.random() - 0.5) * 0.4,
+          -0.25 - Math.random() * 0.25,
+          Math.min(gasW, gasH) * (0.28 + Math.random() * 0.14),
+          Math.random() < 0.55 ? "222,214,61" : "232,126,68"
+        );
+      }
+      gasCtx.globalCompositeOperation = "lighter";
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const pf = puffs[i];
+        pf.vx += Math.sin(t * 0.0007 + pf.y * 0.008) * 0.014;
+        pf.vy += Math.cos(t * 0.0005 + pf.x * 0.008) * 0.010 - 0.004;
+        pf.vx *= 0.985;
+        pf.vy *= 0.985;
+        pf.x += pf.vx;
+        pf.y += pf.vy;
+        pf.r += 0.35;
+        pf.life -= pf.decay;
+        if (pf.life <= 0) {
+          puffs.splice(i, 1);
+          continue;
+        }
+        const alpha = Math.sin(pf.life * Math.PI) * 0.13;
+        const g = gasCtx.createRadialGradient(pf.x, pf.y, 0, pf.x, pf.y, pf.r);
+        g.addColorStop(0, `rgba(${pf.hue},${alpha.toFixed(3)})`);
+        g.addColorStop(0.55, `rgba(${pf.hue},${(alpha * 0.38).toFixed(3)})`);
+        g.addColorStop(1, `rgba(${pf.hue},0)`);
+        gasCtx.fillStyle = g;
+        gasCtx.beginPath();
+        gasCtx.arc(pf.x, pf.y, pf.r, 0, Math.PI * 2);
+        gasCtx.fill();
+      }
+      gasCtx.globalCompositeOperation = "source-over";
+    }
+    function stirGas(clientX, clientY) {
+      if (!gasCanvas || motionOff()) return;
+      const b = pin.getBoundingClientRect();
+      const x = (clientX - b.left) * 0.5;
+      const y = (clientY - b.top) * 0.5;
+      const vx = lastGasX === null ? 0 : clamp((x - lastGasX) * 0.18, -3.5, 3.5);
+      const vy = lastGasY === null ? -0.6 : clamp((y - lastGasY) * 0.18, -3.5, 3.5);
+      lastGasX = x; lastGasY = y;
+      spawnPuff(x, y, vx, vy, Math.min(gasW, gasH) * 0.24, Math.random() < 0.6 ? "222,214,61" : "239,145,78");
+    }
+    pin.addEventListener("pointermove", e => {
+      if (p > 0.18 && p < 0.88) stirGas(e.clientX, e.clientY);
+    }, { passive: true });
+    pin.addEventListener("pointerleave", () => { lastGasX = lastGasY = null; });
+
+    // Minh Pham-style hold-to-reverse perspective inside #studio
+    const holdCue = $("#holdCue", pin);
+    const introAlt = $(".intro-alt", statement);
+    let holdRadius = 0, holdTarget = 0, holdRaf = 0, holdStart = 0, holdDown = false, lockedFlip = false;
+    function setHoldOrigin(clientX, clientY) {
+      const b = statement.getBoundingClientRect();
+      const x = clamp(((clientX - b.left) / Math.max(1, b.width)) * 100, 6, 94);
+      const y = clamp(((clientY - b.top) / Math.max(1, b.height)) * 100, 8, 92);
+      statement.style.setProperty("--hx", x.toFixed(1) + "%");
+      statement.style.setProperty("--hy", y.toFixed(1) + "%");
+    }
+    function tickHold() {
+      holdRaf = 0;
+      const speed = holdTarget > holdRadius ? 0.14 : 0.18;
+      holdRadius += (holdTarget - holdRadius) * speed;
+      if (Math.abs(holdTarget - holdRadius) < 0.4) holdRadius = holdTarget;
+      statement.style.setProperty("--hold-r", holdRadius.toFixed(1) + "%");
+      if (introAlt) introAlt.setAttribute("aria-hidden", String(holdRadius < 45));
+      if (holdRadius !== holdTarget) holdRaf = requestAnimationFrame(tickHold);
+    }
+    function setHoldTarget(target) {
+      holdTarget = target;
+      if (!holdRaf) holdRaf = requestAnimationFrame(tickHold);
+    }
+    function beginHold(e) {
+      if (e.target.closest("a")) return;
+      if (motionOff()) {
+        lockedFlip = !lockedFlip;
+        statement.classList.toggle("is-flipped", lockedFlip);
+        holdCue?.setAttribute("aria-pressed", String(lockedFlip));
+        return;
+      }
+      holdDown = true;
+      holdStart = performance.now();
+      setHoldOrigin(e.clientX, e.clientY);
+      stirGas(e.clientX, e.clientY);
+      lockedFlip = false;
+      statement.classList.remove("is-flipped");
+      holdCue?.setAttribute("aria-pressed", "true");
+      setHoldTarget(155);
+    }
+    function endHold(e) {
+      if (!holdDown) return;
+      holdDown = false;
+      const quickTapOnCue = e?.target?.closest?.("#holdCue") && performance.now() - holdStart < 220;
+      if (quickTapOnCue) {
+        lockedFlip = !lockedFlip;
+        holdCue?.setAttribute("aria-pressed", String(lockedFlip));
+        setHoldTarget(lockedFlip ? 155 : 0);
+        return;
+      }
+      holdCue?.setAttribute("aria-pressed", "false");
+      setHoldTarget(0);
+    }
+    statement.addEventListener("pointerdown", beginHold);
+    addEventListener("pointerup", endHold);
+    addEventListener("pointercancel", endHold);
+    holdCue?.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        lockedFlip = !lockedFlip;
+        statement.style.setProperty("--hx", "50%");
+        statement.style.setProperty("--hy", "62%");
+        holdCue.setAttribute("aria-pressed", String(lockedFlip));
+        if (motionOff()) statement.classList.toggle("is-flipped", lockedFlip);
+        else setHoldTarget(lockedFlip ? 155 : 0);
+      }
+    });
+
     function layout() {
       w = pin.clientWidth;
       h = pin.clientHeight;
-      const mobile = w < 720 && h > w;
-      dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1900000 / (w*h)));
+      const mobile = w < 760;
+      dpr = Math.min(devicePixelRatio || 1, mobile ? 1.75 : 1.5, Math.sqrt(1900000 / Math.max(1, w * h)));
       for (const c of [M, L]) {
         c.width = Math.round(w * dpr);
         c.height = Math.round(h * dpr);
       }
+      if (gasCanvas) {
+        gasW = Math.max(1, Math.round(w * 0.5));
+        gasH = Math.max(1, Math.round(h * 0.5));
+        gasCanvas.width = gasW;
+        gasCanvas.height = gasH;
+        if (!puffs.length) seedGas();
+      }
       if (ink.ok) ink.size(w, h, dpr);
-      const gutter = w * .045;
-      const usable = w - 2 * gutter;
-      l.font = '100px "Bebas Neue"';
-      const cap = l.measureText("H").actualBoundingBoxAscent / 100 || .71;
-      const widthOf = text => l.measureText(text).width / 100;
-      const rowText = mobile ? "LAB" : "LAB MEDIA";
-      const size = Math.min(usable / (widthOf(rowText) + cap * 1.03), h * .35 / cap);
-      const rowH = size * cap;
-      const mediaSize = mobile ? Math.min(usable / widthOf("MEDIA"), .28 * h / cap) : 0;
-      const gap = mobile ? rowH * .09 : 0;
-      const top = (h - rowH - gap - mediaSize * cap) * .41;
-      const left = (w - size * (widthOf(rowText) + cap * 1.03)) / 2;
-      markScale = rowH / 460;
-      introScale = Math.min(w*.16,h*.12,92)/460;
-      introX = statement.offsetLeft + 210*introScale;
-      introY = statement.offsetTop - 18 - 105*introScale;
-      focusX = left + 210 * markScale;
-      focusY = top + 342 * markScale;
-      lines = [{text:rowText, size, x:left + rowH * 1.03, y:top + rowH}];
-      if (mobile) lines.push({text:"MEDIA", size:mediaSize,
-        x:(w - widthOf("MEDIA") * mediaSize) / 2, y:top + rowH + gap + mediaSize * cap});
-      pin.style.setProperty("--h1y", Math.round(lines.at(-1).y + h * .045) + "px");
+      else {
+        M.style.width = "100%";
+        M.style.height = "100%";
+      }
+      const g = mobile ? 18 : 42;
+      const F = '"Bebas Neue"';
+      l.font = `400 100px ${F}`;
+      const capH = l.measureText("H").actualBoundingBoxAscent / 100 || 0.7;
+      const lines = mobile ? ["LAB", "MEDIA"] : ["LAB MEDIA"];
+      const sizes = lines.map(t => (w - g * 2) / (l.measureText(t).width / 100));
+      if (mobile) {
+        sizes[0] = Math.min(sizes[0], (h * 0.27) / capH);
+        sizes[1] = Math.min(sizes[1], (h * 0.27) / capH);
+      } else {
+        sizes[0] = Math.min(sizes[0], (h * 0.42) / capH);
+      }
+      letters = [];
+      let y = mobile ? Math.max(58, h * 0.12) : h * 0.48 - sizes[0] * capH * 0.56;
+      lines.forEach((t, li) => {
+        const s = sizes[li];
+        l.font = `400 ${s}px ${F}`;
+        y += s * capH;
+        const lineW = l.measureText(t).width;
+        const x0 = (w - lineW) / 2;
+        for (let i = 0; i < t.length; i++) {
+          if (t[i] !== " ") {
+            const x = x0 + l.measureText(t.slice(0, i)).width;
+            const cw = l.measureText(t[i]).width;
+            letters.push({ ch: t[i], x, cw, base: y, s, capH: s * capH });
+          }
+        }
+        y += s * 0.055;
+      });
+      // Warhol-style falling order: the A drops first ("L B"), then the rest tumble cleanly.
+      const order = [1, 6, 3, 0, 7, 4, 2, 5];
+      order.forEach((li, k) => letters[li] && (letters[li].k = k));
+      pin.style.setProperty("--h1y", `${Math.round(y + (mobile ? 22 : 34))}px`);
     }
     function cover(ctx, src, s = 1) {
       const sw = src.videoWidth || src.naturalWidth,
@@ -93,80 +258,66 @@
         k = Math.max(W2 / sw, H2 / sh) * s;
       ctx.drawImage(src, (W2 - sw * k) / 2, (H2 - sh * k) / 2, sw * k, sh * k);
     }
-    let targetFill = 0, pullFill = 0;
-    sec.addEventListener("edition:pull", event => {targetFill=event.detail;});
+    // Light meter keeps live footage bright and legible inside the LAB MEDIA letters.
+    const LM = document.createElement("canvas");
+    LM.width = LM.height = 8;
+    const lm = LM.getContext("2d", { willReadFrequently: true });
+    let gain = 1.25, gainT = 1.25, metered = 0;
+    function meter(src, t) {
+      if (t - metered >= 400) {
+        metered = t;
+        try {
+          lm.drawImage(src, 0, 0, 8, 8);
+          const d = lm.getImageData(0, 0, 8, 8).data;
+          let y = 0;
+          for (let i = 0; i < d.length; i += 4)
+            y += d[i] * 0.2126 + d[i + 1] * 0.7152 + d[i + 2] * 0.0722;
+          gainT = clamp(122 / Math.max(22, y / 64), 0.95, 1.65);
+        } catch {}
+      }
+      gain = lerp(gain, gainT, 0.1);
+    }
     function draw(t) {
-      pullFill += (targetFill-pullFill)*.3;
-
       const src = video.readyState >= 2 ? video : poster;
-      const gather = smooth(.025,.22,p);
-      const scale = lerp(markScale,introScale,gather);
-      const cx = lerp(focusX,introX,gather);
-      const cy = lerp(focusY,introY,gather);
-      l.resetTransform();
+      l.setTransform(1, 0, 0, 1, 0, 0);
       l.globalCompositeOperation = "source-over";
       l.clearRect(0, 0, L.width, L.height);
-      l.setTransform(dpr,0,0,dpr,0,0);
+      l.setTransform(dpr, 0, 0, dpr, 0, 0);
       l.fillStyle = "#fff";
-      l.save();
-      const exit = smooth(.015,.18,p);
-      l.globalAlpha = 1-exit;
-      l.translate(w*.18*exit,-h*.14*exit);
-      l.rotate(-.12*exit);
-      for (const line of lines) {
-        l.font = '400 ' + line.size + 'px "Bebas Neue"';
-        l.fillText(line.text, line.x, line.y);
-      }
-      l.restore();
-      l.save();
-      l.translate(cx,cy);
-      l.scale(scale,scale);
-      l.translate(-620,-366);
-      l.fill(liquid);
-      if (pullFill > .002) {
+      for (const a of letters) {
+        const st = 0.04 + a.k * 0.036;
+        const k = clamp((p - st) / 0.28);
+        const e = k * k;
+        if (e >= 1) continue;
+        const dir = a.k % 2 ? 1 : -1;
         l.save();
-        l.clip(glass);
-        // Extend the original filmed liquid up the glass as the finger pulls.
-        const level = 290 - 202*pullFill;
-        l.translate(0,level-290);
-        l.fill(liquid);
-        l.fillRect(425,318,400,420);
+        l.font = `400 ${a.s}px "Bebas Neue"`;
+        l.translate(
+          a.x + a.cw / 2 + dir * e * 38,
+          a.base - a.capH / 2 + e * h * 1.15
+        );
+        l.rotate(dir * e * 0.48);
+        l.fillText(a.ch, -a.cw / 2, a.capH / 2);
         l.restore();
       }
-      l.strokeStyle = "#fff";
-      l.lineWidth = 15;
-      l.lineJoin = "round";
-      l.stroke(glass);
-      l.stroke(graduations);
-      l.restore();
-      // Rasterize the video before compositing. WebKit can paint an accelerated
-      // video draw outside a source-in mask; canvas-to-canvas preserves the glyph alpha.
+      meter(src, t);
       m.setTransform(1, 0, 0, 1, 0, 0);
       m.globalAlpha = 1;
       m.fillStyle = "#0b0a09";
       m.fillRect(0, 0, M.width, M.height);
+      if ("filter" in m)
+        m.filter = `brightness(${gain.toFixed(2)}) contrast(1.06) saturate(1.12)`;
       cover(m, src, 1.02);
-      // Keep the performer inside the small mark while it sits by the intro.
-      if (gather > 0 && (src.videoWidth || src.naturalWidth)) {
-        const sw = src.videoWidth || src.naturalWidth;
-        const sh = src.videoHeight || src.naturalHeight;
-        const size = Math.min(sw,sh);
-        m.globalAlpha = gather;
-        m.drawImage(src,(sw-size)*.50,0,size,size,
-          (cx-235*scale)*dpr,(cy-350*scale)*dpr,480*scale*dpr,480*scale*dpr);
-        m.globalAlpha = 1;
-      }
+      if ("filter" in m) m.filter = "none";
       l.setTransform(1, 0, 0, 1, 0, 0);
       l.globalCompositeOperation = "source-in";
       l.drawImage(M, 0, 0);
-      // lift the shadows inside the glyphs so dark footage still reads as letters
       l.globalCompositeOperation = "source-atop";
-      l.fillStyle = "rgba(243,235,221,.36)";
+      l.fillStyle = `rgba(243,235,221,${0.18 + 0.18 * clamp((gain - 1) / 0.7)})`;
       l.fillRect(0, 0, L.width, L.height);
       l.globalCompositeOperation = "source-over";
       m.setTransform(1, 0, 0, 1, 0, 0);
-      m.fillStyle = "#0b0a09";
-      m.fillRect(0, 0, M.width, M.height);
+      m.clearRect(0, 0, M.width, M.height);
       m.drawImage(L, 0, 0);
       if (ink.ok) ink.frame(t);
       if ((src.videoWidth || src.naturalWidth) && !sec.classList.contains("has-frame")) {
@@ -175,7 +326,7 @@
       }
     }
     let lastProgress;
-    const heroLabels = $$(".open-h1, .open-now, .open-cue, .open-slug", pin);
+    const heroLabels = $$(".open-h1, .open-now, .open-cue, .open-slug, .film-project-link", pin);
     function update(t, scrollV) {
       const r = sec.getBoundingClientRect();
       const visible = r.bottom > 0 && r.top < vh();
@@ -184,30 +335,41 @@
         video.pause();
         return;
       }
-      const reading = smooth(.12,.25,p)*(1-smooth(.60,.84,p));
+      const reading = smooth(0.24, 0.42, p) * (1 - smooth(0.76, 0.94, p));
+      const gasVis = smooth(0.16, 0.36, p) * (1 - smooth(0.84, 0.99, p));
       if (p !== lastProgress) {
-        statement.style.setProperty("--reveal",reading.toFixed(3));
-        statement.style.setProperty("--rise",(18*(1-smooth(.12,.25,p))-h*.26*smooth(.49,.81,p)).toFixed(1)+"px");
-        out.style.opacity = (1-smooth(.49,.65,p)).toFixed(3);
-        if (!ink.ok) M.style.opacity = out.style.opacity;
-        sites.style.setProperty("--sleeve",smooth(.65,.96,p).toFixed(3));
-        sites.classList.toggle("approaching", p < .985);
-        for (const el of heroLabels) el.style.opacity = (1-smooth(.025,.14,p)).toFixed(3);
+        statement.style.setProperty("--reveal", reading.toFixed(3));
+        statement.style.setProperty(
+          "--rise",
+          (22 * (1 - smooth(0.24, 0.42, p)) - h * 0.18 * smooth(0.76, 0.95, p)).toFixed(1) + "px"
+        );
+        statement.dataset.interactive = String(reading > 0.55);
+        if (reading < 0.25 && (holdTarget > 0 || lockedFlip)) {
+          lockedFlip = false;
+          holdDown = false;
+          setHoldTarget(0);
+          holdCue?.setAttribute("aria-pressed", "false");
+        }
+        pin.style.setProperty("--gas-vis", gasVis.toFixed(3));
+        const lettersOpacity = (1 - smooth(0.42, 0.56, p)).toFixed(3);
+        out.style.opacity = lettersOpacity;
+        if (!ink.ok) M.style.opacity = lettersOpacity;
+        sites.style.setProperty("--stage-in", smooth(0.78, 0.99, p).toFixed(3));
+        sites.classList.toggle("approaching", p < 0.985);
+        const labelFade = (1 - smooth(0.03, 0.15, p)).toFixed(3);
+        for (const el of heroLabels) el.style.opacity = labelFade;
         lastProgress = p;
       }
-      if (p >= .66 && sec.classList.contains("has-frame")) {
+      if (gasVis > 0.01) paintGas(t);
+      if (p >= 0.58 && sec.classList.contains("has-frame")) {
         video.pause();
-        return false;
+        return gasVis > 0.01;
       }
       if (video.paused) video.play().catch(() => {});
       if (ink.ok) {
-        ink.lens = Math.min(.32, Math.abs(scrollV) / 7500);
-        ink.turb = lerp(
-          ink.turb,
-          Math.min(0.4, Math.abs(scrollV) / 6000),
-          0.15,
-        );
-        ink.smear = lerp(ink.smear, clamp(scrollV / 6000, -0.5, 0.5), 0.2);
+        ink.lens = Math.min(0.28, Math.abs(scrollV) / 7800);
+        ink.turb = lerp(ink.turb, Math.min(0.36, Math.abs(scrollV) / 6200), 0.15);
+        ink.smear = lerp(ink.smear, clamp(scrollV / 6000, -0.45, 0.45), 0.2);
       }
       draw(t);
     }
@@ -219,7 +381,7 @@
       update,
       landingBox() {
         const rect = pin.getBoundingClientRect();
-        return {x:rect.left + focusX, y:rect.top + focusY - 116*markScale, height:480*markScale};
+        return { x: rect.left + w * 0.5, y: rect.top + h * 0.42, height: Math.min(w, h) * 0.3 };
       },
       ink,
       video,
