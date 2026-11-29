@@ -4,6 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LaB Media · Custom websites and tools by Bobby Baldwin</title>
 <meta name="description" content="I’m Bobby. I build custom websites and tools in Shelby Township, Michigan. Try a site, plan a shoot, or tell me what you have in mind.">
+<script>
+  try {
+    const entrance = !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !navigator.connection?.saveData && !localStorage.getItem("lab-world-entrance-v1");
+    if (entrance) {
+      document.documentElement.classList.add("world-entrance-pending");
+      setTimeout(() => document.documentElement.classList.remove("world-entrance-pending"), 1450);
+    }
+  } catch {}
+</script>
 <meta name="theme-color" content="#151610"><link rel="canonical" href="https://labmedia.work/">
 <meta property="og:title" content="LaB Media · Bobby Baldwin"><meta property="og:description" content="Custom websites and hands-on tools from Shelby Township, Michigan."><meta property="og:image" content="https://labmedia.work/assets/lab-media-share.jpg"><meta property="og:url" content="https://labmedia.work/"><meta property="og:type" content="website">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -20,8 +30,8 @@
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
 <link rel="stylesheet" href="/edition/site-tour/tour.css?v=6436c3cef8e2"><script defer src="/edition/site-tour/tour.js?v=3ab5438c006a"></script>
-<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/world/world.css?v=3e0906c085fc">
-<script type="module" src="/edition/world/world.js?v=a96414908fc1"></script></head>
+<script defer src="/contact-form.js?v=1bf2bbe790dd"></script><link rel="stylesheet" href="/edition/world/world.css?v=8f31dee5bcf5">
+<script type="module" src="/edition/world/world.js?v=c6563ae740fb"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a class="brand" href="#main" aria-label="LaB Media home"><img src="/assets/LaBMedia-mark.png" alt="LaB Media" width="1200" height="230"></a><nav aria-label="Sections"><a href="#sites">Websites</a><a href="#tools">Tools</a><a href="#films">Films</a></nav><button id="sound" aria-pressed="false" aria-label="Enable sound" title="Sound"><span aria-hidden="true">◖))</span><small>Off</small></button><a class="reach" href="#contact">Contact Bobby <span>↗</span></a></header>
