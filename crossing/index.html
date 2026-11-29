@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#121110" />
+    <title>Sweet Babe to Ballcap · LaB Media</title>
+    <link rel="icon" href="/images/WhiteBeakerLogo.png" />
+    <link rel="stylesheet" href="./crossing.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="LaB Media home"
+        ><img src="/assets/LaBMedia-mark.png" alt="LaB Media"
+      /></a>
+      <nav>
+        <a href="/#site-index">All projects</a
+        ><button id="motion" hidden>Pause motion</button>
+      </nav>
+    </header>
+    <main>
+      <section
+        class="track"
+        aria-label="From Sweet Babe to Ballcap Productions"
+      >
+        <div class="stage">
+          <img class="flat" src="/pond/img/sweetbabe.jpg" alt="" />
+          <video
+            class="origin"
+            src="/pond/img/clips/sweetbabe.mp4"
+            poster="/pond/img/sweetbabe.jpg"
+            muted
+            playsinline
+            loop
+            preload="none"
+            aria-hidden="true"
+          ></video>
+          <video
+            class="cross"
+            poster="./departure.webp"
+            preload="none"
+            muted
+            playsinline
+            aria-hidden="true"
+          ></video>
+          <video
+            class="destination"
+            src="./tunnel.mp4"
+            poster="./tunnel.webp"
+            muted
+            playsinline
+            loop
+            preload="none"
+            aria-hidden="true"
+          ></video>
+          <canvas
+            class="refraction"
+            width="140"
+            height="140"
+            aria-hidden="true"
+          ></canvas>
+          <div class="caption start">
+            <p>01 / 04 · Kyle Keaser</p>
+            <h1>Sweet Babe</h1>
+            <a href="https://sweetbabemusic.com">Visit the music site ↗</a>
+          </div>
+          <div class="caption finish">
+            <p>02 / 04 · Short films</p>
+            <h2>Ballcap Productions</h2>
+            <a href="#story">Inside the site ↓</a>
+          </div>
+          <a class="scroll-cue" href="#story">Scroll to Ballcap ↓</a>
+        </div>
+      </section>
+      <article id="story">
+        <div class="intro">
+          <p class="eyebrow">Ballcap Productions</p>
+          <h2>The tunnel came first.</h2>
+          <p>
+            We shot <i>Scattered</i> in this tunnel. When I built Ballcap’s
+            site, I wanted the first thing you saw to be a frame from the film.
+          </p>
+          <a href="https://bcp.labmedia.work/">Visit Ballcap Productions ↗</a>
+        </div>
+        <figure class="frame">
+          <img
+            src="./tunnel.webp"
+            alt="A figure stands inside the tunnel in Scattered, with daylight behind him."
+            loading="lazy"
+          />
+          <figcaption>A frame from <i>Scattered</i></figcaption>
+        </figure>
+        <section class="detail">
+          <div>
+            <h3>On the other side of the camera.</h3>
+            <p>
+              Once you’ve seen a film, you can open its chapter and see who was
+              there. The production photos sit with the film they belong to.
+            </p>
+          </div>
+          <div class="pair">
+            <figure>
+              <img
+                src="./crew-wide.webp"
+                width="900"
+                height="675"
+                alt="The crew setting up the shot inside the painted tunnel."
+                loading="lazy"
+              />
+            </figure>
+            <figure>
+              <img
+                src="./crew-reverse.webp"
+                width="900"
+                height="675"
+                alt="The reverse angle shows the camera crew working toward the tunnel entrance."
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </section>
+        <section class="interaction">
+          <div>
+            <h3>Between takes.</h3>
+            <p>
+              I gave the archive a film selector. Choose <i>Scattered</i> and
+              the crew photographs change to that shoot, right where you’re
+              reading.
+            </p>
+          </div>
+          <figure>
+            <video
+              src="/edition/site-tour/ballcap-2.mp4"
+              poster="/edition/site-tour/ballcap-2.webp"
+              playsinline
+              controls
+              preload="none"
+              aria-label="The Ballcap website switching its production gallery to Scattered"
+            ></video>
+            <figcaption>The film selector on the mobile site</figcaption>
+          </figure>
+        </section>
+        <div class="colophon">
+          <p>Built for Ballcap Productions</p>
+          <p>Website design &amp; development · Bobby Baldwin</p>
+          <a href="/#site-index">All projects ↗</a>
+        </div>
+      </article>
+    </main>
+    <script src="./crossing.js" defer></script>
+  </body>
+</html>

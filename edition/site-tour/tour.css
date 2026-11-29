@@ -1,7 +1,7 @@
 #sites.with-tour {padding:0;position:relative;background:#0b0a09;color:#eee9d9;isolation:isolate}
 .with-tour .projects-head {position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0;padding:4px var(--gutter);color:#f6efd7}
 .with-tour .projects-head h2,.with-tour .motion-toggle {font:12px/1.2 var(--mono);color:inherit}
-.site-picker {padding:20px var(--gutter);background:#e8e6d8;color:#211e17}
+.site-picker {scroll-margin-top:var(--head);padding:20px var(--gutter);background:#e8e6d8;color:#211e17}
 .site-picker summary,.case-actions button,.feature-controls button,.station,.demo-bar button,.demo-options button {min-height:44px;cursor:pointer}
 .site-picker summary {width:fit-content;text-decoration:underline;text-underline-offset:4px}
 .site-case {position:relative;--g:clamp(18px,4vw,80px);padding:0 0 clamp(22px,4vw,60px);perspective:1400px}

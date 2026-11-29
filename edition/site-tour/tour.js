@@ -7,7 +7,13 @@
   section.addEventListener("focusin", event => {
     if (!off() && section.classList.contains("approaching") && event.target.closest(".case-sweetbabe,.projects-head")) section.scrollIntoView();
   });
-  find(".index-shortcut").addEventListener("click", () => {find(".site-picker").open = true});
+  const picker = find("#site-index");
+  function openIndex() {
+    if (location.hash === "#site-index") picker.open = true;
+  }
+  find(".index-shortcut").addEventListener("click", () => {picker.open = true});
+  addEventListener("hashchange",openIndex);
+  openIndex();
   const deck = find(".record");
   const play = find(".listen");
   const excerpt = new Audio();

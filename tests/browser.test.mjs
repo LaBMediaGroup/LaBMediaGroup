@@ -1118,3 +1118,21 @@ test('the phone comparison switches project cameras in place and respects reduce
     assert.equal(await page.locator('.motion-compare').count(),0);
   } finally { await page.close(); }
 });
+
+test('the Ballcap story returns to the open project index after a fresh scroll at the end', async () => {
+  const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  try {
+    await page.goto(baseURL+'/crossing/index.html#story');
+    assert.equal(await page.locator('.cross').getAttribute('src'),null);
+    assert.equal(await page.locator('#story .interaction video').count(),1);
+    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+    await page.waitForTimeout(350);
+    assert.equal(new URL(page.url()).hash,'#story');
+    await page.mouse.wheel(0,180);
+    await page.waitForURL(baseURL+'/#site-index');
+    assert.ok(await page.locator('#site-index[open]').isVisible());
+    assert.equal(await page.locator('#site-index .project').count(),4);
+    await page.goBack();
+    assert.match(page.url(),/crossing\/index\.html#story$/);
+  } finally {await page.close();}
+});
