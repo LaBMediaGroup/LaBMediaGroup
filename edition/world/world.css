@@ -1,0 +1,27 @@
+#edition-world {
+  position: fixed;
+  top: var(--head);
+  left: 0;
+  width: 100%;
+  height: calc(100svh - var(--head));
+  z-index: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.world-on #edition-world { visibility: visible; }
+.world-on main, .world-on footer { position: relative; z-index: 1; }
+.world-on #open { background: transparent; }
+.world-on #openGL, .world-on .still-title, .world-on .open-letterbox, .world-on .open-end { visibility: hidden; }
+.world-on .title-reel .open-h1 { top: auto; bottom: 12%; max-width: 23em; }
+.world-on .title-reel :is(.open-h1,.open-now,.open-slug,.open-cue) { opacity: var(--world-copy,1) !important; }
+.world-on .open-h1, .world-on .open-now, .world-on .open-slug { text-shadow: 0 1px 8px #0b0a09; }
+.world-on footer { background: #151610; }
+
+.world-on .title-reel .pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(8 9 9 / .77), transparent 28%, transparent 82%, rgb(8 9 9 / .36));
+  z-index: 0;
+}

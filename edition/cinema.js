@@ -238,7 +238,7 @@
   }
   function runHero(now) {
     heroFrame = 0;
-    if (!heroVisible || document.hidden || motionOff() || viewerOpen())
+    if (window.editionWorld?.active || !heroVisible || document.hidden || motionOff() || viewerOpen())
       return stopHero();
     if (!hero) hero = createHero();
     const speed =
@@ -250,7 +250,7 @@
   }
   function syncHero() {
     if (
-      heroVisible &&
+      !window.editionWorld?.active && heroVisible &&
       !heroFrame &&
       !motionOff() &&
       !document.hidden &&
@@ -259,9 +259,10 @@
       previousY = scrollY;
       previousTime = performance.now();
       heroFrame = requestAnimationFrame(runHero);
-    } else if (!heroVisible || motionOff() || document.hidden || viewerOpen())
+    } else if (window.editionWorld?.active || !heroVisible || motionOff() || document.hidden || viewerOpen())
       stopHero();
   }
+  addEventListener("edition:world", syncHero);
   new IntersectionObserver(([e]) => {
     heroVisible = e.isIntersecting;
     syncHero();

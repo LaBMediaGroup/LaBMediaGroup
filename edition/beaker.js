@@ -146,7 +146,7 @@
   try {
     firstVisit = !sessionStorage.getItem("lab-beaker-welcome");
   } catch {}
-  if (firstVisit && !location.hash && atTop() && !motionOff()) {
+  if (!document.querySelector('#edition-world') && firstVisit && !location.hash && atTop() && !motionOff()) {
     try {
       sessionStorage.setItem("lab-beaker-welcome", "1");
     } catch {}
