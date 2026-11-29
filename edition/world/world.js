@@ -21,7 +21,7 @@ void main() {
   vMaterial=material; vDepth=depth;
 }`;
 const frag = `
-precision mediump float;
+precision highp float;
 uniform sampler2D film;
 uniform float moving;
 uniform vec2 filmCrop;
@@ -171,4 +171,4 @@ async function start() {
   sync();
 }
 // Give the HTML, image-backed lettering and controls a first paint before allocating a context.
-requestAnimationFrame(()=>requestAnimationFrame(()=>start().catch(()=>{})));
+requestAnimationFrame(()=>requestAnimationFrame(()=>start().catch(error=>console.warn("3D gallery unavailable:",error.message))));
