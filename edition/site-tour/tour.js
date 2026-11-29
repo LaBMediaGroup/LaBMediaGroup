@@ -152,7 +152,12 @@
   const chapters = [...run.querySelectorAll(".site-case")];
   const surfaces = chapters.map(chapter => chapter.querySelector(".work-panel"));
   const mast = find(".mast");
+  const modes = { fly: "Fly-through", side: "Side door" };
+  const requested = new URLSearchParams(location.search).get("motion");
+  let preview = Object.hasOwn(modes,requested) ? requested : null;
+  let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
+  const previousLeave = new Array(chapters.length);
   let lastSeam;
   let frame = 0, active = false, height = 0;
 
@@ -163,11 +168,74 @@
     const k=unit((t-a)/(b-a));
     return k*k*(3-2*k);
   }
+  // One wheel impulse on the reference moved the project edge about 400px
+  // per 740px of input. The camera catches up without changing native scroll.
+  const previewSpan = () => height * 1.85;
+  function paintPreview(distances, now) {
+    const y = scrollY;
+    const elapsed = now - lastPaint;
+    const dt = elapsed > 100 ? 1000/60 : Math.min(50,elapsed);
+    if (cameraY === undefined || Math.abs(y-cameraY) > innerHeight*2) cameraY = y;
+    // A longer final settle keeps the last few pixels from snapping into place.
+    const settle = 1-unit(Math.abs(y-cameraY)/(height*.18));
+    const decay = Math.exp(-dt / (220 + 35*settle));
+    cameraY = y + (cameraY - y)*decay;
+    if (Math.abs(cameraY-y)<.2) cameraY = y;
+    lastPaint = now;
+    const span = previewSpan();
+    const arrival = distances.map((d,i) => i ? unit(1 - (d + y - cameraY)/span) : 1);
+    const width = run.clientWidth;
+    surfaces.forEach((panel,i) => {
+      const t = arrival[i], leave = arrival[i+1] || 0;
+      if (progress[i] === t && previousLeave[i] === leave) return;
+      progress[i] = t;
+      previousLeave[i] = leave;
+      const incoming = 1-t;
+      const bank = Math.max(0,1-t/.53);
+      panel.style.transformOrigin = preview === "fly" ? "50% 0" : "100% 50%";
+      if (preview === "fly") {
+        const angle = -27.6 * bank * bank;
+        panel.style.transform = `translate3d(0,${px(height*(incoming-.43*leave))},0) rotate(${angle-4*leave}deg) scale(${1-.13*incoming-.12*leave})`;
+      } else {
+        const angle = (i%2 ? -1 : 1) * 38 * incoming;
+        panel.style.transform = `perspective(950px) translate3d(${px(width*.85*incoming)},${px(height*.24*incoming)},${px(-height*.42*incoming)}) rotateY(${angle}deg) scale(${1-.13*leave})`;
+      }
+      panel.style.clipPath = t === 0 || leave === 1 ? "inset(100% 0 0)" : "none";
+      panel.style.setProperty("--arrived",easeRange(.48,.89,t).toFixed(3));
+      panel.style.setProperty("--leaving",(1-easeRange(.09,.56,leave)).toFixed(3));
+    });
+    if (arrival[1]>.6 && !excerpt.paused) silence();
+    if (cameraY !== y) scheduleJourney();
+  }
+  function installComparison() {
+    const menus = [];
+    for (const host of [find(".projects-head"), ...chapters.map(c=>c.querySelector(".case-copy small"))]) {
+      const select=document.createElement("select");
+      select.className="motion-compare";
+      select.setAttribute("aria-label","Compare project transitions");
+      for (const [id,name] of Object.entries(modes)) select.add(new Option(name,id));
+      select.value=preview;
+      select.addEventListener("change",()=>{
+        preview=select.value;
+        const url=new URL(location.href);
+        url.searchParams.set("motion",preview);
+        history.replaceState(history.state,"",url);
+        menus.forEach(m=>m.value=preview);
+        sizeJourney();
+      });
+      host.append(select);
+      menus.push(select);
+    }
+  }
   function paintJourney() {
     frame = 0;
     if (!active) return;
     const top = mast.offsetHeight;
     const distances = chapters.map(el => el.getBoundingClientRect().top-top);
+    if (preview) {
+      paintPreview(distances, performance.now());
+      return;
+    }
     const width = run.clientWidth;
     const span = height*.86;
     const center = {x:deck.offsetLeft,y:deck.offsetTop};
@@ -216,14 +284,15 @@
     // A short screen needs ordinary scroll travel to reach every control.
     active=!off() && height<=innerHeight-mast.offsetHeight+2;
     run.style.setProperty("--panel-height",px(height));
-    run.style.setProperty("--step",px(height*1.32));
-    run.style.setProperty("--overlap",px(height*.86));
+    run.style.setProperty("--step",px(height*(preview ? 2.06 : 1.32)));
+    run.style.setProperty("--overlap",px(preview ? previewSpan() : height*.86));
     progress.fill(undefined);
+    cameraY = undefined;
     run.classList.toggle("with-camera",active);
     if (active) paintJourney();
     else {
       surfaces.forEach(panel=>{
-        for (const property of ["clip-path","--arrived","--leaving"])
+        for (const property of ["clip-path","transform","transform-origin","--arrived","--leaving"])
           panel.style.removeProperty(property);
       });
       deck.style.removeProperty("--exit-scale");
@@ -240,5 +309,6 @@
   addEventListener("resize",sizeJourney);
   addEventListener("edition:media",sizeJourney);
   new ResizeObserver(sizeJourney).observe(surfaces[0]);
+  if (preview) installComparison();
   sizeJourney();
 })();

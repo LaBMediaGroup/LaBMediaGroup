@@ -74,3 +74,6 @@ images/*/
 *.ARW
 *.braw
 *.BRAW
+
+# Local reference captures and frame comparisons
+.reanimate/

@@ -142,3 +142,6 @@
     translate:calc((1 - var(--sleeve,1)) * 12vw) 0;
   }
 }
+
+.motion-compare {font:12px var(--mono);min-height:44px;pointer-events:auto;color:inherit;background:var(--paper,#0b0a09);border:0;border-bottom:1px solid currentColor;max-width:10em;cursor:pointer}
+.case-copy small .motion-compare {margin-left:4px}

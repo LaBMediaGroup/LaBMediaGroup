@@ -1062,3 +1062,32 @@ test('the Ballcap arrival settles into the filmed title and only plays on the re
     assert.ok(await page.locator('.still-title').isVisible());
   } finally {await page.close();}
 });
+
+test('the phone comparison switches project cameras in place and respects reduced motion', async () => {
+  const page = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
+  try {
+    await page.goto(baseURL + '/?motion=fly#sites');
+    const headingMenu = page.locator('.projects-head .motion-compare');
+    assert.equal(await headingMenu.inputValue(), 'fly');
+    const panel = page.locator('.case-ballcap .work-panel');
+    await page.evaluate(() => {
+      const caseTop = document.querySelector('.case-ballcap').getBoundingClientRect().top + scrollY;
+      scrollTo(0, caseTop - document.querySelector('.mast').offsetHeight - .925*document.querySelector('.work-panel').offsetHeight);
+    });
+    await page.waitForFunction(() => document.querySelector('.case-ballcap .work-panel').style.transform.includes('rotate('));
+    const oldY = await page.evaluate(()=>scrollY);
+    await page.locator('.case-ballcap select').evaluate(el => {
+      el.value='side';
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    assert.equal(await headingMenu.inputValue(),'side');
+    assert.equal(new URL(page.url()).searchParams.get('motion'),'side');
+    assert.ok(Math.abs(await page.evaluate(()=>scrollY)-oldY)<2);
+    assert.match(await panel.evaluate(el=>el.style.transform),/rotateY/);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>!document.querySelector('.work-run.with-camera'));
+    assert.equal(await panel.evaluate(el=>el.style.transform),'');
+    await page.goto(baseURL);
+    assert.equal(await page.locator('.motion-compare').count(),0);
+  } finally { await page.close(); }
+});
