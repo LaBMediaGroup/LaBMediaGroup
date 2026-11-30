@@ -690,14 +690,18 @@
   const actInk = actCanvas.getContext("2d");
   const castSheet = new Image();
   const reelPencil = find(".sw-reel-pencil");
+  const paperStage = reelPencil.closest(".sw-paper-stage");
   const playerOrigin = "https://player.vimeo.com";
-  let player = null, playerReady = false, contact = false, fallbackTimer = 0, unavailable = false;
+  let player = null, playerReady = false, contact = false, fallbackTimer = 0;
 
   function dismissPlayer() {
     clearTimeout(fallbackTimer);
     player?.remove();
     player = null;
     playerReady = contact = false;
+    paperStage.classList.remove("reel-exposed");
+    swBoardFrame.style.removeProperty("--reel-black");
+    reelPencil.hidden = true;
     swBoardFrame.classList.remove("reel-ready");
   }
   function playOnContact() {
@@ -706,9 +710,16 @@
     swBoardFrame.classList.add("reel-ready");
     player.tabIndex = 0;
     player.contentWindow.postMessage({method:"play"}, playerOrigin);
+    // Expose the native controls if autoplay needs a tap.
+    clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(exposeReel, 1800);
+  }
+  function exposeReel() {
+    clearTimeout(fallbackTimer);
+    paperStage.classList.add("reel-exposed");
   }
   function preparePlayer() {
-    if (player || unavailable) return;
+    if (player) return;
     player = document.createElement("iframe");
     player.title = "Sideways Studio 2024 Animation Reel";
     player.allow = "autoplay; fullscreen; picture-in-picture";
@@ -719,7 +730,7 @@
     player.onload = () => player?.contentWindow.postMessage({method:"ping"},playerOrigin);
     swBoardFrame.append(player);
     fallbackTimer = setTimeout(() => {
-      if (!playerReady) { unavailable=true; dismissPlayer(); }
+      if (!playerReady) dismissPlayer();
     },8000);
   }
   window.addEventListener("message", event => {
@@ -728,16 +739,25 @@
     if (typeof data === "string") {
       try { data=JSON.parse(data); } catch { return; }
     }
-    if (!data || playerReady || (data.event !== "ready" && data.method !== "ping")) return;
+    if (!data) return;
+    if (contact && !paperStage.classList.contains("reel-exposed") && (data.event === "playing" || (data.event === "timeupdate" && data.data?.seconds > 0))) {
+      exposeReel();
+      return;
+    }
+    if (playerReady || (data.event !== "ready" && data.method !== "ping")) return;
     playerReady=true;
     clearTimeout(fallbackTimer);
+    for (const value of ["playing","timeupdate"]) {
+      player.contentWindow.postMessage({method:"addEventListener",value}, playerOrigin);
+    }
     if (contact) playOnContact();
   });
   let actFrame = 0, actStart = 0, actPlaying = false, actWanted = false, actTime = 0;
-  let stageWidth = 0, stageHeight = 0;
+  let stageWidth = 0, stageHeight = 0, frameX = 0, frameY = 0, frameWidth = 0, frameHeight = 0;
+  const tossStart = 2.08, tossLength = .62, actEnd = 3.02;
   // Columns 0–3 are the original keys, 4–7 the breakdowns and 8–9 the downward looks.
   const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
-  const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.98,6],[2.13,3],[2.43,8],[2.68,9]];
+  const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]];
   function celAt(cues,time) {
     let cel = cues[0][1];
     for (const [at,index] of cues) {
@@ -762,36 +782,43 @@
     const alHands = [[91,164],[48,124],[92,119],[45,233],[64,163],[32,67],[75,174],[53,158]];
     const hand = (origin,point) => [origin+(point[0]-128)*scale,y+point[1]*scale];
     let point, angle = 0;
-    if (time >= 2.56 || !actPlaying) { reelPencil.hidden=true; return; }
+    if (!actPlaying || !player) { reelPencil.hidden=true; return; }
+    const flight = unit((time-tossStart)/tossLength);
     if (time < 1.09) point=hand(joe,joeHands[jc]);
     else if (time < 1.55) {
       const t=(time-1.09)/.46, from=hand(joe,joeHands[2]), to=hand(al,alHands[1]);
       point=[blend(from[0],to[0],t),blend(from[1],to[1],t)-4*t*(1-t)*size*.25];
       angle=t*Math.PI*2;
+    } else if (time < tossStart) {
+      point=hand(al,alHands[ac]);
+      angle=-.24*easeRange(1.68,1.95,time);
     } else {
-      const release = hand(al,alHands[3]);
-      if (time < 2.13) point=hand(al,alHands[ac]);
-      else {
-        const drop = unit((time-2.21)/.35);
-        point=[release[0]-size*.13*drop,Math.min(release[1],h-size*.16)+size*.46*drop*drop];
-        angle=-.60+.90*drop;
-      }
+      // Throw from Al's extended hands into the opening drawing. The reel's
+      // pencil is centered at 41.8% across, 43% down the 16:9 picture.
+      const from = hand(al,alHands[5]);
+      const destX = frameX + frameWidth*.418, destY = frameY + frameHeight*.43;
+      point=[blend(from[0],destX,flight),
+        blend(from[1],destY,flight) - 4*flight*(1-flight)*(destY-from[1])*.47];
+      angle=-.24*(1-flight) - Math.PI*2*easeRange(0,.96,flight);
     }
-    const pencilHeight=size*.24, pencilWidth=pencilHeight*131/220;
+    const outline = flight ? easeRange(frameY-size*.08,frameY+frameHeight*.14,point[1]) : 0;
+    const depth = easeRange(.10,.95,flight);
+    const pencilHeight = blend(size*.24,frameHeight*.25,depth);
+    const pencilWidth = pencilHeight * blend(131/220,162/288,outline);
     reelPencil.hidden=false;
     reelPencil.style.width=px(pencilWidth);
+    reelPencil.style.height=px(pencilHeight);
+    reelPencil.style.setProperty("--outline",outline);
     reelPencil.style.transform=`translate3d(${px(point[0]-pencilWidth/2)},${px(point[1]-pencilHeight/2)},0) rotate(${angle}rad)`;
-    // Fire on the first frame the falling graphite tip crosses the player edge.
-    if (time>=2.21 && point[1]+pencilHeight*.45>=h && !contact) playOnContact();
+    swBoardFrame.style.setProperty("--reel-black",easeRange(1.88,2.30,time));
+    if (flight===1 && !contact) playOnContact();
   }
   function paintAct(now) {
     actFrame=0;
     if (!actWanted || !actPlaying) return;
-    actTime=Math.min(2.8,(now-actStart)/1000);
+    actTime=Math.min(actEnd,(now-actStart)/1000);
     drawAct(actTime);
-    // A dropped frame can skip the contact drawing on a fast scroll.
-    if (actTime>=2.56 && !contact) playOnContact();
-    if (actTime<2.8) actFrame=requestAnimationFrame(paintAct);
+    if (actTime<actEnd) actFrame=requestAnimationFrame(paintAct);
   }
   function setAct(wanted) {
     actWanted=wanted && !off() && !document.hidden;
@@ -799,11 +826,12 @@
     if (actWanted===actPlaying) return;
     actPlaying=actWanted;
     if (actPlaying) {
+      actTime=0;
       preparePlayer();
       actStart=performance.now();
       actFrame=requestAnimationFrame(paintAct);
     } else {
-      cancelAnimationFrame(actFrame);actFrame=0;actTime=2.8;
+      cancelAnimationFrame(actFrame);actFrame=0;actTime=actEnd;
       dismissPlayer();
       drawAct(actTime);
     }
@@ -813,7 +841,11 @@
     const pixelRatio=Math.min(devicePixelRatio || 1,2);
     actCanvas.width=Math.round(stageWidth*pixelRatio);actCanvas.height=Math.round(stageHeight*pixelRatio);
     actInk?.setTransform(pixelRatio,0,0,pixelRatio,0,0);
-    drawAct(actPlaying ? actTime : 2.8);
+    frameX = swBoardFrame.offsetLeft - actCanvas.parentElement.offsetLeft + swBoardFrame.clientLeft;
+    frameY = swBoardFrame.offsetTop - actCanvas.parentElement.offsetTop + swBoardFrame.clientTop;
+    frameWidth = swBoardFrame.clientWidth;
+    frameHeight = swBoardFrame.clientHeight;
+    drawAct(actPlaying ? actTime : actEnd);
   }
   new ResizeObserver(sizeAct).observe(actCanvas);
   castSheet.onload=()=>{sizeAct();setAct(actWanted);};
