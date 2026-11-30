@@ -416,8 +416,10 @@
   const floorPlate = ballcap.querySelector(".bp-landing");
   let travel = 0;
   let flightRequested = false;
-  let requestedTime = -1;
-  let renderedFrame = false;
+  const frameSeconds = 1 / 24;
+  const lastCameraFrame = 60;
+  let cameraTick = 0, cameraVisible = false, manualAdvance = false;
+  let displayedTime = 0, lastSeek = 0, playPending = false;
 
   async function loadFlight() {
     if (flightRequested) return;
@@ -433,54 +435,96 @@
       flight.src = flight.dataset.src;
     }
   }
-  // Seek one frame at a time. A new wheel or touch event can replace the
-  // destination while Safari is decoding the previous request.
-  function seekFlight() {
-    if (!Number.isFinite(flight.duration) || flight.readyState < 2 || flight.seeking) return;
-    const next = Math.round(travel * 60) / 24;
-    if (next === requestedTime) return;
-    requestedTime = next;
-    flight.currentTime = Math.min(next, flight.duration - .001);
-  }
-  function paintFlight() {
-    flight.style.opacity = renderedFrame ? String(Math.min(1, travel * 16)) : "0";
-    // Hold the full-resolution desk still once the camera reaches its final pose.
-    const onFloor = travel >= .999 && floorPlate.naturalWidth > 0;
+  function paintFlight(mediaTime) {
+    displayedTime = mediaTime;
+    const progress = unit(mediaTime / (lastCameraFrame * frameSeconds));
+    flight.style.opacity = String(Math.min(1, progress * 16));
+    ballcap.style.setProperty("--room-shade", String(1 - .35 * progress));
+    const portrait = matchMedia("(orientation:portrait)").matches;
+    const origin = portrait ? 89 : 82;
+    const center = portrait ? 50 - 13 * easeRange(.68, 1, progress) : 50;
+    flight.style.objectPosition = blend(origin, center, Math.min(1, progress * 1.7)) + (portrait ? "% 45%" : "% 42%");
+    // The high-resolution still shares the last camera pose. Reveal it only
+    // when the moving picture has actually arrived there.
+    const onFloor = progress >= .999 && floorPlate.naturalWidth > 0;
     ballcap.toggleAttribute("data-floor", onFloor);
-    const location = onFloor || (renderedFrame && travel > .68) ? "Studio floor" : "Control room";
+    const location = progress > .68 ? "Studio floor" : "Control room";
     if (roomName.textContent !== location) roomName.textContent = location;
-    const away = onFloor || (renderedFrame && travel > .06);
+    const away = progress > .06;
     if (away !== ballcap.hasAttribute("data-away")) {
       ballcap.toggleAttribute("data-away", away);
       updateCue();
     }
   }
-  floorPlate.addEventListener("load", paintFlight);
-  flight.addEventListener("loadeddata", () => {
-    renderedFrame = travel < .04;
-    seekFlight();
-    paintFlight();
-  });
+  function queueCamera() {
+    if (!cameraTick && cameraVisible && !document.hidden && flight.readyState >= 2)
+      cameraTick = requestAnimationFrame(advanceCamera);
+  }
+  function advanceCamera(now) {
+    cameraTick = 0;
+    if (!cameraVisible || document.hidden || flight.readyState < 2) return;
+    const target = Math.round(travel * lastCameraFrame) * frameSeconds;
+    const delta = target - flight.currentTime;
+    const atEnd = target === lastCameraFrame * frameSeconds;
+    if ((atEnd && (flight.ended || displayedTime >= target)) ||
+        (!atEnd && Math.abs(delta) < frameSeconds * .52)) {
+      if (!flight.paused) flight.pause();
+      if (target === 0 && flight.currentTime > 0 && !flight.seeking) flight.currentTime = 0;
+      return;
+    }
+    if ((delta < 0 && !atEnd) || manualAdvance) {
+      // Reverse playback rates aren't portable. Step through adjacent poses
+      // at the authored cadence, also used when inline playback is blocked.
+      if (!flight.paused) flight.pause();
+      if (!flight.seeking && now - lastSeek >= frameSeconds * 1000 - 2) {
+        lastSeek = now;
+        const step = Math.sign(delta) * frameSeconds;
+        flight.currentTime = Math.max(0, Math.min(lastCameraFrame * frameSeconds,
+          Math.abs(delta) < frameSeconds ? target : flight.currentTime + step));
+      }
+    } else {
+      // A swipe selects a destination. The decoder plays all the intervening
+      // frames, even if the scroll event went straight to the landing.
+      const rate = delta < .18 ? .75 : 1;
+      if (flight.playbackRate !== rate) flight.playbackRate = rate;
+      if (flight.paused && !flight.seeking && !playPending) {
+        playPending = true;
+        flight.play().catch(error => {
+          if (error.name !== "AbortError") manualAdvance = true;
+        }).finally(() => { playPending = false; queueCamera(); });
+      }
+    }
+    queueCamera();
+  }
+  function onCameraFrame(now, metadata) {
+    paintFlight(metadata.mediaTime);
+    flight.requestVideoFrameCallback(onCameraFrame);
+  }
+  if (flight.requestVideoFrameCallback) flight.requestVideoFrameCallback(onCameraFrame);
+  else flight.addEventListener("timeupdate", () => paintFlight(flight.currentTime));
   flight.addEventListener("seeked", () => {
-    renderedFrame = true;
-    seekFlight();
-    paintFlight();
+    if (flight.paused) paintFlight(flight.currentTime);
+    queueCamera();
   });
-  flight.addEventListener("error", () => {
-    renderedFrame = false;
-    paintFlight();
-  });
-  function moveCamera(progress) {
-    if (travel === progress) return;
+  flight.addEventListener("ended", () => paintFlight(lastCameraFrame * frameSeconds));
+  flight.addEventListener("loadeddata", queueCamera);
+  flight.addEventListener("canplay", queueCamera);
+  floorPlate.addEventListener("load", () => paintFlight(displayedTime));
+  function moveCamera(progress, visible = true) {
+    cameraVisible = visible;
     travel = progress;
-    ballcap.style.setProperty("--room-shade",String(1 - .35 * progress));
+    if (!visible || document.hidden) {
+      cancelAnimationFrame(cameraTick);
+      cameraTick = 0;
+      if (!flight.paused) flight.pause();
+      if (progress === 0 && flight.readyState >= 2 && flight.currentTime > 0) {
+        flight.currentTime = 0;
+        paintFlight(0);
+      }
+      return;
+    }
     if (progress > .55 && !floorPlate.hasAttribute("src")) floorPlate.src = floorPlate.dataset.src;
-    seekFlight();
-    paintFlight();
-    const portrait = matchMedia("(orientation:portrait)").matches;
-    const origin = portrait ? 89 : 82;
-    const center = portrait ? 50 - 13 * easeRange(.68, 1, progress) : 50;
-    flight.style.objectPosition = blend(origin, center, Math.min(1, progress * 1.7)) + (portrait ? "% 45%" : "% 42%");
+    queueCamera();
   }
   function updateCue() {
     if (ballcap.hasAttribute("data-away")) {
@@ -1420,7 +1464,10 @@
     frame = 0;
     if (!active) {
       const room = forecast.getBoundingClientRect();
-      moveCamera(0);
+      const offset = mast.offsetHeight - ballcap.getBoundingClientRect().top;
+      const roomOnscreen = room.bottom > mast.offsetHeight && room.top < innerHeight;
+      if (!off() && roomOnscreen) loadFlight();
+      moveCamera(off() ? 0 : easeRange(0, height * .55, offset), !off() && roomOnscreen);
       showRoom(room.bottom>innerHeight*.30 && room.top<innerHeight*.70);
       const rect=swBoardFrame.getBoundingClientRect();
       setAct(rect.bottom>innerHeight*.33 && rect.top<innerHeight*.68);
@@ -1451,7 +1498,7 @@
       monitorHold = Math.max(monitorHold, Math.min(.88, pastMonitor));
     }
     const position = easeRange(monitorHold, 1.84, pastMonitor);
-    if (pastMonitor < 2.96 || travel > 0) moveCamera(position);
+    moveCamera(position, pastMonitor > -.85 && pastMonitor < 2.96);
     const inBallcap = distances[1] < height*.12 && distances[2] > height*.86;
     const finishingReport = roomVisible && !forecast.paused;
     showRoom(inBallcap && (position < .06 || finishingReport));
