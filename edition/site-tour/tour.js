@@ -759,7 +759,7 @@
   castSheet.onload=()=>{sizeAct();setAct(actWanted);};
   const nearCast=new IntersectionObserver(entries=>{
     if (!entries.some(entry=>entry.isIntersecting)) return;
-    castSheet.src="/edition/site-tour/sideways-cast.webp";nearCast.disconnect();
+    castSheet.src="/edition/site-tour/sideways-cast.webp?v=grey-converse";nearCast.disconnect();
   },{rootMargin:"120% 0px"});
   nearCast.observe(swCase);
   // The last cel becomes the studio's bone title card. Hold the intact mark

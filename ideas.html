@@ -368,7 +368,6 @@ body.mode-48 .el[data-k="constraint"]{outline:1px solid var(--accent-dim)}
     </div>
     <div class="foot-bot">
       <span class="made">Made in Shelby Twp, MI<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-      <span class="visits" id="visitCount" hidden></span>
       <span class="made">© 2026 LaB Media<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
     </div>
   </div>
@@ -967,25 +966,6 @@ body.mode-48 .el[data-k="constraint"]{outline:1px solid var(--accent-dim)}
   s.setAttribute('data-goatcounter', 'https://' + CODE + '.goatcounter.com/count');
   document.head.appendChild(s);
 
-  /* Show the site total in the footer, drawn ourselves rather than using
-     GoatCounter's own widget : theirs is a 200x80 bordered box with its own
-     branding, which would look like somebody else's furniture in this room.
-     The JSON endpoint just returns a formatted number.
-
-     Requires "Allow adding visitor counts on your website" in the site
-     settings; it defaults to OFF. If it's off, the request fails and the
-     element stays hidden, so nothing breaks and no empty label appears.
-     Their responses are cached up to four hours, so it lags reality. */
-  var el = document.getElementById('visitCount');
-  if (!el || !window.fetch) return;
-  fetch('https://' + CODE + '.goatcounter.com/counter/TOTAL.json')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){
-      if (!j || !j.count) return;
-      el.innerHTML = '<b>' + j.count + '</b> visits';
-      el.hidden = false;
-    })
-    .catch(function(){ /* stay hidden */ });
 })();
 </script>
 <script src="flight-checklist.js"></script>
