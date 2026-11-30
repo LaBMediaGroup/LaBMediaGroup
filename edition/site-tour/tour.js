@@ -483,6 +483,7 @@
   const stages = surfaces.map(panel => panel.parentElement);
   const touchScreen = matchMedia("(pointer:coarse)");
   let boardBox;
+  let vinylDiameter;
   const bone = fracture.querySelector(".fracture-bone");
   const halves = [bone.querySelector(".bone-left"), bone.querySelector(".bone-right")];
   const flight = find(".room-flythrough");
@@ -606,9 +607,11 @@
     }
   }
   function clearRecordExit() {
-    sbCase.classList.remove("record-exiting");
+    sbCase.classList.remove("record-exiting", "record-covered", "record-reverse");
+    surfaces[0].style.removeProperty("opacity");
     surfaces[0].style.removeProperty("--deck-alpha");
     vinyl.style.removeProperty("transform");
+    vinyl.style.removeProperty("--groove-black");
     sbArm.style.removeProperty("--cut-angle");
     exitSpin = 0;
     applyTurn();
@@ -619,23 +622,33 @@
       clearRecordExit();
       return t >= 1 ? "none" : "inset(100% 0 0)";
     }
+    // The incoming shot is clipped until the reverse of the vinyl covers the lens.
+    const covered = t >= .74;
+    const panel = surfaces[0];
     sbCase.classList.add("record-exiting");
-    const park = easeRange(0, .2, t);
-    const lift = easeRange(.10, .57, t);
-    const travel = unit((t - .23) / .77);
-    const sweep = travel * travel;
-    sbArm.style.setProperty("--cut-angle", blend(armAngle, ARM_REST, park) + "deg");
-    surfaces[0].style.setProperty("--deck-alpha", 1 - easeRange(.34, .71, t));
+    sbCase.classList.toggle("record-covered", covered);
+    panel.style.opacity = 1 - easeRange(.78, 1, t);
+    if (covered) return "none";
 
-    // Carry the playing disc over the incoming frame. Its reflections tilt
-    // with the vinyl while the printed label keeps turning beneath them.
-    const x = width * (.025 * lift + .96 * sweep);
-    const y = -height * (.055 * lift + .38 * sweep);
-    const depth = Math.min(height, width) * (.17 * lift + .12 * sweep);
-    vinyl.style.transform = `translate3d(${px(x)},${px(y)},${px(depth)}) rotateZ(${-17 * lift}deg) rotateX(${50 * lift}deg) rotateY(${-16 * travel}deg)`;
-    exitSpin = 420 * (.30 * lift + .70 * sweep);
+    const park = easeRange(0, .19, t);
+    const lift = easeRange(.05, .34, t);
+    const flip = easeRange(.13, .57, t);
+    // Swap faces edge-on. Keeping only the visible face in the compositor
+    // prevents WebKit from painting the printed label through the underside.
+    const reverse = flip >= .5;
+    const pitch = (reverse ? 180 : 0) - 180 * flip;
+    sbCase.classList.toggle("record-reverse", reverse);
+    const rush = unit((t - .17) / .55);
+    const coverScale = 1.45 * Math.hypot(width, height) / vinylDiameter;
+    const scale = (1 + .13 * lift) * Math.pow(coverScale, rush * rush);
+    sbArm.style.setProperty("--cut-angle", blend(armAngle, ARM_REST, park) + "deg");
+    panel.style.setProperty("--deck-alpha", 1 - easeRange(.25, .62, t));
+    vinyl.style.setProperty("--groove-black", easeRange(.61, .72, t));
+    // Scale in the screen plane so the tilted rim never crosses the CSS camera.
+    vinyl.style.transform = `translate3d(0,${px(-height * .045 * lift)},${px(62 * lift)}) scale(${scale}) rotateZ(${-11 * lift}deg) rotateX(${pitch}deg)`;
+    exitSpin = 145 * flip;
     applyTurn();
-    return "none";
+    return "inset(100% 0 0)";
   }
   function measureBoard() {
     const frame = swBoardFrame.getBoundingClientRect();
@@ -967,6 +980,7 @@
     fracture.hidden = true;
     flight.hidden = true;
     if (active) {
+      vinylDiameter = Math.max(1, sbDeck.offsetWidth);
       boardBox = measureBoard();
     }
     paintJourney();

@@ -121,9 +121,22 @@
 .case-sweetbabe.record-exiting {z-index:1}
 .work-run.with-camera .record-exiting .work-panel {pointer-events:none}
 .record-exiting :is(.sb-play,.sb-caption,.projects-head,.sb-marquee,.sb-demo-callout) {opacity:var(--leaving,1)}
-.record-exiting :is(.sb-backdrop,.deck-light,.sb-beam,.sb-platter-rim,.sb-spindle,.sb-arm) {opacity:var(--deck-alpha,1)}
+.record-exiting :is(.deck-light,.sb-beam,.sb-platter-rim,.sb-spindle,.sb-arm) {opacity:var(--deck-alpha,1)}
 .record-exiting .sb-arm {transition:none}
 .record-exiting .sb-vinyl {will-change:transform}
+.record-reverse :is(.sb-disc,.sb-sheen) {visibility:hidden}
+.record-reverse .sb-vinyl::before {
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+
+  background:linear-gradient(rgb(0 0 0 / var(--groove-black,0)) 0 100%),
+    conic-gradient(from -20deg,transparent 8%,#a59b8a26 15%,transparent 21% 57%,#897e6821 66%,transparent 73%),
+    repeating-radial-gradient(circle,#101010 0 1.4px,#1b1917 1.6px 2.6px,#100f0f 3px);
+}
+.case-sweetbabe.record-covered .work-panel {background:#000}
+.record-covered .work-panel > * {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-paused) .with-tour .work-panel {max-height:none}
+}
 .sb-arm .sb-arm-hit {pointer-events:stroke;cursor:grab;touch-action:none}
 .sb-arm .sb-arm-hit-head {pointer-events:fill;cursor:grab;touch-action:none}
 .sb-deck.arm-held .sb-arm {--arm-z:38px;transition:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.88))}
