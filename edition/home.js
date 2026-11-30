@@ -37,38 +37,76 @@ function still(src, alt = "") {
   img.src = src;
   return img;
 }
-function cue() {
-  if (!soundOn || !audioContext || viewer.open || document.hidden) return;
-  const ctx = audioContext,
-    length = 0.045;
-  const data = ctx.createBuffer(
-    1,
-    Math.ceil(ctx.sampleRate * length),
-    ctx.sampleRate,
-  );
-  const samples = data.getChannelData(0);
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-  const source = ctx.createBufferSource(),
-    filter = ctx.createBiquadFilter(),
-    gain = ctx.createGain();
-  filter.type = "lowpass";
-  filter.frequency.value = 2700;
-  source.buffer = data;
-  source.connect(filter).connect(gain).connect(ctx.destination);
+// Short contact sounds share the context unlocked by the masthead Sound button.
+let foleyNoise;
+const activeFoley = new Set();
+const lastFoley = new Map();
+function playFoley(kind) {
+  const ctx = audioContext;
+  if (!soundOn || ctx?.state !== "running" || document.hidden || document.querySelector("dialog[open]")) return;
   const now = ctx.currentTime;
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(
-    0.12,
-    now + Math.min(0.12, length * 0.1),
-  );
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
-  source.onended = () => {
-    source.disconnect();
-    filter.disconnect();
-    gain.disconnect();
-  };
-  source.start();
-  source.stop(now + length);
+  if (now - (lastFoley.get(kind) ?? -Infinity) < .30) return;
+  lastFoley.set(kind, now);
+
+  function strike(source, voice, level, delay, duration, attack) {
+    const gain = ctx.createGain();
+    const start = now + delay;
+    gain.gain.setValueAtTime(.0001, start);
+    gain.gain.exponentialRampToValueAtTime(level, start + attack);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+    voice.connect(gain).connect(ctx.destination);
+    activeFoley.add(source);
+    source.onended = () => {
+      activeFoley.delete(source);
+      source.disconnect();
+      voice.disconnect();
+      gain.disconnect();
+    };
+    source.start(start);
+    source.stop(start + duration);
+  }
+  function knock(high, low, level, duration, delay = 0) {
+    const body = ctx.createOscillator();
+    body.frequency.setValueAtTime(high, now + delay);
+    body.frequency.exponentialRampToValueAtTime(low, now + delay + duration);
+    strike(body, body, level, delay, duration, .002);
+  }
+  function brush(hz, level, duration, attack, delay = 0) {
+    if (!foleyNoise) {
+      foleyNoise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .25), ctx.sampleRate);
+      const samples = foleyNoise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    }
+    const grain = ctx.createBufferSource();
+    grain.buffer = foleyNoise;
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = hz;
+    band.Q.value = .72;
+    grain.connect(band);
+    strike(grain, band, level, delay, duration, attack);
+  }
+  switch (kind) {
+    case "record-seat":
+      brush(1280, .17, .13, .035);
+      knock(320, 135, .18, .095, .055);
+      break;
+    case "stylus":
+      knock(1850, 790, .11, .016);
+      brush(2300, .12, .12, .004, .009);
+      break;
+    case "pencil-catch":
+      knock(1100, 670, .13, .033);
+      knock(1660, 890, .054, .029, .019);
+      break;
+    case "shoe":
+      brush(920, .19, .13, .02);
+      knock(270, 155, .11, .065, .032);
+      break;
+    case "switch":
+      brush(2600, .16, .039, .003);
+      break;
+  }
 }
 $("#sound").onclick = async () => {
   if (!audioContext) {
@@ -79,8 +117,9 @@ $("#sound").onclick = async () => {
   soundOn = !soundOn;
   if (soundOn) {
     await audioContext.resume();
-    cue();
+    playFoley("switch");
   } else {
+    for (const source of activeFoley) source.stop();
     await audioContext.suspend();
   }
   $("#sound small").textContent = soundOn ? "On" : "Off";

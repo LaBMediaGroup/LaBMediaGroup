@@ -177,8 +177,19 @@
   const demoTitle = find("#sbDemoCallout .sb-demo-title");
   const demoSub = find("#sbDemoCallout .sb-demo-sub");
   let lastDemoBeat = -1;
+  const recordContacts = [
+    { at: .20, sound: "record-seat", armed: false },
+    { at: .40, sound: "stylus", armed: false },
+  ];
   addEventListener("edition:stage-in", e => {
     stageInVal = typeof e.detail === "number" ? e.detail : (e.detail && typeof e.detail.progress === "number" ? e.detail.progress : 1);
+    for (const contact of recordContacts) {
+      if (stageInVal < contact.at - .09) contact.armed = true;
+      if (stageInVal < contact.at || !contact.armed) continue;
+      contact.armed = false;
+      // Jumping to a later exhibit skips the sounds along with the pictures.
+      if (stageInVal < contact.at + .085 && !off() && excerpt.paused && !armDrag) playFoley(contact.sound);
+    }
     entrySpin = 420 * stageInVal * stageInVal;
     applyTurn();
     if (excerpt.paused && !armDrag) {
@@ -390,6 +401,7 @@
       const key = btn.dataset.venue;
       const info = venueInfo[key];
       if (!info || !venuePop) return;
+      playFoley("switch");
       lastVenueTrigger = btn;
       venueSignBox.className = "sb-venue-sign " + [...btn.classList].find(c => c.startsWith("v-"));
       venueSignBox.innerHTML = btn.innerHTML;
@@ -937,7 +949,7 @@
   }
   function idleDelay() { return 5300 + Math.random()*5200; }
   function gesture(actor, name, priority, now) {
-    if (actor.sequence && actor.priority >= priority) return;
+    if (actor.sequence && actor.priority >= priority) return false;
     // Travel through the half-rise on the way into and out of a bent gesture.
     const approach=actor.pose>=5 ? [[4,125],[0,100]] : [];
     const recover=actor.rest ? [[0,130],[4,150],[6,160]] : [];
@@ -945,6 +957,7 @@
     actor.step=0;
     actor.priority=priority;
     actor.due=now;
+    return true;
   }
   const signature = find(".sw-signature");
   const lockup = find(".sw-lockup");
@@ -1061,6 +1074,7 @@
       cell.style.transform='translate('+px(x-128)+','+px(y-250)+') scale('+scale+')';
     }
     if (elapsed>=.96 && nextStudio.hidden) {
+      if (elapsed < 1.13) playFoley("shoe");
       nextStudio.hidden=false;
       paperStage.classList.add("has-landed");
       landingNudge();
@@ -1185,12 +1199,13 @@
     const react=(name,priority)=>{
       if (!watching) return;
       if (jumpStart!==null) {
+        if (priority===3) playFoley("shoe");
         const cell=jumpCells[i];
         cell.animate([{translate:"0 0"},{translate:"0 -4px",offset:.32},{translate:"0 0"}],
           {duration:310,easing:"ease-out"});
         return;
       }
-      gesture(actor,name,priority,performance.now());
+      if (gesture(actor,name,priority,performance.now()) && priority===3) playFoley("shoe");
       paintWatch();
     };
     actor.button.addEventListener("pointerenter", e=>{
@@ -1316,6 +1331,7 @@
     const previous=actTime;
     actTime=Math.min(actEnd,(now-actStart)/1000-introLength);
     if (previous<0 && actTime>=0) finishSignature();
+    if (player && previous<1.55 && actTime>=1.55 && actTime<1.72) playFoley("pencil-catch");
     drawAct(actTime);
     if (actTime<actEnd) actFrame=requestAnimationFrame(paintAct);
     else startWatching();
