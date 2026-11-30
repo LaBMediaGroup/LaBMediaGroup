@@ -53,6 +53,16 @@
     generation++;analysis=null;file.value='';canvas.width=canvas.height=1;
     get('review').hidden=true;get('status').textContent='';get('target').textContent='';get('result').textContent='';
   }
+  get('rotate').addEventListener('click',()=>{
+    if (!analysis) return;
+    const previous=document.createElement('canvas');
+    previous.width=canvas.width;previous.height=canvas.height;
+    previous.getContext('2d').drawImage(canvas,0,0);
+    canvas.width=previous.height;canvas.height=previous.width;
+    ctx.save();ctx.translate(0,canvas.height);ctx.rotate(-Math.PI/2);
+    ctx.drawImage(previous,0,0);ctx.restore();
+    readFrame();get('status').textContent='Photo rotated. Choose the face or chair area again.';
+  });
   get('clear').addEventListener('click',()=>{clear();file.focus();});
   file.addEventListener('change',async()=>{
     const photo=file.files[0];if(!photo)return;

@@ -105,7 +105,7 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:100%;background:var
 .scout-photo h3{font:30px/1.1 LabCondensed,sans-serif;margin:0}
 .scout-photo label{display:block;font-weight:600;margin:12px 0 4px}
 #scout-file{font:inherit;max-width:100%}
-#scout-file::file-selector-button,#scout-clear{font:inherit;padding:6px 12px;min-height:44px;color:var(--ink);border:1px solid var(--rule);border-radius:4px;background:transparent;cursor:pointer}
+#scout-file::file-selector-button,#scout-clear,#scout-rotate{font:inherit;padding:6px 12px;min-height:44px;color:var(--ink);border:1px solid var(--rule);border-radius:4px;background:transparent;cursor:pointer}
 #scout-review{max-width:800px}#scout-review p{margin:8px 0}
 .scout-frame{display:grid;place-items:center;background:#242821}
 .scout-image{position:relative;max-width:100%;line-height:0}
