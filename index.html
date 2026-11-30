@@ -18,11 +18,11 @@
 <script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=title-mix-1"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=vinyl-exit-1"><script defer src="/edition/site-tour/tour.js?v=vinyl-exit-1"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=project-preview-2"><script defer src="/edition/site-tour/tour.js?v=project-preview-2"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
 <script defer src="/contact-form.js?v=tool-idea-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=title-mix-1">
 <link rel="stylesheet" href="/edition/inquiry.css?v=studio-note-1">
-<link rel="stylesheet" href="/edition/golden-hour.css?v=field-1">
+<link rel="stylesheet" href="/edition/golden-hour.css?v=light-kit-2">
 <script defer src="/sun-calc.js?v=detroit-1"></script><script defer src="/edition/golden-hour.js?v=field-1"></script>
 </head>
 <body>
@@ -199,24 +199,12 @@ if (location.hash === "#from-ballcap") {
       <div class="film-wipe">
         <img src="/assets/hero-v4/SCATTERED-TUNNELWALK.jpg" alt="Joe in profile in the tunnel in Scattered" loading="lazy">
         <div class="set-layer"><img src="/edition/site-tour/scattered-set.webp" alt="Joe standing in the tunnel as the crew films him" loading="lazy"></div>
-        <span class="bp-tag bp-tag-set" aria-hidden="true">ON SET</span>
-        <span class="bp-tag bp-tag-film" aria-hidden="true">IN THE FILM</span>
-        <span class="wipe-line" aria-hidden="true"><i><b>◀</b><b>▶</b></i><small>DRAG</small></span>
-        <input class="wipe-control" type="range" min="0" max="100" value="68" aria-label="Compare Joe in the film and on set">
       </div>
-      <div class="feature-copy">
-        <h4>Who’s behind the shot?</h4>
-        <p>We shot <em>Scattered</em> in this tunnel. Drag left to see who’s behind the camera.</p>
-        <div class="bp-presets" role="group" aria-label="Compare Ballcap camera view">
-          <button type="button" data-bp-split="100" aria-pressed="false">In the film</button>
-          <button type="button" data-bp-split="50" aria-pressed="false">50 / 50</button>
-          <button type="button" data-bp-split="0" aria-pressed="false">On set</button>
-        </div>
-      </div>
-      <div class="case-actions"><button type="button" class="case-open bp-cta" data-tour-open="ballcap">Try Ballcap ↗</button><button type="button" class="watch-demo" data-demo="ballcap">See full tour (7s)</button></div>
+      <div class="feature-copy"><h4><em>Scattered</em></h4><p class="bp-shot-caption">Joe in the tunnel.</p></div>
+      <div class="case-actions"><a class="case-open bp-cta" href="https://bcp.labmedia.work/films/scattered/">Explore the film ↗</a></div>
     </div></div>
   </article>
-  <article id="sideways-exhibit" class="site-case case-sideways" data-exhibit="sideways" data-sw-state="idle" aria-labelledby="case-sideways">
+  <article id="sideways-exhibit" class="site-case case-sideways" data-exhibit="sideways" aria-labelledby="case-sideways">
     <div class="case-stage"><div class="work-panel">
       <div class="case-copy">
         <small><span>03 / 04</span> Al &amp; Joe · Animation</small>
@@ -224,52 +212,16 @@ if (location.hash === "#from-ballcap") {
           <span class="title-site">sidew<i class="sw-tri" aria-hidden="true">▶</i>ys</span>
         </h3>
       </div>
-      <div class="sw-paper-stage" data-sw-piece-active="detroit">
-        <button type="button" class="sw-ghost" aria-label="Tap the Sideways ghost character to preview Ghost Drive" aria-expanded="false">
-          <svg viewBox="0 0 44 52" fill="none" aria-hidden="true">
-            <path d="M22 4 C11 4 5 12 5 24 L5 45 L12 39 L18 45 L22 40 L26 45 L32 39 L39 45 L39 24 C39 12 33 4 22 4 Z" fill="#3B6BFF" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="16" cy="21" r="2.6" fill="#FAF5E8"/>
-            <circle cx="27" cy="21" r="2.6" fill="#FAF5E8"/>
-          </svg>
-          <span class="sw-ghost-bubble" aria-live="polite">Ghost Drive ▷</span>
-        </button>
+      <div class="sw-paper-stage">
+        <canvas class="sw-actors" role="img" aria-label="Joe tosses the Sideways play triangle to Al, who sets it onto the drawing to start the animation."></canvas>
         <div class="sw-board-frame">
-          <span class="sw-pill sw-pill-left">PENCIL</span>
-          <span class="sw-pill sw-pill-right">PICTURE</span>
-          <img class="sw-img-rough" src="/edition/site-tour/detroit-street-rough.webp" alt="Detroit Chinatown 1800s storyboard pencil sketch" width="1280" height="720" loading="lazy">
-          <img class="sw-img-final" src="/edition/site-tour/detroit-street-final.webp" alt="Detroit Chinatown 1800s finished color animation" width="1280" height="720" loading="lazy">
-          <video class="sw-anim-video" src="/edition/site-tour/detroit-street-anim.mp4" poster="/edition/site-tour/detroit-street-rough.webp" playsinline muted preload="metadata"></video>
-          <button type="button" class="sw-play-trigger" id="swPlayTrigger" aria-label="Press play to animate the Detroit Chinatown 1800s street">
-            <span class="sw-play-badge">
-              <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v17l15-8.5z"/></svg>
-            </span>
-            <span class="sw-play-label">Press ▶ to animate Detroit</span>
-          </button>
-          <div class="sw-pencil-line" aria-hidden="true">
-            <span class="sw-pencil-knob">
-              <svg class="sw-pencil-tip" viewBox="0 0 46 68" fill="none">
-                <path d="M12 14 L34 14 L34 45 L23 64 L12 45 Z" fill="#F2B830" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
-                <rect x="12" y="5" width="22" height="10" rx="3" fill="#4E6EF2" stroke="#141414" stroke-width="3.5"/>
-                <path d="M18 53 L28 53 L23 64 Z" fill="#141414"/>
-              </svg>
-              <i>◀ ▶</i>
-            </span>
-          </div>
-          <input class="sw-wipe-input" type="range" min="0" max="100" value="28" aria-label="Drag the yellow pencil to compare storyboard pencil and finished picture">
-        </div>
-        <div class="sw-reel-bar">
-          <div class="sw-reel-pills" role="group" aria-label="Switch Sideways piece">
-            <button type="button" class="sw-replay-btn" id="swReplayBtn" hidden>↺ Replay ▶</button>
-            <button type="button" data-sw-piece="detroit" aria-pressed="true">Detroit Chinatown</button>
-            <button type="button" data-sw-piece="jokes" aria-pressed="false">Joke’s On Who</button>
-            <button type="button" data-sw-piece="ghost" aria-pressed="false">Ghost Drive</button>
-          </div>
+          <img class="sw-img-rough" src="/edition/site-tour/detroit-street-rough.webp" alt="Pencil drawing of Detroit’s Chinatown" width="1280" height="720" loading="lazy">
+          <img class="sw-img-final" src="/edition/site-tour/detroit-street-final.webp" alt="The same Detroit street in finished color" width="1280" height="720" loading="lazy">
+          <video class="sw-anim-video" muted playsinline preload="none" poster="/edition/site-tour/detroit-street-final.webp" src="/edition/site-tour/detroit-street-anim.mp4" aria-label="Sideways Studio’s animated Detroit street"></video>
         </div>
       </div>
       <div class="frame-gate" aria-hidden="true" hidden>
-        <div class="film-wipe">
-          <img src="/assets/hero-v4/SCATTERED-TUNNELWALK.jpg" alt="" loading="lazy">
-          <div class="set-layer"><img src="/edition/site-tour/scattered-set.webp" alt="" loading="lazy"></div>
+        <div class="film-wipe"><img src="/edition/site-tour/scattered-set.webp" alt="" loading="lazy">
         </div>
       </div>
       <div class="sw-fracture" aria-hidden="true" hidden>
@@ -289,7 +241,7 @@ if (location.hash === "#from-ballcap") {
           </svg>
         </div>
       </div>
-      <div class="case-actions"><button type="button" class="case-open sw-cta" data-tour-open="sideways">Try Sideways Studio ↗</button><button type="button" class="watch-demo" data-demo="sideways">See full tour (7s)</button></div>
+      <div class="case-actions"><a class="case-open sw-cta" href="https://ssa.labmedia.work/">Visit Sideways Studio ↗</a></div>
       <div class="exit-pencil" aria-hidden="true" hidden>
         <svg viewBox="0 0 131 220" focusable="false">
           <g stroke="#171419" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
@@ -319,32 +271,9 @@ if (location.hash === "#from-ballcap") {
         <picture><source media="(orientation:portrait)" srcset="/edition/site-tour/workshop-phone-kit.webp">
           <img class="kit-shot" src="/edition/site-tour/workshop-wide-kit.webp" alt="The red tracking kit in Splitbone’s pine workshop" loading="lazy">
         </picture>
-        <button type="button" class="station kit" data-station="kit" aria-controls="station-visit"><span>Tracking kit ↗</span></button>
-        <button type="button" class="station desk" data-station="desk" aria-controls="station-visit">
-          <img src="/edition/site-tour/splitbone-mixing-view.webp" alt="" loading="lazy"><span>Mixing desk ↗</span>
-        </button>
       </div>
-      <div class="feature-copy"><h4>Where do you want to work?</h4><p>Tap the red kit or the mixing desk to explore sessions and rates.</p></div>
-      <section class="station-visit" id="station-visit" aria-labelledby="station-heading" hidden>
-        <img class="station-still" alt="">
-        <video class="station-move" muted playsinline preload="none" aria-hidden="true" hidden></video>
-        <button type="button" class="station-return">← Back to room</button>
-        <div class="station-sheet">
-          <h4 id="station-heading" tabindex="-1"></h4>
-          <div data-offer="kit">
-            <p>Track together in the pine room with Tanner engineering. Bring your instruments or use the studio’s gear.</p>
-            <dl><div><dt>Recording session</dt><dd>from $40 / hour</dd></div></dl>
-            <p class="rate-note">Full projects are quoted as a package.</p>
-            <a class="station-book" href="https://splitbone-room.labmedia.work/#l-book">Book studio time ↗</a>
-          </div>
-          <div data-offer="desk">
-            <dl><div><dt>Mixing</dt><dd>~$75–$300 / song</dd></div><div><dt>Mastering</dt><dd>$50–$100 / song</dd></div><div><dt>Production incl. mixing</dt><dd>~$300 / song</dd></div></dl>
-            <p class="rate-note">Tanner quotes the mix for your project.</p>
-            <a class="station-book" href="https://splitbone-room.labmedia.work/#l-book">Get a studio quote ↗</a>
-          </div>
-        </div>
-      </section>
-      <div class="case-actions"><button type="button" class="case-open sp-cta" data-tour-open="splitbone">Walk Splitbone ↗</button><button type="button" class="watch-demo" data-demo="splitbone">See full tour (11s)</button></div>
+      <div class="feature-copy"><h4>The pine tracking room.</h4></div>
+      <div class="case-actions"><a class="case-open sp-cta" href="https://splitbone-room.labmedia.work/">Step inside Splitbone ↗</a></div>
     </div></div>
   </article>
   </div>
@@ -374,14 +303,13 @@ if (location.hash === "#from-ballcap") {
   </div>
   </details>
 </section>
-<section id="tools" class="tool-section golden-tools" aria-labelledby="gold-title">
-  <div class="gold-feature">
-    <div class="gold-intro"><p class="gold-kicker">From my kit / Golden Hour</p>
-      <h2 id="gold-title">When should<br> <em>we roll?</em></h2>
-      <p>Pick a shoot date. Drag through the last light in Detroit to see where the sun will be when the camera rolls.</p>
-      <a class="gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">Open light planner <span aria-hidden="true">↗</span></a>
-      <p><a href="/room-light.html">Light an indoor scene with Room Light ↗</a></p>
-      <a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a>
+<section id="tools" class="tool-section golden-tools" aria-labelledby="light-kit-title">
+  <div class="kit-heading"><h2 id="light-kit-title">The lighting kit.</h2><nav aria-label="Lighting tools"><a href="#gold-feature">Golden Hour</a><a href="#room-feature">Room Light</a></nav></div>
+  <div class="light-pair"><article class="gold-feature" id="gold-feature">
+    <div class="gold-intro"><p class="gold-kicker">Golden Hour</p>
+      <h3>When should <em>we roll?</em></h3>
+      <p>Scrub the last light in Detroit, then open the planner for your shoot.</p>
+      <a class="gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">Open Golden Hour <span aria-hidden="true">↗</span></a>
     </div>
     <div class="gold-finder" id="goldFinder" hidden>
       <div class="gold-still">
@@ -396,8 +324,17 @@ if (location.hash === "#from-ballcap") {
         <div class="gold-foot"><span id="goldBearing"></span><span id="goldSunset"></span></div>
       </div>
     </div>
-  </div>
-  <div class="tool-index" aria-label="More working tools"><a href="/ideas.html"><span>Story generator</span><small>Build a brief</small><b>↗</b></a><a href="/droneweather.html"><span>Drone weather</span><small>Read the field</small><b>↗</b></a><a href="/skybound.html"><span>Drone guide</span><small>Learn to fly</small><b>↗</b></a><a href="/assistant.html"><span>LaB Assistant</span><small>Find a resource</small><b>↗</b></a></div></section>
+  </article><article class="gold-feature" id="room-feature">
+    <div class="gold-intro"><p class="gold-kicker">Room Light</p>
+      <h3>Where does <em>the light go?</em></h3>
+      <p>Pick a look and place your first light. Check the result on your monitor.</p>
+      <a class="gold-open room-open" href="/room-light.html#interview">Open Room Light <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="room-study"><img src="/edition/light-study/interview-key.webp" alt="Interview lighting study with the speaker’s left side of the image lit" width="800" height="500" loading="lazy">
+      <figcaption><svg viewBox="0 0 104 50" aria-hidden="true"><path d="m17 36 35-23-25 30" fill="#dba365"/><path d="m14 32 12 13" stroke="#f1ce96" stroke-width="4"/><circle cx="55" cy="11" r="7" fill="#eee9db"/><path d="M55 22v10" stroke="#c9c1ae" stroke-dasharray="2 2"/><rect x="48" y="36" width="14" height="9" rx="2" fill="#eee9db"/></svg><span><strong>Soft interview</strong>One diffused panel, 45° to camera-left.</span></figcaption>
+    </figure>
+  </article></div>
+  <div class="tool-index" aria-label="More working tools"><a href="/ideas.html?shoot=1"><span>Story generator</span><small>Build a brief</small><b>↗</b></a><a href="/droneweather.html"><span>Drone weather</span><small>Read the field</small><b>↗</b></a><a href="/skybound.html"><span>Drone guide</span><small>Learn to fly</small><b>↗</b></a><a href="/assistant.html"><span>LaB Assistant</span><small>Find a resource</small><b>↗</b></a></div><a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a></section>
 <section id="films" class="catalog" aria-labelledby="catalog-title">
   <div class="catalog-head"><h2 id="catalog-title">Three films<span>.</span></h2></div>
   <div id="film-list"></div>
@@ -448,7 +385,7 @@ if (location.hash === "#from-ballcap") {
   </div>
 </section>
 <noscript><style>body{overflow:auto;background:#101613;color:#f4f2e9}body>*,#main>*{display:none!important}body>#main{display:block!important}#main>noscript{display:block!important}#plainDirectory{display:grid;gap:1rem;max-width:36rem;margin:auto;padding:10vh 6vw}#plainDirectory a{display:block;padding:.45rem 0;text-decoration:underline}</style>
-<nav id="plainDirectory" aria-label="Directory"><strong>LaB Media · Websites and tools by Bobby Baldwin</strong><a href="https://sweetbabemusic.com">Sweet Babe</a><a href="https://bcp.labmedia.work/">Ballcap Productions · Short films</a><a href="https://ssa.labmedia.work">Sideways Studios</a><a href="https://splitbone-room.labmedia.work">Splitbone studio concept</a><a href="sun.html">Golden hour planner</a><a href="ideas.html">Story generator</a><a href="droneweather.html">Drone weather</a><a href="skybound.html">Drone guide</a><a href="assistant.html">LaB Assistant</a><a href="/pond/film-full/moz.mp4">MOZ Interiors</a><a href="/pond/film-full/brass.mp4">Anthony Brass</a><a href="/pond/film-full/lejuice.mp4">LéJuice</a><a href="contact.html">Contact Bobby</a></nav></noscript>
+<nav id="plainDirectory" aria-label="Directory"><strong>LaB Media · Websites and tools by Bobby Baldwin</strong><a href="https://sweetbabemusic.com">Sweet Babe</a><a href="https://bcp.labmedia.work/">Ballcap Productions · Short films</a><a href="https://ssa.labmedia.work">Sideways Studios</a><a href="https://splitbone-room.labmedia.work">Splitbone studio concept</a><a href="sun.html">Golden hour planner</a><a href="room-light.html">Room Light</a><a href="ideas.html">Story generator</a><a href="droneweather.html">Drone weather</a><a href="skybound.html">Drone guide</a><a href="assistant.html">LaB Assistant</a><a href="/pond/film-full/moz.mp4">MOZ Interiors</a><a href="/pond/film-full/brass.mp4">Anthony Brass</a><a href="/pond/film-full/lejuice.mp4">LéJuice</a><a href="contact.html">Contact Bobby</a></nav></noscript>
 </main>
 <footer id="foot"><img src="/assets/LaBMedia-mark.png" alt="LaB Media" width="1200" height="230" loading="lazy"><nav aria-label="Directory"><a href="resources.html">Resources</a><a href="tools.html">All tools</a><a id="pondWord" href="/explore.html">Explore with Labcoon</a><a href="directory/index.html">Directory</a><a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60" loading="lazy"></a></nav>
 <nav aria-label="Find Bobby online"><a href="https://www.youtube.com/@ThisIsLabMedia">YouTube</a><a href="https://www.instagram.com/thisislabmedia/">Instagram</a><a href="https://www.linkedin.com/in/baldwinrobert/">LinkedIn</a></nav>

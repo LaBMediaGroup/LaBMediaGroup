@@ -798,7 +798,8 @@ test('mobile homepage leads with the websites and working tools', async () => {
     assert.match(await page.locator('.case-ballcap .case-copy').innerText(), /short films/i);
     await page.locator('.site-picker summary').tap();
     assert.match(await page.locator('[data-site="ballcap"]').innerText(), /short films/i);
-    assert.equal(await page.locator('#tools a').count(), 5);
+    assert.ok(await page.locator('#gold-feature a[href*="sun.html"]').count());
+    assert.ok(await page.locator('#room-feature a[href*="room-light.html"]').count());
   } finally {
     await page.close();
   }
@@ -822,36 +823,23 @@ test('all three selected films open in place and return to their row', async () 
   }
 });
 
-test('the four exhibits respond directly and each site has two recorded details', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+test('the homepage keeps the record playable and links the three short previews to their projects', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
-    await page.goto(baseURL);
-    await page.getByRole('link', {name: 'View websites'}).click();
+    await page.goto(baseURL + '/#sites');
     const record = page.locator('.record');
     await record.press('ArrowRight');
-    assert.equal(await record.evaluate(el => el.style.getPropertyValue('--turn')), '18deg');
-    await page.locator('.wipe-control').press('ArrowRight');
-    assert.equal(await page.locator('.wipe-control').inputValue(), '29');
-    await page.locator('[data-category="story"]').click();
-    await page.locator('.next-art').click();
-    assert.equal(await page.locator('.animation-cel figcaption').textContent(), 'Ghost Drive');
-    await page.locator('.station.desk').click();
-    const stationVisit = page.locator('#station-visit');
-    assert.equal(await stationVisit.locator('h4').textContent(), 'Mixing & mastering');
-    assert.equal(await stationVisit.getByRole('link', {name:'Get a studio quote'}).getAttribute('href'), 'https://splitbone-room.labmedia.work/#l-book');
-    await stationVisit.getByRole('button', {name:'Back to room'}).click();
-    await page.emulateMedia({reducedMotion:'reduce'});
-    for (const key of ['sweetbabe','ballcap','sideways','splitbone']) {
-      const trigger = page.locator('[data-demo="'+key+'"]');
-      await trigger.click();
-      const clip = page.locator('#feature-viewer video');
-      assert.equal(await clip.getAttribute('src'), '/edition/site-tour/'+key+'-1.mp4');
-      assert.ok(await clip.evaluate(v=>v.paused));
-      await page.locator('[data-shot="1"]').click();
-      assert.equal(await clip.getAttribute('src'), '/edition/site-tour/'+key+'-2.mp4');
-      await page.locator('#close-demo').click();
-      await page.waitForFunction(() => !document.querySelector('#feature-viewer video').hasAttribute('src'));
-    }
+    assert.ok(await record.evaluate(el => !!el.style.getPropertyValue('--turn')));
+    assert.equal(await page.locator('.site-case input[type="range"], .station-visit').count(), 0);
+    for (const [selector, url] of [
+      ['.bp-cta', 'https://bcp.labmedia.work/films/scattered/'],
+      ['.sw-cta', 'https://ssa.labmedia.work/'],
+      ['.sp-cta', 'https://splitbone-room.labmedia.work/']
+    ]) assert.equal(await page.locator(selector).getAttribute('href'), url);
+    assert.equal(await page.locator('.sw-anim-video').evaluate(video => video.paused), true);
+    await page.locator('[data-demo="sweetbabe"]').click();
+    assert.equal(await page.locator('#feature-viewer video').getAttribute('src'), '/title-sequence/previews/sweetbabe.mp4');
+    await page.locator('#close-demo').click();
   } finally { await page.close(); }
 });
 

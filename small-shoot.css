@@ -1,0 +1,16 @@
+#small-shoot{display:none}.shoot-mode #main>:not(#small-shoot){display:none!important}.shoot-mode #small-shoot{display:block;padding-block:clamp(20px,5vw,62px)}
+.shoot-top,.shoot-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.shoot-top{border-bottom:1px solid var(--line);font-size:14px}.shoot-top a,.shoot-actions a,#shoot-light{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#shoot-heading{font:500 clamp(46px,8vw,112px)/.98 var(--f-display,Georgia);margin:.32em 0;letter-spacing:-.045em}
+#shoot-form{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin-block:22px}
+#shoot-form label{display:grid;gap:4px;color:var(--dim);font-size:14px}
+#shoot-form select,#shoot-form button,.shoot-actions button{font:inherit;border:1px solid var(--line-2);min-height:44px;background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:3px}
+#shoot-form button{font-weight:650;background:var(--ink);color:var(--paper);cursor:pointer}
+#shoot-card{border-block:2px solid var(--ink);padding:20px 0;scroll-margin-top:84px;max-width:65rem}
+#shoot-meta{font:14px/1.4 var(--f-mono,monospace);color:var(--accent)}
+#shoot-premise{font:500 clamp(27px,4vw,54px)/1.14 var(--f-display,Georgia);margin:12px 0 20px;max-width:35ch}
+#shoot-card h3{font-size:18px}#shoot-shots{padding-left:1.6em;list-style:decimal;max-width:65ch}#shoot-shots li{padding:4px 0}
+#shoot-clock{margin-top:14px;color:var(--dim)}.shoot-actions{justify-content:flex-start;margin-top:12px}
+@media(max-width:650px){#shoot-form{display:grid;grid-template-columns:1fr 1fr}#shoot-form label:nth-of-type(2){grid-column:2;grid-row:1}#shoot-form select{min-width:0;width:100%;font-size:16px}#shoot-form label{min-width:0}}
+@media print{.shoot-mode .instrument-dock,.shoot-mode #shoot-form,.shoot-mode .shoot-actions,.shoot-mode .shoot-top{display:none!important}.shoot-mode #small-shoot{color:black}}
+
+#shoot-form select{appearance:none;-webkit-appearance:none;min-height:44px;padding-right:30px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%238b8074' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}

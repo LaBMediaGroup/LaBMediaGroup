@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>if(new URLSearchParams(location.search).get('shoot')==='1')document.documentElement.classList.add('shoot-mode');</script>
+<link rel="stylesheet" href="/small-shoot.css?v=1"><script defer src="/small-shoot.js?v=1"></script>
 <script>(function(){var K="lab-theme-v2",O="lab-theme",M={stone:"sepia",sepia:"timber"};try{var t=localStorage.getItem(K);if(t===null){var l=localStorage.getItem(O);if(l){t=M[l]||l;localStorage.setItem(K,t);}}if(t&&t!=="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Story Generator : Free Short Film Prompts | LaB Media</title>
@@ -251,10 +253,23 @@ body.mode-48 .el[data-k="constraint"]{outline:1px solid var(--accent-dim)}
 <nav class="instrument-dock" aria-label="Switch tools"><a href="sun.html?light=golden#sunStage" class="sky" aria-label="Light planner"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M3 32h66M10 32Q34 -9 61 32" stroke-dasharray="2 4"/><path d="M5 35l17-5 11 3 16-7 18 7"/><circle cx="44" cy="13" r="5" fill="currentColor"/></svg><span>Light</span></a><a href="ideas.html#concept" class="story" aria-label="Story generator" aria-current="page"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 30 21)"><rect x="16" y="5" width="30" height="30" rx="2"/></g><rect x="25" y="6" width="30" height="29" rx="2"/><path d="M30 14h16m-16 6h12"/></svg><span>Story</span></a><a href="droneweather.html#wxSceneStage" class="wind" aria-label="Drone weather"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g class="moving"><path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/></g></svg><span>Weather</span></a><a href="skybound.html#flight-path" class="route" aria-label="Drone guide"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M8 33C20 31 21 10 34 14s17 14 28-7" stroke-dasharray="2 3"/><circle cx="8" cy="33" r="3"/><g class="moving"><path d="m50 9 14-6-5 15-2-7z" fill="currentColor"/></g></svg><span>Guide</span></a><a href="assistant.html#assistantTitle" class="search" aria-label="LaB Assistant"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M13 10h24m-24 8h18m-18 8h21"/><g class="moving"><circle cx="45" cy="18" r="9"/><path d="m51 25 10 9"/></g></svg><span>Ask</span></a></nav>
 <main id="main">
 
+<section id="small-shoot" class="wrap" aria-labelledby="shoot-heading">
+ <div class="shoot-top"><a href="/ideas.html">← Open prompt generator</a><span>Story Generator</span></div>
+ <h1 id="shoot-heading">What can we shoot?</h1>
+ <form id="shoot-form" method="get" action="/ideas.html#shoot-card">
+   <input type="hidden" name="shoot" value="1">
+   <label>On camera<select name="cast"><option value="2">Two people</option><option value="1">One person</option></select></label>
+   <label>Location<select name="room"><option value="basement">A basement</option><option value="window">Room with a window</option><option value="lamp">Room with a lamp</option></select></label>
+   <label>Time available<select name="time"><option value="90">90 minutes</option><option value="60">60 minutes</option><option value="30">30 minutes</option></select></label>
+   <button type="submit">Build my brief</button>
+ </form>
+ <article id="shoot-card" tabindex="-1"><p id="shoot-meta"></p><h2 id="shoot-premise"></h2><h3>Three shots</h3><ol id="shoot-shots"></ol><p id="shoot-clock"></p><a id="shoot-light" href="/room-light.html">Light the first shot ↗</a></article>
+ <div class="shoot-actions"><a id="shoot-alt" href="?shoot=1&amp;take=1">Try another premise</a><button type="button" id="shoot-print">Print brief</button></div>
+</section>
 <section class="pg-hero wrap">
   <div class="rule"><span class="mono">Story Generator</span><i></i><span class="mono" id="fragCount">&nbsp;</span></div>
   <h1><em class="l1">Roll the die.</em> <span class="l2">Spark a <span class="rw" id="rollWord">quiet</span> film.</span></h1>
-  <p class="lede">A concept, a place, a character, and one constraint you have to honor. This makes momentum, not scripts : keep what works, re-roll the rest, go shoot something.</p>
+  <p class="lede">Roll a film idea and keep the pieces you like. Already have a cast and a location? <a href="/ideas.html?shoot=1">Plan a small shoot ↗</a></p>
 </section>
 
 <div class="bar">
@@ -453,6 +468,7 @@ body.mode-48 .el[data-k="constraint"]{outline:1px solid var(--accent-dim)}
    locking, and runs the shuffle. Data file is untouched.
    ============================================================ */
 (function(){
+  if (document.documentElement.classList.contains("shoot-mode")) return;
   var DATA = window.ideasData, ROLL = window.rollIdea;
 
   /* If ideas-data.js doesn't load, window.ideasData is undefined and every

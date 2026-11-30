@@ -403,138 +403,15 @@
   venuePop?.addEventListener("click", e => { if (e.target === venuePop) closeVenuePop(); });
   addEventListener("keydown", e => { if (e.key === "Escape") closeVenuePop(); });
 
-  const wipe = find(".wipe-control");
-  const bpFrame = wipe.parentElement;
-  const bpPresets = [...document.querySelectorAll("[data-bp-split]")];
-  const setTag = bpFrame.querySelector(".bp-tag-set");
-  const filmTag = bpFrame.querySelector(".bp-tag-film");
-  function setBallcapSplit(pct, fromUser) {
-    const v = Math.max(0, Math.min(100, Number(pct)));
-    wipe.value = String(v);
-    bpFrame.style.setProperty("--divide", v + "%");
-    wipe.setAttribute("aria-valuetext", v + "% in the film, " + (100 - v) + "% on set");
-    setTag.hidden = v === 100;
-    filmTag.hidden = v === 0;
-    if (fromUser) bpFrame.classList.add("is-dragged");
-    bpPresets.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.bpSplit) === v)));
-  }
-  setBallcapSplit(wipe.value, false);
-  wipe.addEventListener("input", () => setBallcapSplit(wipe.value, true));
-  bpPresets.forEach(b => b.addEventListener("click", () => setBallcapSplit(b.dataset.bpSplit, true)));
-
-  // Sideways Studio: Press ▶ to animate the Detroit 1800s street in -> live yellow-pencil comparison
   const swCase = find(".case-sideways");
-  const swPaperStage = find(".sw-paper-stage");
   const swBoardFrame = find(".sw-board-frame");
-  const swImgFinal = find(".sw-img-final");
-  const swAnimVideo = find(".sw-anim-video");
-  const swPlayTrigger = find("#swPlayTrigger");
-  const swReplayBtn = find("#swReplayBtn");
-  const swWipeInput = find(".sw-wipe-input");
-  const swGhost = find(".sw-ghost");
-  const swPieceButtons = [...document.querySelectorAll("[data-sw-piece]")];
-  const swPieces = {
-    detroit: "/edition/site-tour/detroit-street-final.webp",
-    jokes: "/edition/site-tour/jokesonwho.webp",
-    ghost: "/edition/site-tour/ghostdrive.webp"
-  };
-  let swWipePct = 28;
-  function setSwState(state) {
-    swCase?.setAttribute("data-sw-state", state);
-    if (swReplayBtn) swReplayBtn.hidden = state !== "ready" || swPaperStage?.dataset.swPieceActive !== "detroit";
-    if (state === "ready" && swBoardFrame) {
-      swBoardFrame.style.setProperty("--sw-wipe", swWipePct + "%");
-      if (swWipeInput) swWipeInput.value = String(Math.round(swWipePct));
-    }
+  const ballcap = find(".case-ballcap");
+  const shotCaption = ballcap.querySelector(".bp-shot-caption");
+  function showSetShot(onSet) {
+    if (ballcap.classList.contains("on-set") === onSet) return;
+    ballcap.classList.toggle("on-set", onSet);
+    shotCaption.textContent = onSet ? "Between takes on Scattered." : "Joe in the tunnel.";
   }
-  function triggerDetroitPlay() {
-    if (!swAnimVideo || !swCase) return;
-    if (swPaperStage) swPaperStage.dataset.swPieceActive = "detroit";
-    swPieceButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.swPiece === "detroit")));
-    swImgFinal.src = swPieces.detroit;
-    if (off()) {
-      setSwState("ready");
-      return;
-    }
-    setSwState("playing");
-    try { swAnimVideo.currentTime = 0; } catch {}
-    const p = swAnimVideo.play();
-    if (p && typeof p.catch === "function") p.catch(() => setSwState("ready"));
-  }
-  swPlayTrigger?.addEventListener("click", triggerDetroitPlay);
-  swReplayBtn?.addEventListener("click", triggerDetroitPlay);
-  swAnimVideo?.addEventListener("ended", () => setSwState("ready"));
-
-  function setSwPiece(key) {
-    const src = swPieces[key];
-    if (!src || !swPaperStage || !swImgFinal) return;
-    swAnimVideo?.pause();
-    swPaperStage.dataset.swPieceActive = key;
-    swImgFinal.src = src;
-    swPieceButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.swPiece === key)));
-    if (key === "detroit") {
-      setSwState(swCase?.dataset.swState === "idle" ? "idle" : "ready");
-    } else {
-      if (swReplayBtn) swReplayBtn.hidden = true;
-    }
-  }
-  swPieceButtons.forEach(btn => btn.addEventListener("click", () => setSwPiece(btn.dataset.swPiece)));
-
-  swWipeInput?.addEventListener("input", () => {
-    swWipePct = Number(swWipeInput.value);
-    swBoardFrame?.style.setProperty("--sw-wipe", swWipePct + "%");
-  });
-
-  swGhost?.addEventListener("click", () => {
-    const activeGhost = swPaperStage?.dataset.swPieceActive === "ghost";
-    swGhost.setAttribute("aria-expanded", String(!activeGhost));
-    setSwPiece(activeGhost ? "detroit" : "ghost");
-  });
-  const roomPanel = find(".case-splitbone .work-panel");
-  const visit = find(".station-visit");
-  const stationHeading = find("#station-heading");
-  const move = find(".station-move");
-  const stationStill = find(".station-still");
-  const stationReturn = find(".station-return");
-  const offers = [...visit.querySelectorAll("[data-offer]")];
-  const roomControls = [...roomPanel.querySelectorAll(".room-frame,.case-actions,.case-copy,.feature-copy")];
-  let stationTrigger = null;
-
-  function finishStationMove() {
-    move.hidden = true;
-    move.pause();
-  }
-  move.addEventListener("ended", finishStationMove);
-  move.addEventListener("error", finishStationMove);
-  function leaveStation(restoreFocus) {
-    if (visit.hidden) return;
-    finishStationMove();
-    visit.hidden = true;
-    roomControls.forEach(el => { el.inert = false; });
-    if (restoreFocus) stationTrigger.focus({preventScroll:true});
-    stationTrigger = null;
-  }
-  function enterStation(button) {
-    const key = button.dataset.station, kit = key === "kit";
-    stationTrigger = button;
-    offers.forEach(el => { el.hidden = el.dataset.offer !== key; });
-    stationHeading.textContent = kit ? "Recording at the red kit" : "Mixing & mastering";
-    stationStill.src = "/edition/site-tour/" + (kit ? "splitbone-kit-close.webp" : "splitbone-mixing-view.webp");
-    stationStill.alt = kit ? "Inside the red tracking kit at Splitbone Studios" : "The mix session on Splitbone’s stacked monitors";
-    roomControls.forEach(el => { el.inert = true; });
-    visit.hidden = false;
-    stationHeading.focus({preventScroll:true});
-    if (off()) return;
-    move.poster = "/edition/site-tour/splitbone-tracking-view.webp";
-    move.hidden = false;
-    move.src = "/edition/site-tour/visit-" + key + ".mp4";
-    move.play().catch(() => { if (stationTrigger === button && move.paused) finishStationMove(); });
-  }
-  roomPanel.querySelectorAll("[data-station]").forEach(button => button.addEventListener("click", () => enterStation(button)));
-  stationReturn.addEventListener("click", () => leaveStation(true));
-  visit.addEventListener("keydown", e => { if (e.key === "Escape") leaveStation(true); });
-  addEventListener("edition:media", () => { if (off()) finishStationMove(); });
-
   // "See full tour": shot 1 is the full 7–11s phone walkthrough, shot 2 the feature close-up.
   const shots = {
     sweetbabe:[["Full tour","A full pass through sweetbabemusic.com on a phone."],["Hear the room","Choose a take from the Stray Cat Lounge."]],
@@ -653,7 +530,6 @@
   let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
   const previousLeave = new Array(chapters.length);
-  let lastSeam, lastDetroitRaw = 0, detroitSettleTimer = 0, pointerHeld = false;
   let frame = 0, active = false, height = 0;
 
   const unit = x => Math.max(0, Math.min(1,x));
@@ -761,36 +637,6 @@
     applyTurn();
     return "none";
   }
-  // The two image edges break apart at the visitor's last slider position.
-  function splitSeam(t,seam,width) {
-    const points = [];
-    const amplitude = Math.min(width*.046, width*t*.36)*Math.sin(Math.PI*t);
-    for (const side of [0,1]) {
-      const x = blend(seam,side*width,t);
-      for (let j=0;j<=16;j++) {
-        const y = side ? 1-j/16 : j/16;
-        const wave = Math.sin((y*1.25-t*.85+side*.22)*2*Math.PI);
-        points.push(px(x+amplitude*wave)+" "+px(y*height));
-      }
-    }
-    return "polygon("+points.join(",")+")";
-  }
-  // Organic rising ink/paper wash from bottom (foreground street) up over the Opera House.
-  function washMask(t, width, height) {
-    const baseY = blend(height + 26, -26, t);
-    const amp = Math.min(28, height * 0.045) * Math.sin(Math.PI * t);
-    const pts = [`-2px ${px(height + 2)}`];
-    const steps = 16;
-    for (let j = 0; j <= steps; j++) {
-      const u = j / steps;
-      const x = u * (width + 4) - 2;
-      const ripple = Math.sin((u * 1.65 + t * 1.4) * Math.PI * 2) * 0.65
-        + Math.cos((u * 3.1 - t * 1.1) * Math.PI * 2) * 0.35;
-      pts.push(px(x) + " " + px(baseY + amp * ripple));
-    }
-    pts.push(`${px(width + 2)} ${px(height + 2)}`);
-    return "polygon(" + pts.join(",") + ")";
-  }
   function measureBoard() {
     const frame = swBoardFrame.getBoundingClientRect();
     const panel = surfaces[2].getBoundingClientRect();
@@ -813,7 +659,6 @@
       const crop = easeRange(.12,.47,t);
       frameGate.style.inset = [f.y,width-f.x-f.w,height-f.y-f.h,f.x].map(v=>px(v*crop)).join(" ");
       frameGate.style.borderRadius = px(10*crop);
-      filmFrame.style.setProperty("--divide",wipe.value+"%");
       // Open the rough drawing along Ballcap's forward slash. Measure it in pixels
       // to hold its angle on both a tall phone and a wide screen.
       const gateW = blend(width,f.w,crop), gateH = blend(height,f.h,crop);
@@ -828,6 +673,95 @@
     return "none";
   }
 
+  const actCanvas = find(".sw-actors");
+  const actInk = actCanvas.getContext("2d");
+  const castSheet = new Image();
+  const street = find(".sw-anim-video");
+  let actFrame = 0, actStart = 0, actPlaying = false, actWanted = false, actTime = 0;
+  let stageWidth = 0, stageHeight = 0;
+  // Atlas columns 0–3 are the approved keys. Columns 4–7 are the breakdowns.
+  const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3]];
+  const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.98,6],[2.13,3],[2.48,7],[2.67,0]];
+  function celAt(cues,time) {
+    let cel = cues[0][1];
+    for (const [at,index] of cues) {
+      if (at > time) break;
+      cel = index;
+    }
+    return cel;
+  }
+  function drawAct(time) {
+    if (!actInk || !castSheet.naturalWidth || !stageWidth) return;
+    const w = stageWidth, h = stageHeight, size = Math.min(h*1.04, w*.35);
+    const gap = Math.min(w*.44, size*2.45);
+    const joe = w/2-gap/2 - (1-easeRange(0,.30,time))*size*.30;
+    const al = w/2+gap/2 + (1-easeRange(.04,.37,time))*size*.32;
+    const jc = celAt(joeCues,time), ac = celAt(alCues,time);
+    const y = h-size*250/256, scale = size/256;
+    actInk.clearRect(0,0,w,h);
+    actInk.drawImage(castSheet,jc*256,0,256,256,joe-size/2,y,size,size);
+    actInk.drawImage(castSheet,ac*256,256,256,256,al-size/2,y,size,size);
+    // Palm landmarks in the registered cells retain contact through wind-up and catch.
+    const joeHands = [[170,108],[45,193],[229,48],[150,180],[207,107],[69,198],[213,152],[212,109]];
+    const alHands = [[91,164],[48,124],[92,119],[45,233],[64,163],[32,67],[75,174],[53,158]];
+    const hand = (origin,point) => [origin+(point[0]-128)*scale,y+point[1]*scale];
+    let point, angle = 0;
+    if (time < 1.09) point=hand(joe,joeHands[jc]);
+    else if (time < 1.55) {
+      const t=(time-1.09)/.46, from=hand(joe,joeHands[2]), to=hand(al,alHands[1]);
+      point=[blend(from[0],to[0],t),blend(from[1],to[1],t)-4*t*(1-t)*size*.25];
+      angle=t*Math.PI*2;
+    } else if (time < 2.13) point=hand(al,alHands[ac]);
+    else point=[hand(al,alHands[3])[0],h-5];
+    if (time >= 2.38) return;
+    const r=size*.067;
+    actInk.save();actInk.translate(...point);actInk.rotate(angle);actInk.beginPath();
+    actInk.moveTo(-r,-r);actInk.lineTo(r*1.15,0);actInk.lineTo(-r,r);actInk.closePath();
+    actInk.fillStyle="#f2b830";actInk.fill();actInk.lineWidth=Math.max(1.4,r*.2);actInk.lineJoin="round";actInk.strokeStyle="#211b15";actInk.stroke();actInk.restore();
+  }
+  function paintAct(now) {
+    actFrame=0;
+    if (!actWanted || !actPlaying) return;
+    actTime=Math.min(2.8,(now-actStart)/1000);
+    drawAct(actTime);
+    if (actTime>=2.20 && swCase.classList.contains("show-pencil")) {
+      swCase.classList.remove("show-pencil");
+      street.currentTime=0;
+      street.play().then(()=>{if (actWanted) swCase.classList.add("running-picture");}).catch(()=>{});
+    }
+    if (actTime<2.8) actFrame=requestAnimationFrame(paintAct);
+  }
+  function setAct(wanted) {
+    actWanted=wanted && !off() && !document.hidden;
+    if (!castSheet.naturalWidth || !actInk) return;
+    if (actWanted===actPlaying) return;
+    actPlaying=actWanted;
+    if (actPlaying) {
+      swCase.classList.add("show-pencil");
+      actStart=performance.now();
+      actFrame=requestAnimationFrame(paintAct);
+    } else {
+      cancelAnimationFrame(actFrame);actFrame=0;actTime=2.8;
+      street.pause();
+      swCase.classList.remove("show-pencil","running-picture");
+      drawAct(actTime);
+    }
+  }
+  street.addEventListener("ended",()=>swCase.classList.remove("running-picture"));
+  function sizeAct() {
+    stageWidth=actCanvas.clientWidth;stageHeight=actCanvas.clientHeight;
+    const pixelRatio=Math.min(devicePixelRatio || 1,2);
+    actCanvas.width=Math.round(stageWidth*pixelRatio);actCanvas.height=Math.round(stageHeight*pixelRatio);
+    actInk?.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+    drawAct(actPlaying ? actTime : 2.8);
+  }
+  new ResizeObserver(sizeAct).observe(actCanvas);
+  castSheet.onload=()=>{sizeAct();setAct(actWanted);};
+  const nearCast=new IntersectionObserver(entries=>{
+    if (!entries.some(entry=>entry.isIntersecting)) return;
+    castSheet.src="/edition/site-tour/sideways-cast.webp";nearCast.disconnect();
+  },{rootMargin:"120% 0px"});
+  nearCast.observe(swCase);
   // The last cel becomes the studio's bone title card. Hold the intact mark
   // before both halves and the room aperture travel along the same fracture.
   const boneSeam = [[196,100],[192,113],[193,134],[186,178],[184,204],[188,235],[194,271],
@@ -891,31 +825,13 @@
     const side = (point,offset) => px(point[0]+offset)+" "+px(point[1]);
     return "polygon("+[...seam.map(p=>side(p,-distance)),...seam.reverse().map(p=>side(p,distance))].join(",")+")";
   }
-  function cancelDetroitSettle() {
-    if (detroitSettleTimer) {
-      clearTimeout(detroitSettleTimer);
-      detroitSettleTimer = 0;
-    }
-  }
-  function scheduleDetroitSettle(raw, detroitOverlap) {
-    cancelDetroitSettle();
-    if (pointerHeld || raw <= 0.46 || raw >= 0.88) return;
-    detroitSettleTimer = setTimeout(() => {
-      detroitSettleTimer = 0;
-      if (!active || pointerHeld || preview) return;
-      const dNow = chapters[2].getBoundingClientRect().top - mast.offsetHeight;
-      const rawNow = unit(1 - dNow / detroitOverlap);
-      if (rawNow <= 0.46 || rawNow >= 0.88) return;
-      const targetRaw = rawNow < 0.67 ? 0.41 : 1.0;
-      const delta = (targetRaw - rawNow) * detroitOverlap;
-      if (Math.abs(delta) > 6) {
-        window.scrollTo({ top: scrollY + delta, behavior: "smooth" });
-      }
-    }, 280);
-  }
   function paintJourney() {
     frame = 0;
-    if (!active) return;
+    if (!active) {
+      const rect=swBoardFrame.getBoundingClientRect();
+      setAct(rect.bottom>innerHeight*.33 && rect.top<innerHeight*.68);
+      return;
+    }
     const top = mast.offsetHeight;
     const distances = chapters.map(el => el.getBoundingClientRect().top-top);
     if (touchScreen.matches && !preview) {
@@ -926,16 +842,18 @@
         stage.style.clipPath = cut ? `inset(${px(cut)} 0 0)` : "";
       });
     }
+    setAct(distances[2]<height*.18 && distances[3]>height*1.55);
     if (preview) {
       paintPreview(distances, performance.now());
       return;
     }
     const width = run.clientWidth;
+    showSetShot(distances[2] < height * 1.12);
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
       const t = raw*raw*(3-2*raw);
-      if (raw === progress[i] && (i !== 2 || lastSeam === wipe.value)) continue;
+      if (raw === progress[i]) continue;
       progress[i] = raw;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
@@ -944,15 +862,9 @@
         if (t>.12) closeVenuePop();
       }
       if (i===2) {
-        lastSeam = wipe.value;
         mask = paintStoryboard(raw,width);
-        if (t <= 0.05 && swCase?.dataset.swState === "playing") {
-          swAnimVideo?.pause();
-          setSwState("idle");
-        }
       }
       if (i===3) {
-        if (raw < .995 && !visit.hidden) leaveStation(false);
         mask = paintFracture(raw, width);
         surfaces[2].style.visibility = raw >= .999 ? "hidden" : "";
       }
@@ -966,7 +878,7 @@
     }
   }
   function scheduleJourney() {
-    if (active && !frame) frame=requestAnimationFrame(paintJourney);
+    if (!frame) frame=requestAnimationFrame(paintJourney);
   }
   function sizeJourney() {
     height=surfaces[0].offsetHeight;
@@ -997,6 +909,7 @@
         panel.style.removeProperty(property);
     });
     clearRecordExit();
+    showSetShot(false);
     rim.style.opacity = 0;
     swCase.classList.remove("is-boarding");
     swCase.style.removeProperty("--board-ui");
@@ -1008,9 +921,10 @@
     flight.hidden = true;
     if (active) {
       boardBox = measureBoard();
-      paintJourney();
     }
+    paintJourney();
   }
+  document.addEventListener("visibilitychange",scheduleJourney);
   run.addEventListener("focusin",event=>{
     if (!active || !event.target.matches(":focus-visible")) return;
     const chapter=event.target.closest(".site-case");
@@ -1018,7 +932,7 @@
     if (Math.abs(d)>height*.32) window.scrollBy({top:d,behavior:"instant"});
   });
   addEventListener("scroll",scheduleJourney,{passive:true});
-  wipe.addEventListener("input",scheduleJourney);
+
   addEventListener("resize",sizeJourney);
   addEventListener("edition:media",sizeJourney);
   const journeyResize = new ResizeObserver(sizeJourney);
