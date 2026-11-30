@@ -107,6 +107,28 @@ test('pages load cleanly in mobile Chromium', async (t) => {
   }
 });
 
+test('the website tour lets pointer events reach all three film rows', async () => {
+  for (const mobile of [false,true]) {
+    const page=await browser.newPage({viewport:{width:mobile?390:1280,height:844},isMobile:mobile,hasTouch:mobile});
+    try {
+      await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
+      await page.goto(baseURL+'/#films',{waitUntil:'domcontentloaded'});
+      for (const id of ['moz','brass','lejuice']) {
+        const row=page.locator('#film-list [data-film="'+id+'"]');
+        await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        if (mobile) await row.tap();
+        else {
+          await row.hover();
+          await page.waitForFunction(id=>document.querySelector('#film-list [data-film="'+id+'"]').classList.contains('previewing'),id);
+          await row.click();
+        }
+        assert.equal(await page.locator('#viewer[open] .screening video').getAttribute('src'),'/pond/film-full/'+id+'.mp4');
+        await page.locator('#close-viewer').click();
+      }
+    } finally {await page.close()}
+  }
+});
+
 test('Golden Hour links a shoot window, camera angle and lighting study', async () => {
   const page = await browser.newPage({viewport:{width:390,height:844},timezoneId:'America/Los_Angeles',reducedMotion:'reduce'});
   await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());

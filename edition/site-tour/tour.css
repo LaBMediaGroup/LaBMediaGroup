@@ -543,6 +543,8 @@
 @media(prefers-reduced-motion:reduce) {.room-frame .kit-shot {transition:none}}
 .motion-paused .room-frame .kit-shot {transition:none}
 .index-shortcut {margin-left:auto;margin-right:12px;display:grid;align-content:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font:12px var(--mono)}
+/* Only the visible tour panels should capture input while the track overlaps later sections. */
+.work-run.with-camera {pointer-events:none}
 .work-run.with-camera .site-case {perspective:none;padding:0;pointer-events:none}
 .work-run.with-camera .site-case:not(:last-child) {height:calc(var(--panel-height) + var(--step));margin-bottom:calc(0px - var(--panel-height))}
 .work-run.with-camera .case-stage {position:sticky;top:var(--head);pointer-events:none}

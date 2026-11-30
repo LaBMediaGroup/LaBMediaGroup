@@ -40,12 +40,23 @@
     if (!ink.ok) use2D();
     ink.onlost = use2D;
     const poster = new Image();
-    poster.src = "/edition/projects/sweetbabe-live.webp";
+    poster.src = "/edition/projects/title-mix.webp";
     const video = document.createElement("video");
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
-    video.src = "/edition/projects/sweetbabe-live.mp4";
+    // The title reel has eight two-second shots. Read the decoded playhead so
+    // the credit follows every cut, including after a pause or a loop.
+    const shots = ["Sideways Studio", "Anthony Brass", "Golden Hour", "Splitbone",
+      "Scattered", "Story Generator", "Sweet Babe", "MOZ Interiors"];
+    const shotLabel = $(".open-now b", pin);
+    function labelShot(shot) {
+      if (shotLabel.textContent !== shots[shot]) shotLabel.textContent = shots[shot];
+    }
+    video.addEventListener("loadedmetadata", () => {
+      video.currentTime = Math.floor(Math.random() * shots.length) * 2;
+    }, { once: true });
+    video.src = "/edition/projects/title-mix.mp4";
     const sites = $("#sites");
     const sbBackdrop = $(".sb-backdrop", sites);
     let w = 0, h = 0, dpr = 1, letters = [], p = 0;
@@ -282,7 +293,9 @@
       gain = lerp(gain, gainT, 0.1);
     }
     function draw(t) {
-      const src = video.readyState >= 2 ? video : poster;
+      const src = video.readyState >= 2 && !video.seeking ? video : poster;
+      const shot = src === video ? Math.min(shots.length - 1, Math.floor(video.currentTime / 2)) : 0;
+      labelShot(shot);
       l.setTransform(1, 0, 0, 1, 0, 0);
       l.globalCompositeOperation = "source-over";
       l.clearRect(0, 0, L.width, L.height);
@@ -494,6 +507,7 @@
     syncSeam(true);
     return {
       update,
+      showPosterCredit: () => labelShot(0),
       syncSeam,
       landingBox() {
         const rect = pin.getBoundingClientRect();
@@ -654,6 +668,7 @@
     cancelAnimationFrame(heroFrame);
     heroFrame = 0;
     hero?.video.pause();
+    if (motionOff()) hero?.showPosterCredit();
   }
   function runHero(now) {
     heroFrame = 0;
