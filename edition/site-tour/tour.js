@@ -486,48 +486,37 @@
   let vinylDiameter;
   const bone = fracture.querySelector(".fracture-bone");
   const halves = [bone.querySelector(".bone-left"), bone.querySelector(".bone-right")];
-  const flight = find(".room-flythrough");
-  const pass = flight.querySelector("video");
-  // Both copies share one pose across the aperture, which clips the incoming room.
-  const roomPencil = pencil.cloneNode(true);
-  flight.append(roomPencil);
-  const portrait = matchMedia("(orientation:portrait)");
-  let passTime = 0;
+  const studioAudio = find(".sp-audio");
+  const studioListen = find(".sp-listen");
+  studioListen.hidden = false;
+  function syncStudioAudio() {
+    studioListen.dataset.playing = String(!studioAudio.paused);
+    studioListen.setAttribute("aria-label",(studioAudio.paused ? "Play" : "Pause")+" White Lightning by Queen Jayne");
+  }
+  studioListen.addEventListener("click",()=>{
+    if (!studioAudio.paused) { studioAudio.pause(); return; }
+    if (sound.getAttribute("aria-pressed")!=="true") sound.click();
+    studioAudio.play().catch(error=>{
+      if (error.name!=="AbortError") studioListen.querySelector("small").textContent="Audio unavailable · retry";
+    });
+  });
+  studioAudio.addEventListener("playing",()=>{
+    studioListen.querySelector("small").textContent="Queen Jayne";
+    syncStudioAudio();
+  });
+  studioAudio.addEventListener("pause",syncStudioAudio);
+  new MutationObserver(()=>{
+    if (sound.getAttribute("aria-pressed")!=="true") studioAudio.pause();
+  }).observe(sound,{attributes:true,attributeFilter:["aria-pressed"]});
+  new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) studioAudio.pause();
+  }).observe(studioListen);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden) studioAudio.pause();});
+  window.addEventListener("pagehide",()=>studioAudio.pause());
 
-  // The room pass is captured from the deployed workshop, including its actual
-  // mixing and recording camera positions. Seek only when the decoder is ready.
-  function syncRoomFrame() {
-    if (pass.readyState < 2 || pass.seeking || Math.abs(pass.currentTime - passTime) < 1 / 60) return;
-    pass.currentTime = passTime;
-  }
-  pass.addEventListener("loadeddata", syncRoomFrame);
-  pass.addEventListener("seeked", syncRoomFrame);
-  let requestedPass;
-  let pendingPass;
-  async function loadRoomPass() {
-    const src = portrait.matches ? pass.dataset.portrait : pass.dataset.src;
-    if (requestedPass === src) return;
-    requestedPass = src;
-    pendingPass?.abort();
-    pendingPass = new AbortController();
-    try {
-      const response = await fetch(src,{signal:pendingPass.signal});
-      if (!response.ok) return;
-      const blob = await response.blob();
-      if (requestedPass !== src) return;
-      const url = URL.createObjectURL(blob);
-      pass.addEventListener("loadeddata", () => URL.revokeObjectURL(url), {once:true});
-      pass.preload = "auto";
-      pass.src = url;
-    } catch {
-      // The still from the same camera remains available on a poor connection.
-    }
-  }
-  portrait.addEventListener("change",()=>{ if (requestedPass && active && !preview) loadRoomPass(); });
-  const nearRoom = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting) && active && !preview) loadRoomPass();
-  }, {rootMargin:"100% 0px"});
-  nearRoom.observe(chapters[2]);
+  // The pencil crosses the cut onto the incoming sleeve at the same coordinates.
+  const roomPencil = pencil.cloneNode(true);
+  surfaces[3].append(roomPencil);
   let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
   const previousLeave = new Array(chapters.length);
@@ -1299,7 +1288,6 @@
     fracture.hidden = t <= 0 || t >= .67;
     pencil.hidden = t <= .035 || t >= .69;
     roomPencil.hidden = t <= .41 || t >= .69;
-    flight.hidden = t <= .41 || finished;
     if (t <= 0 || finished) return finished ? "none" : "inset(100% 0 0)";
 
     const spread = easeRange(.41,.67,t);
@@ -1315,11 +1303,7 @@
       bone.style.opacity = easeRange(.035,.16,t);
       halves.forEach((half,i) => half.setAttribute("transform", `translate(${(i ? 1 : -1)*distance/scale} 0)`));
     }
-    if (flight.hidden) return "inset(100% 0 0)";
-    loadRoomPass();
-    passTime = easeRange(.45,.93,t)*(63/30);
-    syncRoomFrame();
-    flight.style.opacity = 1-easeRange(.93,.995,t);
+    if (t<=.41) return "inset(100% 0 0)";
     if (spread >= 1) return "none";
     const center = width/2, midY = height*.48;
     const seam = [[center+(boneSeam[0][0]-192)*scale,-2],
@@ -1369,6 +1353,7 @@
       }
       if (i===3) {
         mask = paintFracture(raw, width);
+        if (raw<.68 && !studioAudio.paused) studioAudio.pause();
         const strip = Math.max(0,peek*(1-easeRange(0,.10,raw)));
         surfaces[3].toggleAttribute("data-peek",strip>0);
         swCase.style.setProperty("--landing-peek",px(strip));
@@ -1428,7 +1413,6 @@
     pencil.hidden = roomPencil.hidden = true;
     stages.forEach(stage => stage.style.removeProperty("clip-path"));
     fracture.hidden = true;
-    flight.hidden = true;
     if (active) {
       vinylDiameter = Math.max(1, sbDeck.offsetWidth);
       boardBox = measureBoard();
