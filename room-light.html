@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f0e7">
 <title>Room Light · LaB Media</title>
-<link rel="stylesheet" href="/room-light.css?v=studies1">
+<link rel="stylesheet" href="/room-light.css?v=throw2">
 <script defer src="/lighting-lessons.js?v=studies1"></script>
 <script defer src="/room-light.js?v=studies1"></script>
+<script defer src="/fixture-throw.js?v=2"></script>
 </head>
 <body>
 <header><a class="brand" href="/"><img src="/images/WhiteBeakerLogo.png" alt="" width="21" height="24">LaB Media</a><a href="/sun.html">Golden Hour ↗</a></header>
 <main>
 <div class="intro"><h1>Room Light</h1><p>Film lighting field guide</p></div>
-<p class="lead">Pick a frame you want to make, or narrow the choices to the light you have.</p>
+<p class="lead">Pick a frame you want to make, or narrow the choices to the light you have. <a class="throw-jump" href="#throw">Explore fixture throw ↓</a></p>
 <section class="library" aria-label="Find a lighting setup">
  <div class="library-head"><h2>Choose a look</h2><label>Start with <select id="available"><option value="">All setups</option><option value="window">A window</option><option value="panel">LED panels</option><option value="tube">Tube lights</option><option value="lamp">A room lamp</option><option value="point">A point source</option><option value="overhead">Ceiling lights</option></select></label></div>
  <div id="looks" role="group" aria-label="Lighting looks"></div><span id="found" role="status" class="sr-only"></span>
@@ -53,6 +54,40 @@
 <section class="build"><div><h2>Recreate the frame</h2><ol id="steps"></ol></div><div><h3>Why it works</h3><p id="why"></p><h3>If the shot feels off</h3><p id="fix"></p><h3>Work with your kit</h3><p id="sub"></p></div></section>
 <details class="frame-notes" data-interview-only><summary>Match the two lights</summary><p>Turn the ceiling lights off for the first take if the room allows. Choose the LiteMat color first. A starting point for this room is 3700 K if your dimmer gives a Kelvin readout. On the GVM, use CCT mode and the right dial to match. Set and lock camera white balance under the LiteMat, then keep it fixed when you add fill.</p></details>
 <section class="frame-notes" data-interview-only><h2>Set the frame first</h2><p>Set the lens at seated eye height. Leave space behind the chair. In a music room, try framing the organ over one shoulder. Check the outline of the head for door edges and posts.</p></section>
+<section id="throw" class="fixture-study" aria-labelledby="throw-title">
+  <div class="lesson-head"><h2 id="throw-title">Where does the light go?</h2><p>Fixture throw · overhead view</p></div>
+  <p>Choose a light and aim it at the speaker or a white bounce. Lux tells you how much light reaches a surface.</p>
+  <div class="throw-controls">
+    <label>Fixture<select id="throw-fixture"><option value="litemat">LiteGear LiteMat 4 S2</option><option value="gvm">GVM panel · model unknown</option><option value="smallrig">SmallRig RC 60B · possible match</option><option value="tube">Tube light · model unknown</option></select></label>
+    <label id="throw-config-field"><span id="throw-config-name">Color temperature</span><select id="throw-config"></select></label>
+    <label>Light path<select id="throw-path"><option value="direct">Direct to speaker</option><option value="bounce">Off a white board</option></select></label>
+  </div>
+  <div class="throw-layout"><div class="throw-drawing">
+    <svg viewBox="0 0 480 318" role="img" aria-labelledby="throw-map-title throw-map-desc">
+      <title id="throw-map-title">Light path seen from above</title><desc id="throw-map-desc"></desc>
+      <defs><pattern id="throw-grid" width="40" height="40" x="0" y="0" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#bcbcaf" fill="none"/></pattern></defs>
+      <rect width="480" height="318" fill="#e9e7dd"/><rect width="480" height="318" fill="url(#throw-grid)"/>
+      <g id="throw-geometry"></g>
+      <circle cx="240" cy="150" r="5" fill="#28352e"/><path d="m237 153 3 4 3-4" fill="#28352e"/>
+      <g fill="#424c43"><rect x="232" y="265" width="16" height="9" rx="2"/><path d="m235 265 2-4h6l2 4"/></g><text x="240" y="291" text-anchor="middle">Camera</text>
+      <path d="M17 294v5h40v-5" fill="none" stroke="#414c43" stroke-width="1.5"/><text x="37" y="289" text-anchor="middle">1 m</text>
+    </svg>
+    <div class="throw-key"><span><i class="fixture-mark"></i>Fixture</span><span><i class="face-mark"></i>Speaker</span><span id="throw-extent-key">━ Beam width at subject</span><span id="throw-board-key" hidden>━ White bounce</span></div>
+    <div class="throw-slider"><label for="throw-distance" id="throw-distance-name">Light to face</label><output for="throw-distance" id="throw-distance-value"></output><input type="range" id="throw-distance" min="0" step="1"></div>
+    <label class="throw-angle">Position from camera<select id="throw-angle"><option value="-45">45° left</option><option value="-75">75° left</option><option value="0">Straight on</option><option value="45">45° right</option><option value="75">75° right</option></select></label>
+  </div><div class="throw-results" aria-live="polite" aria-atomic="true">
+    <p id="throw-kind"></p><strong id="throw-lux"></strong><p id="throw-size"></p>
+    <p id="throw-explain"></p><a id="throw-source"></a>
+  </div></div>
+  <details class="throw-meter"><summary>Save a reading from your light</summary>
+    <p>Keep your modifier, brightness and color setting fixed. Take an incident-meter reading at the face mark. For a fixture-only reading, subtract the reading with the fixture off from the one with it on. For a direct beam, you can also measure its width on a flat wall. Find the points on either side where the fixture adds half the center lux, then measure between them. The latest reading for each position is saved on this device.</p>
+    <form id="throw-log"><label>Your reading (lux)<input name="lux" type="number" min="0" step="any" required inputmode="decimal"></label>
+    <label id="throw-width-field">Half-center width (m, optional)<input name="width" type="number" min="0.01" step="any" inputmode="decimal"></label>
+    <label>Setup note<input name="note" type="text" maxlength="120" placeholder="e.g. 3700 K, BRG 30, diffuser on"></label><button type="submit">Save reading</button></form>
+    <p id="throw-saved" role="status"></p>
+  </details>
+</section>
+
 <section class="takes"><h2>Compare your takes</h2><p>Keep the camera and chair still. Lock exposure and white balance if available, then take a photo with each setup. Photos stay in this tab.</p>
 <div class="slots">
 <label><strong>Key only</strong><input type="file" accept="image/*" aria-label="Choose a key-only photo" data-take="0"><img hidden alt="Your key-only test frame"></label>
