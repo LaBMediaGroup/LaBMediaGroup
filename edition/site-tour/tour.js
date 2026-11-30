@@ -406,12 +406,36 @@
   const swCase = find(".case-sideways");
   const swBoardFrame = find(".sw-board-frame");
   const ballcap = find(".case-ballcap");
-  const shotCaption = ballcap.querySelector(".bp-shot-caption");
-  function showSetShot(onSet) {
-    if (ballcap.classList.contains("on-set") === onSet) return;
-    ballcap.classList.toggle("on-set", onSet);
-    shotCaption.textContent = onSet ? "Between takes on Scattered." : "Joe in the tunnel.";
+  const forecast = ballcap.querySelector("video");
+  const cue = ballcap.querySelector(".bp-cue");
+  const cueLabel = cue.querySelector(".bp-cue-label");
+  let roomVisible = false;
+  function updateCue() {
+    const playing = !forecast.paused && !forecast.ended;
+    cueLabel.textContent = playing ? "Pause forecast" : forecast.ended ? "Replay forecast" : "Play forecast";
+    cue.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
   }
+  function playForecast() {
+    if (!forecast.hasAttribute("src")) forecast.src = forecast.dataset.src;
+    if (forecast.ended) forecast.currentTime = 0;
+    forecast.muted = sound.getAttribute("aria-pressed") !== "true";
+    forecast.play().catch(updateCue);
+  }
+  function showRoom(visible) {
+    visible = visible && !document.hidden;
+    if (visible === roomVisible) return;
+    roomVisible = visible;
+    if (visible && !off()) playForecast();
+    else forecast.pause();
+  }
+  for (const event of ["play","pause","ended","error"]) forecast.addEventListener(event,updateCue);
+  cue.hidden = false;
+  cue.addEventListener("click",()=>forecast.paused ? playForecast() : forecast.pause());
+  new MutationObserver(()=>{forecast.muted = sound.getAttribute("aria-pressed") !== "true";})
+    .observe(sound,{attributes:true,attributeFilter:["aria-pressed"]});
+  document.addEventListener("visibilitychange",()=>{if (document.hidden) showRoom(false);});
+  addEventListener("edition:media",()=>{if (off()) forecast.pause();});
+
   // "See full tour": shot 1 is the full 7–11s phone walkthrough, shot 2 the feature close-up.
   const shots = {
     sweetbabe:[["Full tour","A full pass through sweetbabemusic.com on a phone."],["Hear the room","Choose a take from the Stray Cat Lounge."]],
@@ -473,11 +497,10 @@
   const comparing = Object.hasOwn(modes,requested);
   let preview = comparing && requested !== "beaker" ? requested : null;
   const glassMask = find("#glass-aperture use");
-  const rim = find(".glass-rim");
+
   const fracture = find(".sw-fracture");
   const paper = fracture.querySelector(".fracture-paper");
-  const frameGate = find(".frame-gate");
-  const filmFrame = frameGate.querySelector(".film-wipe");
+  const cutEdge = find(".bp-cut-edge");
   const pencil = find(".exit-pencil");
   const score = fracture.querySelector(".fracture-score");
   const stages = surfaces.map(panel => panel.parentElement);
@@ -646,33 +669,15 @@
   }
 
   function paintStoryboard(t, width) {
-    const between = t > 0 && t < 1;
-    const panel = surfaces[2];
-    swCase.classList.toggle("is-boarding", between);
-    swCase.style.setProperty("--board-ui",easeRange(.77,.96,t));
-    frameGate.hidden = !between || t >= .79;
-    if (!between) {
-      panel.style.removeProperty("opacity");
-      return t >= 1 ? "none" : "inset(100% 0 0)";
-    }
-    panel.style.opacity = easeRange(.025,.13,t);
-    if (!frameGate.hidden) {
-      const f = boardBox;
-      const crop = easeRange(.12,.47,t);
-      frameGate.style.inset = [f.y,width-f.x-f.w,height-f.y-f.h,f.x].map(v=>px(v*crop)).join(" ");
-      frameGate.style.borderRadius = px(10*crop);
-      // Open the rough drawing along Ballcap's forward slash. Measure it in pixels
-      // to hold its angle on both a tall phone and a wide screen.
-      const gateW = blend(width,f.w,crop), gateH = blend(height,f.h,crop);
-      const lean = .34*gateH;
-      const advance = easeRange(.41,.79,t);
-      const edge = blend(-lean-10,gateW+10,advance);
-      const tip = edge+lean;
-      const lip = (4+5*Math.sin(Math.PI*advance))*Math.sin(Math.PI*advance);
-      filmFrame.style.clipPath = `polygon(${px(tip)} 0,100% 0,100% 100%,${px(edge)} 100%)`;
-      frameGate.style.setProperty("--splice",`polygon(${px(tip-lip)} 0,${px(tip)} 0,${px(edge)} 100%,${px(edge-lip)} 100%)`);
-    }
-    return "none";
+    // Ballcap's slash uncovers the actual sheet of Sideways paper.
+    cutEdge.hidden = t<=0 || t>=1;
+    if (cutEdge.hidden) return t>=1 ? "none" : "inset(100% 0 0)";
+    const slant = height*.34;
+    const foot = blend(-slant-8,width+8,easeRange(0,1,t));
+    const tip = foot+slant;
+    const lip = 6*Math.sin(Math.PI*t);
+    cutEdge.style.clipPath = `polygon(${px(tip-lip)} 0,${px(tip)} 0,${px(foot)} 100%,${px(foot-lip)} 100%)`;
+    return `polygon(0 0,${px(tip)} 0,${px(foot)} 100%,0 100%)`;
   }
 
   const actCanvas = find(".sw-actors");
@@ -746,8 +751,8 @@
   let stageWidth = 0, stageHeight = 0, frameX = 0, frameY = 0, frameWidth = 0, frameHeight = 0;
   const tossStart = 2.08, tossLength = .62, actEnd = 3.02;
   // Columns 0–3 are the original keys, 4–7 the breakdowns and 8–9 the downward looks.
-  const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
-  const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]];
+  const joeCues = [[0,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
+  const alCues = [[0,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]];
   // The resting, leaning and reaction cels share a common shoe baseline.
   const watchSheet = new Image();
   const spectators = [...paperStage.querySelectorAll(".sw-spectator")].map(button => ({
@@ -1140,8 +1145,8 @@
     if (!actInk || !castSheet.naturalWidth || !stageWidth) return;
     const w = stageWidth, h = stageHeight, size = Math.min(h*1.04, w*.35);
     const gap = Math.min(w*.44, size*2.45);
-    const joe = w/2-gap/2 - (1-easeRange(0,.30,time))*size*.30;
-    const al = w/2+gap/2 + (1-easeRange(.04,.37,time))*size*.32;
+    const joe = w/2-gap/2;
+    const al = w/2+gap/2;
     const jc = celAt(joeCues,time), ac = celAt(alCues,time);
     const y = h-size*250/256, scale = size/256;
     actInk.clearRect(0,0,w,h);
@@ -1315,6 +1320,8 @@
   function paintJourney() {
     frame = 0;
     if (!active) {
+      const room = forecast.getBoundingClientRect();
+      showRoom(room.bottom>innerHeight*.30 && room.top<innerHeight*.70);
       const rect=swBoardFrame.getBoundingClientRect();
       setAct(rect.bottom>innerHeight*.33 && rect.top<innerHeight*.68);
       return;
@@ -1335,7 +1342,7 @@
       return;
     }
     const width = run.clientWidth;
-    showSetShot(distances[2] < height * 1.12);
+    showRoom(distances[1]<height*.12 && distances[2]>height*.58);
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
@@ -1390,6 +1397,8 @@
       // Sweet Babe shares the first 0.95H with #open's pinned 3D Macro Showcase,
       // then holds cleanly flat & playable before the vinyl spins off the platter.
       chapters[0].style.setProperty("--step", px(height * 2.28));
+      // Hold the broadcast desk through a full phone scroll before the slash enters.
+      chapters[1].style.setProperty("--step", px(height * 1.93));
       chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
       chapters[3].style.setProperty("--overlap", px(height * 1.65));
     }
@@ -1404,12 +1413,10 @@
         panel.style.removeProperty(property);
     });
     clearRecordExit();
-    showSetShot(false);
-    rim.style.opacity = 0;
-    swCase.classList.remove("is-boarding");
-    swCase.style.removeProperty("--board-ui");
+
+
     swBoardFrame.style.removeProperty("transform");
-    frameGate.hidden = true;
+    cutEdge.hidden = true;
     pencil.hidden = roomPencil.hidden = true;
     stages.forEach(stage => stage.style.removeProperty("clip-path"));
     fracture.hidden = true;
@@ -1435,11 +1442,10 @@
   journeyResize.observe(swBoardFrame);
   if (studio) {
     run.classList.add("studio-route");
-    const tunnelPoster = find(".film-wipe > img");
-    const originalPoster = tunnelPoster.getAttribute("src");
+
     function useStillCut() {
       studioUnavailable = true;
-      tunnelPoster.src = originalPoster;
+
       sizeJourney();
     }
     import("./studio.js").then(({studioCrossing}) => {
