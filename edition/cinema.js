@@ -414,7 +414,7 @@
         sites.style.setProperty("--sb-marq-y", (30 * (1 - mT)).toFixed(1) + "px");
         sites.style.setProperty("--sb-marq-rx", (34 * (1 - mT)).toFixed(1) + "deg");
         sites.style.setProperty("--sb-ui-alpha", smooth(0.84, 0.98, stageIn).toFixed(3));
-        const calloutAlpha = smooth(0.08, 0.17, stageIn) * (1 - smooth(0.84, 0.92, stageIn));
+        const calloutAlpha = smooth(0.08, 0.17, stageIn) * (1 - smooth(0.91, 0.98, stageIn));
         const calloutY = 14 * (1 - smooth(0.08, 0.17, stageIn)) - 96 * smooth(0.64, 0.78, stageIn);
         sites.style.setProperty("--sb-callout-alpha", calloutAlpha.toFixed(3));
         sites.style.setProperty("--sb-callout-y", calloutY.toFixed(1) + "px");

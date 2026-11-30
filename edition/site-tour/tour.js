@@ -212,7 +212,7 @@
         updateGrooveVisual(0, true);
       } else if (stageInVal < 0.68) {
         // Live radius-seek showcase: needle sweeps inward toward center label while groove ring contracts!
-        const u = clamp01((stageInVal - 0.40) / 0.28);
+        const u = clamp01((stageInVal - 0.40) / 0.19);
         const eased = u * u * (3 - 2 * u);
         const demoProg = 0.82 * eased;
         setArm(armFor(demoProg), false);
@@ -610,6 +610,7 @@
   studioListen.hidden = false;
   function syncStudioAudio() {
     studioListen.dataset.playing = String(!studioAudio.paused);
+    studioListen.setAttribute("aria-pressed",String(!studioAudio.paused));
     studioListen.setAttribute("aria-label",(studioAudio.paused ? "Play" : "Pause")+" White Lightning by Queen Jayne");
   }
   studioListen.addEventListener("click",()=>{
@@ -633,9 +634,8 @@
   document.addEventListener("visibilitychange",()=>{if (document.hidden) studioAudio.pause();});
   window.addEventListener("pagehide",()=>studioAudio.pause());
 
-  // The pencil crosses the cut onto the incoming sleeve at the same coordinates.
-  const roomPencil = pencil.cloneNode(true);
-  surfaces[3].append(roomPencil);
+  const studioPanel = surfaces[3];
+  const siteIndex = find("#site-index");
   let cameraY, lastPaint = 0;
   const progress = new Array(chapters.length);
   const previousLeave = new Array(chapters.length);
@@ -1380,7 +1380,7 @@
     // The point of the pencil follows the same coordinates used to part the print.
     const entry = easeRange(.035,.185,t);
     const draw = easeRange(.185,.41,t);
-    const dive = easeRange(.415,.69,t);
+    const flick = easeRange(.41,.56,t);
     const y = blend(boneSeam[0][1],boneSeam[boneSeam.length-1][1],draw);
     let end = 1;
     while (end < boneSeam.length-1 && boneSeam[end][1] < y) end++;
@@ -1388,31 +1388,29 @@
     const x = blend(ax,bx,(y-ay)/(by-ay));
     const points = [...boneSeam.slice(0,end),[x,y]];
     score.setAttribute("points",points.map(point=>point.join(",")).join(" "));
-    score.style.opacity = draw > 0 ? 1-easeRange(.41,.45,t) : 0;
+    score.style.opacity = draw > 0 ? 1-easeRange(.55,.59,t) : 0;
     const tipX = width*.5+(x-192)*scale;
     const tipY = height*.48+(y-250.5)*scale;
     const offscreen = width+12;
-    const screenX = blend(blend(offscreen,tipX,entry),width*.48,dive);
-    const screenY = blend(tipY-(1-entry)*height*.09,height*.46,dive);
-    const tilt = 34-12*entry+6*draw-47*dive;
-    // Pin rotation to the graphite point, then send it into the vanishing point.
-    const pose = `translate(${px(screenX)},${px(screenY)}) rotate(${tilt}deg) scale(${1-.95*dive}) translate(-18.32%,-95.45%)`;
-    pencil.style.transform = roomPencil.style.transform = pose;
-    pencil.style.opacity = roomPencil.style.opacity = 1-easeRange(.60,.69,t);
+    // Lift the graphite off the paper and flick it past the right trim.
+    const screenX = blend(blend(offscreen,tipX,entry),width+180,flick*flick);
+    const screenY = tipY-(1-entry)*height*.09-height*.17*Math.sin(flick*Math.PI*.80);
+    const tilt = 34-12*entry+6*draw+40*flick;
+    pencil.style.transform = `translate(${px(screenX)},${px(screenY)}) rotate(${tilt}deg) translate(-18.32%,-95.45%)`;
+
   }
 
   function paintFracture(t, width) {
     const finished = t >= .999;
-    fracture.hidden = t <= 0 || t >= .67;
-    pencil.hidden = t <= .035 || t >= .69;
-    roomPencil.hidden = t <= .41 || t >= .69;
+    fracture.hidden = t <= 0 || t >= .78;
+    pencil.hidden = t <= .035 || t >= .56;
     if (t <= 0 || finished) return finished ? "none" : "inset(100% 0 0)";
 
-    const spread = easeRange(.41,.67,t);
+    const spread = easeRange(.56,.78,t);
     const distance = (width*.5 + Math.min(height*.48,350)*.24 + 4)*spread;
     const scale = Math.min(height*.48,350)/345;
     if (!pencil.hidden) drawBoneScore(t,width,scale);
-    else score.style.opacity = 0;
+    else score.style.opacity = t >= .56 ? 1-easeRange(.56,.59,t) : 0;
     if (!fracture.hidden) {
       const inset = 1-easeRange(.09,.28,t);
       const f = boardBox;
@@ -1421,7 +1419,7 @@
       bone.style.opacity = easeRange(.035,.16,t);
       halves.forEach((half,i) => half.setAttribute("transform", `translate(${(i ? 1 : -1)*distance/scale} 0)`));
     }
-    if (t<=.41) return "inset(100% 0 0)";
+    if (t<=.56) return "inset(100% 0 0)";
     if (spread >= 1) return "none";
     const center = width/2, midY = height*.48;
     const seam = [[center+(boneSeam[0][0]-192)*scale,-2],
@@ -1433,6 +1431,7 @@
   function paintJourney() {
     frame = 0;
     if (!active) {
+      studioPanel.style.removeProperty("--studio-exit");
       const room = broadcast.getBoundingClientRect();
       roomScroll(room.bottom>innerHeight*.30 && room.top<innerHeight*.70,
         (mast.offsetHeight - ballcap.getBoundingClientRect().top) / height, false);
@@ -1456,6 +1455,8 @@
       return;
     }
     const width = run.clientWidth;
+    const studioExit = easeRange(0, 1, (top + height - siteIndex.getBoundingClientRect().top) / height);
+    studioPanel.style.setProperty("--studio-exit", studioExit.toFixed(3));
     const pastMonitor = -distances[1] / height;
     roomScroll(distances[1] < height*.12 && distances[2] > height*.1, pastMonitor, true);
     for (let i=1; i<chapters.length; i++) {
@@ -1510,9 +1511,9 @@
       c.style.removeProperty("--overlap");
     });
     if (active && !preview && chapters[0]) {
-      // Sweet Babe shares the first 0.95H with #open's pinned 3D Macro Showcase,
+      // Sweet Babe shares the first 2.05H with #open's pinned 3D Macro Showcase,
       // then holds cleanly flat & playable before the vinyl spins off the platter.
-      chapters[0].style.setProperty("--step", px(height * 2.28));
+      chapters[0].style.setProperty("--step", px(height * 3.38));
       // Land on the monitor, travel onto the floor, then hold before Sideways enters.
       chapters[1].style.setProperty("--step", px(height * (exitStep ?? 2.94)));
       chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
@@ -1533,7 +1534,7 @@
 
     swBoardFrame.style.removeProperty("transform");
     cutEdge.hidden = true;
-    pencil.hidden = roomPencil.hidden = true;
+    pencil.hidden = true;
     stages.forEach(stage => stage.style.removeProperty("clip-path"));
     fracture.hidden = true;
     if (active) {

@@ -15,14 +15,14 @@
 <script defer src="/title-sequence/shared/work.js?v=film-program-1"></script><script defer src="/edition/home.js?v=film-program-1"></script>
 <link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
-<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=film-program-1"></script>
+<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=session-preview-1"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=anchor-desk-1"><script defer src="/edition/site-tour/tour.js?v=anchor-desk-1"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=session-preview-1"><script defer src="/edition/site-tour/tour.js?v=session-preview-1"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
 <script defer src="/contact-form.js?v=tool-idea-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=footer-marks-1">
 <link rel="stylesheet" href="/edition/inquiry.css?v=studio-note-1">
-<link rel="stylesheet" href="/edition/golden-hour.css?v=light-kit-2">
+<link rel="stylesheet" href="/edition/golden-hour.css?v=session-preview-1">
 <script defer src="/sun-calc.js?v=detroit-1"></script><script defer src="/edition/golden-hour.js?v=field-1"></script>
 </head>
 <body>
@@ -299,51 +299,17 @@ if (location.hash === "#from-ballcap") {
   <article id="splitbone-exhibit" class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
     <div class="case-stage"><div class="work-panel">
       <div class="sp-sleeve">
-        <div class="sp-window">
-          <div class="sp-view sp-room">
-            <div class="sp-negative">
-              <img src="/edition/site-tour/sb-workshop-small.webp" srcset="/edition/site-tour/sb-workshop-small.webp 1030w, /edition/site-tour/sb-workshop-large.webp 2240w" sizes="(max-width: 700px) max(100vw, 74svh), max(64vw, 100svh)" width="2250" height="2250" loading="lazy" decoding="async" alt="A session in the pine garage, with the red drums in front and the mix screens to the right.">
-              <label for="sp-kit" class="sp-pin pin-kit"><span>Red kit</span></label>
-              <label for="sp-desk" class="sp-pin pin-desk"><span>Mix desk</span></label>
-            </div>
-          </div>
-          <div class="sp-view sp-tracking"><img src="/edition/site-tour/sb-tracking-small.webp" srcset="/edition/site-tour/sb-tracking-small.webp 1030w, /edition/site-tour/sb-tracking-large.webp 2240w" sizes="(max-width: 700px) 100vw, 64vw" width="3000" height="4000" loading="lazy" decoding="async" alt="The red kit set up with microphones beneath the pine ceiling."></div>
-          <div class="sp-view sp-mixing"><img src="/edition/site-tour/sb-mixing-small.webp" srcset="/edition/site-tour/sb-mixing-small.webp 1030w, /edition/site-tour/sb-mixing-large.webp 2240w" sizes="(max-width: 700px) 100vw, 64vw" width="4288" height="3216" loading="lazy" decoding="async" alt="A session at the desk, with stacked monitors against the pine wall."></div>
-          <small class="sp-credit">Photography by Gabriel Boink</small>
-        </div>
-        <div class="sp-notes">
-          <header class="sp-brand">
-            <p>St. Clair County, Michigan</p>
-            <h3 id="case-splitbone"><img alt="Splitbone Studios" src="/edition/site-tour/sb-studio-sign.webp" width="920" height="305" loading="lazy"></h3>
-          </header>
-          <button class="sp-listen" type="button" aria-label="Play White Lightning by Queen Jayne" hidden>
-            <span class="sp-play-icon" aria-hidden="true"></span><span><strong>White Lightning</strong><small>Queen Jayne</small></span>
+        <img class="sp-photo" src="/edition/site-tour/sb-workshop-small.webp" srcset="/edition/site-tour/sb-workshop-small.webp 1030w, /edition/site-tour/sb-workshop-large.webp 2240w" sizes="100vw" width="2250" height="2250" loading="eager" fetchpriority="low" decoding="async" alt="A musician beside the red kit in Splitbone’s pine-lined recording room.">
+        <h3 id="case-splitbone"><img src="/edition/site-tour/sb-studio-sign.webp" width="920" height="305" alt="Splitbone Studios" loading="eager" fetchpriority="low"></h3>
+        <div class="sp-session">
+          <button class="sp-listen" type="button" aria-label="Play White Lightning by Queen Jayne" aria-pressed="false" hidden>
+            <span class="sp-play-icon" aria-hidden="true"></span>
+            <span><small>Queen Jayne</small><strong>White Lightning</strong></span>
           </button>
-          <audio class="sp-audio" preload="none" src="https://splitbone-room.labmedia.work/audio/white-lightning-preview.m4a"></audio>
-          <div class="sp-session">
-            <fieldset class="sp-selector">
-              <legend class="sp-sr">Choose a studio view</legend>
-              <label><input type="radio" id="sp-overview" name="studio-view" checked><span>Workshop</span></label>
-              <label><input type="radio" id="sp-kit" name="studio-view"><span>Red kit</span></label>
-              <label><input type="radio" id="sp-desk" name="studio-view"><span>Mix desk</span></label>
-            </fieldset>
-            <div class="sp-track sp-room">
-              <h4>Inside the garage.</h4>
-              <p>Tanner Strunk records and mixes in the same pine-lined room. Pick the kit or the desk to look closer.</p>
-              <a href="https://splitbone-room.labmedia.work/">Enter the 3D workshop <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="sp-track sp-tracking">
-              <h4>The tracking kit.</h4>
-              <p>Bring your drums or play the house kit. Recording with Tanner engineering starts at $40 an hour.</p>
-              <a href="https://splitbone-room.labmedia.work/#recording">Explore recording <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="sp-track sp-mixing">
-              <h4>At the mix desk.</h4>
-              <p>Hear the balance change at Tanner’s desk. Mixing runs about $75–$300 per song and mastering $50–$100.</p>
-              <a href="https://splitbone-room.labmedia.work/#mixing">Explore the mix desk <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
+          <a class="sp-visit" href="https://splitbone-room.labmedia.work/">Enter the studio <span aria-hidden="true">↗</span></a>
         </div>
+        <small class="sp-credit">Photo by Gabriel Boink</small>
+        <audio class="sp-audio" preload="none" src="https://splitbone-room.labmedia.work/audio/white-lightning-preview.m4a"></audio>
       </div>
     </div></div>
   </article>
@@ -375,13 +341,14 @@ if (location.hash === "#from-ballcap") {
   </details>
 </section>
 <section id="tools" class="tool-section golden-tools" aria-labelledby="light-kit-title">
-  <div class="kit-heading"><h2 id="light-kit-title">The lighting kit.</h2><nav aria-label="Lighting tools"><a href="#gold-feature">Golden Hour</a><a href="#room-feature">Room Light</a></nav></div>
-  <div class="light-pair"><article class="gold-feature" id="gold-feature">
-    <div class="gold-intro"><p class="gold-kicker">Golden Hour</p>
-      <h3>When should <em>we roll?</em></h3>
-      <p>Scrub the last light in Detroit, then open the planner for your shoot.</p>
-      <a class="gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">Open Golden Hour <span aria-hidden="true">↗</span></a>
-    </div>
+  <header class="kit-heading"><h2 id="light-kit-title">The lighting kit</h2></header>
+  <div class="kit-entries">
+    <article id="gold-feature">
+      <a class="kit-entry gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">
+        <img src="/edition/light-study/side.webp" width="120" height="82" loading="lazy" alt="">
+        <span><strong>Golden Hour</strong><small>Find your shoot time and sun direction.</small></span><b aria-hidden="true">↗</b>
+      </a>
+      <details class="kit-preview"><summary>Preview sunset in Detroit</summary>
     <div class="gold-finder" id="goldFinder" hidden>
       <div class="gold-still">
         <div class="gold-exposure" aria-hidden="true"></div>
@@ -395,17 +362,20 @@ if (location.hash === "#from-ballcap") {
         <div class="gold-foot"><span id="goldBearing"></span><span id="goldSunset"></span></div>
       </div>
     </div>
-  </article><article class="gold-feature" id="room-feature">
-    <div class="gold-intro"><p class="gold-kicker">Room Light</p>
-      <h3>Where does <em>the light go?</em></h3>
-      <p>Pick a look and place your first light. Check the result on your monitor.</p>
-      <a class="gold-open room-open" href="/room-light.html#interview">Open Room Light <span aria-hidden="true">↗</span></a>
-    </div>
-    <figure class="room-study"><img src="/edition/light-study/interview-key.webp" alt="Interview lighting study with the speaker’s left side of the image lit" width="800" height="500" loading="lazy">
-      <figcaption><svg viewBox="0 0 104 50" aria-hidden="true"><path d="m17 36 35-23-25 30" fill="#dba365"/><path d="m14 32 12 13" stroke="#f1ce96" stroke-width="4"/><circle cx="55" cy="11" r="7" fill="#eee9db"/><path d="M55 22v10" stroke="#c9c1ae" stroke-dasharray="2 2"/><rect x="48" y="36" width="14" height="9" rx="2" fill="#eee9db"/></svg><span><strong>Soft interview</strong>One diffused panel, 45° to camera-left.</span></figcaption>
-    </figure>
-  </article></div>
-  <div class="tool-index" aria-label="More working tools"><a href="/ideas.html?shoot=1"><span>Story generator</span><small>Build a brief</small><b>↗</b></a><a href="/droneweather.html"><span>Drone weather</span><small>Read the field</small><b>↗</b></a><a href="/skybound.html"><span>Drone guide</span><small>Learn to fly</small><b>↗</b></a><a href="/assistant.html"><span>LaB Assistant</span><small>Find a resource</small><b>↗</b></a></div><a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a></section>
+      </details>
+    </article>
+    <article id="room-feature">
+      <a class="kit-entry" href="/room-light.html#interview">
+        <img src="/edition/light-study/interview-key.webp" width="120" height="82" loading="lazy" alt="">
+        <span><strong>Room Light</strong><small>Pick a look and see where to place your lights.</small></span><b aria-hidden="true">↗</b>
+      </a>
+    </article>
+    <nav class="kit-links" aria-label="More tools">
+      <a href="/ideas.html?shoot=1">Story generator</a><a href="/droneweather.html">Drone weather</a><a href="/skybound.html">Drone guide</a><a href="/assistant.html">LaB Assistant</a>
+    </nav>
+    <a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a>
+  </div>
+</section>
 <section id="films" class="catalog" aria-labelledby="catalog-title">
   <div class="catalog-head"><h2 id="catalog-title">Three films<span>.</span></h2></div>
   <div id="film-list"></div>
