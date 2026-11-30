@@ -770,6 +770,17 @@
   const playerOrigin = "https://player.vimeo.com";
   let player = null, playerReady = false, contact = false, fallbackTimer = 0;
 
+  function reelSoundEnabled() {
+    return sound.getAttribute("aria-pressed") === "true";
+  }
+  function syncReelSound() {
+    if (!playerReady) return;
+    const enabled = reelSoundEnabled();
+    player.contentWindow.postMessage({method:"setMuted", value:!enabled}, playerOrigin);
+    if (enabled) player.contentWindow.postMessage({method:"getVolume"}, playerOrigin);
+  }
+  new MutationObserver(syncReelSound).observe(sound, {attributes:true, attributeFilter:["aria-pressed"]});
+
   function dismissPlayer() {
     clearTimeout(fallbackTimer);
     player?.remove();
@@ -802,7 +813,7 @@
     player.allowFullscreen = true;
     player.tabIndex = -1;
     player.referrerPolicy = "strict-origin-when-cross-origin";
-    player.src = playerOrigin + "/video/938684872?muted=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0";
+    player.src = playerOrigin + `/video/938684872?muted=${reelSoundEnabled() ? 0 : 1}&playsinline=1&dnt=1&title=0&byline=0&portrait=0`;
     player.onload = () => player?.contentWindow.postMessage({method:"ping"},playerOrigin);
     swBoardFrame.append(player);
     fallbackTimer = setTimeout(() => {
@@ -816,6 +827,11 @@
       try { data=JSON.parse(data); } catch { return; }
     }
     if (!data) return;
+    // A saved zero volume can keep Vimeo silent even after unmuting.
+    if (data.method === "getVolume" && data.value === 0 && reelSoundEnabled()) {
+      player.contentWindow.postMessage({method:"setVolume", value:1}, playerOrigin);
+    }
+    if (contact && data.event === "error" && data.data?.method === "play") exposeReel();
     if (contact) followReel(data);
     if (contact && !paperStage.classList.contains("reel-exposed") && (data.event === "playing" || (data.event === "timeupdate" && data.data?.seconds > 0))) {
       exposeReel();
@@ -823,6 +839,7 @@
     }
     if (playerReady || (data.event !== "ready" && data.method !== "ping")) return;
     playerReady=true;
+    syncReelSound();
     clearTimeout(fallbackTimer);
     for (const value of ["playing","timeupdate","pause","seeked","ended","bufferstart","bufferend","playbackratechange"]) {
       player.contentWindow.postMessage({method:"addEventListener",value}, playerOrigin);
