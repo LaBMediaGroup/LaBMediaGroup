@@ -216,3 +216,70 @@
   body::after {content:none}
   .mast {position:fixed;inset:0 0 auto;background:#0b0a09;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+
+.mast .reach-name {font-weight:inherit}
+@media(max-width:350px){.mast .reach-name{display:none}}
+
+#film-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.2vw,38px);
+}
+#film-list .film-row {
+  grid-template-columns:minmax(0,1fr) auto;
+  align-content:start;
+  align-items:baseline;
+  gap:8px 10px;
+  border:0;
+  padding:0 0 14px;
+  color:var(--cream);
+}
+.film-row .film-frame {
+  grid-column:1/-1;
+  display:block;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#101210;
+  margin-bottom:6px;
+}
+.film-row .film-frame :is(img,.moving-preview) {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:none;
+  visibility:visible;
+}
+.film-row[data-film="lejuice"] .film-frame :is(img,.moving-preview){object-position:50% 53%}
+.film-runtime {
+  position:absolute;
+  z-index:1;
+  bottom:10px;
+  right:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 9px;
+  background:#11130fe8;
+  color:#fff8e8;
+  border:1px solid #ffffff55;
+  border-radius:2px;
+  font:500 12px/1 var(--mono);
+}
+.film-runtime::before {content:"";border-block:4px solid transparent;border-left:6px solid currentColor}
+#film-list .film-row strong {font:400 clamp(28px,3.1vw,58px)/1 var(--serif);letter-spacing:-.025em}
+#film-list .film-row small {font:12px/1.3 var(--mono);color:#c3c2b4}
+.film-hook {grid-column:1/-1;font:400 clamp(14px,1.15vw,18px)/1.4 var(--sans);color:#dad7c8;max-width:40ch}
+.film-row:focus-visible {outline:2px solid #f2a33a;outline-offset:5px}
+@media(max-width:760px) {
+  #film-list {grid-template-columns:minmax(0,1fr);gap:24px}
+  #film-list .film-row {border-bottom:1px solid #626556;padding-bottom:20px}
+  #film-list .film-row:last-child {border:0;padding-bottom:0}
+  .film-row .film-frame {aspect-ratio:2/1}
+}

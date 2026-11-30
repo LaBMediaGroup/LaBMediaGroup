@@ -873,13 +873,13 @@
     }
     if (!row) return;
     const film = W.films.find((f) => f.id === row.dataset.film);
-    filmVideo.poster = film.img;
+    filmVideo.poster = film.indexStill || film.img;
     filmVideo.src = film.vid;
     if (pointer.matches) {
       follower.append(filmVideo);
       follower.hidden = false;
       measureTip();
-    } else row.prepend(filmVideo);
+    } else row.querySelector(".film-frame").append(filmVideo);
     row.classList.add("previewing");
     filmVideo.play().catch(() => {});
   }

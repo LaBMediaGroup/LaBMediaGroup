@@ -144,6 +144,8 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "moz",
+   "indexStill": "/assets/selected-work/screen-moz.webp",
+   "runtime": "6:02",
    "title": "MOZ Interiors",
    "year": "2024",
    "img": "/assets/selected-work/moz-interior-v3.jpg",
@@ -168,6 +170,8 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "brass",
+   "indexStill": "/assets/selected-work/screen-brass.webp",
+   "runtime": "10:01",
    "title": "Anthony Brass",
    "year": "2024",
    "img": "/assets/hero-v4/AnthonyBrass-Paintingclip.jpg",
@@ -192,6 +196,9 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "lejuice",
+   "indexStill": "/assets/selected-work/screen-lejuice.webp",
+   "runtime": "1:00",
+   "shortLine": "Inside a Rochester juice bar the week before it opened.",
    "title": "LéJuice",
    "year": "2026",
    "img": "/assets/selected-work/lejuice-rochester.jpg",

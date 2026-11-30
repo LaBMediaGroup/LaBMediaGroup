@@ -297,11 +297,24 @@ function openFilm(id, trigger) {
 films.forEach((f) => {
   const row = button("", "film-row");
   row.dataset.film = f.id;
+  const frame = document.createElement("span");
+  frame.className = "film-frame";
+  const duration = document.createElement("span");
+  duration.className = "film-runtime";
+  duration.textContent = f.runtime;
+  frame.append(still(f.indexStill), duration);
+
   const title = document.createElement("strong");
   title.textContent = f.title;
   const year = document.createElement("small");
-  year.textContent = f.year + "　▶";
-  row.append(still(f.img), title, year);
+  year.textContent = f.year;
+  const hook = document.createElement("span");
+  hook.className = "film-hook";
+  hook.textContent = f.shortLine || f.line;
+  row.setAttribute("aria-label", "Play " + f.title + ", " + f.runtime);
+  hook.id = "film-hook-" + f.id;
+  row.setAttribute("aria-describedby", hook.id);
+  row.append(frame, title, year, hook);
   $("#film-list").append(row);
 });
 all("[data-film]").forEach(
