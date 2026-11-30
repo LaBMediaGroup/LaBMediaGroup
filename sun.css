@@ -9,7 +9,7 @@ header,footer,main{width:min(1220px,92%);margin:auto}header,footer{display:flex;
 .camera-strip{padding:10px 16px;background:#1a323f;color:#f4f4e8;gap:10px}.camera-strip strong,.ruler label{font-size:15px}.camera-strip small{display:block;color:#d1e0df}.steps{gap:4px}.steps button,.slider-row button{min-width:44px;height:44px;background:transparent;border:1px solid currentColor;border-radius:3px}.steps button{color:#e5ece4;font-size:24px;line-height:1}.steps output{min-width:33px;text-align:center;font-weight:bold}
 .reader{display:flex;flex-direction:column;border-left:1px solid var(--ink);padding:clamp(18px,2.8vw,42px)}.eyeline{display:block;color:var(--dim);font-size:17px}.reading h2{font:clamp(66px,7.6vw,112px)/1 var(--display);letter-spacing:-.025em}.reading p{font-size:15px}.result{margin:clamp(12px,2.6vw,36px) 0;border-left:3px solid var(--orange);padding:1px 0 1px 14px}.result h3{font:clamp(31px,3vw,44px)/1 var(--display)}.result p{font-size:15px;max-width:40ch;color:var(--dim);margin-top:5px}.ruler{margin-top:auto}.slider-row{gap:9px}.slider-row button{border:0;font:14px monospace}.slider-row input{appearance:none;min-width:0;flex:1;margin:0;height:44px;background:transparent;cursor:ew-resize}.slider-row input::-webkit-slider-runnable-track{height:10px;border:1px solid #879089;background:var(--track,#decba6)}.slider-row input::-webkit-slider-thumb{appearance:none;width:9px;height:27px;margin-top:-9px;background:#172b35;border:1px solid #f4f2de;box-shadow:0 0 0 1px #172b35}.slider-row input::-moz-range-track{height:10px;background:var(--track)}.slider-row input::-moz-range-thumb{border-radius:0;background:#172b35;width:9px;height:25px}.scale{margin:0 48px;color:var(--dim);font-size:11px}
 .schedule{padding-top:24px}.section-head{gap:12px;margin-bottom:12px}.section-head h2{font:clamp(32px,4vw,53px)/1 var(--display)}.section-head button{min-height:44px;border-radius:3px;border:0;background:var(--ink);color:white;padding:0 15px}.windows{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule)}.windows button{position:relative;display:grid;gap:4px;align-content:start;text-align:left;border:0;border-right:1px solid var(--rule);padding:14px;background:transparent}.windows button:last-child{border-right:0}.windows button[aria-pressed=true]{background:#e8e9df;box-shadow:inset 0 3px var(--orange)}.windows button[aria-pressed=true] span::after{content:' ✓';color:var(--orange)}.windows strong{font:clamp(20px,2.4vw,34px)/1.1 var(--display)}.windows small{color:var(--dim)}details{padding:15px 0;border-bottom:1px solid var(--rule)}summary{font-weight:600;padding:6px 0}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}dt{font-size:13px;color:var(--dim)}dd{margin:2px 0;font-weight:600}#manualPlan{padding:16px 0}textarea{display:block;width:100%;padding:10px}#weather{color:var(--dim);font-size:14px}
-@media(max-width:730px){header,main,footer{width:94%}.mast h1{font-size:clamp(64px,14vw,104px)}.settings{gap:10px}.settings label{align-items:stretch;flex:1;min-width:0;flex-direction:column;gap:1px}.settings #zone{display:none}.settings input,.settings select{width:100%}.sheet{grid-template-columns:1fr}.reader{border-left:0;padding:15px 1px 17px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.reading h2{font-size:clamp(45px,10vw,67px)}.eyeline,.reading p,.result p{font-size:14px}.result{margin:0;align-self:center;padding-left:9px}.result h3{font-size:29px}.ruler{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:9px}.map svg{height:clamp(200px,45vw,265px)}.map-head{padding:10px 14px 0}.legend{padding:0 10px 8px}.camera-strip{padding:7px 10px}.camera-strip small{font-size:12px}.windows{grid-template-columns:1fr 1fr}.windows button:nth-child(2){border-right:0}.windows button:nth-child(n+3){border-top:1px solid var(--rule)}.mast p{font-size:13px}.section-head button{font-size:14px}}
+@media(max-width:730px){header,main,footer{width:94%}.mast h1{font-size:clamp(64px,14vw,104px)}.sheet{grid-template-columns:1fr}.reader{border-left:0;padding:15px 1px 17px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.reading h2{font-size:clamp(45px,10vw,67px)}.eyeline,.reading p,.result p{font-size:14px}.result{margin:0;align-self:center;padding-left:9px}.result h3{font-size:29px}.ruler{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:9px}.map svg{height:clamp(200px,45vw,265px)}.map-head{padding:10px 14px 0}.legend{padding:0 10px 8px}.camera-strip{padding:7px 10px}.camera-strip small{font-size:12px}.windows{grid-template-columns:1fr 1fr}.windows button:nth-child(2){border-right:0}.windows button:nth-child(n+3){border-top:1px solid var(--rule)}.mast p{font-size:13px}.section-head button{font-size:14px}}
 /* Photo and diagram are two views of the same setup. */
 .mast h1{white-space:nowrap}.mast p{color:var(--dim)}
 .sheet{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
@@ -50,3 +50,33 @@ header,footer,main{width:min(1220px,92%);margin:auto}header,footer{display:flex;
 .time-heading {display:flex;align-items:center;justify-content:space-between;gap:6px}
 #timeNow {min-height:44px;min-width:48px;padding:0 6px;border:0;background:transparent;color:var(--blue);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #timeNow:hover {color:var(--ink)}
+
+/* Keep the location picker as tall as the date field in WebKit. */
+.settings select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23475c63' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+@media (max-width: 730px), (max-width: 950px) and (max-height: 500px) {
+  .settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 9px 16px;
+  }
+  .settings label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    min-width: 0;
+  }
+  .settings input, .settings select {
+    box-sizing: border-box;
+    width: 100%;
+    min-inline-size: 0;
+  }
+  .settings input::-webkit-date-and-time-value { text-align: left; }
+  .settings #zone { display: none; }
+}
