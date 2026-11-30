@@ -43,3 +43,33 @@ footer{min-height:70px}
 @media(max-width:720px){.bench{grid-template-columns:1fr}.camera-view{padding:12px 0}.plan{border-left:0;border-top:1px solid var(--rule);padding:14px 0}.plan svg{max-height:250px}.intro{padding-top:20px}.intro p{font-size:14px}.lead{margin-bottom:14px}}
 @media(max-width:480px){.slots{grid-template-columns:1fr}.slots label+label{border-top:1px solid var(--rule);padding-top:12px}}
 #compare,#example{min-height:44px;background:var(--ink);color:var(--paper);border:0;padding:8px 14px;border-radius:4px;margin-top:10px}
+
+.library{padding-bottom:15px;border-block:1px solid var(--rule)}
+.library-head,.lesson-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.library-head{padding:14px 0 10px}.library-head label{display:flex;align-items:center;gap:8px;font-size:14px}
+select{font:inherit;font-size:16px;min-height:44px;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:0 6px;border-radius:3px}
+#looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}
+#looks button{min-width:0;text-align:left;line-height:1.2;font-size:14px;font-weight:600;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:0 0 7px;overflow:hidden;border-radius:3px}
+#looks button[aria-pressed=true]{border-color:var(--key);box-shadow:inset 0 -3px var(--key)}
+#looks img{width:100%;height:auto;display:block;aspect-ratio:1.6;object-fit:cover;background:#504e44}
+#looks span{display:block;padding:6px 6px 2px}
+.lesson-head{margin:20px 0 10px}.lesson-head p{font-size:14px}
+.build{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.build h3{font-size:16px;margin:14px 0 2px}.build h3:first-child{margin-top:0}
+#steps{margin:12px 0 0;padding-left:1.4em}#steps li{padding:0 0 8px 3px}#steps li::marker{font-weight:700;color:var(--key)}
+.notes{padding:23px 0}.notes details{border-bottom:1px solid var(--rule);padding:6px 0}.notes summary,.frame-notes summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.notes p{max-width:78ch;margin:6px 0 12px}#references a{display:block;padding:4px 0}
+.plan .plot-number{fill:#fff;stroke:none;font-size:14px}
+#plot-list{display:flex;flex-wrap:wrap;gap:4px 32px;padding-left:22px;margin:5px 0;font-size:14px}#plot-list li::marker{font-weight:bold}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:800px){#looks{display:flex;overflow-x:auto;padding:2px 1px 7px;scroll-snap-type:x proximity}#looks button{flex:0 0 115px;scroll-snap-align:start}.build{grid-template-columns:1fr;gap:12px}.lesson-head{display:block}.intro p{max-width:9em}.library-head{align-items:flex-start}}
+
+.library-head select {
+  -webkit-appearance:none; appearance:none; padding-right:30px;
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2349594d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;
+}
+@media(max-width:520px){
+  .intro{align-items:end;flex-wrap:wrap;gap:6px 14px}
+  .intro h1{white-space:nowrap;font-size:clamp(54px,14vw,72px)}
+  .intro p{max-width:8em}
+}

@@ -5,15 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f0e7">
 <title>Room Light · LaB Media</title>
-<link rel="stylesheet" href="/room-light.css">
-<script defer src="/room-light.js"></script>
+<link rel="stylesheet" href="/room-light.css?v=studies1">
+<script defer src="/lighting-lessons.js?v=studies1"></script>
+<script defer src="/room-light.js?v=studies1"></script>
 </head>
 <body>
 <header><a class="brand" href="/"><img src="/images/WhiteBeakerLogo.png" alt="" width="21" height="24">LaB Media</a><a href="/sun.html">Golden Hour ↗</a></header>
 <main>
-<div class="intro"><h1>Room Light</h1><p>A seated interview</p></div>
-<p class="lead">Start with one soft light. Watch the far cheek as you add fill.</p>
-<section class="bench" aria-label="Interview lighting comparison">
+<div class="intro"><h1>Room Light</h1><p>Film lighting field guide</p></div>
+<p class="lead">Pick a frame you want to make, or narrow the choices to the light you have.</p>
+<section class="library" aria-label="Find a lighting setup">
+ <div class="library-head"><h2>Choose a look</h2><label>Start with <select id="available"><option value="">All setups</option><option value="window">A window</option><option value="panel">LED panels</option><option value="tube">Tube lights</option><option value="lamp">A room lamp</option><option value="point">A point source</option><option value="overhead">Ceiling lights</option></select></label></div>
+ <div id="looks" role="group" aria-label="Lighting looks"></div><span id="found" role="status" class="sr-only"></span>
+</section>
+<section class="lesson-head" aria-live="polite"><h2 id="lesson-title">Soft interview</h2><p id="kit">LiteMat 4 S2 · GVM panel or white board</p></section>
+<section class="bench" aria-label="Lighting comparison">
 <div class="camera-view">
  <figure><img id="portrait" src="/edition/light-study/interview-key.webp" alt="Interview subject with a bright cheek on camera-left and a deeper shadow on camera-right."><figcaption>Illustrative camera view</figcaption></figure>
  <button id="example" hidden type="button">Return to example</button>
@@ -22,7 +28,7 @@
 </div>
 <div class="plan">
  <h2>Stand placement</h2><p class="sub">Overhead view · Camera faces the speaker</p>
- <svg viewBox="0 0 390 235" role="img" aria-labelledby="layout-title layout-desc">
+ <div id="interview-plan"><svg viewBox="0 0 390 235" role="img" aria-labelledby="layout-title layout-desc">
  <title id="layout-title">Seated interview floor plan</title><desc id="layout-desc">The camera faces the chair. The LiteMat sits in front of the speaker, to camera-left. The GVM is off.</desc>
  <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#c9c5b6"/></pattern></defs>
  <rect width="390" height="235" fill="url(#dots)"/>
@@ -33,15 +39,29 @@
  <text x="30" y="197">LiteMat key</text>
  <rect x="174" y="57" width="44" height="44" rx="10" fill="#b4aea0"/><circle cx="196" cy="78" r="16" fill="#292f2b"/><path d="m191 91 5 9 5-9" fill="#292f2b"/><text x="226" y="82">Chair</text>
  <path d="M196 119v63" fill="none" stroke="#626960" stroke-dasharray="3 5"/><path d="m185 181 5-6h12l5 6" fill="#333c37"/><rect x="181" y="181" width="30" height="16" rx="4" fill="#333c37"/><text x="196" y="220" text-anchor="middle">Camera</text>
- </svg>
+ </svg></div>
+ <div id="study-plan" hidden><svg viewBox="0 0 380 248" role="img" aria-labelledby="study-title study-desc">
+ <title id="study-title">Overhead light positions</title><desc id="study-desc"></desc>
+ <defs><marker id="aim-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="m0 0 6 3-6 3" fill="#677469"/></marker></defs>
+ <rect width="380" height="248" fill="url(#dots-study)"/><defs><pattern id="dots-study" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c9c5b6"/></pattern></defs>
+ <path d="M190 207v-79" stroke="#888d81" stroke-dasharray="3 5"/><g id="plot-marks"></g>
+ <circle cx="190" cy="105" r="13" fill="#363e36"/><path d="m185 115 5 7 5-7" fill="#363e36"/>
+ <rect x="177" y="209" width="26" height="13" rx="3" fill="#363e36"/><path d="m183 211 4-8h6l4 8" fill="#363e36"/><text x="190" y="239" text-anchor="middle">Camera</text>
+ </svg><ol id="plot-list"></ol></div>
  <div class="placement" id="placement">Leave the GVM off. Put the LiteGear LiteMat 4 S2 about 45° to camera-left, with the diffused face just outside the shot. Start about 1 m from the speaker, slightly above their eyes. Aim across the face. If the eye sockets go dark, lower it a little.</div>
 </div></section>
-<details class="frame-notes"><summary>Match the two lights</summary><p>Turn the ceiling lights off for the first take if the room allows. Choose the LiteMat color first. A starting point for this room is 3700 K if your dimmer gives a Kelvin readout. On the GVM, use CCT mode and the right dial to match. Set and lock camera white balance under the LiteMat, then keep it fixed when you add fill.</p></details>
-<section class="frame-notes"><h2>Set the frame first</h2><p>Set the lens at seated eye height. Leave space behind the chair. In a music room, try framing the organ over one shoulder. Check the outline of the head for door edges and posts.</p></section>
+<section class="build"><div><h2>Recreate the frame</h2><ol id="steps"></ol></div><div><h3>Why it works</h3><p id="why"></p><h3>If the shot feels off</h3><p id="fix"></p><h3>Work with your kit</h3><p id="sub"></p></div></section>
+<details class="frame-notes" data-interview-only><summary>Match the two lights</summary><p>Turn the ceiling lights off for the first take if the room allows. Choose the LiteMat color first. A starting point for this room is 3700 K if your dimmer gives a Kelvin readout. On the GVM, use CCT mode and the right dial to match. Set and lock camera white balance under the LiteMat, then keep it fixed when you add fill.</p></details>
+<section class="frame-notes" data-interview-only><h2>Set the frame first</h2><p>Set the lens at seated eye height. Leave space behind the chair. In a music room, try framing the organ over one shoulder. Check the outline of the head for door edges and posts.</p></section>
 <section class="takes"><h2>Compare your takes</h2><p>Keep the camera and chair still. Lock exposure and white balance if available, then take a photo with each setup. Photos stay in this tab.</p>
 <div class="slots">
 <label><strong>Key only</strong><input type="file" accept="image/*" aria-label="Choose a key-only photo" data-take="0"><img hidden alt="Your key-only test frame"></label>
 <label><strong>Key + bounced fill</strong><input type="file" accept="image/*" aria-label="Choose a bounced-fill photo" data-take="1"><img hidden alt="Your bounced-fill test frame"></label>
 </div><button type="button" id="compare" hidden>Compare my takes ↑</button><p id="photo-status" role="status"></p></section>
-</main><footer><a href="/sun.html">Golden Hour planner ↗</a><a href="/#tools">All tools ↗</a></footer>
+<section class="notes"><h2>Learn to read the monitor</h2>
+<details><summary>What should we look at first?</summary><p>Shade the monitor from room reflections. Check the face, then the brightest object in the background. Play back a short take while your subject turns or leans. Look for a lost eye, a clipped window you wanted to see through, or a face that falls out of the light.</p></details>
+<details><summary>How do we compare two setups fairly?</summary><p>Mark the chair and stands. Hold framing, shutter, aperture, ISO, white balance and viewing LUT steady. Change one lighting choice, then compare the same patch of cheek. A stop is a doubling or halving of exposure. Fixture dimmer percentages alone do not tell you the ratio on the face.</p></details>
+<details><summary>Can false color tell us when skin is right?</summary><p>Use your camera or monitor’s own legend and check whether the tool reads log or the display transform. A neutral gray card at face position gives you a repeatable reference. Skin tones and creative intent vary. Check detail in important highlights and shadows on the recorded image.</p><a href="https://www.arri.com/resource/blob/295460/e10ff8a5b3abf26c33f8754379b57442/2022-09-28-arri-dynamic-range-whitepaper-data.pdf">ARRI on exposure and false color ↗</a></details>
+<details><summary>Sources and how the examples were made</summary><p id="references"></p><p>The interview portraits are AI-generated illustrations. The other comparisons are Blender Cycles renders with a fixed camera, exposure, clay material and room. The diagrams show source positions from overhead. Distance, surface reflectance, fixture output and daylight will change your result on set.</p><p>3D studies adapted from <a href="https://github.com/mrdoob/three.js/tree/r169/examples/models/gltf/LeePerrySmith">Infinite, 3D Head Scan by Lee Perry-Smith / Infinite-Realities</a>, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. LaB Media rescaled the scan, replaced its material and lit each study.</p></details>
+</section></main><footer><a href="/sun.html">Golden Hour planner ↗</a><a href="/#tools">All tools ↗</a></footer>
 </body></html>
