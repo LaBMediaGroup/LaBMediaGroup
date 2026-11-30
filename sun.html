@@ -19,9 +19,9 @@
   <meta name="twitter:description" content="A location-aware planner for golden hour, blue hour, sun position, and better-looking shoot days.">
   <meta name="twitter:image" content="https://labmedia.work/images/og/index.jpg">
 
-<link rel="stylesheet" href="sun.css?v=shot-map-2">
+<link rel="stylesheet" href="sun.css?v=shot-map-3">
 <script defer src="sun-calc.js?v=detroit-1"></script>
-<script defer src="sun.js?v=shot-map-2"></script>
+<script defer src="sun.js?v=shot-map-3"></script>
 </head>
 <body>
 <a class="skip" href="#shoot-planner">Skip to planner</a>
@@ -50,7 +50,10 @@
       <div class="reading"><span class="eyeline" id="phaseVal"></span><h2 id="skyTime"></h2><p id="selectedMoment"></p></div>
 
       <div class="ruler">
-        <label for="timeSlider">Shoot time</label>
+        <div class="time-heading">
+          <label for="timeSlider">Shoot time</label>
+          <button type="button" id="timeNow" title="Return to today and the current time">Now</button>
+        </div>
         <div class="slider-row"><button id="earlier" aria-label="Five minutes earlier">−5m</button><input type="range" id="timeSlider" min="0" max="1439" step="1"><button id="later" aria-label="Five minutes later">+5m</button></div>
         <div class="scale" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span></div>
       </div>

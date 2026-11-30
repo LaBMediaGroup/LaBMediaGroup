@@ -46,3 +46,7 @@ header,footer,main{width:min(1220px,92%);margin:auto}header,footer{display:flex;
 @media(prefers-reduced-motion:reduce){.still-set img{transition:none}}
 
 .field-note{max-width:70ch;margin-top:8px;color:var(--dim);font-size:14px}
+
+.time-heading {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#timeNow {min-height:44px;min-width:48px;padding:0 6px;border:0;background:transparent;color:var(--blue);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#timeNow:hover {color:var(--ink)}

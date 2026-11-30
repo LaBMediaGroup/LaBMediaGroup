@@ -172,6 +172,11 @@
   };
   function setMinute(value){time.value=clamp(value,0,1439);draw();save()}
   function setHeading(value,persist=true){const next=wrap(Math.round(value));if(next===heading)return;heading=next;draw();if(persist)save()}
+  $('timeNow').onclick=()=>{
+    const now=new Date();
+    date.value=calendar.format(now);
+    planDay(minuteOf(now));
+  };
   $('earlier').onclick=()=>setMinute(Number(time.value)-5);
   $('later').onclick=()=>setMinute(Number(time.value)+5);
   $('ccw').onclick=()=>setHeading(Math.round(heading/45)*45-45);

@@ -136,6 +136,15 @@ test('Golden Hour links a shoot window, camera angle and lighting study', async 
   await page.locator('#earlier').click();
   await page.reload();
   assert.equal(Number(await page.locator('#timeSlider').inputValue()),minute-5);
+  // It is already Monday in Detroit while the browser in Los Angeles is still on Sunday.
+  await page.clock.setFixedTime(new Date('2026-11-30T05:17:00Z'));
+  const savedCamera=new URL(page.url()).searchParams.get('camera');
+  await page.getByRole('button',{name:'Now',exact:true}).click();
+  assert.equal(await page.locator('#sunDate').inputValue(),'2026-11-30');
+  assert.equal(await page.locator('#timeSlider').inputValue(),'17');
+  assert.equal(await page.locator('#skyTime').innerText(),'12:17 AM');
+  assert.equal(new URL(page.url()).searchParams.get('camera'),savedCamera);
+  assert.equal(new URL(page.url()).searchParams.get('minute'),'17');
   await page.close();
 });
 
