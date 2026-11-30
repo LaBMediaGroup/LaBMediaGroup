@@ -268,22 +268,47 @@
     advice.appendChild(document.createTextNode('”'));
   }
 
-  function rollAdvice(choice,pool){
+  function rollAdvice(choice){
     if(choice.key===lastAdviceKey)return;
     lastAdviceKey=choice.key;
-    if(adviceTimer){clearInterval(adviceTimer);adviceTimer=null;}
-    var settle=function(){
-      advice.classList.remove('spin');
-      paintAdvice(choice.text,true);
-      adviceA11y.textContent=choice.text;
-    };
-    if(REDUCED){settle();return;}
-    advice.classList.add('spin');
-    var frame=0;
-    adviceTimer=setInterval(function(){
-      paintAdvice(pool[(Math.random()*pool.length)|0],false);
-      if(++frame>=7){clearInterval(adviceTimer);adviceTimer=null;settle();}
-    },55);
+    clearTimeout(adviceTimer);
+    paintAdvice(choice.text,true);
+    adviceA11y.textContent=choice.text;
+    if(!REDUCED){
+      advice.classList.add('spin');
+      adviceTimer=setTimeout(function(){advice.classList.remove('spin')},180);
+    }
+  }
+
+  var windowButtons={
+    'blue-dawn':$('dawnBlue'),'golden-morning':$('morningGold'),
+    'golden-evening':$('eveningGold'),'blue-dusk':$('duskBlue')
+  };
+
+  function skyPoint(pos){
+    return {x:clamp((pos.azimuth-70)/220*100,3,97),
+      y:pos.elevation>=0 ? 89-clamp(pos.elevation/Math.max(12,state.day.maxElevation),0,1)*77
+                         : 89+clamp(-pos.elevation/6,0,1)*10};
+  }
+
+  function drawDay(){
+    var day=state.day;
+    var start=day.sunrise.getTime(),span=day.sunset-start,points=[];
+    for(var i=0;i<=48;i++){
+      var point=skyPoint(LaBSun.position(new Date(start+span*i/48),state.lat,state.lon));
+      points.push((i?'L':'M')+(point.x*10).toFixed(1)+' '+(point.y*3.6).toFixed(1));
+    }
+    stage.querySelector('.sun-arc-path').setAttribute('d',points.join(' '));
+    var stops=[
+      [day.civilDawn,'#263043','#536f9e'],[day.sunrise,'#536f9e','#f0b166'],
+      [day.morningGoldenEnd,'#f0b166','#e8d8af'],[day.eveningGoldenStart,'#e8d8af','#f0b166'],
+      [day.sunset,'#f0b166','#536f9e'],[day.civilDusk,'#536f9e','#263043']
+    ];
+    var colors=stops.flatMap(function(stop){
+      var at=(minutes(stop[0])/1439*100).toFixed(2)+'%';
+      return [stop[1]+' '+at,stop[2]+' '+at];
+    });
+    slider.style.setProperty('--day-track','linear-gradient(to right,'+colors.join(',')+')');
   }
 
   var landingMinute = null;
@@ -295,7 +320,15 @@
   function renderDay(preserveTime){
     if(!dateInput.value)dateInput.value=iso(new Date(),state.timeZone);
     state.day=LaBSun.getDay(dateInput.value,state.lat,state.lon);
-    if(!state.day){
+    var available=!!(state.day && state.day.civilDawn && state.day.civilDusk &&
+      state.day.morningGoldenEnd && state.day.eveningGoldenStart);
+    for(var panel of [stage,document.querySelector('.shoot-notes'),document.querySelector('.facts')])panel.hidden=!available;
+    if(!available){
+      state.day=null;
+      locationLabel.textContent=state.label;
+      dateLabel.textContent=calendarDate(dateInput.value).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+      $('detroitBtn').setAttribute('aria-pressed',String(state.label==='Detroit, MI'));
+      $('shelbyBtn').setAttribute('aria-pressed',String(state.label==='Shelby Township, MI'));
       $('plannerStatus').textContent='Solar windows are unavailable at this latitude on this date.';
       return;
     }
@@ -314,6 +347,8 @@
     phaseRange('eveningGold',state.day.eveningGoldenStart,state.day.sunset);
     phaseRange('duskBlue',state.day.sunset,state.day.civilDusk);
 
+    $('manualPlan').hidden=true;
+    drawDay();
     if(!preserveTime){
       slider.value=landingMinute !== null ? String(landingMinute) : isToday() && !enterAtGolden
         ? String(minutes(new Date()))
@@ -334,7 +369,7 @@
     if(state.label==='Detroit, MI')url.searchParams.set('place','detroit');
     else url.searchParams.delete('place');
     if(state.label==='Current location')url.searchParams.delete('minute');
-    else if(url.searchParams.has('minute'))url.searchParams.set('minute',slider.value);
+    else url.searchParams.set('minute',slider.value);
     history.replaceState(null,'',url.pathname+'?'+url.searchParams.toString()+url.hash);
   }
 
@@ -343,11 +378,7 @@
     var moment=onSelectedDate(value),pos=LaBSun.position(moment,state.lat,state.lon);
     var phase=LaBSun.phaseAt(moment,state.day),copy=phaseCopy[phase];
     var kelvin=colorTemperature(pos.elevation,phase);
-    var x=clamp((pos.azimuth-70)/220*100,3,97);
-    var horizonY=89;
-    var y=pos.elevation>=0
-      ? horizonY-clamp(pos.elevation/Math.max(12,state.day.maxElevation),0,1)*77
-      : horizonY+clamp(-pos.elevation/6,0,1)*10;
+    var point=skyPoint(pos);
     var sunOpacity=clamp((pos.elevation+2.2)/2.2,0,1);
     var clouds=cloudCover(),transmission=cloudTransmission();
     if(kelvin&&clouds>0)kelvin=Math.round(kelvin+(6500-kelvin)*(clouds/100*.82));
@@ -359,7 +390,7 @@
     stage.dataset.cloudTransmission=transmission.toFixed(3);
     stage.style.setProperty('--cloud-opacity',(clouds/100*.95).toFixed(3));
     orb.style.setProperty('--sun-opacity',(sunOpacity*transmission).toFixed(3));
-    orb.style.left=x+'%';orb.style.top=y+'%';
+    orb.style.left=point.x+'%';orb.style.top=point.y+'%';
     placeMoon(value,moment);
     timeVal.textContent=fmtMinutes(value);
     skyTime.textContent=timeVal.textContent;
@@ -369,14 +400,25 @@
     elevVal.innerHTML=(pos.elevation>=0?'+':'')+pos.elevation.toFixed(1)+'<small>°</small>';
     azimVal.innerHTML=Math.round(pos.azimuth)+'<small>° '+LaBSun.direction(pos.azimuth)+'</small>';
     var choice=adviceChoice(value,phase,copy);
-    rollAdvice(choice,choice.pool);
+    rollAdvice(choice);
     $('bestFor').textContent=clouds>=60?'Soft faces · continuity · muted contrast':copy.best;
     var untilSunset=Math.round((state.day.sunset-moment)/60000);
     $('selectedMoment').textContent=untilSunset===0?'At sunset':duration(Math.abs(untilSunset))+(untilSunset>0?' to sunset':' after sunset');
 
-    document.querySelectorAll('.phase-card').forEach(function(button){
-      var start=Number(button.dataset.minute||-1),active=Math.abs(start-value)<45;
-      button.classList.toggle('is-near',active);
+    var direction=LaBSun.direction(pos.azimuth);
+    var activeWindow=windowButtons[phase];
+    var bearing=Math.round(pos.azimuth)%360+'° '+direction;
+    stage.style.setProperty('--bearing',pos.azimuth+'deg');
+    $('bearingWord').textContent=bearing;
+    $('windowCaption').textContent=activeWindow
+      ? 'Shoot window · '+activeWindow.querySelector('.phase-time').textContent
+      : (phase==='night'?'Sun below the horizon':'Sun above the horizon');
+    slider.setAttribute('aria-valuetext',timeVal.textContent+', '+copy.label+', sun bearing '+bearing);
+    $('earlier').disabled=value===0;
+    $('later').disabled=value===1439;
+    Object.values(windowButtons).forEach(function(button){
+      button.classList.toggle('is-near',button===activeWindow);
+      button.setAttribute('aria-pressed',String(button===activeWindow));
     });
   }
 
@@ -399,7 +441,14 @@
       $('copyPlan').textContent='Copied';
       setTimeout(function(){$('copyPlan').textContent='Copy day plan'},1600);
     };
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(function(){});
+    function showText(){
+      $('manualPlan').hidden=false;
+      $('planText').value=text;
+      $('planText').focus();
+      $('planText').select();
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(showText);
+    else showText();
   }
 
   var windRequest=0;
@@ -547,12 +596,52 @@
   dateInput.addEventListener('change',function(){renderDay(false)});
   slider.addEventListener('input',function(){renderTime(Number(this.value))});
   slider.addEventListener('change',updatePlanURL);
+  var sky=$('sunSky'),drag=null;
+  sky.addEventListener('pointerdown',function(event){
+    if(!event.isPrimary || event.button!==0 || !state.day)return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,time:Number(slider.value),width:sky.clientWidth,moved:false};
+    sky.setPointerCapture(event.pointerId);
+  });
+  sky.addEventListener('pointermove',function(event){
+    if(!drag || event.pointerId!==drag.id)return;
+    var dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    if(!drag.moved){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+      if(Math.abs(dy)>Math.abs(dx)){drag=null;return}
+      drag.moved=true;
+    }
+    var value=clamp(drag.time+Math.round(dx/drag.width*240),0,1439);
+    if(value!==Number(slider.value)){slider.value=String(value);renderTime(value)}
+  });
+  function endDrag(event){
+    if(!drag || event.pointerId!==drag.id)return;
+    if(drag.moved)updatePlanURL();
+    drag=null;
+  }
+  sky.addEventListener('pointerup',endDrag);
+  sky.addEventListener('lostpointercapture',endDrag);
+  sky.addEventListener('pointercancel',endDrag);
+  function nudgeTime(delta){
+    slider.value=String(clamp(Number(slider.value)+delta,0,1439));
+    renderTime(Number(slider.value));
+    updatePlanURL();
+  }
+  $('earlier').addEventListener('click',function(){nudgeTime(-5)});
+  $('later').addEventListener('click',function(){nudgeTime(5)});
   $('prevDay').addEventListener('click',function(){shiftDate(-1)});
   $('nextDay').addEventListener('click',function(){shiftDate(1)});
   $('todayBtn').addEventListener('click',function(){dateInput.value=iso(new Date(),state.timeZone);renderDay(false)});
   $('copyPlan').addEventListener('click',copyPlan);
   document.querySelectorAll('.phase-card').forEach(function(button){
-    button.addEventListener('click',function(){slider.value=this.dataset.minute;renderTime(Number(slider.value));updatePlanURL()});
+    button.addEventListener('click',function(){
+      slider.value=this.dataset.minute;
+      renderTime(Number(slider.value));
+      updatePlanURL();
+      if(matchMedia('(max-width:760px)').matches){
+        slider.focus({preventScroll:true});
+        stage.scrollIntoView({block:'start',behavior:REDUCED?'instant':'smooth'});
+      }
+    });
   });
   $('detroitBtn').addEventListener('click',function(){selectDetroit();renderDay(true);refreshWind()});
   $('shelbyBtn').addEventListener('click',function(){

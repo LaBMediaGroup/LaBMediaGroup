@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="lab.css?v=20261004a">
-  <link rel="stylesheet" href="sun.css?v=field-1">
+  <link rel="stylesheet" href="sun.css?v=shoot-desk-2">
 
   <script>
     (function(){
@@ -94,7 +94,7 @@
   </div>
 </header>
 
-<nav class="instrument-dock" aria-label="Switch tools"><a href="sun.html?light=golden#sunStage" class="sky" aria-label="Light planner" aria-current="page"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M3 32h66M10 32Q34 -9 61 32" stroke-dasharray="2 4"/><path d="M5 35l17-5 11 3 16-7 18 7"/><circle cx="44" cy="13" r="5" fill="currentColor"/></svg><span>Light</span></a><a href="ideas.html#concept" class="story" aria-label="Story generator"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 30 21)"><rect x="16" y="5" width="30" height="30" rx="2"/></g><rect x="25" y="6" width="30" height="29" rx="2"/><path d="M30 14h16m-16 6h12"/></svg><span>Story</span></a><a href="droneweather.html#wxSceneStage" class="wind" aria-label="Drone weather"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g class="moving"><path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/></g></svg><span>Weather</span></a><a href="skybound.html#flight-path" class="route" aria-label="Drone guide"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M8 33C20 31 21 10 34 14s17 14 28-7" stroke-dasharray="2 3"/><circle cx="8" cy="33" r="3"/><g class="moving"><path d="m50 9 14-6-5 15-2-7z" fill="currentColor"/></g></svg><span>Guide</span></a><a href="assistant.html#assistantTitle" class="search" aria-label="LaB Assistant"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M13 10h24m-24 8h18m-18 8h21"/><g class="moving"><circle cx="45" cy="18" r="9"/><path d="m51 25 10 9"/></g></svg><span>Ask</span></a></nav>
+
 <main id="main">
 
 <section class="pg-hero wrap">
@@ -102,7 +102,7 @@
   <div class="sun-hero-copy">
     <h1>Golden <em>Hour.</em></h1>
     <p class="hero-date" id="dateLabel">Today</p>
-    <p class="lede">Find the light for your next shoot. Scrub the day for sun direction, then copy the windows to your call sheet.</p>
+    <p class="lede">Find when the light turns, where the sun will be, and when to call the crew.</p>
   </div>
 </section>
 
@@ -123,70 +123,79 @@
   </div>
 
   <div class="sun-stage" id="sunStage" data-phase="golden-evening">
-    <div class="sun-sky" id="sunSky">
-      <canvas class="sun-nature" id="sunNatureCanvas" aria-label="Animated treetop and bird silhouette"></canvas>
-      <div class="sky-time"><strong id="skyTime">7:00 PM</strong><span id="selectedMoment">Selected time</span><span id="sunWind">Checking current wind</span><span class="moon-phase-label" id="moonPhaseLabel" hidden></span></div>
-      <div class="sun-advice-box">
-        <span class="advice-k" id="phaseVal">Evening Golden Hour</span>
+    <div class="shoot-monitor">
+      <div class="sun-sky" id="sunSky">
+        <canvas class="sun-nature" id="sunNatureCanvas" aria-hidden="true"></canvas>
+        <div class="sky-time"><span id="phaseVal">Evening golden hour</span><strong id="skyTime">—</strong><span id="selectedMoment"></span></div>
+        <div class="sun-compass">
+          <div class="compass-face" aria-hidden="true"><i>N</i><b></b></div>
+          <span class="vh">Sun bearing </span><span id="bearingWord"></span>
+        </div>
+        <div class="sky-caption"><span class="drag-cue" aria-hidden="true">↔ Drag the sky</span><span id="windowCaption"></span></div>
+        <svg class="arc-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+          <path class="sun-arc-path" d="M 20 320 Q 500 10 980 320"></path>
+        </svg>
+        <div class="sun-horizon" aria-hidden="true"></div>
+        <div class="sun-orb" id="sunOrb" aria-hidden="true"></div>
+        <div class="moon-orb" id="moonOrb" aria-hidden="true"><canvas class="moon-face" id="moonFace" width="40" height="40"></canvas></div>
+      </div>
+      <div class="timeline-desk">
+        <div class="timeline-heading"><label for="timeSlider">Scrub the light</label><span class="time-val" id="timeVal"></span></div>
+        <div class="scrub-row">
+          <button type="button" id="earlier" aria-label="Five minutes earlier">−5m</button>
+          <input type="range" id="timeSlider" class="time-slider" min="0" max="1439" step="1" value="1140">
+          <button type="button" id="later" aria-label="Five minutes later">+5m</button>
+        </div>
+        <div class="timeline-scale" aria-hidden="true"><span>Midnight</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>Midnight</span></div>
+      </div>
+    </div>
+    <div class="sun-controls">
+      <h2 id="windowsTitle">Shoot windows</h2>
+      <p>Tap a window to see its light.</p>
+      <div class="phase-grid">
+        <button class="phase-card phase-blue" id="dawnBlue" type="button">
+          <strong>Dawn <em>blue</em></strong>
+          <span class="phase-time">—</span>
+        </button>
+        <button class="phase-card phase-gold" id="morningGold" type="button">
+          <strong>Morning <em>gold</em></strong>
+          <span class="phase-time">—</span>
+        </button>
+        <button class="phase-card phase-gold" id="eveningGold" type="button">
+          <strong>Evening <em>gold</em></strong>
+          <span class="phase-time">—</span>
+        </button>
+        <button class="phase-card phase-blue" id="duskBlue" type="button">
+          <strong>Dusk <em>blue</em></strong>
+          <span class="phase-time">—</span>
+        </button>
+      </div>
+      <button class="copy-plan" id="copyPlan" type="button">Copy day plan</button>
+      <div id="manualPlan" hidden><label for="planText">Select and copy your day plan</label><textarea id="planText" readonly rows="8"></textarea></div>
+    </div>
+  </div>
+  <div class="shoot-notes">
+    <div class="sun-advice-box">
+        <h2>Shooting notes</h2>
         <p class="advice-phrase">
           <span class="advice-roll" id="advicePhrase" aria-hidden="true">&ldquo;This is the hero window. Start wide before the <em class="advice-accent">light disappears.</em>&rdquo;</span>
           <span class="vh" id="adviceA11y" aria-live="polite">This is the hero window. Start wide before the light disappears.</span>
         </p>
         <p class="advice-best" id="bestFor">Hero exteriors · flare · movement · warm skin tone</p>
       </div>
-      <svg class="arc-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
-        <path class="sun-arc-path" d="M 20 320 Q 500 10 980 320"></path>
-      </svg>
-      <div class="sun-horizon" aria-hidden="true"></div>
-      <div class="sun-orb" id="sunOrb" aria-hidden="true"></div>
-      <div class="moon-orb" id="moonOrb" aria-hidden="true"><canvas class="moon-face" id="moonFace" width="40" height="40"></canvas></div>
-    </div>
-
-    <div class="sun-controls">
-      <div class="slider-row">
-        <label for="timeSlider" class="vh">Selected time of day</label>
-        <input type="range" id="timeSlider" class="time-slider" min="0" max="1439" step="1" value="1140">
-        <span class="time-val" id="timeVal">7:00 PM</span>
-      </div>
+    <div class="readings">
+      <h2>Light readings</h2>
       <div class="metrics-grid">
         <div class="metric-card"><div class="k">Light</div><div class="v" id="lightVal">Natural</div></div>
-        <div class="metric-card"><div class="k">Color estimate</div><div class="v" id="tempVal">3,200<small>K est.</small></div></div>
-        <div class="metric-card"><div class="k">Elevation</div><div class="v" id="elevVal">+6.0<small>°</small></div></div>
-        <div class="metric-card"><div class="k">Direction</div><div class="v" id="azimVal">270<small>° W</small></div></div>
+        <div class="metric-card"><div class="k">Color temperature</div><div class="v" id="tempVal">3,200<small>K est.</small></div></div>
+        <div class="metric-card"><div class="k">Sun height</div><div class="v" id="elevVal">+6.0<small>°</small></div></div>
+        <div class="metric-card"><div class="k">Sun bearing</div><div class="v" id="azimVal">270<small>° W</small></div></div>
       </div>
+      <p class="reading-key">Color temperature is measured in kelvin (K). Lower values mean warmer light. Sun height measures degrees above or below the horizon.</p>
+      <p id="sunWind">Checking current wind</p>
+      <p id="moonPhaseLabel" class="moon-phase-label" hidden></p>
     </div>
   </div>
-  <p class="planner-status" id="plannerStatus" role="status"></p>
-</section>
-
-<section class="phase-section wrap" aria-labelledby="windowsTitle">
-  <div class="phase-head">
-    <div>
-      <h2 id="windowsTitle">The day&rsquo;s <em>light windows.</em></h2>
-      <p>Blue hour runs from civil twilight to the horizon. Golden hour runs from the horizon to roughly six degrees of solar elevation: a practical filmmaking estimate, calculated for the selected date and location.</p>
-    </div>
-    <button class="copy-plan" id="copyPlan" type="button">Copy day plan</button>
-  </div>
-
-  <div class="phase-grid">
-    <button class="phase-card phase-blue" id="dawnBlue" type="button">
-      <span class="phase-n">Window 01</span><strong>Dawn <em>blue</em></strong>
-      <span class="phase-time">—</span><small>Practical lights against a waking sky.</small>
-    </button>
-    <button class="phase-card phase-gold" id="morningGold" type="button">
-      <span class="phase-n">Window 02</span><strong>Morning <em>gold</em></strong>
-      <span class="phase-time">—</span><small>Soft faces, long shadows, calmer air.</small>
-    </button>
-    <button class="phase-card phase-gold" id="eveningGold" type="button">
-      <span class="phase-n">Window 03</span><strong>Evening <em>gold</em></strong>
-      <span class="phase-time">—</span><small>The hero window for exteriors and movement.</small>
-    </button>
-    <button class="phase-card phase-blue" id="duskBlue" type="button">
-      <span class="phase-n">Window 04</span><strong>Dusk <em>blue</em></strong>
-      <span class="phase-time">—</span><small>Warm practicals, cool sky, one last setup.</small>
-    </button>
-  </div>
-
   <dl class="facts">
     <div class="fact"><dt>Sunrise</dt><dd id="sunriseVal">—</dd></div>
     <div class="fact"><dt>Solar noon</dt><dd id="noonVal">—</dd></div>
@@ -194,8 +203,10 @@
     <div class="fact"><dt>Daylight</dt><dd id="daylightVal">—</dd></div>
     <div class="fact"><dt>Highest sun</dt><dd id="maxElevVal">—</dd></div>
   </dl>
+  <p class="planner-status" id="plannerStatus" role="status"></p>
 </section>
 
+<nav class="instrument-dock" aria-label="Switch tools"><a href="sun.html?light=golden#sunStage" class="sky" aria-label="Light planner" aria-current="page"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M3 32h66M10 32Q34 -9 61 32" stroke-dasharray="2 4"/><path d="M5 35l17-5 11 3 16-7 18 7"/><circle cx="44" cy="13" r="5" fill="currentColor"/></svg><span>Light</span></a><a href="ideas.html#concept" class="story" aria-label="Story generator"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 30 21)"><rect x="16" y="5" width="30" height="30" rx="2"/></g><rect x="25" y="6" width="30" height="29" rx="2"/><path d="M30 14h16m-16 6h12"/></svg><span>Story</span></a><a href="droneweather.html#wxSceneStage" class="wind" aria-label="Drone weather"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g class="moving"><path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/></g></svg><span>Weather</span></a><a href="skybound.html#flight-path" class="route" aria-label="Drone guide"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M8 33C20 31 21 10 34 14s17 14 28-7" stroke-dasharray="2 3"/><circle cx="8" cy="33" r="3"/><g class="moving"><path d="m50 9 14-6-5 15-2-7z" fill="currentColor"/></g></svg><span>Guide</span></a><a href="assistant.html#assistantTitle" class="search" aria-label="LaB Assistant"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M13 10h24m-24 8h18m-18 8h21"/><g class="moving"><circle cx="45" cy="18" r="9"/><path d="m51 25 10 9"/></g></svg><span>Ask</span></a></nav>
 </main>
 
 <footer class="foot">
@@ -313,7 +324,7 @@
 
 </script>
 <script src="sun-calc.js?v=detroit-1"></script>
-<script src="sun.js?v=field-1"></script>
+<script src="sun.js?v=shoot-desk-2"></script>
 <script src="flight-checklist.js"></script>
 <script src="assistant-guide.js"></script>
 <script src="assistant-widget.js?v=3403d5e96883"></script>
