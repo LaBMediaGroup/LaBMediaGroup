@@ -117,3 +117,46 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:100%;background:var
 .scout-grid button:focus-visible{outline:3px solid #78dcff;outline-offset:-5px}
 
 #scout-scene{margin-bottom:10px;min-height:44px;border-radius:4px;-webkit-appearance:none;appearance:none;padding:6px 30px 6px 9px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2349594d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center}
+
+/* The field guide keeps the current cue and its matching frame together. */
+.mode-nav{display:flex;gap:24px;border-bottom:1px solid var(--rule)}
+.mode-nav a{display:inline-flex;align-items:center;min-height:48px;border-bottom:3px solid transparent;text-decoration:none;color:#525a51;font-weight:650}
+.mode-nav [aria-current]{border-color:var(--key);color:var(--key)}
+.setup-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 0 18px}
+.setup-head h2{font-size:clamp(32px,4vw,50px)}
+.setup-head p{font-size:15px;color:#4e574f}
+#choose,.step-controls button{min-height:44px;padding:8px 13px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:inherit;font-weight:600}
+#choose{flex:none}
+.workbench{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,52px);align-items:start;border-top:2px solid var(--ink);padding:20px 0}
+.cue{min-width:0}
+#step-count{color:var(--key);font-size:14px;font-weight:700}
+.cue h3{font:clamp(30px,3vw,42px)/1.08 LabCondensed,sans-serif;margin:5px 0 8px;text-wrap:balance}
+#action,.monitor{max-width:53ch}
+.monitor{border-left:3px solid #a25337;padding-left:12px;margin:16px 0}
+.monitor strong{display:block;font-size:14px;margin-bottom:2px}
+.step-controls{display:flex;gap:8px}
+.step-controls #next{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.step-controls button:disabled{color:#666c65;border-color:#cbcbbf;cursor:default}
+.bench{display:block;border:0}.camera-view{padding:0}
+.fold{border-top:1px solid var(--rule)}
+.fold summary{font-weight:650;cursor:pointer;padding:13px 0;min-height:48px}
+.fold .plan,.field-notes{max-width:72ch;padding:0 0 18px;border:0}
+.field-notes h3{font-size:16px;margin:12px 0 2px}
+.tool-index{padding:20px 0;max-width:48rem}
+.tool-index h2{margin:0 0 14px}
+.tool-index a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid var(--rule);text-decoration:none;font-weight:600}
+.tool-index a::after{content:'→';color:var(--key)}
+.tool-index a:hover,.mode-nav a:hover{text-decoration:underline}
+[data-tool],#outdoors,#tools{scroll-margin-top:220px}
+#photo-check{padding:22px 0;border:0}
+#takes #take-lesson{color:var(--key);font-weight:600}
+footer{border-top:1px solid var(--rule)}
+summary:focus-visible,select:focus-visible{outline:3px solid #2675b4;outline-offset:2px}
+@media(max-width:720px){
+  .intro{padding:14px 0 8px}
+  .setup-head{padding:14px 0;gap:8px}.setup-head p{font-size:14px}
+  .workbench{grid-template-columns:1fr;padding:14px 0;gap:18px}
+  .cue h3{margin-top:3px}.monitor{margin:12px 0}
+  .library-head{align-items:center}
+  #looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));overflow:visible}
+}

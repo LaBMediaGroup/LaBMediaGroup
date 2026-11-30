@@ -10,7 +10,7 @@ const interview = lightLessons.interview;
 interview.views = [original.look,'Look at the far eye and cheek. More shadow detail is visible while the key-side exposure stays steady.'];
 interview.placement = [original.placement,'Keep the LiteMat and camera exposure fixed. Aim the GVM into a white surface on camera-right. In CCT mode, match the key color, then bring the left BRG dial up from low until the eye reads.'];
 const photos = new Map();
-let active = 'interview', state = 0, personal = false;
+let active = 'interview', state = 0, personal = false, step = 0;
 function pair() {
   if (!photos.has(active)) photos.set(active, [null, null]);
   return photos.get(active);
@@ -75,13 +75,37 @@ function setState(i) {
   showFrame();
   drawPlan();
 }
-function fillLesson(id, remember=true) {
+function showStep(index) {
+  step = index;
+  const steps = lightLessons[active].steps;
+  const cue = steps[index];
+  select('step-count').textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
+  select('step-title').textContent = cue.title;
+  select('action').textContent = cue.action;
+  select('check').textContent = cue.check;
+  select('prev').disabled = index === 0;
+  select('next').textContent = index === steps.length - 1 ? 'Compare takes →' : 'Next step →';
+  setState(cue.frame);
+}
+select('prev').addEventListener('click', () => showStep(step - 1));
+select('next').addEventListener('click', () => {
+  if (step + 1 < lightLessons[active].steps.length) showStep(step + 1);
+  else location.hash = 'takes';
+});
+function openLibrary(open) {
+  select('library').hidden = !open;
+  select('choose').setAttribute('aria-expanded', String(open));
+  select('choose').textContent = open ? 'Close choices' : 'Change setup';
+}
+select('choose').addEventListener('click', () => openLibrary(select('library').hidden));
+function fillLesson(id) {
   active=id;personal=false;
   const data=lightLessons[id];
   document.querySelectorAll('[data-lesson]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lesson===id)));
   select('lesson-title').textContent=data.title;
   select('kit').textContent=data.kit;
-  select('steps').replaceChildren(...data.steps.map(step => {const li=document.createElement('li');li.textContent=step;return li;}));
+  select('take-lesson').textContent = data.title;
+  select('guide-link').href = '#' + id;
   for (const field of ['why','fix','sub']) select(field).textContent=data[field];
   select('references').replaceChildren(...data.sources.map(key => {
     const [title,url]=lightSources[key]; const a=document.createElement('a');a.href=url;a.textContent=title;return a;
@@ -90,27 +114,33 @@ function fillLesson(id, remember=true) {
   inputs.forEach(el=>{el.value='';});
   select('photo-status').textContent='';
   showTakes();
-  setState(0);
-  if (remember) history.replaceState(null,'','#'+id);
+  showStep(0);
 }
 for (const [id,lesson] of Object.entries(lightLessons)) {
   const btn=document.createElement('button');btn.type='button';btn.dataset.lesson=id;
   const img=new Image();img.src=plate(id,1);img.alt='';img.width=160;img.height=100;
   const label=document.createElement('span');label.textContent=lesson.title;
   btn.append(img,label);
-  btn.addEventListener('click',()=>fillLesson(id));
+  btn.addEventListener('click', () => {
+    openLibrary(false);
+    fillLesson(id);
+    select('stands').open = false;
+    if (location.hash !== '#' + id) location.hash = id;
+    select('choose').focus({preventScroll:true});
+  });
   select('looks').append(btn);
 }
 select('available').addEventListener('change',e=>{
   const filter=e.target.value;
   const matches=Object.keys(lightLessons).filter(id=>!filter || lightLessons[id].tags.includes(filter));
   for (const btn of document.querySelectorAll('[data-lesson]')) btn.hidden=!matches.includes(btn.dataset.lesson);
-  if (!matches.includes(active)) fillLesson(matches[0]);
   select('found').textContent=matches.length+' '+(matches.length===1?'look':'looks');
   select('looks').scrollLeft=0;
 });
 stateButtons.forEach((btn,i)=>btn.addEventListener('click',()=>setState(i)));
 select('compare').addEventListener('click',()=>{
+  history.pushState(null, '', '#' + active);
+  renderRoute();
   personal=true;showFrame();stateButtons[state].focus({preventScroll:true});frame.scrollIntoView({block:'start'});
 });
 select('example').addEventListener('click',()=>{personal=false;showFrame();stateButtons[state].focus();});
@@ -136,8 +166,47 @@ inputs.forEach((input,i)=>{
     }
   });
 });
-const initial=location.hash.slice(1);
-fillLesson(Object.hasOwn(lightLessons,initial)?initial:'interview',false);
-
-const selectedLook = document.querySelector('[data-lesson][aria-pressed="true"]');
-select('looks').scrollLeft = selectedLook.getBoundingClientRect().left - select('looks').getBoundingClientRect().left;
+const toolSections = [...document.querySelectorAll('[data-tool]')];
+function renderRoute() {
+  const target = location.hash.slice(1);
+  const panel = target === 'outdoors' ? 'location-check' : target;
+  const inTools = panel === 'tools' || toolSections.some(el => el.id === panel);
+  select('guide').hidden = inTools;
+  select('tools').hidden = panel !== 'tools';
+  toolSections.forEach(el => { el.hidden = el.id !== panel; });
+  for (const [link, current] of [['guide-link', !inTools], ['tools-link', inTools]]) {
+    if (current) select(link).setAttribute('aria-current', 'page');
+    else select(link).removeAttribute('aria-current');
+  }
+  if (inTools) {
+    if (panel === 'location-check') {
+      select('outdoors').open = target === 'outdoors';
+      select('ceiling').open = target !== 'outdoors';
+    }
+  } else {
+    const id = Object.hasOwn(lightLessons, target) ? target : 'interview';
+    if (active !== id) {
+      fillLesson(id);
+      select('stands').open = false;
+      // Keep the selected look available when following a link outside the current filter.
+      if (select('available').value && !lightLessons[id].tags.includes(select('available').value)) {
+        select('available').value = '';
+        select('available').dispatchEvent(new Event('change'));
+      }
+    }
+    openLibrary(false);
+  }
+}
+fillLesson('interview');
+renderRoute();
+window.addEventListener('hashchange', () => {
+  renderRoute();
+  if (document.activeElement === document.body) {
+    const heading = document.querySelector('[data-tool]:not([hidden]) h2, [data-tool]:not([hidden]) h3, #tools:not([hidden]) h2, #guide:not([hidden]) h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+  }
+  window.scrollTo(0, 0);
+});
