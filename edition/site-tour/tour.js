@@ -740,6 +740,7 @@
       try { data=JSON.parse(data); } catch { return; }
     }
     if (!data) return;
+    if (contact) followReel(data);
     if (contact && !paperStage.classList.contains("reel-exposed") && (data.event === "playing" || (data.event === "timeupdate" && data.data?.seconds > 0))) {
       exposeReel();
       return;
@@ -747,7 +748,7 @@
     if (playerReady || (data.event !== "ready" && data.method !== "ping")) return;
     playerReady=true;
     clearTimeout(fallbackTimer);
-    for (const value of ["playing","timeupdate"]) {
+    for (const value of ["playing","timeupdate","pause","seeked","ended","bufferstart","bufferend"]) {
       player.contentWindow.postMessage({method:"addEventListener",value}, playerOrigin);
     }
     if (contact) playOnContact();
@@ -758,6 +759,124 @@
   // Columns 0–3 are the original keys, 4–7 the breakdowns and 8–9 the downward looks.
   const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
   const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]];
+  // The watch drawings share the throw's shoe anchors. An actor holds a cel
+  // between beats, so the canvas sleeps until a gesture actually changes it.
+  const watchSheet = new Image();
+  const spectators = [...paperStage.querySelectorAll(".sw-spectator")].map(button => ({
+    button, pose:0, sequence:null, step:0, due:0, priority:0, encore:false
+  }));
+  const gestures = {
+    notice:[[1,240],[0,180]],
+    detail:[[1,120],[2,690],[1,150]],
+    smile:[[1,120],[3,640],[1,130]],
+    laugh:[[1,110],[3,330],[1,100],[3,260],[1,140]]
+  };
+  // Seconds in Joe's 2024 edit: torch, vegetable run, handshake,
+  // dog, character merchandise, and the return to the studio mark.
+  const reelBeats = [[20,1,"detail"],[30,0,"laugh"],[50,1,"smile"],
+    [60,0,"detail"],[80,1,"notice"],[90,0,"detail"]];
+  let watching=false, watchTimer=0, reelState="waiting", lastSecond=null;
+
+  function idleDelay() { return 5500 + Math.random()*8500; }
+  function gesture(actor, name, priority, now) {
+    if (actor.sequence && actor.priority >= priority) return;
+    actor.sequence=gestures[name];
+    actor.step=0;
+    actor.priority=priority;
+    actor.due=now;
+  }
+  function paintWatch() {
+    clearTimeout(watchTimer);
+    if (!watching) return;
+    const now=performance.now();
+    for (const [i,actor] of spectators.entries()) {
+      if (now < actor.due) continue;
+      if (!actor.sequence) {
+        if (actor.encore) {
+          gesture(actor,i===0 ? "smile" : "detail",1,now);
+          actor.encore=false;
+        } else if (reelState!=="paused" && reelState!=="buffering") {
+          gesture(actor,Math.random()<.7 ? "notice" : "detail",0,now);
+        } else { actor.due=Infinity; continue; }
+      }
+      const key=actor.sequence[actor.step++];
+      if (key) {
+        actor.pose=key[0];
+        actor.due=now+key[1];
+      } else {
+        actor.pose=0;
+        actor.sequence=null;
+        actor.priority=0;
+        actor.due=now+(actor.encore ? 450+i*1350 : idleDelay());
+      }
+    }
+    drawAct(actEnd);
+    const next=Math.min(...spectators.map(actor=>actor.due));
+    if (Number.isFinite(next)) watchTimer=setTimeout(paintWatch,Math.max(1,Math.ceil(next-performance.now())));
+  }
+  function startWatching() {
+    if (watching || !actPlaying || actTime<actEnd || !watchSheet.naturalWidth) return;
+    watching=true;
+    for (const actor of spectators) {
+      actor.button.hidden=false;
+      actor.due=performance.now()+idleDelay();
+    }
+    paintWatch();
+  }
+  function stopWatching() {
+    watching=false;
+    clearTimeout(watchTimer);
+    lastSecond=null;
+    reelState="waiting";
+    for (const actor of spectators) {
+      actor.button.hidden=true;
+      Object.assign(actor,{pose:0,sequence:null,encore:false,priority:0});
+    }
+  }
+  function followReel({event,data}) {
+    const seconds=data?.seconds;
+    const now=performance.now();
+    if (event==="playing" || event==="bufferend") {
+      reelState="playing";
+      for (const actor of spectators) {
+        if (!Number.isFinite(actor.due)) actor.due=now+idleDelay();
+        actor.encore=false;
+      }
+      if (watching) paintWatch();
+    } else if (event==="pause" || event==="bufferstart") {
+      if (reelState!=="ended") reelState=event==="pause" ? "paused" : "buffering";
+    } else if (event==="ended" && reelState!=="ended") {
+      reelState="ended";
+      for (const [i,actor] of spectators.entries()) {
+        actor.encore=true;
+        if (!actor.sequence) actor.due=now+450+i*1350;
+      }
+      paintWatch();
+    } else if (event==="seeked") {
+      lastSecond=seconds;
+    } else if (event==="timeupdate" && Number.isFinite(seconds)) {
+      if (watching && reelState==="playing" && lastSecond!==null && seconds-lastSecond<1.5) {
+        for (const [at,i,name] of reelBeats) {
+          if (lastSecond<at && at<=seconds) {
+            gesture(spectators[i],name,1,now);
+            paintWatch();
+          }
+        }
+      }
+      lastSecond=seconds;
+    }
+  }
+  for (const [i,actor] of spectators.entries()) {
+    const react=(name,priority)=>{
+      if (!watching) return;
+      gesture(actor,name,priority,performance.now());
+      paintWatch();
+    };
+    actor.button.addEventListener("pointerenter", e=>{
+      if (e.pointerType==="mouse") react("notice",2);
+    });
+    actor.button.addEventListener("click",()=>react(i===0 ? "laugh" : "smile",3));
+  }
   function celAt(cues,time) {
     let cel = cues[0][1];
     for (const [at,index] of cues) {
@@ -775,6 +894,13 @@
     const jc = celAt(joeCues,time), ac = celAt(alCues,time);
     const y = h-size*250/256, scale = size/256;
     actInk.clearRect(0,0,w,h);
+    if (watching) {
+      for (const [i,actor] of spectators.entries()) {
+        const x=i===0 ? joe : al;
+        actInk.drawImage(watchSheet,actor.pose*256,i*256,256,256,x-size/2,y,size,size);
+      }
+      return;
+    }
     actInk.drawImage(castSheet,jc*256,0,256,256,joe-size/2,y,size,size);
     actInk.drawImage(castSheet,ac*256,256,256,256,al-size/2,y,size,size);
     // Palm landmarks in the registered cells retain contact through wind-up and catch.
@@ -819,6 +945,7 @@
     actTime=Math.min(actEnd,(now-actStart)/1000);
     drawAct(actTime);
     if (actTime<actEnd) actFrame=requestAnimationFrame(paintAct);
+    else startWatching();
   }
   function setAct(wanted) {
     actWanted=wanted && !off() && !document.hidden;
@@ -832,6 +959,7 @@
       actFrame=requestAnimationFrame(paintAct);
     } else {
       cancelAnimationFrame(actFrame);actFrame=0;actTime=actEnd;
+      stopWatching();
       dismissPlayer();
       drawAct(actTime);
     }
@@ -841,6 +969,14 @@
     const pixelRatio=Math.min(devicePixelRatio || 1,2);
     actCanvas.width=Math.round(stageWidth*pixelRatio);actCanvas.height=Math.round(stageHeight*pixelRatio);
     actInk?.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+    const size=Math.min(stageHeight*1.04,stageWidth*.35);
+    const gap=Math.min(stageWidth*.44,size*2.45);
+    for (const [i,actor] of spectators.entries()) {
+      const direction=i===0 ? 1 : -1;
+      actor.button.style.left=px(stageWidth/2-direction*gap/2+direction*size*.07);
+      actor.button.style.width=px(size*.61);
+      actor.button.style.height=px(size*(i===0 ? .79 : .85));
+    }
     frameX = swBoardFrame.offsetLeft - actCanvas.parentElement.offsetLeft + swBoardFrame.clientLeft;
     frameY = swBoardFrame.offsetTop - actCanvas.parentElement.offsetTop + swBoardFrame.clientTop;
     frameWidth = swBoardFrame.clientWidth;
@@ -848,9 +984,11 @@
     drawAct(actPlaying ? actTime : actEnd);
   }
   new ResizeObserver(sizeAct).observe(actCanvas);
+  watchSheet.onload=startWatching;
   castSheet.onload=()=>{sizeAct();setAct(actWanted);};
   const nearCast=new IntersectionObserver(entries=>{
     if (!entries.some(entry=>entry.isIntersecting)) return;
+    watchSheet.src="/edition/site-tour/sideways-spectators.webp";
     castSheet.src="/edition/site-tour/sideways-cast.webp?v=watch-reel";nearCast.disconnect();
   },{rootMargin:"120% 0px"});
   nearCast.observe(swCase);
