@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f0e7">
 <title>Room Light · LaB Media</title>
-<link rel="stylesheet" href="/room-light.css?v=throw2">
+<link rel="stylesheet" href="/room-light.css?v=scout1">
 <script defer src="/lighting-lessons.js?v=studies1"></script>
 <script defer src="/room-light.js?v=studies1"></script>
 <script defer src="/fixture-throw.js?v=2"></script>
+<script defer src="/location-check.js?v=1"></script>
 </head>
 <body>
 <header><a class="brand" href="/"><img src="/images/WhiteBeakerLogo.png" alt="" width="21" height="24">LaB Media</a><a href="/sun.html">Golden Hour ↗</a></header>
 <main>
 <div class="intro"><h1>Room Light</h1><p>Film lighting field guide</p></div>
-<p class="lead">Pick a frame you want to make, or narrow the choices to the light you have. <a class="throw-jump" href="#throw">Explore fixture throw ↓</a></p>
+<p class="lead">Pick a frame you want to make, or narrow the choices to the light you have. <a class="throw-jump" href="#throw">Explore fixture throw ↓</a> · <a class="throw-jump" href="#location-check">Check your location ↓</a></p>
 <section class="library" aria-label="Find a lighting setup">
  <div class="library-head"><h2>Choose a look</h2><label>Start with <select id="available"><option value="">All setups</option><option value="window">A window</option><option value="panel">LED panels</option><option value="tube">Tube lights</option><option value="lamp">A room lamp</option><option value="point">A point source</option><option value="overhead">Ceiling lights</option></select></label></div>
  <div id="looks" role="group" aria-label="Lighting looks"></div><span id="found" role="status" class="sr-only"></span>
@@ -86,6 +87,36 @@
     <label>Setup note<input name="note" type="text" maxlength="120" placeholder="e.g. 3700 K, BRG 30, diffuser on"></label><button type="submit">Save reading</button></form>
     <p id="throw-saved" role="status"></p>
   </details>
+</section>
+
+<section class="scout" id="location-check" aria-labelledby="scout-heading">
+  <div class="lesson-head"><h2 id="scout-heading">Check your location</h2><p>On-set lighting notes</p></div>
+  <details open><summary>Basement or office ceiling lights</summary>
+    <p><strong>First take: ceiling lights off.</strong> Seat the speaker, place the diffused LiteMat about 45° to camera-left and slightly above their eyes. With the GVM off, hold a neutral gray card at the face, set white balance under the LiteMat, then lock white balance and exposure. If both eyes read, shoot a short reference take.</p>
+    <p><strong>Now switch on just the ceiling bank.</strong> Keep the camera settings fixed. If it gives the room the office look you want and the skin still looks good, keep it. If it puts shadows under the brow or turns the forehead green, try leaving the background bank on and the bank above the chair off. With a single switch, move the chair out of the strongest overhead pool or light the background separately.</p>
+    <p>Kelvin adjusts blue–amber balance. A green–magenta mismatch can remain even when both fixtures show the same Kelvin number. Isolate the offending source first. If the overheads must stay, balance to them on a neutral card and match your key’s tint where its controls allow. Record and play back five seconds at the actual frame rate, shutter and dimmer level to check for bands. <a href="https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/articles/00008839">Sony’s fluorescent flicker examples ↗</a></p>
+  </details>
+  <details id="outdoors"><summary>Outside: bounce, diffuse or block?</summary>
+    <dl><dt>Backlit subject, eyes too dark</dt><dd>Catch open sky or sun on the white side of a reflector, just outside frame near camera. Tilt it while watching the far eye. Stop when the eye reads and the cheek still has shape.</dd>
+    <dt>Direct sun, harsh nose shadow or squinting</dt><dd>First turn the subject so the sun falls behind one shoulder, or move into open shade facing bright sky. If the mark is fixed, place translucent diffusion between sun and subject. Check that its shadow covers the full movement, then reset exposure.</dd>
+    <dt>Overcast or pale walls, both cheeks equally bright</dt><dd>Put the black side beside the cheek you want darker, close and just outside frame. It intercepts reflected light. Move it away if the eye disappears. This is negative fill.</dd>
+    <dt>A hard stripe lands across the face</dt><dd>Place an opaque solid directly in the path of the stray beam. Watch its shadow as the actor moves. This uses the same black material for a different job: cutting direct light.</dd></dl>
+    <p><a href="/sun.html">Find the sun direction for your shoot ↗</a> · <a href="https://theasc.com/article/shot-craft-remote-location-lighting-with-jon-joffin-asc/">Jon Joffin, ASC, on shaping daylight ↗</a></p>
+  </details>
+  <div class="scout-photo" id="photo-check">
+    <h3>Read a location photo</h3>
+    <p>Take a still from your intended camera position. This check compares bright and dark areas in the displayed photo. A phone’s exposure and HDR affect the result. Light type, Kelvin and flicker need a separate on-set check.</p>
+    <label for="scout-file">Choose a room or exterior photo</label><input id="scout-file" type="file" accept="image/*" aria-describedby="scout-private">
+    <p class="sub" id="scout-private">The photo is processed on this device and cleared when you select Clear photo or reload.</p>
+    <p id="scout-status" role="status"></p>
+    <div id="scout-review" hidden>
+      <label for="scout-scene">What lights the space?</label><select id="scout-scene"><option value="ceiling">Office-style overheads</option><option value="window">A window</option><option value="sun">Direct sun</option><option value="shade">Shade or overcast sky</option></select>
+      <figure class="scout-frame"><div class="scout-image"><canvas id="scout-canvas" aria-label="Your location photo divided into nine areas"></canvas><div class="scout-grid" aria-label="Choose the area containing the face or chair" role="group" id="scout-grid"></div></div></figure>
+      <p id="scout-result"></p>
+      <p class="sub">Tap the area containing the face or chair to compare it with the rest of the frame. The amber outline marks a bright area; the dashed outline marks your selection.</p>
+      <p id="scout-target" role="status"></p><button type="button" id="scout-clear">Clear photo</button>
+    </div>
+  </div>
 </section>
 
 <section class="takes"><h2>Compare your takes</h2><p>Keep the camera and chair still. Lock exposure and white balance if available, then take a photo with each setup. Photos stay in this tab.</p>

@@ -96,3 +96,24 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:100%;background:var
 .throw-meter button{background:var(--ink);color:var(--paper);padding-inline:12px}
 .throw-jump{display:inline-block;font-size:14px;padding-block:8px}
 @media(max-width:720px){.throw-layout{grid-template-columns:1fr}.throw-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr))}.throw-controls label:first-child{grid-column:1/-1}.throw-meter form{display:grid;align-items:stretch;grid-template-columns:minmax(0,1fr)}}
+.scout{border-block:1px solid var(--ink);margin-top:20px;padding-bottom:18px}
+.scout details{border-top:1px solid var(--rule);padding:4px 0 8px}
+.scout summary{cursor:pointer;padding:11px 0;font-weight:650;min-height:44px}
+.scout details p,.scout-photo>p{margin:6px 0 12px;max-width:76ch}
+.scout dl{max-width:76ch;margin:0}.scout dt{font-weight:650;margin:9px 0 2px}.scout dd{margin:0 0 12px}
+.scout-photo{border-top:1px solid var(--rule);padding-top:16px}
+.scout-photo h3{font:30px/1.1 LabCondensed,sans-serif;margin:0}
+.scout-photo label{display:block;font-weight:600;margin:12px 0 4px}
+#scout-file{font:inherit;max-width:100%}
+#scout-file::file-selector-button,#scout-clear{font:inherit;padding:6px 12px;min-height:44px;color:var(--ink);border:1px solid var(--rule);border-radius:4px;background:transparent;cursor:pointer}
+#scout-review{max-width:800px}#scout-review p{margin:8px 0}
+.scout-frame{display:grid;place-items:center;background:#242821}
+.scout-image{position:relative;max-width:100%;line-height:0}
+#scout-canvas{max-width:100%;max-height:55vh;width:auto;height:auto;display:block}
+.scout-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.scout-grid button{padding:0;min-width:0;min-height:0;border:1px solid #ffffff4d;background:transparent}
+.scout-grid .bright-area{box-shadow:inset 0 0 0 3px #ffc152}
+.scout-grid [aria-pressed=true]{outline:2px dashed white;outline-offset:-7px}
+.scout-grid button:focus-visible{outline:3px solid #78dcff;outline-offset:-5px}
+
+#scout-scene{margin-bottom:10px;min-height:44px;border-radius:4px;-webkit-appearance:none;appearance:none;padding:6px 30px 6px 9px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2349594d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center}
