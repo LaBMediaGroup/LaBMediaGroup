@@ -107,90 +107,35 @@ test('pages load cleanly in mobile Chromium', async (t) => {
   }
 });
 
-test('Golden Hour responds to date changes and exposes calculated windows', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
-  await page.addInitScript(() => {
-    const nativeRequest = window.requestAnimationFrame.bind(window);
-    const nativeCancel = window.cancelAnimationFrame.bind(window);
-    const pending = new Set();
-    let peak = 0;
-    window.requestAnimationFrame = (callback) => {
-      let id;
-      id = nativeRequest((stamp) => {
-        pending.delete(id);
-        callback(stamp);
-      });
-      pending.add(id);
-      peak = Math.max(peak, pending.size);
-      return id;
-    };
-    window.cancelAnimationFrame = (id) => {
-      pending.delete(id);
-      nativeCancel(id);
-    };
-    window.__sunRafStats = {
-      reset: () => { peak = pending.size; },
-      read: () => ({ pending: pending.size, peak })
-    };
-  });
-  await page.route('**/*', (route) => {
-    const url = route.request().url();
-    if (url.startsWith(baseURL) || /^(?:data|blob):/.test(url)) route.continue();
-    else route.abort('blockedbyclient');
-  });
-  await page.goto(`${baseURL}/sun.html?date=2026-08-01`, { waitUntil: 'domcontentloaded', timeout: 10_000 });
-  const firstSunrise = await page.locator('#sunriseVal').textContent();
-  assert.match(firstSunrise, /^6:2\d AM$/, 'default Shelby times should stay in Eastern time regardless of the test runner timezone');
-  assert.equal(await page.locator('.phase-card').count(), 4);
-  const initialAdvice = await page.locator('#advicePhrase').textContent();
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '400';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  assert.equal(await page.locator('#advicePhrase').evaluate((element) => element.classList.contains('spin')), true);
-  await page.waitForTimeout(450);
-  const morningAdvice = await page.locator('#advicePhrase').textContent();
-  assert.notEqual(morningAdvice, initialAdvice);
-  assert.equal(await page.locator('#advicePhrase .advice-accent').count(), 1);
-  assert.ok(parseFloat(await page.locator('.advice-phrase').evaluate((element) => getComputedStyle(element).fontSize)) >= 30);
-  assert.ok(await page.locator('.sun-sky').evaluate((element) => element.getBoundingClientRect().height) >= 440, 'the compact desktop scene must not crowd the mobile composition');
-  const daylightAdvice = new Set();
-  for (const minute of [480, 600, 720, 840, 960, 1080, 1170]) {
-    await page.locator('#timeSlider').evaluate((slider, value) => {
-      slider.value = String(value);
-      slider.dispatchEvent(new Event('input', { bubbles: true }));
-    }, minute);
-    await page.waitForTimeout(430);
-    daylightAdvice.add(await page.locator('#adviceA11y').textContent());
+test('Golden Hour links a shoot window, camera angle and lighting study', async () => {
+  const page = await browser.newPage({viewport:{width:390,height:844},timezoneId:'America/Los_Angeles',reducedMotion:'reduce'});
+  await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
+  await page.goto(baseURL+'/sun.html?place=detroit&date=2026-06-21&minute=1230');
+  const stage=page.locator('#sunStage');
+  assert.equal(await page.locator('#skyTime').innerText(),'8:30 PM');
+  for(const aim of ['front','side','back']){
+    await page.locator('[data-aim="'+aim+'"]').click();
+    assert.equal(await stage.getAttribute('data-frame'),aim);
+    assert.equal(await page.locator('img[data-frame="'+aim+'"]').evaluate(img=>img.complete && img.naturalWidth>0 && getComputedStyle(img).opacity==='1'),true);
+    assert.equal(await page.locator('[data-aim="'+aim+'"]').getAttribute('aria-pressed'),'true');
   }
-  assert.ok(daylightAdvice.size >= 6, `daylight timeline exposed only ${daylightAdvice.size} distinct phrases`);
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '30';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  await page.waitForTimeout(430);
-  assert.match(await page.locator('#adviceA11y').textContent(), /night is quietest/i, 'pre-dawn must use its own time-specific guidance');
-  await page.evaluate(() => window.__sunRafStats.reset());
-  await page.locator('#timeSlider').evaluate((slider) => {
-    for (let minute = 420; minute <= 1020; minute += 20) {
-      slider.value = String(minute);
-      slider.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-  });
-  await page.waitForTimeout(80);
-  const rafStats = await page.evaluate(() => window.__sunRafStats.read());
-  assert.ok(rafStats.peak <= 1, `timeline scrubbing created ${rafStats.peak} concurrent animation frames`);
-  const layers = await page.evaluate(() => ({
-    copy: Number(getComputedStyle(document.querySelector('.sun-advice-box')).zIndex),
-    orb: Number(getComputedStyle(document.querySelector('.sun-orb')).zIndex)
-  }));
-  assert.ok(layers.copy > layers.orb, 'the sun must remain behind the quote');
-  assert.ok(parseFloat(await page.locator('#selectedMoment').evaluate((element) => getComputedStyle(element).fontSize)) >= 9);
-  assert.ok(parseFloat(await page.locator('#sunWind').evaluate((element) => getComputedStyle(element).opacity)) >= .75);
-  await page.locator('#sunDate').fill('2026-12-01');
-  await page.locator('#sunDate').dispatchEvent('change');
-  assert.notEqual(await page.locator('#sunriseVal').textContent(), firstSunrise);
-  assert.match(await page.locator('#plannerStatus').textContent(), /calculated locally/i);
+  const heading=new URL(page.url()).searchParams.get('camera');
+  await page.locator('#cw').click();
+  assert.notEqual(new URL(page.url()).searchParams.get('camera'),heading);
+  for(const id of ['dawnBlue','morningGold','eveningGold','duskBlue']){
+    await page.locator('#'+id).click();
+    assert.equal(await page.locator('#'+id).getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.phase-card[aria-pressed=true]').count(),1);
+  }
+  assert.equal(await stage.getAttribute('data-frame'),'blue');
+  assert.equal(await page.locator('[data-aim="front"]').isDisabled(),true);
+  const summer=await page.locator('#eveningGold strong').innerText();
+  await page.locator('#sunDate').fill('2026-12-21');
+  assert.notEqual(await page.locator('#eveningGold strong').innerText(),summer);
+  const minute=Number(await page.locator('#timeSlider').inputValue());
+  await page.locator('#earlier').click();
+  await page.reload();
+  assert.equal(Number(await page.locator('#timeSlider').inputValue()),minute-5);
   await page.close();
 });
 
@@ -240,71 +185,6 @@ test('solar scenes hand daylight to moonlight without changing the weather compo
   assert.equal(await page.locator('.wx-deepdive[open]').count(), 0);
   assert.equal(await page.locator('#wxCanvas').count(), 1, 'the original weather canvas remains the weather composition');
 
-  await page.goto(`${baseURL}/sun.html?date=2026-08-01`, { waitUntil: 'domcontentloaded', timeout: 10_000 });
-  const heroLayout = await page.evaluate(() => {
-    const hero = document.querySelector('.pg-hero').getBoundingClientRect();
-    const date = document.querySelector('.hero-date').getBoundingClientRect();
-    const ledes = [...document.querySelectorAll('.pg-hero .lede')].map((element) => element.getBoundingClientRect());
-    return { heroLeft: hero.left, heroWidth: hero.width, dateLeft: date.left, ledes: ledes.map((rect) => ({ left: rect.left, width: rect.width })) };
-  });
-  assert.ok(heroLayout.dateLeft > heroLayout.heroLeft + heroLayout.heroWidth * .55, 'the desktop shoot date should use the open right side of the hero');
-  assert.equal(heroLayout.ledes.length, 1, 'the hero introduction should be one paragraph, not an orphaned second column');
-  assert.ok(heroLayout.ledes[0].width < heroLayout.heroWidth * .72, 'the introduction should hold a readable measure rather than run the full hero');
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '1252';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  assert.ok(parseFloat(await page.locator('#sunOrb').evaluate((element) => element.style.top)) >= 89, 'the setting sun should cross the drawn horizon before fading');
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '1284';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  assert.equal(await page.locator('#sunStage').getAttribute('data-sun'), 'hidden');
-  assert.equal(await page.locator('#sunStage').getAttribute('data-moon'), 'hidden');
-  assert.equal(await page.locator('#moonPhaseLabel').evaluate((element) => getComputedStyle(element).display), 'none', 'the lunar label should wait for the moon to enter the frame');
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '480';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  assert.equal(await page.locator('#sunStage').getAttribute('data-sun'), 'visible');
-  assert.equal(await page.locator('#sunStage').getAttribute('data-moon'), 'visible', 'a phase-aware moon may share the daytime sky with the sun');
-  assert.match(await page.locator('#moonPhaseLabel').textContent(), /Waning gibbous · 9\d% moon/);
-  await page.evaluate(() => window.labSunSetCloud(100));
-  assert.equal(await page.locator('#sunStage').getAttribute('data-cloud'), 'overcast-now');
-  assert.equal(await page.locator('#sunStage').getAttribute('data-cloud-transmission'), '0.080');
-  assert.ok(parseFloat(await page.locator('#sunStage').evaluate((element) => element.style.getPropertyValue('--cloud-opacity'))) >= .85);
-  assert.match(await page.locator('#phaseVal').textContent(), /Overcast now/);
-  await page.evaluate(() => window.labSunSetCloud(0));
-  assert.equal(await page.locator('#sunStage').getAttribute('data-cloud-transmission'), '1.000');
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '1380';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  const moonriseLeft = parseFloat(await page.locator('#moonOrb').evaluate((element) => element.style.left));
-  await page.locator('#timeSlider').evaluate((slider) => {
-    slider.value = '120';
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  assert.equal(await page.locator('#sunStage').getAttribute('data-phase'), 'night');
-  assert.equal(await page.locator('#sunStage').getAttribute('data-sun'), 'hidden');
-  assert.equal(await page.locator('#sunStage').getAttribute('data-moon'), 'visible');
-  assert.ok(parseFloat(await page.locator('#moonOrb').evaluate((element) => getComputedStyle(element).opacity)) > .5);
-  assert.ok(parseFloat(await page.locator('#moonOrb').evaluate((element) => element.style.left)) > moonriseLeft, 'the moon should travel left to right after rising');
-  assert.equal(await page.locator('#moonFace').count(), 1, 'the moon phase should have its own rendered face');
-  assert.equal(await page.locator('#sunNatureCanvas').count(), 1, 'Golden Hour owns a separate wide nature canvas');
-  const adviceVisuals = await page.evaluate(() => ({
-    bottom: parseFloat(getComputedStyle(document.querySelector('.sun-advice-box')).bottom),
-    fadeLeft: parseFloat(getComputedStyle(document.querySelector('.sun-advice-box'), '::before').left),
-    fadeRight: parseFloat(getComputedStyle(document.querySelector('.sun-advice-box'), '::before').right),
-    fadeFilter: getComputedStyle(document.querySelector('.sun-advice-box'), '::before').filter,
-    skyHeight: document.querySelector('.sun-sky').getBoundingClientRect().height,
-    stageHeight: document.querySelector('.sun-stage').getBoundingClientRect().height
-  }));
-  assert.ok(adviceVisuals.bottom >= 62, 'the desktop quote should sit comfortably above the horizon');
-  assert.ok(adviceVisuals.skyHeight <= 280, `the desktop sky should stay panoramic, not ${adviceVisuals.skyHeight}px tall`);
-  assert.ok(adviceVisuals.stageHeight <= 420, `the complete desktop scene should keep its conditions visible, not run ${adviceVisuals.stageHeight}px tall`);
-  assert.ok(adviceVisuals.fadeLeft <= -80 && adviceVisuals.fadeRight <= -200, 'the quote vignette must fade beyond its visible copy box');
-  assert.match(adviceVisuals.fadeFilter, /blur\(/, 'the quote vignette edge should be feathered');
   await page.close();
 });
 

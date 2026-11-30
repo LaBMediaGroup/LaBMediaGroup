@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Golden Hour &amp; Sun Phase Planner | Filmmaking Tools | LaB Media</title>
-  <meta name="description" content="Date-aware Golden Hour, Blue Hour, sunrise, sunset, elevation and sun-direction planner for filmmakers. Free, private and location-aware.">
+  <meta name="description" content="Date-aware Golden Hour, Blue Hour, sunrise, sunset, elevation and sun-direction planner for filmmakers. Compare camera angles and copy a shoot plan.">
   <link rel="canonical" href="https://labmedia.work/sun.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://labmedia.work/sun.html">
@@ -19,314 +19,77 @@
   <meta name="twitter:description" content="A location-aware planner for golden hour, blue hour, sun position, and better-looking shoot days.">
   <meta name="twitter:image" content="https://labmedia.work/images/og/index.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="lab.css?v=20261004a">
-  <link rel="stylesheet" href="sun.css?v=shoot-desk-2">
-
-  <script>
-    (function(){
-      var root=document.documentElement, KEY='lab-theme-v2', OLD='lab-theme';
-      var MIGRATE={stone:'sepia', sepia:'timber'};
-      try{
-        var saved=localStorage.getItem(KEY);
-        if(saved===null){
-          var legacy=localStorage.getItem(OLD);
-          if(legacy){ saved=MIGRATE[legacy]||legacy; localStorage.setItem(KEY,saved); }
-        }
-        if(saved && saved!=='dark') root.setAttribute('data-theme',saved);
-      }catch(e){}
-    })();
-  </script>
-
-<link rel="stylesheet" href="atmosphere.css?v=e2d65dc8247f"><link rel="stylesheet" href="page-motion.css?v=5"><script defer src="page-motion.js"></script><script defer src="brand-motion.js?v=4"></script><link rel="stylesheet" href="field-tools.css"><link rel="stylesheet" href="tool-surface.css"><script defer src="tool-surface.js"></script><link rel="stylesheet" href="/edition/instruments.css"></head>
-<body data-instrument="sun" class="sun-page">
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="nav-in">
-    <a class="nav-brand" href="index.html" aria-label="LaB Media : home">
-      <img class="nav-logo is-mark" src="images/TheLaB-mark.png" alt="LaB Media : back to the LaB" width="61" height="26">
-    </a>
-    <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
-      <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li class="nav-drop" data-current="true">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="tools.html">All Tools</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="ideas.html">Story Generator</a>
-          <a href="sun.html" aria-current="page">Golden Hour Helper</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="droneweather.html">SkyBound : Weather</a>
-          <a href="skybound.html">SkyBound : Drone</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="assistant.html">LaB Assistant</a>
-        </div>
-      </li>
-      <li class="nav-drop">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">About
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="contact.html">About LaB</a>
-
-          <hr class="nav-sep" aria-hidden="true">
-
-        </div>
-      </li>
-      </ul></nav>
-    <a class="crew-mark" href="https://crew.labmedia.work" aria-label="Crew access" title="Crew access"><i aria-hidden="true"></i><img src="assets/crew-mark.png" alt="" width="34" height="14"></a><div class="theme" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="dark" aria-pressed="true" title="Dark"><span class="sw sw-dark"></span><span class="vh">Dark</span></button>
-      <button type="button" data-theme-set="light" aria-pressed="false" title="Light"><span class="sw sw-light"></span><span class="vh">Light</span></button>
-      <button type="button" data-theme-set="sepia" aria-pressed="false" title="Sepia"><span class="sw sw-sepia"></span><span class="vh">Sepia</span></button>
-      <button type="button" data-theme-set="timber" aria-pressed="false" title="Timber"><span class="sw sw-timber"></span><span class="vh">Timber</span></button>
-      <button type="button" data-theme-set="forest" aria-pressed="false" title="Forest"><span class="sw sw-forest"></span><span class="vh">Forest</span></button>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+<link rel="stylesheet" href="sun.css?v=shot-map-2">
+<script defer src="sun-calc.js?v=detroit-1"></script>
+<script defer src="sun.js?v=shot-map-2"></script>
+</head>
+<body>
+<a class="skip" href="#shoot-planner">Skip to planner</a>
+<header><a class="brand" href="/"><img src="/images/WhiteBeakerLogo.png" width="24" height="24" alt="">LaB Media</a><nav aria-label="Working tools"><a href="/#tools">Working tools ↗</a></nav></header>
+<main id="shoot-planner">
+  <div class="mast"><h1>Golden Hour</h1><p>Shoot planner</p></div>
+  <div class="settings">
+    <label>Shoot date<input id="sunDate" type="date" required></label>
+    <label>Location<select id="place"><option value="detroit">Detroit, MI</option><option value="shelby">Shelby Township, MI</option><option value="local">My location</option></select></label>
+    <span id="zone"></span>
   </div>
-</header>
-
-
-<main id="main">
-
-<section class="pg-hero wrap">
-  <div class="sun-rule"><a class="mono" href="/#tools">← Working tools</a><i></i><span class="mono" id="locationLabel">Shelby Township, MI · 42.67°N</span></div>
-  <div class="sun-hero-copy">
-    <h1>Golden <em>Hour.</em></h1>
-    <p class="hero-date" id="dateLabel">Today</p>
-    <p class="lede">Find when the light turns, where the sun will be, and when to call the crew.</p>
-  </div>
-</section>
-
-<section class="wrap planner-shell" id="shoot-planner" aria-labelledby="dateLabel">
-  <div class="planner-toolbar">
-    <div class="planner-date">
-      <label class="vh" for="sunDate">Shoot date</label>
-      <input id="sunDate" type="date">
-      <button class="date-step" id="prevDay" type="button" aria-label="Previous day">←</button>
-      <button class="date-step" id="nextDay" type="button" aria-label="Next day">→</button>
-      <button id="todayBtn" type="button">Today</button>
-    </div>
-    <div class="planner-location" aria-label="Planner location">
-      <button id="detroitBtn" type="button">Detroit</button>
-      <button id="shelbyBtn" type="button">Shelby Township</button>
-      <button id="locateBtn" type="button" data-primary>Use my location</button>
-    </div>
-  </div>
-
-  <div class="sun-stage" id="sunStage" data-phase="golden-evening">
-    <div class="shoot-monitor">
-      <div class="sun-sky" id="sunSky">
-        <canvas class="sun-nature" id="sunNatureCanvas" aria-hidden="true"></canvas>
-        <div class="sky-time"><span id="phaseVal">Evening golden hour</span><strong id="skyTime">—</strong><span id="selectedMoment"></span></div>
-        <div class="sun-compass">
-          <div class="compass-face" aria-hidden="true"><i>N</i><b></b></div>
-          <span class="vh">Sun bearing </span><span id="bearingWord"></span>
+  <p id="plannerStatus" role="status"></p>
+  <section class="sheet" id="sunStage" aria-label="Plan a shot">
+    <div class="reader">
+      <figure class="study">
+        <div class="still-set" aria-hidden="true">
+          <img src="/edition/light-study/front.webp" data-frame="front" alt="" width="768" height="512">
+          <img src="/edition/light-study/side.webp" data-frame="side" alt="" width="768" height="512">
+          <img src="/edition/light-study/back.webp" data-frame="back" alt="" width="768" height="512">
+          <img src="/edition/light-study/blue.webp" data-frame="blue" alt="" width="768" height="512">
         </div>
-        <div class="sky-caption"><span class="drag-cue" aria-hidden="true">↔ Drag the sky</span><span id="windowCaption"></span></div>
-        <svg class="arc-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
-          <path class="sun-arc-path" d="M 20 320 Q 500 10 980 320"></path>
+        <figcaption><span>Lighting study</span><strong id="angle"></strong></figcaption>
+      </figure>
+      <div class="film-controls">
+      <div class="aim" role="group" aria-label="Choose the lighting setup"><button data-aim="front">Front light</button><button data-aim="side">Side light</button><button data-aim="back">Backlight</button></div>
+      <div class="reading"><span class="eyeline" id="phaseVal"></span><h2 id="skyTime"></h2><p id="selectedMoment"></p></div>
+
+      <div class="ruler">
+        <label for="timeSlider">Shoot time</label>
+        <div class="slider-row"><button id="earlier" aria-label="Five minutes earlier">−5m</button><input type="range" id="timeSlider" min="0" max="1439" step="1"><button id="later" aria-label="Five minutes later">+5m</button></div>
+        <div class="scale" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span></div>
+      </div>
+      </div>
+    </div>
+    <div class="map-side">
+      <div class="map" id="sunSky">
+        <div class="map-head"><h2>Light direction</h2><span id="mapBearing"></span></div>
+        <svg id="plot" viewBox="-170 -130 340 260" role="img" aria-labelledby="plotTitle plotDesc">
+          <title id="plotTitle">Sun and camera positions around your subject</title>
+          <desc id="plotDesc">North is up. Tap the dial or use the camera arrows to place the camera.</desc>
+          <defs>
+            <clipPath id="disc"><circle r="89"/></clipPath>
+          </defs>
+          <g class="guides"><circle r="89"/><circle r="63" stroke-dasharray="2 4"/><circle r="32" stroke-dasharray="2 4"/><path d="M-106 0h212M0-106v212" stroke-dasharray="1 4"/><g id="tickMarks"></g></g>
+          <g class="cardinals"><text y="-112">N</text><text y="121">S</text><text x="-119" y="4">W</text><text x="119" y="4">E</text></g>
+          <g clip-path="url(#disc)"><g id="lightRay"><path class="wash" d="M-72-98H72L6 0H-6Z"/><path class="ray" d="M0-88V-10M-5-18l5 8 5-8"/></g><g id="shade"><path id="castShadow"/></g></g>
+          <g id="sunBearing"><path d="M-5-96 0-88 5-96Z" fill="currentColor"/></g>
+          <g id="camera"><path class="frustum" d="M-7-71 -14-48 14-48 7-71Z"/><rect x="-9" y="-86" width="18" height="12" rx="2"/><path d="M-5-74h10v4H-5Z"/></g>
+          <circle class="subject" r="5"/>
         </svg>
-        <div class="sun-horizon" aria-hidden="true"></div>
-        <div class="sun-orb" id="sunOrb" aria-hidden="true"></div>
-        <div class="moon-orb" id="moonOrb" aria-hidden="true"><canvas class="moon-face" id="moonFace" width="40" height="40"></canvas></div>
+        <div class="legend"><span><i class="sun-key"></i> Sun</span><span><i class="cam-key"></i> Camera</span><span><i class="sub-key"></i> Subject</span></div>
       </div>
-      <div class="timeline-desk">
-        <div class="timeline-heading"><label for="timeSlider">Scrub the light</label><span class="time-val" id="timeVal"></span></div>
-        <div class="scrub-row">
-          <button type="button" id="earlier" aria-label="Five minutes earlier">−5m</button>
-          <input type="range" id="timeSlider" class="time-slider" min="0" max="1439" step="1" value="1140">
-          <button type="button" id="later" aria-label="Five minutes later">+5m</button>
-        </div>
-        <div class="timeline-scale" aria-hidden="true"><span>Midnight</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>Midnight</span></div>
-      </div>
+      <p id="angleNote"></p>
+      <div class="camera-strip"><div><strong>Camera position</strong><small>Tap the dial. Your subject faces the camera.</small></div><div class="steps"><button id="ccw" aria-label="Move camera counterclockwise">‹</button><output id="cameraVal"></output><button id="cw" aria-label="Move camera clockwise">›</button></div></div>
     </div>
-    <div class="sun-controls">
-      <h2 id="windowsTitle">Shoot windows</h2>
-      <p>Tap a window to see its light.</p>
-      <div class="phase-grid">
-        <button class="phase-card phase-blue" id="dawnBlue" type="button">
-          <strong>Dawn <em>blue</em></strong>
-          <span class="phase-time">—</span>
-        </button>
-        <button class="phase-card phase-gold" id="morningGold" type="button">
-          <strong>Morning <em>gold</em></strong>
-          <span class="phase-time">—</span>
-        </button>
-        <button class="phase-card phase-gold" id="eveningGold" type="button">
-          <strong>Evening <em>gold</em></strong>
-          <span class="phase-time">—</span>
-        </button>
-        <button class="phase-card phase-blue" id="duskBlue" type="button">
-          <strong>Dusk <em>blue</em></strong>
-          <span class="phase-time">—</span>
-        </button>
-      </div>
-      <button class="copy-plan" id="copyPlan" type="button">Copy day plan</button>
-      <div id="manualPlan" hidden><label for="planText">Select and copy your day plan</label><textarea id="planText" readonly rows="8"></textarea></div>
+  </section>
+  <section class="schedule" id="schedule"><div class="section-head"><h2>Shoot windows</h2><button id="copyPlan">Copy day plan ↗</button></div>
+    <div class="windows" aria-label="Jump to the middle of a light window">
+      <button class="phase-card" id="dawnBlue"><span>Dawn blue</span><strong></strong><small></small></button>
+      <button class="phase-card" id="morningGold"><span>Morning gold</span><strong></strong><small></small></button>
+      <button class="phase-card" id="eveningGold"><span>Evening gold</span><strong></strong><small></small></button>
+      <button class="phase-card" id="duskBlue"><span>Dusk blue</span><strong></strong><small></small></button>
     </div>
-  </div>
-  <div class="shoot-notes">
-    <div class="sun-advice-box">
-        <h2>Shooting notes</h2>
-        <p class="advice-phrase">
-          <span class="advice-roll" id="advicePhrase" aria-hidden="true">&ldquo;This is the hero window. Start wide before the <em class="advice-accent">light disappears.</em>&rdquo;</span>
-          <span class="vh" id="adviceA11y" aria-live="polite">This is the hero window. Start wide before the light disappears.</span>
-        </p>
-        <p class="advice-best" id="bestFor">Hero exteriors · flare · movement · warm skin tone</p>
-      </div>
-    <div class="readings">
-      <h2>Light readings</h2>
-      <div class="metrics-grid">
-        <div class="metric-card"><div class="k">Light</div><div class="v" id="lightVal">Natural</div></div>
-        <div class="metric-card"><div class="k">Color temperature</div><div class="v" id="tempVal">3,200<small>K est.</small></div></div>
-        <div class="metric-card"><div class="k">Sun height</div><div class="v" id="elevVal">+6.0<small>°</small></div></div>
-        <div class="metric-card"><div class="k">Sun bearing</div><div class="v" id="azimVal">270<small>° W</small></div></div>
-      </div>
-      <p class="reading-key">Color temperature is measured in kelvin (K). Lower values mean warmer light. Sun height measures degrees above or below the horizon.</p>
-      <p id="sunWind">Checking current wind</p>
-      <p id="moonPhaseLabel" class="moon-phase-label" hidden></p>
-    </div>
-  </div>
-  <dl class="facts">
-    <div class="fact"><dt>Sunrise</dt><dd id="sunriseVal">—</dd></div>
-    <div class="fact"><dt>Solar noon</dt><dd id="noonVal">—</dd></div>
-    <div class="fact"><dt>Sunset</dt><dd id="sunsetVal">—</dd></div>
-    <div class="fact"><dt>Daylight</dt><dd id="daylightVal">—</dd></div>
-    <div class="fact"><dt>Highest sun</dt><dd id="maxElevVal">—</dd></div>
-  </dl>
-  <p class="planner-status" id="plannerStatus" role="status"></p>
-</section>
-
-<nav class="instrument-dock" aria-label="Switch tools"><a href="sun.html?light=golden#sunStage" class="sky" aria-label="Light planner" aria-current="page"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M3 32h66M10 32Q34 -9 61 32" stroke-dasharray="2 4"/><path d="M5 35l17-5 11 3 16-7 18 7"/><circle cx="44" cy="13" r="5" fill="currentColor"/></svg><span>Light</span></a><a href="ideas.html#concept" class="story" aria-label="Story generator"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 30 21)"><rect x="16" y="5" width="30" height="30" rx="2"/></g><rect x="25" y="6" width="30" height="29" rx="2"/><path d="M30 14h16m-16 6h12"/></svg><span>Story</span></a><a href="droneweather.html#wxSceneStage" class="wind" aria-label="Drone weather"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g class="moving"><path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/></g></svg><span>Weather</span></a><a href="skybound.html#flight-path" class="route" aria-label="Drone guide"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M8 33C20 31 21 10 34 14s17 14 28-7" stroke-dasharray="2 3"/><circle cx="8" cy="33" r="3"/><g class="moving"><path d="m50 9 14-6-5 15-2-7z" fill="currentColor"/></g></svg><span>Guide</span></a><a href="assistant.html#assistantTitle" class="search" aria-label="LaB Assistant"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M13 10h24m-24 8h18m-18 8h21"/><g class="moving"><circle cx="45" cy="18" r="9"/><path d="m51 25 10 9"/></g></svg><span>Ask</span></a></nav>
+    <div id="manualPlan" hidden><label for="planText">Select and copy your day plan</label><textarea id="planText" readonly rows="8"></textarea></div>
+    <details><summary>Sun, moon &amp; weather readings</summary><dl id="readings"></dl><p id="weather"></p><p class="field-note">The portraits are illustrative lighting studies. The diagram uses the selected location and time. Shadow length assumes a 1 m subject on level ground.</p></details>
+  </section>
+  <noscript>Enable JavaScript to calculate the light for your shoot.</noscript>
 </main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-top">
-      <div>
-        <img class="foot-mark" src="images/TheLaB-mark.png" alt="The LaB" width="122" height="52" loading="lazy" decoding="async">
-        <p class="foot-blurb">A small film studio and a public notebook, run out of Shelby Township, Michigan.</p>
-      </div>
-      <div class="foot-col">
-        <h3>Resources</h3>
-        <ul>
-          <li><a href="resources.html">The Notebook</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Tools</h3>
-        <ul>
-          <li><a href="tools.html">All Tools</a></li>
-          <li><a href="ideas.html">Story Generator</a></li>
-          <li><a href="sun.html" aria-current="page">Golden Hour</a></li>
-          <li><a href="droneweather.html">SkyBound : Weather</a></li>
-          <li><a href="skybound.html">SkyBound : Drone</a></li>
-          <li><a href="assistant.html">LaB Assistant</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Studio</h3>
-        <ul>
-          <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="contact.html">About LaB</a></li>
-
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Elsewhere</h3>
-        <ul>
-          <li><a href="https://www.youtube.com/@ThisIsLabMedia" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://instagram.com/thisislabmedia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/baldwinrobert" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bot">
-      <span class="made">Made in Shelby Twp, MI<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-      <span class="visits" id="visitCount" hidden></span>
-      <span class="made">© 2026 LaB Media<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-    </div>
-  </div>
-</footer>
-
-<script>
-/* Theme switch : remembers choice, falls back to dark */
-(function(){
-  var root=document.documentElement, KEY='lab-theme-v2';
-  var btns=[].slice.call(document.querySelectorAll('[data-theme-set]'));
-  if(!btns.length)return;
-
-  function apply(t,save){
-    if(t==='dark') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeSet===t))});
-    if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
-  }
-
-  var saved='dark';
-  try{saved=localStorage.getItem(KEY)||'dark'}catch(e){}
-  apply(saved,false);
-
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){apply(b.dataset.themeSet,true)});
-  });
-})();
-
-/* Header Dropdown Logic */
-(function(){
-  var t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
-  var desktop=function(){return window.innerWidth>760};
-
-  if(t&&l){t.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=t.getAttribute('aria-expanded')==='true';
-    t.setAttribute('aria-expanded',String(!open));
-    l.setAttribute('data-open',String(!open));
-  });}
-
-  function setOpen(d,on){
-    d.setAttribute('data-open',String(on));
-    d.querySelector('.nav-drop-btn').setAttribute('aria-expanded',String(on));
-    if(!on) d.removeAttribute('data-pinned');
-  }
-  function closeAll(except){
-    document.querySelectorAll('.nav-drop').forEach(function(o){ if(o!==except) setOpen(o,false); });
-  }
-
-  document.querySelectorAll('.nav-drop').forEach(function(d){
-    var b=d.querySelector('.nav-drop-btn');
-    b.addEventListener('click',function(e){
-      e.stopPropagation();
-      var open=d.getAttribute('data-open')==='true';
-      var pinned=d.hasAttribute('data-pinned');
-      closeAll(d);
-      if(open&&pinned){ setOpen(d,false); }
-      else { setOpen(d,true); d.setAttribute('data-pinned','1'); }
-    });
-    d.addEventListener('mouseenter',function(){ if(desktop()){ closeAll(d); setOpen(d,true); } });
-    d.addEventListener('mouseleave',function(){
-      if(desktop() && !d.hasAttribute('data-pinned')) setOpen(d,false);
-    });
-  });
-
-  document.addEventListener('click',function(){ closeAll(null); });
-})();
-
-</script>
-<script src="sun-calc.js?v=detroit-1"></script>
-<script src="sun.js?v=shoot-desk-2"></script>
-<script src="flight-checklist.js"></script>
-<script src="assistant-guide.js"></script>
-<script src="assistant-widget.js?v=3403d5e96883"></script>
-<script src="atmosphere.js?v=d82dc5117c63"></script></body>
-</html>
+<footer><a class="brand" href="/">LaB Media</a><a href="tools.html">All tools ↗</a></footer>
+<script defer src="flight-checklist.js"></script>
+</body></html>

@@ -180,7 +180,7 @@ test('assistant knowledge follows the current filmmaking tools', () => {
   }
   const engine = assistantCore.createEngine({ fieldNotes, spotlight, knowledge: assistantKnowledge });
   const checks = [
-    ['What does the Golden Hour Planner do?', /date- and location-aware[\s\S]*sun and moon separate[\s\S]*waxing or waning/i],
+    ['What does the Golden Hour Planner do?', /date- and location-aware[\s\S]*overhead diagram[\s\S]*backlight[\s\S]*moon phase/i],
     // The weather tool is called SkyBound : Weather now. Asking for it by its
     // old name still has to reach it : people who learned it as Drone Weather
     // should not fall off the edge of a rename.
@@ -322,7 +322,7 @@ test('local file references resolve', async (t) => {
 test('floating assistant coverage matches page intent', () => {
   for (const file of realPages) {
     const html = read(file);
-    if ([...unlistedApps, 'index.html', 'portfolio.html', 'events.html'].includes(file)) {
+    if ([...unlistedApps, 'index.html', 'portfolio.html', 'events.html','sun.html'].includes(file)) {
       assert.doesNotMatch(html, /assistant-widget\.js/);
       continue;
     }
@@ -364,15 +364,11 @@ test('weather and Golden Hour scenes keep separate solar-aware compositions', ()
   assert.doesNotMatch(weather, /<details class="wx-deepdive" open/);
 
   const golden = read('sun.html');
-  assert.match(golden, /id="sunNatureCanvas"/);
-  assert.match(golden, /id="moonOrb"/);
-  const goldenScript = read('sun.js');
-  assert.match(goldenScript, /function initNatureScene/);
-  assert.match(goldenScript, /wind_gusts_10m/);
-  assert.match(goldenScript, /advice-accent/);
-  assert.doesNotMatch(goldenScript, /bird\.s\*width/);
-  assert.equal((goldenScript.match(/treeTip\(Math\.round/g) || []).length, 5);
-  assert.match(goldenScript, /bw\*\.68[\s\S]*bw\*\.78[\s\S]*bw\*\.88/);
+  assert.match(golden, /id="plot"/);
+  assert.doesNotMatch(golden, /id="sunNatureCanvas"/);
+  for (const frame of ['front','side','back','blue']) {
+    assert.ok(golden.includes('/edition/light-study/'+frame+'.webp'));
+  }
 });
 
 test('live cloud cover shapes both light scenes without changing safety thresholds', () => {
@@ -381,10 +377,10 @@ test('live cloud cover shapes both light scenes without changing safety threshol
   assert.match(weather, /src="\/edition\/forecast\.js"/);
   assert.match(weather, /LaBFieldForecast\.load\(/);
   assert.match(read('edition/forecast.js'), /current=[^'"\s]*cloud_cover/);
-  assert.match(golden, /current=[^'"\s]*cloud_cover/);
+  assert.match(golden, /current:[^}]*cloud_cover/);
   assert.match(weather, /cloud cover shapes the scene, not the safety verdict/i);
   assert.match(weather, /labSceneSetCloud/);
-  assert.match(golden, /labSunSetCloud/);
+  assert.match(golden, /LaBSun.position/);
   assert.match(golden, /Overcast now/);
 });
 
@@ -441,7 +437,7 @@ test('every published page carries the shared nav and footer', () => {
     }
     // The film-led home and Reel have intentionally compact editorial shells.
     // Validate their real navigation rather than requiring the directory template.
-    if (['index.html', 'portfolio.html'].includes(file)) {
+    if (['index.html', 'portfolio.html', 'sun.html'].includes(file)) {
       assert.match(html, /<header\b/);
       assert.match(html, /<nav\b/);
       assert.match(html, /<footer\b/);
