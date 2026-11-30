@@ -1,0 +1,45 @@
+@font-face{font-family:LabCondensed;src:url('/edition/fonts/BebasNeue-Regular.ttf') format('truetype');font-display:swap}
+:root{color-scheme:light;--paper:#f3f0e7;--ink:#202925;--rule:#b8b8a9;--key:#903f25;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,footer,.intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:58px;border-bottom:1px solid var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+.brand{display:flex;align-items:center;gap:6px;font:26px/1 LabCondensed,sans-serif;text-decoration:none}
+.brand img{object-fit:contain;filter:brightness(0)}
+header>a:last-child,footer a{display:inline-flex;align-items:center;min-height:44px}
+h1,h2,p,figure{margin:0}
+.intro{align-items:end;padding:26px 0 12px;border-bottom:3px solid var(--ink)}
+h1{font:clamp(64px,10vw,132px)/.85 LabCondensed,sans-serif}
+.intro p{font-weight:600}
+.lead{margin:13px 0 22px}
+.bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-block:1px solid var(--ink)}
+.camera-view{min-width:0;padding:16px 22px 14px 0}
+figure{position:relative;background:#262624}
+figure img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}
+figcaption{position:absolute;bottom:8px;left:10px;color:white;background:#1e2521d9;padding:3px 8px;font-size:12px}
+.switch{display:flex;border-bottom:1px solid var(--rule)}
+button{font:inherit;cursor:pointer}
+.switch button{flex:1;min-height:48px;border:0;border-bottom:3px solid transparent;color:var(--ink);background:none;font-size:15px;font-weight:600}
+.switch button[aria-pressed=true]{border-color:var(--key);color:var(--key)}
+#look,.placement{margin:13px 0 0;max-width:62ch}
+.plan{border-left:1px solid var(--rule);padding:15px 0 16px 22px;min-width:0}
+h2{font:clamp(28px,3vw,38px)/1.1 LabCondensed,sans-serif}
+.sub{font-size:14px;color:#4e574f;margin:3px 0 12px}
+.plan svg{width:100%;height:auto;display:block;background:#e9e6da}
+.plan text{font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;fill:#25332b;paint-order:stroke;stroke:#e9e6da;stroke-width:4px;stroke-linejoin:round}
+[hidden]{display:none!important}
+.frame-notes,.takes{border-bottom:1px solid var(--rule);padding:22px 0}
+.frame-notes p,.takes>p{max-width:76ch;margin-top:6px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:15px}
+.slots label{display:grid;gap:8px;align-content:start;min-width:0}
+.slots input{display:block;width:100%;min-width:0;font:inherit;font-size:14px}
+.slots input::file-selector-button{cursor:pointer;font:inherit;min-height:44px;border:1px solid #808679;background:transparent;border-radius:4px;color:inherit;margin-right:8px}
+.slots img{width:100%;max-height:55vh;object-fit:contain;background:#252b27}
+#photo-status:empty{display:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2675b4;outline-offset:2px}
+footer{min-height:70px}
+@media(max-width:720px){.bench{grid-template-columns:1fr}.camera-view{padding:12px 0}.plan{border-left:0;border-top:1px solid var(--rule);padding:14px 0}.plan svg{max-height:250px}.intro{padding-top:20px}.intro p{font-size:14px}.lead{margin-bottom:14px}}
+@media(max-width:480px){.slots{grid-template-columns:1fr}.slots label+label{border-top:1px solid var(--rule);padding-top:12px}}
+#compare,#example{min-height:44px;background:var(--ink);color:var(--paper);border:0;padding:8px 14px;border-radius:4px;margin-top:10px}
