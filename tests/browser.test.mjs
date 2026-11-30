@@ -836,7 +836,8 @@ test('the homepage keeps the record playable and links the three short previews 
       ['.sw-cta', 'https://ssa.labmedia.work/'],
       ['.sp-cta', 'https://splitbone-room.labmedia.work/']
     ]) assert.equal(await page.locator(selector).getAttribute('href'), url);
-    assert.equal(await page.locator('.sw-anim-video').evaluate(video => video.paused), true);
+    assert.equal(await page.locator('.sw-board-frame iframe').count(), 0);
+    assert.equal(await page.locator('.sw-reel-link').getAttribute('href'), 'https://vimeo.com/938684872');
     await page.locator('[data-demo="sweetbabe"]').click();
     assert.equal(await page.locator('#feature-viewer video').getAttribute('src'), '/title-sequence/previews/sweetbabe.mp4');
     await page.locator('#close-demo').click();

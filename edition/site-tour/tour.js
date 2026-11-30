@@ -676,12 +676,55 @@
   const actCanvas = find(".sw-actors");
   const actInk = actCanvas.getContext("2d");
   const castSheet = new Image();
-  const street = find(".sw-anim-video");
+  const reelPencil = find(".sw-reel-pencil");
+  const playerOrigin = "https://player.vimeo.com";
+  let player = null, playerReady = false, contact = false, fallbackTimer = 0, unavailable = false;
+
+  function dismissPlayer() {
+    clearTimeout(fallbackTimer);
+    player?.remove();
+    player = null;
+    playerReady = contact = false;
+    swBoardFrame.classList.remove("reel-ready");
+  }
+  function playOnContact() {
+    contact = true;
+    if (!playerReady) return;
+    swBoardFrame.classList.add("reel-ready");
+    player.tabIndex = 0;
+    player.contentWindow.postMessage({method:"play"}, playerOrigin);
+  }
+  function preparePlayer() {
+    if (player || unavailable) return;
+    player = document.createElement("iframe");
+    player.title = "Sideways Studio 2024 Animation Reel";
+    player.allow = "autoplay; fullscreen; picture-in-picture";
+    player.allowFullscreen = true;
+    player.tabIndex = -1;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.src = playerOrigin + "/video/938684872?muted=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0";
+    player.onload = () => player?.contentWindow.postMessage({method:"ping"},playerOrigin);
+    swBoardFrame.append(player);
+    fallbackTimer = setTimeout(() => {
+      if (!playerReady) { unavailable=true; dismissPlayer(); }
+    },8000);
+  }
+  window.addEventListener("message", event => {
+    if (!player || event.origin !== playerOrigin || event.source !== player.contentWindow) return;
+    let data = event.data;
+    if (typeof data === "string") {
+      try { data=JSON.parse(data); } catch { return; }
+    }
+    if (!data || playerReady || (data.event !== "ready" && data.method !== "ping")) return;
+    playerReady=true;
+    clearTimeout(fallbackTimer);
+    if (contact) playOnContact();
+  });
   let actFrame = 0, actStart = 0, actPlaying = false, actWanted = false, actTime = 0;
   let stageWidth = 0, stageHeight = 0;
-  // Atlas columns 0–3 are the approved keys. Columns 4–7 are the breakdowns.
-  const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3]];
-  const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.98,6],[2.13,3],[2.48,7],[2.67,0]];
+  // Columns 0–3 are the original keys, 4–7 the breakdowns and 8–9 the downward looks.
+  const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
+  const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.98,6],[2.13,3],[2.43,8],[2.68,9]];
   function celAt(cues,time) {
     let cel = cues[0][1];
     for (const [at,index] of cues) {
@@ -706,29 +749,35 @@
     const alHands = [[91,164],[48,124],[92,119],[45,233],[64,163],[32,67],[75,174],[53,158]];
     const hand = (origin,point) => [origin+(point[0]-128)*scale,y+point[1]*scale];
     let point, angle = 0;
+    if (time >= 2.56 || !actPlaying) { reelPencil.hidden=true; return; }
     if (time < 1.09) point=hand(joe,joeHands[jc]);
     else if (time < 1.55) {
       const t=(time-1.09)/.46, from=hand(joe,joeHands[2]), to=hand(al,alHands[1]);
       point=[blend(from[0],to[0],t),blend(from[1],to[1],t)-4*t*(1-t)*size*.25];
       angle=t*Math.PI*2;
-    } else if (time < 2.13) point=hand(al,alHands[ac]);
-    else point=[hand(al,alHands[3])[0],h-5];
-    if (time >= 2.38) return;
-    const r=size*.067;
-    actInk.save();actInk.translate(...point);actInk.rotate(angle);actInk.beginPath();
-    actInk.moveTo(-r,-r);actInk.lineTo(r*1.15,0);actInk.lineTo(-r,r);actInk.closePath();
-    actInk.fillStyle="#f2b830";actInk.fill();actInk.lineWidth=Math.max(1.4,r*.2);actInk.lineJoin="round";actInk.strokeStyle="#211b15";actInk.stroke();actInk.restore();
+    } else {
+      const release = hand(al,alHands[3]);
+      if (time < 2.13) point=hand(al,alHands[ac]);
+      else {
+        const drop = unit((time-2.21)/.35);
+        point=[release[0]-size*.13*drop,Math.min(release[1],h-size*.16)+size*.46*drop*drop];
+        angle=-.60+.90*drop;
+      }
+    }
+    const pencilHeight=size*.24, pencilWidth=pencilHeight*131/220;
+    reelPencil.hidden=false;
+    reelPencil.style.width=px(pencilWidth);
+    reelPencil.style.transform=`translate3d(${px(point[0]-pencilWidth/2)},${px(point[1]-pencilHeight/2)},0) rotate(${angle}rad)`;
+    // Fire on the first frame the falling graphite tip crosses the player edge.
+    if (time>=2.21 && point[1]+pencilHeight*.45>=h && !contact) playOnContact();
   }
   function paintAct(now) {
     actFrame=0;
     if (!actWanted || !actPlaying) return;
     actTime=Math.min(2.8,(now-actStart)/1000);
     drawAct(actTime);
-    if (actTime>=2.20 && swCase.classList.contains("show-pencil")) {
-      swCase.classList.remove("show-pencil");
-      street.currentTime=0;
-      street.play().then(()=>{if (actWanted) swCase.classList.add("running-picture");}).catch(()=>{});
-    }
+    // A dropped frame can skip the contact drawing on a fast scroll.
+    if (actTime>=2.56 && !contact) playOnContact();
     if (actTime<2.8) actFrame=requestAnimationFrame(paintAct);
   }
   function setAct(wanted) {
@@ -737,17 +786,15 @@
     if (actWanted===actPlaying) return;
     actPlaying=actWanted;
     if (actPlaying) {
-      swCase.classList.add("show-pencil");
+      preparePlayer();
       actStart=performance.now();
       actFrame=requestAnimationFrame(paintAct);
     } else {
       cancelAnimationFrame(actFrame);actFrame=0;actTime=2.8;
-      street.pause();
-      swCase.classList.remove("show-pencil","running-picture");
+      dismissPlayer();
       drawAct(actTime);
     }
   }
-  street.addEventListener("ended",()=>swCase.classList.remove("running-picture"));
   function sizeAct() {
     stageWidth=actCanvas.clientWidth;stageHeight=actCanvas.clientHeight;
     const pixelRatio=Math.min(devicePixelRatio || 1,2);
@@ -759,7 +806,7 @@
   castSheet.onload=()=>{sizeAct();setAct(actWanted);};
   const nearCast=new IntersectionObserver(entries=>{
     if (!entries.some(entry=>entry.isIntersecting)) return;
-    castSheet.src="/edition/site-tour/sideways-cast.webp?v=grey-converse";nearCast.disconnect();
+    castSheet.src="/edition/site-tour/sideways-cast.webp?v=watch-reel";nearCast.disconnect();
   },{rootMargin:"120% 0px"});
   nearCast.observe(swCase);
   // The last cel becomes the studio's bone title card. Hold the intact mark
