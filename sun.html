@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="lab.css?v=20261004a">
-  <link rel="stylesheet" href="sun.css">
+  <link rel="stylesheet" href="sun.css?v=field-1">
 
   <script>
     (function(){
@@ -98,15 +98,15 @@
 <main id="main">
 
 <section class="pg-hero wrap">
-  <div class="sun-rule"><span class="mono">Golden Hour Planner</span><i></i><span class="mono" id="locationLabel">Shelby Township, MI · 42.67°N</span></div>
+  <div class="sun-rule"><a class="mono" href="/#tools">← Working tools</a><i></i><span class="mono" id="locationLabel">Shelby Township, MI · 42.67°N</span></div>
   <div class="sun-hero-copy">
-    <h1>Light <em>planner.</em></h1>
+    <h1>Golden <em>Hour.</em></h1>
     <p class="hero-date" id="dateLabel">Today</p>
-    <p class="lede">A date-aware sun and shooting-window planner for filmmakers. Scrub the day, find the warm light, copy the call-sheet times, or use your current location. Every calculation stays in your browser.</p>
+    <p class="lede">Find the light for your next shoot. Scrub the day for sun direction, then copy the windows to your call sheet.</p>
   </div>
 </section>
 
-<section class="wrap planner-shell" aria-labelledby="dateLabel">
+<section class="wrap planner-shell" id="shoot-planner" aria-labelledby="dateLabel">
   <div class="planner-toolbar">
     <div class="planner-date">
       <label class="vh" for="sunDate">Shoot date</label>
@@ -116,6 +116,7 @@
       <button id="todayBtn" type="button">Today</button>
     </div>
     <div class="planner-location" aria-label="Planner location">
+      <button id="detroitBtn" type="button">Detroit</button>
       <button id="shelbyBtn" type="button">Shelby Township</button>
       <button id="locateBtn" type="button" data-primary>Use my location</button>
     </div>
@@ -311,8 +312,8 @@
 })();
 
 </script>
-<script src="sun-calc.js"></script>
-<script src="sun.js?v=tile1"></script>
+<script src="sun-calc.js?v=detroit-1"></script>
+<script src="sun.js?v=field-1"></script>
 <script src="flight-checklist.js"></script>
 <script src="assistant-guide.js"></script>
 <script src="assistant-widget.js?v=3403d5e96883"></script>

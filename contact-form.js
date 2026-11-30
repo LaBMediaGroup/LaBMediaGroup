@@ -196,6 +196,24 @@
     status.textContent='';
     choices[0].focus();
   });
+  function startToolInquiry() {
+    if (body.disabled) return;
+    if (!receipt.hidden) form.querySelector('.inquiry-restart').click();
+    if (selected === 'Tool') return;
+    saveDetails();
+    cancelFlights();
+    clearChoice();
+    pick(choices.find(button=>button.dataset.medium==='tool'));
+  }
+  const toolLink = document.querySelector('.tool-inquiry');
+  toolLink?.addEventListener('click',event=>{
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    startToolInquiry();
+    location.hash='contact';
+    document.querySelector('#contact').scrollIntoView({block:'start'});
+  });
+  if (toolLink && new URLSearchParams(location.search).get('project')==='tool' && location.hash==='#contact') startToolInquiry();
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if (body.disabled || body.hidden || !form.reportValidity()) return;

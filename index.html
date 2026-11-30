@@ -20,8 +20,10 @@
 
 <link rel="stylesheet" href="/edition/site-tour/tour.css?v=slash-studio-3"><script defer src="/edition/site-tour/tour.js?v=slash-studio-3"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=studio-note-return-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=frame-cut-2">
+<script defer src="/contact-form.js?v=tool-idea-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=frame-cut-2">
 <link rel="stylesheet" href="/edition/inquiry.css?v=studio-note-1">
+<link rel="stylesheet" href="/edition/golden-hour.css?v=field-1">
+<script defer src="/sun-calc.js?v=detroit-1"></script><script defer src="/edition/golden-hour.js?v=field-1"></script>
 </head>
 <body>
 <script>
@@ -370,8 +372,29 @@ if (location.hash === "#from-ballcap") {
   </div>
   </details>
 </section>
-<section id="tools" class="tool-section"><div><p class="byline">From my kit</p><h2>Working<br><em>tools.</em></h2></div><div class="tool-index">
-<a href="/sun.html"><span>Golden hour</span><small>Plan the light</small><b>↗</b></a><a href="/ideas.html"><span>Story generator</span><small>Build a brief</small><b>↗</b></a><a href="/droneweather.html"><span>Drone weather</span><small>Read the field</small><b>↗</b></a><a href="/skybound.html"><span>Drone guide</span><small>Learn to fly</small><b>↗</b></a><a href="/assistant.html"><span>LaB Assistant</span><small>Find a resource</small><b>↗</b></a></div></section>
+<section id="tools" class="tool-section golden-tools" aria-labelledby="gold-title">
+  <div class="gold-feature">
+    <div class="gold-intro"><p class="gold-kicker">From my kit / Golden Hour</p>
+      <h2 id="gold-title">When should<br> <em>we roll?</em></h2>
+      <p>Pick a shoot date. Drag through the last light in Detroit to see where the sun will be when the camera rolls.</p>
+      <a class="gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">Open light planner <span aria-hidden="true">↗</span></a>
+      <a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a>
+    </div>
+    <div class="gold-finder" id="goldFinder" hidden>
+      <div class="gold-still">
+        <div class="gold-exposure" aria-hidden="true"></div>
+        <div class="gold-location"><span>Detroit, MI</span><label><span class="vh">Shoot date in Detroit</span><input type="date" id="goldDate" required></label></div>
+        <div class="gold-compass" aria-hidden="true"><i></i><span>N</span><b></b></div>
+        <div class="gold-reading"><span id="goldPhase"></span><strong id="goldClock"></strong></div>
+      </div>
+      <div class="gold-scrub">
+        <div><label for="goldTime">Shoot time</label><span id="goldLeft"></span></div>
+        <input type="range" id="goldTime" min="-90" max="30" step="1" value="-20">
+        <div class="gold-foot"><span id="goldBearing"></span><span id="goldSunset"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tool-index" aria-label="More working tools"><a href="/ideas.html"><span>Story generator</span><small>Build a brief</small><b>↗</b></a><a href="/droneweather.html"><span>Drone weather</span><small>Read the field</small><b>↗</b></a><a href="/skybound.html"><span>Drone guide</span><small>Learn to fly</small><b>↗</b></a><a href="/assistant.html"><span>LaB Assistant</span><small>Find a resource</small><b>↗</b></a></div></section>
 <section id="films" class="catalog" aria-labelledby="catalog-title">
   <div class="catalog-head"><h2 id="catalog-title">Three films<span>.</span></h2></div>
   <div id="film-list"></div>

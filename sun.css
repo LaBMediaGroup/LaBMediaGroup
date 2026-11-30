@@ -120,3 +120,28 @@
   .phase-grid{grid-template-columns:1fr}.phase-card{min-height:132px}.facts{grid-template-columns:1fr 1fr}.fact:last-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.sun-stage,.sun-sky,.sun-orb,.moon-orb,.advice-roll{transition:none!important}.advice-roll::after{display:none}}
+
+/* Use the same location still as the working-tools preview for the planner's opening frame. */
+.sun-page[data-instrument] main > .pg-hero {position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,3vw,40px);margin-top:18px;border:0;border-radius:6px;
+  color:#fff2d9;background:#493526 url('/images/moz/moz-01.webp') 60% 52%/cover}
+.sun-page .pg-hero::before {content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,#201913ed 0%,#312017de 30%,#36231884 63%,#241c16aa)}
+.sun-page .sun-rule {margin-bottom:clamp(18px,3vw,38px)}
+.sun-page .sun-rule .mono,.sun-page .sun-rule .mono:last-child {color:#ffe6bf}
+.sun-page .sun-rule a {display:inline-flex;align-items:center;min-height:34px;text-decoration:underline;text-underline-offset:4px}
+.sun-page .sun-rule i {background:#f6dab370}
+.sun-page .pg-hero h1 {color:#fff3dd;font-size:clamp(48px,7vw,100px)}
+.sun-page .pg-hero h1 em {color:#ffd299}
+.sun-page .pg-hero .hero-date {color:#f6dfbf;font-size:clamp(20px,2.2vw,34px)}
+.sun-page .pg-hero .lede {color:#ffedda;max-width:47ch;font-size:16px;line-height:1.45}
+.sun-page .planner-location button[aria-pressed=true] {border-color:var(--accent);color:var(--ink)}
+.sun-page .time-slider {height:40px}
+.sun-page .planner-shell {scroll-margin-top:70px}
+@media(max-width:760px) {
+ .sun-page .sun-hero-copy {gap:7px}
+ .sun-page[data-instrument] main > .pg-hero {margin-top:8px}
+ .sun-page .sun-sky {min-height:clamp(440px,57svh,490px)}
+ .sun-page .planner-date {display:flex;flex-wrap:wrap}
+ .sun-page .planner-date input {width:auto;flex:1 1 125px}
+ .sun-page .planner-location button {padding-inline:10px}
+ .sun-page .planner-toolbar {gap:8px}
+}

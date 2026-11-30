@@ -1,6 +1,13 @@
 (function(){
   'use strict';
   if(!window.LaBSun)return;
+  // An anchored shoot plan opens directly at the controls. Native page
+  // snapshots can straddle two different scroll positions on the return trip.
+  if(location.hash==='#shoot-planner'){
+    var directEntry=document.createElement('style');
+    directEntry.textContent='@view-transition { navigation: none }';
+    document.head.append(directEntry);
+  }
 
   var REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
   var state={lat:42.67,lon:-83.03,label:'Shelby Township, MI',timeZone:'America/Detroit',day:null,wind:7,gust:11,cloud:0,cloudOverride:null,weatherReady:false};
@@ -279,8 +286,14 @@
     },55);
   }
 
+  var landingMinute = null;
+  function selectDetroit(){
+    state.lat=LaBSun.detroit.latitude;state.lon=LaBSun.detroit.longitude;
+    state.label='Detroit, MI';state.timeZone=LaBSun.detroit.timeZone;
+  }
   var enterAtGolden = new URLSearchParams(location.search).get("light") === "golden";
   function renderDay(preserveTime){
+    if(!dateInput.value)dateInput.value=iso(new Date(),state.timeZone);
     state.day=LaBSun.getDay(dateInput.value,state.lat,state.lon);
     if(!state.day){
       $('plannerStatus').textContent='Solar windows are unavailable at this latitude on this date.';
@@ -302,17 +315,27 @@
     phaseRange('duskBlue',state.day.sunset,state.day.civilDusk);
 
     if(!preserveTime){
-      slider.value=isToday() && !enterAtGolden
+      slider.value=landingMinute !== null ? String(landingMinute) : isToday() && !enterAtGolden
         ? String(minutes(new Date()))
         : String(minutes(new Date((state.day.eveningGoldenStart.getTime()+state.day.sunset.getTime())/2)));
     }
+    landingMinute=null;
     enterAtGolden=false;
     renderTime(Number(slider.value));
-    $('plannerStatus').textContent='Solar windows calculated locally · times shown in '+state.timeZone+'. No location or date leaves this browser.';
-    try{
-      var url=new URL(location.href);url.searchParams.set('date',dateInput.value);
-      history.replaceState(null,'',url.pathname+'?'+url.searchParams.toString()+url.hash);
-    }catch(e){}
+    $('detroitBtn').setAttribute('aria-pressed',String(state.label==='Detroit, MI'));
+    $('shelbyBtn').setAttribute('aria-pressed',String(state.label==='Shelby Township, MI'));
+    $('plannerStatus').textContent='Solar times calculated locally and shown in '+state.timeZone+'. Current weather uses coordinates from the selected location.';
+    updatePlanURL();
+  }
+
+  function updatePlanURL(){
+    var url=new URL(location.href);
+    url.searchParams.set('date',dateInput.value);
+    if(state.label==='Detroit, MI')url.searchParams.set('place','detroit');
+    else url.searchParams.delete('place');
+    if(state.label==='Current location')url.searchParams.delete('minute');
+    else if(url.searchParams.has('minute'))url.searchParams.set('minute',slider.value);
+    history.replaceState(null,'',url.pathname+'?'+url.searchParams.toString()+url.hash);
   }
 
   function renderTime(value){
@@ -348,7 +371,8 @@
     var choice=adviceChoice(value,phase,copy);
     rollAdvice(choice,choice.pool);
     $('bestFor').textContent=clouds>=60?'Soft faces · continuity · muted contrast':copy.best;
-    $('selectedMoment').textContent=dateLabel.textContent+' · '+timeVal.textContent;
+    var untilSunset=Math.round((state.day.sunset-moment)/60000);
+    $('selectedMoment').textContent=untilSunset===0?'At sunset':duration(Math.abs(untilSunset))+(untilSunset>0?' to sunset':' after sunset');
 
     document.querySelectorAll('.phase-card').forEach(function(button){
       var start=Number(button.dataset.minute||-1),active=Math.abs(start-value)<45;
@@ -522,13 +546,15 @@
 
   dateInput.addEventListener('change',function(){renderDay(false)});
   slider.addEventListener('input',function(){renderTime(Number(this.value))});
+  slider.addEventListener('change',updatePlanURL);
   $('prevDay').addEventListener('click',function(){shiftDate(-1)});
   $('nextDay').addEventListener('click',function(){shiftDate(1)});
   $('todayBtn').addEventListener('click',function(){dateInput.value=iso(new Date(),state.timeZone);renderDay(false)});
   $('copyPlan').addEventListener('click',copyPlan);
   document.querySelectorAll('.phase-card').forEach(function(button){
-    button.addEventListener('click',function(){slider.value=this.dataset.minute;renderTime(Number(slider.value))});
+    button.addEventListener('click',function(){slider.value=this.dataset.minute;renderTime(Number(slider.value));updatePlanURL()});
   });
+  $('detroitBtn').addEventListener('click',function(){selectDetroit();renderDay(true);refreshWind()});
   $('shelbyBtn').addEventListener('click',function(){
     state.lat=42.67;state.lon=-83.03;state.label='Shelby Township, MI';state.timeZone='America/Detroit';renderDay(true);refreshWind();
   });
@@ -539,12 +565,17 @@
       state.lat=pos.coords.latitude;state.lon=pos.coords.longitude;state.label='Current location';
       state.timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';renderDay(true);refreshWind();
     },function(){
-      $('plannerStatus').textContent='Location was not shared. Shelby Township remains selected.';
+      $('plannerStatus').textContent='Location was not shared. Still using '+state.label+'.';
     },{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
   });
 
   var queryDate='',queryCloud='';
   try{var queryParams=new URL(location.href).searchParams;queryDate=queryParams.get('date')||'';queryCloud=queryParams.get('cloud')||''}catch(e){}
+  if(queryParams){
+    if(queryParams.get('place')==='detroit')selectDetroit();
+    var rawMinute=queryParams.get('minute');
+    if(/^\d{1,4}$/.test(rawMinute) && Number(rawMinute)<1440)landingMinute=Number(rawMinute);
+  }
   dateInput.value=/^\d{4}-\d{2}-\d{2}$/.test(queryDate)?queryDate:iso(new Date(),state.timeZone);
   if(REDUCED)stage.classList.add('reduced-motion');
   if(queryCloud!==''&&Number.isFinite(Number(queryCloud))){state.cloudOverride=clamp(Number(queryCloud),0,100);state.weatherReady=true}

@@ -144,5 +144,5 @@
     };
   }
 
-  return {event:event,position:position,getDay:getDay,phaseAt:phaseAt,direction:direction,moonPhase:moonPhase,moonArc:moonArc};
+  return {detroit:{latitude:42.3314,longitude:-83.0458,timeZone:"America/Detroit"},event:event,position:position,getDay:getDay,phaseAt:phaseAt,direction:direction,moonPhase:moonPhase,moonArc:moonArc};
 });
