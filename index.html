@@ -18,7 +18,7 @@
 <script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=film-program-1"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=studio-travel-1"><script defer src="/edition/site-tour/tour.js?v=newsroom-glide-1"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=anchor-desk-1"><script defer src="/edition/site-tour/tour.js?v=anchor-desk-1"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
 <script defer src="/contact-form.js?v=tool-idea-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=footer-marks-1">
 <link rel="stylesheet" href="/edition/inquiry.css?v=studio-note-1">
@@ -194,10 +194,8 @@ if (location.hash === "#from-ballcap") {
       <div class="bp-broadcast">
         <div class="bp-room">
           <video playsinline muted preload="none" poster="/edition/site-tour/bp-newsroom.webp?v=complete-report"
+            data-desk-src="/edition/site-tour/bp-desk-scene.mp4" data-floor-poster="/edition/site-tour/bp-studio-floor.webp"
             data-src="/edition/site-tour/bp-newsroom.mp4?v=complete-report" aria-label="Bart Jones gives the forecast on the foreground monitor in the Ballcap News control room."></video>
-          <video class="bp-flight" muted playsinline preload="none" aria-hidden="true"
-            data-src="/edition/site-tour/bp-studio-flight.mp4"></video>
-          <img class="bp-landing" data-src="/edition/site-tour/bp-studio-floor.webp" alt="" width="1440" height="810">
         </div>
         <header class="bp-mast"><h3 id="case-ballcap">Ballcap Productions</h3></header>
         <div class="bp-story">
@@ -206,6 +204,7 @@ if (location.hash === "#from-ballcap") {
           <p class="bp-logline">Meteorologist Bart Jones has more than the weather to worry about.</p>
           <div class="bp-controls">
             <button class="bp-cue" type="button" hidden><span aria-hidden="true">▶</span> <span class="bp-cue-label">Play forecast</span></button>
+            <button type="button" class="bp-back bp-watch" aria-label="Back to forecast" hidden>↶ Forecast</button>
             <a class="bp-watch" href="https://bcp.labmedia.work/films/scattered/#screening">Watch the film ↗</a>
           </div>
         </div>

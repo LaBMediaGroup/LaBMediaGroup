@@ -406,162 +406,132 @@
   const swCase = find(".case-sideways");
   const swBoardFrame = find(".sw-board-frame");
   const ballcap = find(".case-ballcap");
-  const forecast = ballcap.querySelector("video");
+  const broadcast = ballcap.querySelector(".bp-room video");
   const cue = ballcap.querySelector(".bp-cue");
   const cueLabel = cue.querySelector(".bp-cue-label");
-  let roomVisible = false;
-  let monitorHold = .08;
-  const flight = ballcap.querySelector(".bp-flight");
+  const back = ballcap.querySelector(".bp-back");
   const roomName = ballcap.querySelector(".bp-room-name");
-  const floorPlate = ballcap.querySelector(".bp-landing");
-  let travel = 0;
-  let flightRequested = false;
-  const frameSeconds = 1 / 24;
-  const lastCameraFrame = 60;
-  let cameraTick = 0, cameraVisible = false, manualAdvance = false;
-  let displayedTime = 0, lastSeek = 0, playPending = false;
+  const forecastPoster = broadcast.poster;
+  const deskArrival = 3.17;
+  let atDesk = false, roomVisible = false, userPaused = false;
+  let signoffY = null, entryY = null, exitStep = null;
+  let previousRoomY = scrollY;
 
-  async function loadFlight() {
-    if (flightRequested) return;
-    flightRequested = true;
-    flight.preload = "auto";
-    try {
-      // A local copy gives both scroll directions the same seekable range,
-      // including on static hosts that ignore HTTP range requests.
-      const response = await fetch(flight.dataset.src);
-      if (!response.ok) throw new Error("Camera sequence unavailable");
-      flight.src = URL.createObjectURL(await response.blob());
-    } catch {
-      flight.src = flight.dataset.src;
-    }
+  function updateCue() {
+    const playing = !broadcast.paused && !broadcast.ended;
+    let label = playing ? "Pause forecast" : "Play forecast";
+    if (atDesk) label = playing ? "Pause scene" : broadcast.ended ? "Replay scene" : "Play scene";
+    else if (broadcast.ended) label = "Enter newsroom";
+    cueLabel.textContent = label;
+    cue.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
+    back.hidden = !atDesk;
   }
-  function paintFlight(mediaTime) {
-    displayedTime = mediaTime;
-    const progress = unit(mediaTime / (lastCameraFrame * frameSeconds));
-    flight.style.opacity = String(Math.min(1, progress * 16));
-    ballcap.style.setProperty("--room-shade", String(1 - .35 * progress));
+  function playBroadcast() {
+    broadcast.muted = sound.getAttribute("aria-pressed") !== "true";
+    if (broadcast.error) broadcast.load();
+    broadcast.play().catch(updateCue);
+  }
+  function cameraCrop(seconds) {
+    if (!atDesk) return;
+    const t = unit(seconds / deskArrival);
     const portrait = matchMedia("(orientation:portrait)").matches;
     const origin = portrait ? 89 : 82;
-    const center = portrait ? 50 - 13 * easeRange(.68, 1, progress) : 50;
-    flight.style.objectPosition = blend(origin, center, Math.min(1, progress * 1.7)) + (portrait ? "% 45%" : "% 42%");
-    // The high-resolution still shares the last camera pose. Reveal it only
-    // when the moving picture has actually arrived there.
-    const onFloor = progress >= .999 && floorPlate.naturalWidth > 0;
-    ballcap.toggleAttribute("data-floor", onFloor);
-    const location = progress > .68 ? "Studio floor" : "Control room";
+    // The video wall is central once the camera clears the control-room bay.
+    const center = portrait ? 49 : 50;
+    broadcast.style.objectPosition = blend(origin, center, easeRange(0,.84,t)) + (portrait ? "% 45%" : "% 42%");
+    ballcap.style.setProperty("--room-shade", String(1 - .35 * t));
+    ballcap.toggleAttribute("data-floor", t === 1);
+    const location = t === 1 ? "Anchor desk" : "Studio floor";
     if (roomName.textContent !== location) roomName.textContent = location;
-    const away = progress > .06;
-    if (away !== ballcap.hasAttribute("data-away")) {
-      ballcap.toggleAttribute("data-away", away);
-      updateCue();
+  }
+  function switchScene(desk, play = true) {
+    atDesk = desk;
+    signoffY = null;
+    entryY = desk ? scrollY : null;
+    userPaused = !play;
+    ballcap.toggleAttribute("data-desk", desk);
+    ballcap.removeAttribute("data-floor");
+    if (!desk) {
+      exitStep = null;
+      if (active && !preview) ballcap.style.setProperty("--step", px(height * 2.94));
     }
+    ballcap.style.removeProperty("--room-shade");
+    broadcast.style.removeProperty("object-position");
+    roomName.textContent = desk ? "Studio floor" : "Control room";
+    broadcast.poster = desk && off() ? broadcast.dataset.floorPoster : forecastPoster;
+    // Share one inline media element between the report and the approach.
+    // Both the projection and the distance mix follow the same playback clock.
+    broadcast.src = desk ? broadcast.dataset.deskSrc : broadcast.dataset.src;
+    broadcast.setAttribute("aria-label", desk ? "The camera enters the studio as Scattered plays on the video wall behind the anchor desk." : "Bart Jones gives the forecast on the Ballcap News control-room monitor.");
+    if (desk && off()) broadcast.currentTime = deskArrival;
+    if (play) playBroadcast();
+    updateCue();
   }
-  function queueCamera() {
-    if (!cameraTick && cameraVisible && !document.hidden && flight.readyState >= 2)
-      cameraTick = requestAnimationFrame(advanceCamera);
-  }
-  function advanceCamera(now) {
-    cameraTick = 0;
-    if (!cameraVisible || document.hidden || flight.readyState < 2) return;
-    const target = Math.round(travel * lastCameraFrame) * frameSeconds;
-    const delta = target - flight.currentTime;
-    const atEnd = target === lastCameraFrame * frameSeconds;
-    if ((atEnd && (flight.ended || displayedTime >= target)) ||
-        (!atEnd && Math.abs(delta) < frameSeconds * .52)) {
-      if (!flight.paused) flight.pause();
-      if (target === 0 && flight.currentTime > 0 && !flight.seeking) flight.currentTime = 0;
-      return;
-    }
-    if ((delta < 0 && !atEnd) || manualAdvance) {
-      // Reverse playback rates aren't portable. Step through adjacent poses
-      // at the authored cadence, also used when inline playback is blocked.
-      if (!flight.paused) flight.pause();
-      if (!flight.seeking && now - lastSeek >= frameSeconds * 1000 - 2) {
-        lastSeek = now;
-        const step = Math.sign(delta) * frameSeconds;
-        flight.currentTime = Math.max(0, Math.min(lastCameraFrame * frameSeconds,
-          Math.abs(delta) < frameSeconds ? target : flight.currentTime + step));
-      }
-    } else {
-      // A swipe selects a destination. The decoder plays all the intervening
-      // frames, even if the scroll event went straight to the landing.
-      const rate = delta < .18 ? .75 : 1;
-      if (flight.playbackRate !== rate) flight.playbackRate = rate;
-      if (flight.paused && !flight.seeking && !playPending) {
-        playPending = true;
-        flight.play().catch(error => {
-          if (error.name !== "AbortError") manualAdvance = true;
-        }).finally(() => { playPending = false; queueCamera(); });
-      }
-    }
-    queueCamera();
-  }
-  function onCameraFrame(now, metadata) {
-    paintFlight(metadata.mediaTime);
-    flight.requestVideoFrameCallback(onCameraFrame);
-  }
-  if (flight.requestVideoFrameCallback) flight.requestVideoFrameCallback(onCameraFrame);
-  else flight.addEventListener("timeupdate", () => paintFlight(flight.currentTime));
-  flight.addEventListener("seeked", () => {
-    if (flight.paused) paintFlight(flight.currentTime);
-    queueCamera();
-  });
-  flight.addEventListener("ended", () => paintFlight(lastCameraFrame * frameSeconds));
-  flight.addEventListener("loadeddata", queueCamera);
-  flight.addEventListener("canplay", queueCamera);
-  floorPlate.addEventListener("load", () => paintFlight(displayedTime));
-  function moveCamera(progress, visible = true) {
-    cameraVisible = visible;
-    travel = progress;
-    if (!visible || document.hidden) {
-      cancelAnimationFrame(cameraTick);
-      cameraTick = 0;
-      if (!flight.paused) flight.pause();
-      if (progress === 0 && flight.readyState >= 2 && flight.currentTime > 0) {
-        flight.currentTime = 0;
-        paintFlight(0);
-      }
-      return;
-    }
-    if (progress > .55 && !floorPlate.hasAttribute("src")) floorPlate.src = floorPlate.dataset.src;
-    queueCamera();
-  }
-  function updateCue() {
-    if (ballcap.hasAttribute("data-away")) {
-      cueLabel.textContent = "Back to forecast";
-      cue.firstElementChild.textContent = "↶";
-      return;
-    }
-    const playing = !forecast.paused && !forecast.ended;
-    cueLabel.textContent = playing ? "Pause forecast" : forecast.ended ? "Replay forecast" : "Play forecast";
-    cue.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
-  }
-  function playForecast() {
-    if (!forecast.hasAttribute("src")) forecast.src = forecast.dataset.src;
-    if (forecast.ended) forecast.currentTime = 0;
-    forecast.muted = sound.getAttribute("aria-pressed") !== "true";
-    forecast.play().catch(updateCue);
-  }
-  function showRoom(visible) {
+  function roomScroll(visible, distance, pinned) {
+    const y = scrollY;
+    const lastY = previousRoomY;
+    const down = y > lastY;
+    previousRoomY = y;
     visible = visible && !document.hidden;
-    if (visible === roomVisible) return;
-    roomVisible = visible;
-    if (visible && !off()) playForecast();
-    else forecast.pause();
+    if (atDesk && entryY !== null && !down && y < entryY - 36 && distance < .12) {
+      switchScene(false, visible && !off());
+    }
+    if (visible !== roomVisible) {
+      roomVisible = visible;
+      if (!visible) broadcast.pause();
+      else if (!off() && !userPaused && !broadcast.ended) {
+        if (!broadcast.hasAttribute("src")) broadcast.src = broadcast.dataset.src;
+        playBroadcast();
+      }
+    }
+    if (!visible || off() || atDesk || !down) return;
+    // Measure from the actual sign-off, including when Bart finished a little
+    // before the panel reached the sticky header.
+    const afterSignoff = broadcast.ended && y - (signoffY ?? lastY) >= 10;
+    if (afterSignoff || (pinned && distance > .9)) switchScene(true);
   }
-  for (const event of ["play","pause","ended","error"]) forecast.addEventListener(event,updateCue);
+  broadcast.addEventListener("ended", () => {
+    if (!atDesk) signoffY = scrollY;
+    else if (roomVisible && active && !preview) {
+      // Bring the existing Sideways slash to the current scroll position.
+      // The desk stays put until the viewer scrolls again.
+      const distance = (mast.offsetHeight - ballcap.getBoundingClientRect().top) / height;
+      exitStep = Math.min(2.94, Math.max(.86, distance + .86));
+      ballcap.style.setProperty("--step", px(height * exitStep));
+      scheduleJourney();
+    }
+    updateCue();
+  });
+  broadcast.addEventListener("timeupdate", () => cameraCrop(broadcast.currentTime));
+  if (broadcast.requestVideoFrameCallback) {
+    const followCamera = (_, frame) => {
+      cameraCrop(frame.mediaTime);
+      broadcast.requestVideoFrameCallback(followCamera);
+    };
+    broadcast.requestVideoFrameCallback(followCamera);
+  }
+  for (const event of ["play","pause","error","loadedmetadata"]) broadcast.addEventListener(event,updateCue);
   cue.hidden = false;
   cue.addEventListener("click", () => {
-    if (ballcap.hasAttribute("data-away")) {
-      window.scrollBy({top:ballcap.getBoundingClientRect().top-mast.offsetHeight,behavior:off() ? "instant" : "smooth"});
-    } else if (forecast.paused) playForecast();
-    else forecast.pause();
+    if (!atDesk && broadcast.ended) { switchScene(true); return; }
+    if (broadcast.paused) {
+      userPaused = false;
+      if (!broadcast.hasAttribute("src")) broadcast.src = broadcast.dataset.src;
+      if (broadcast.ended) broadcast.currentTime = atDesk && off() ? deskArrival : 0;
+      playBroadcast();
+    } else {
+      userPaused = true;
+      broadcast.pause();
+    }
   });
-  new MutationObserver(()=>{forecast.muted = sound.getAttribute("aria-pressed") !== "true";})
+  back.addEventListener("click", () => {
+    switchScene(false, true);
+    if (active) window.scrollBy({top:ballcap.getBoundingClientRect().top-mast.offsetHeight,behavior:"instant"});
+  });
+  new MutationObserver(()=>{broadcast.muted = sound.getAttribute("aria-pressed") !== "true";})
     .observe(sound,{attributes:true,attributeFilter:["aria-pressed"]});
-  document.addEventListener("visibilitychange",()=>{if (document.hidden) showRoom(false);});
-  addEventListener("edition:media",()=>{if (off()) forecast.pause();});
-
+  document.addEventListener("visibilitychange",()=>{if (document.hidden) {roomVisible=false;broadcast.pause();}});
+  addEventListener("edition:media",()=>{if (off()) {broadcast.pause();if(atDesk && broadcast.currentTime < deskArrival) broadcast.currentTime = deskArrival;}});
   // "See full tour": shot 1 is the full 7–11s phone walkthrough, shot 2 the feature close-up.
   const shots = {
     sweetbabe:[["Full tour","A full pass through sweetbabemusic.com on a phone."],["Hear the room","Choose a take from the Stray Cat Lounge."]],
@@ -1463,12 +1433,9 @@
   function paintJourney() {
     frame = 0;
     if (!active) {
-      const room = forecast.getBoundingClientRect();
-      const offset = mast.offsetHeight - ballcap.getBoundingClientRect().top;
-      const roomOnscreen = room.bottom > mast.offsetHeight && room.top < innerHeight;
-      if (!off() && roomOnscreen) loadFlight();
-      moveCamera(off() ? 0 : easeRange(0, height * .55, offset), !off() && roomOnscreen);
-      showRoom(room.bottom>innerHeight*.30 && room.top<innerHeight*.70);
+      const room = broadcast.getBoundingClientRect();
+      roomScroll(room.bottom>innerHeight*.30 && room.top<innerHeight*.70,
+        (mast.offsetHeight - ballcap.getBoundingClientRect().top) / height, false);
       const rect=swBoardFrame.getBoundingClientRect();
       setAct(rect.bottom>innerHeight*.33 && rect.top<innerHeight*.68);
       return;
@@ -1490,18 +1457,7 @@
     }
     const width = run.clientWidth;
     const pastMonitor = -distances[1] / height;
-    if (pastMonitor > -.85 && pastMonitor < 2.96) loadFlight();
-    // Small scrolls during the report extend the hold. When Bart signs off,
-    // the next scroll starts the dolly from the viewer’s actual position.
-    if (pastMonitor <= 0) monitorHold = .08;
-    if (travel === 0 && roomVisible && !forecast.paused) {
-      monitorHold = Math.max(monitorHold, Math.min(.88, pastMonitor));
-    }
-    const position = easeRange(monitorHold, 1.84, pastMonitor);
-    moveCamera(position, pastMonitor > -.85 && pastMonitor < 2.96);
-    const inBallcap = distances[1] < height*.12 && distances[2] > height*.86;
-    const finishingReport = roomVisible && !forecast.paused;
-    showRoom(inBallcap && (position < .06 || finishingReport));
+    roomScroll(distances[1] < height*.12 && distances[2] > height*.1, pastMonitor, true);
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
@@ -1516,6 +1472,7 @@
       }
       if (i===2) {
         mask = paintStoryboard(raw,width);
+        ballcap.style.setProperty("--desk-exit", t.toFixed(3));
       }
       if (i===3) {
         mask = paintFracture(raw, width);
@@ -1557,7 +1514,7 @@
       // then holds cleanly flat & playable before the vinyl spins off the platter.
       chapters[0].style.setProperty("--step", px(height * 2.28));
       // Land on the monitor, travel onto the floor, then hold before Sideways enters.
-      chapters[1].style.setProperty("--step", px(height * 2.94));
+      chapters[1].style.setProperty("--step", px(height * (exitStep ?? 2.94)));
       chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
       chapters[3].style.setProperty("--overlap", px(height * 1.65));
     }

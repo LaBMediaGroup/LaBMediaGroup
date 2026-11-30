@@ -625,10 +625,16 @@
   .bp-mast{margin-top:12px}.bp-story{margin-bottom:12px}.bp-story h4{font-size:48px}.bp-logline{margin:4px 0 6px}
 }
 
-.bp-landing {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;pointer-events:none}
-.case-ballcap[data-floor] .bp-landing {opacity:1}
-@media(orientation:portrait){.bp-landing{object-position:37% 45%}}
-.bp-room .bp-flight {position:absolute;inset:0;opacity:0;pointer-events:none}
+.bp-back[hidden] {display:none}
+.bp-back {position:absolute;z-index:2;top:clamp(10px,2.5vh,32px);right:var(--g);padding:0 10px;border:0;border-radius:3px;background:#101719cf;cursor:pointer}
+@media (orientation:portrait) {.bp-back{top:5px;background:transparent}}
+@media (prefers-reduced-motion:no-preference) {
+  .with-camera .case-ballcap[data-desk] .bp-room {
+    transform-origin:50% 44%;
+    transform:translateX(calc(-2% * var(--desk-exit,0))) scale(calc(1 - .055 * var(--desk-exit,0)));
+    clip-path:inset(calc(6% * var(--desk-exit,0)) 0);
+  }
+}
 .bp-broadcast::before {opacity:var(--room-shade,1)}
 .bp-cue {min-width:10em}
 .bp-floor-still {position:relative;margin:0;background:#111718}
