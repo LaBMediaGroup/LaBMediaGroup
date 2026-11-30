@@ -762,7 +762,7 @@
   // The resting, leaning and reaction cels share a common shoe baseline.
   const watchSheet = new Image();
   const spectators = [...paperStage.querySelectorAll(".sw-spectator")].map(button => ({
-    button, pose:0, rest:0, blinkAt:0, breathPhase:0, sequence:null, step:0, due:0, priority:0, encore:false
+    button, pose:0, rest:0, blinkAt:0, breathPhase:0, sequence:null, step:0, due:0, priority:0
   }));
   const gestures = {
     notice:[[1,240],[0,180]],
@@ -839,18 +839,154 @@
     actor.priority=priority;
     actor.due=now;
   }
+  const signature = find(".sw-signature");
+  const lockup = find(".sw-lockup");
+  const strokes = [...signature.querySelectorAll("path")];
+  const lengths = strokes.map(path => path.getTotalLength());
+  const inkLength = lengths.reduce((a,b) => a+b,0);
+  const penLift = 24; // distance-equivalent beat between lifted strokes
+  const introLength = 2.85;
+  function writeStudio(time, palm, size) {
+    const entered = easeRange(0,.47,time);
+    lockup.style.opacity = entered;
+    lockup.style.translate = '0 ' + px(-11*(1-entered));
+    const travel = unit((time-.42)/1.82)*(inkLength+penLift*(strokes.length-1));
+    let start = 0, tip;
+    for (const [i,path] of strokes.entries()) {
+      const length = lengths[i], along = Math.min(length,Math.max(0,travel-start));
+      path.style.strokeDasharray = length+' '+(length+2);
+      path.style.strokeDashoffset = length-along;
+      path.style.visibility = along>0 ? '' : 'hidden';
+      if (travel>=start || i===0) {
+        tip = path.getPointAtLength(along);
+        const lift = unit((travel-start-length)/penLift);
+        if (lift && strokes[i+1]) {
+          const next = strokes[i+1].getPointAtLength(0);
+          tip.x = blend(tip.x,next.x,lift);
+          tip.y = blend(tip.y,next.y,lift)-Math.sin(Math.PI*lift)*18;
+        }
+      }
+      start += length+penLift;
+    }
+    const matrix = strokes[0].getScreenCTM();
+    if (!matrix) return palm;
+    const root = actCanvas.getBoundingClientRect();
+    const projected = tip.matrixTransform(matrix);
+    const drop = unit((time-2.24)/(introLength-2.24));
+    const h = size*.24;
+    return [blend(projected.x-root.left+h*.19,palm[0],drop),
+      blend(projected.y-root.top-h*.46,palm[1],drop*drop)-Math.sin(Math.PI*drop)*size*.11];
+  }
+  function finishSignature() {
+    lockup.style.removeProperty("opacity");
+    lockup.style.removeProperty("translate");
+    for (const path of strokes) path.removeAttribute("style");
+  }
+
+  const jumpLayer = find(".sw-jump"), landing = find(".sw-landing"), nextStudio = find(".sw-next");
+  const jumpCells = [...jumpLayer.children];
+  let jumpStart = null, jumpFrame = 0, nudgeFrame = 0, didNudge = false, peek = 0;
+  let lastIntent = -Infinity, touchHeld = false;
+  function interruptNudge() {
+    lastIntent = performance.now();
+    cancelAnimationFrame(nudgeFrame);
+    nudgeFrame = 0;
+  }
+  addEventListener("wheel",interruptNudge,{passive:true});
+  addEventListener("touchstart",()=>{touchHeld=true;interruptNudge();},{passive:true});
+  for (const type of ["touchend","touchcancel"]) addEventListener(type,e=>{touchHeld=e.touches.length>0;interruptNudge();},{passive:true});
+  addEventListener("pointerdown",interruptNudge,{passive:true});
+  addEventListener("keydown",interruptNudge);
+  addEventListener("scroll",()=>{if (!nudgeFrame) lastIntent=performance.now();},{passive:true});
+  function landingNudge() {
+    if (didNudge || touchHeld || off() || !actWanted || document.hidden || document.fullscreenElement ||
+        performance.now()-lastIntent<1450) return;
+    const rect = swBoardFrame.getBoundingClientRect();
+    if (rect.top<0 || rect.bottom>innerHeight) return;
+    const remaining = active ? chapters[3].getBoundingClientRect().top-mast.offsetHeight-height*1.55-3 : Infinity;
+    const distance = Math.min(80,innerHeight*.08,remaining);
+    if (distance<4) return;
+    didNudge = true;
+    const origin = scrollY;
+    const begin = performance.now();
+    let expected = origin;
+    function step(now) {
+      if (jumpStart===null || document.hidden || off() || Math.abs(scrollY-expected)>2) {
+        nudgeFrame=0;
+        return;
+      }
+      const t = unit((now-begin)/440);
+      expected = Math.round(origin+distance*(1-(1-t)**3));
+      window.scrollTo({top:expected,behavior:"instant"});
+      peek = Math.min(42,(scrollY-origin)*.58);
+      scheduleJourney();
+      nudgeFrame=t<1 ? requestAnimationFrame(step) : 0;
+    }
+    nudgeFrame=requestAnimationFrame(step);
+  }
+  function resetLanding() {
+    cancelAnimationFrame(jumpFrame);
+    cancelAnimationFrame(nudgeFrame);
+    jumpFrame=nudgeFrame=0;
+    jumpStart=null;
+    jumpLayer.hidden=nextStudio.hidden=true;
+    paperStage.classList.remove("has-landed");
+    for (const {button} of spectators) button.style.removeProperty("translate");
+    if (peek) { peek=0; scheduleJourney(); }
+  }
+  function drawJump(now) {
+    if (jumpStart===null) return;
+    const elapsed = (now-jumpStart)/1000;
+    const size = Math.min(stageHeight*1.04,stageWidth*.35);
+    const gap = Math.min(stageWidth*.44,size*2.45);
+    const ledge = actCanvas.parentElement.offsetTop+stageHeight;
+    const floor = landing.offsetTop+landing.offsetHeight;
+    const endSize = Math.min(size,landing.offsetHeight*1.02);
+    for (const [i,cell] of jumpCells.entries()) {
+      const side = i ? 1 : -1;
+      const t = elapsed-i*.19, air = unit((t-.20)/.57);
+      const x = stageWidth/2 + side*(blend(gap/2,Math.min(stageWidth*.34,104),air)+Math.sin(Math.PI*air)*stageWidth*.10);
+      const y = blend(ledge,floor,air*air)-Math.sin(Math.PI*air)*size*.43;
+      const scale = blend(size,endSize,air)/256;
+      const pose = t<.20 ? 0 : air<1 ? 1 : t<.97 ? 2 : 3;
+      cell.toggleAttribute("data-impact",pose===2);
+      cell.style.backgroundPosition=(-256*pose)+'px '+(-256*i)+'px';
+      cell.style.transform='translate('+px(x-128)+','+px(y-250)+') scale('+scale+')';
+    }
+    if (elapsed>=.96 && nextStudio.hidden) {
+      nextStudio.hidden=false;
+      paperStage.classList.add("has-landed");
+      landingNudge();
+    }
+    if (elapsed<1.26) jumpFrame=requestAnimationFrame(drawJump);
+    else {
+      for (const [i,{button}] of spectators.entries()) {
+        button.style.left=px(stageWidth/2+(i ? 1 : -1)*Math.min(stageWidth*.34,104));
+        button.style.translate="0 "+px(floor-ledge);
+        button.style.height=px(endSize);
+        button.style.width=px(endSize*.58);
+        button.hidden=false;
+      }
+    }
+  }
+  function startLanding(now) {
+    if (!watching || jumpStart!==null) return;
+    clearTimeout(watchTimer);
+    actInk.clearRect(0,0,stageWidth,stageHeight);
+    for (const actor of spectators) actor.button.hidden=true;
+    jumpStart=now;
+    jumpLayer.hidden=false;
+    drawJump(now);
+  }
   function paintWatch() {
     clearTimeout(watchTimer);
-    if (!watching) return;
+    if (!watching || jumpStart!==null) return;
     const now=performance.now();
     for (const [i,actor] of spectators.entries()) {
       if (now-actor.blinkAt>=180) actor.blinkAt=now+2000+Math.random()*2400;
       if (now < actor.due) continue;
       if (!actor.sequence) {
-        if (actor.encore) {
-          gesture(actor,i===0 ? "smile" : "detail",1,now);
-          actor.encore=false;
-        } else if (reelState!=="paused" && reelState!=="buffering") {
+        if (reelState!=="paused" && reelState!=="buffering") {
           const planted=actor.rest;
           actor.rest=planted===5 || (!planted && i===1) ? 7 : 5;
           actor.sequence=planted ? [[6,225]] : [[4,170],[6,195]];
@@ -866,7 +1002,7 @@
         actor.pose=actor.rest;
         actor.sequence=null;
         actor.priority=0;
-        actor.due=now+(actor.encore ? 450+i*1350 : idleDelay());
+        actor.due=now+idleDelay();
       }
     }
     drawAct(actEnd);
@@ -888,18 +1024,26 @@
   }
   function stopWatching() {
     watching=false;
+    resetLanding();
     clearTimeout(watchTimer);
     pictureSecond=null;
     pictureRate=1;
     reelState="waiting";
     for (const actor of spectators) {
       actor.button.hidden=true;
-      Object.assign(actor,{pose:0,rest:0,sequence:null,encore:false,priority:0});
+      Object.assign(actor,{pose:0,rest:0,sequence:null,priority:0});
     }
   }
   function followReel({event,data}) {
     const seconds=data?.seconds;
     const now=performance.now();
+    if (jumpStart!==null && (event==="playing" || event==="seeked")) {
+      resetLanding();
+      reelState=event==="playing" ? "playing" : "paused";
+      sizeAct();
+      for (const actor of spectators) actor.button.hidden=false;
+      paintWatch();
+    }
     if (event==="playbackratechange" && data?.playbackRate>0) {
       pictureSecond=pictureTime(now);
       pictureTick=now;
@@ -918,7 +1062,6 @@
       reelState="playing";
       for (const actor of spectators) {
         if (!Number.isFinite(actor.due)) actor.due=now+idleDelay();
-        actor.encore=false;
       }
       if (watching) paintWatch();
     } else if (event==="pause" || event==="bufferstart") {
@@ -926,11 +1069,7 @@
     } else if (event==="ended" && reelState!=="ended") {
       reelState="ended";
       pictureSecond=null;
-      for (const [i,actor] of spectators.entries()) {
-        actor.encore=true;
-        if (!actor.sequence) actor.due=now+450+i*1350;
-      }
-      paintWatch();
+      startLanding(now);
     } else if (event==="timeupdate" && reelState==="waiting" && seconds>0) {
       reelState="playing";
     }
@@ -938,6 +1077,12 @@
   for (const [i,actor] of spectators.entries()) {
     const react=(name,priority)=>{
       if (!watching) return;
+      if (jumpStart!==null) {
+        const cell=jumpCells[i];
+        cell.animate([{translate:"0 0"},{translate:"0 -4px",offset:.32},{translate:"0 0"}],
+          {duration:310,easing:"ease-out"});
+        return;
+      }
       gesture(actor,name,priority,performance.now());
       paintWatch();
     };
@@ -1011,6 +1156,7 @@
     const jc = celAt(joeCues,time), ac = celAt(alCues,time);
     const y = h-size*250/256, scale = size/256;
     actInk.clearRect(0,0,w,h);
+    if (jumpStart!==null) return;
     if (watching) {
       const now=performance.now();
       for (const [i,actor] of spectators.entries()) {
@@ -1027,7 +1173,8 @@
     let point, angle = 0;
     if (!actPlaying || !player) { reelPencil.hidden=true; return; }
     const flight = unit((time-tossStart)/tossLength);
-    if (time < 1.09) point=hand(joe,joeHands[jc]);
+    if (time < 0) point=writeStudio(time+introLength,hand(joe,joeHands[jc]),size);
+    else if (time < 1.09) point=hand(joe,joeHands[jc]);
     else if (time < 1.55) {
       const t=(time-1.09)/.46, from=hand(joe,joeHands[2]), to=hand(al,alHands[1]);
       point=[blend(from[0],to[0],t),blend(from[1],to[1],t)-4*t*(1-t)*size*.25];
@@ -1048,7 +1195,7 @@
     const depth = easeRange(.10,.95,flight);
     const pencilHeight = blend(size*.24,frameHeight*.25,depth);
     const pencilWidth = pencilHeight * blend(131/220,162/288,outline);
-    reelPencil.hidden=false;
+    reelPencil.hidden=time < .36-introLength;
     reelPencil.style.width=px(pencilWidth);
     reelPencil.style.height=px(pencilHeight);
     reelPencil.style.setProperty("--outline",outline);
@@ -1059,7 +1206,9 @@
   function paintAct(now) {
     actFrame=0;
     if (!actWanted || !actPlaying) return;
-    actTime=Math.min(actEnd,(now-actStart)/1000);
+    const previous=actTime;
+    actTime=Math.min(actEnd,(now-actStart)/1000-introLength);
+    if (previous<0 && actTime>=0) finishSignature();
     drawAct(actTime);
     if (actTime<actEnd) actFrame=requestAnimationFrame(paintAct);
     else startWatching();
@@ -1069,14 +1218,18 @@
     if (!castSheet.naturalWidth || !actInk) return;
     if (actWanted===actPlaying) return;
     actPlaying=actWanted;
+    if (actPlaying) paperStage.classList.remove("sw-debut");
     if (actPlaying) {
-      actTime=0;
+      actTime=-introLength;
+      didNudge=false;
       preparePlayer();
       actStart=performance.now();
+      sizeAct();
       actFrame=requestAnimationFrame(paintAct);
     } else {
       cancelAnimationFrame(actFrame);actFrame=0;actTime=actEnd;
       stopWatching();
+      finishSignature();
       dismissPlayer();
       drawAct(actTime);
     }
@@ -1099,12 +1252,15 @@
     frameWidth = swBoardFrame.clientWidth;
     frameHeight = swBoardFrame.clientHeight;
     drawAct(actPlaying ? actTime : actEnd);
+    if (jumpStart!==null && performance.now()-jumpStart>1300) drawJump(performance.now());
   }
   new ResizeObserver(sizeAct).observe(actCanvas);
   watchSheet.onload=startWatching;
-  castSheet.onload=()=>{sizeAct();setAct(actWanted);};
+  castSheet.onload=()=>{paperStage.classList.add("sw-debut");sizeAct();setAct(actWanted);};
   const nearCast=new IntersectionObserver(entries=>{
     if (!entries.some(entry=>entry.isIntersecting)) return;
+    const landingArt=new Image();
+    landingArt.src="/edition/site-tour/sideways-landing.webp";
     watchSheet.src="/edition/site-tour/sideways-spectators.webp?v=reel-acting-2";
     castSheet.src="/edition/site-tour/sideways-cast.webp?v=watch-reel";nearCast.disconnect();
   },{rootMargin:"120% 0px"});
@@ -1200,7 +1356,7 @@
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
       const t = raw*raw*(3-2*raw);
-      if (raw === progress[i]) continue;
+      if (raw === progress[i] && !(i===3 && (peek || surfaces[3].hasAttribute("data-peek")))) continue;
       progress[i] = raw;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
@@ -1213,6 +1369,13 @@
       }
       if (i===3) {
         mask = paintFracture(raw, width);
+        const strip = Math.max(0,peek*(1-easeRange(0,.10,raw)));
+        surfaces[3].toggleAttribute("data-peek",strip>0);
+        swCase.style.setProperty("--landing-peek",px(strip));
+        if (strip>0 && raw<.035) {
+          const topEdge=top+height-strip-surfaces[3].getBoundingClientRect().top;
+          mask="inset("+px(Math.max(0,topEdge))+" 0 0)";
+        }
         surfaces[2].style.visibility = raw >= .999 ? "hidden" : "";
       }
       const panel=surfaces[i];

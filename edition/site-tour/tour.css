@@ -505,3 +505,23 @@
 .sw-board-frame.reel-ready iframe{opacity:1;pointer-events:auto}
 .sw-board-frame.reel-ready .sw-reel-link{display:none}
 .sw-reel-link:focus-visible{z-index:2}
+
+/* The studio signature sits on the same sheet of paper as the actors. */
+.case-sideways .sw-paper-stage{width:min(100%,calc(44svh * 1.7778))}
+.sw-lockup{position:relative;align-self:center;flex:none;width:min(49%,31svh,285px);margin:0 0 .2em;rotate:-3deg;line-height:1;z-index:1}
+.sw-lockup img{display:block;width:100%;height:auto}
+.sw-signature{position:absolute;left:21%;top:68%;width:34%;height:auto;overflow:visible}
+.sw-landing{position:relative;flex:none;height:clamp(52px,9svh,88px);display:grid;place-items:end center;pointer-events:none}
+.sw-next{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:42px;padding:0 14px;pointer-events:auto;color:#faf5e8;background:linear-gradient(90deg,#17120bea,#17120ba8),url('/edition/site-tour/workshop-wide-kit.webp') center 53% / cover;border:2px solid #141414;border-radius:5px;box-shadow:2px 2px 0 #141414;font:650 14px/1 var(--sans);text-decoration:none}
+.sw-next[hidden],.sw-jump[hidden]{display:none}
+.sw-jump{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sw-jump i{position:absolute;left:0;top:0;width:256px;height:256px;transform-origin:50% 97.65625%;background:url('/edition/site-tour/sideways-landing.webp') no-repeat;background-size:1024px 512px}
+.sw-paper-stage.has-landed .sw-next{animation:sw-next-in .28s ease-out both}
+@keyframes sw-next-in{from{opacity:0;transform:translateY(6px)}}
+@media(max-height:620px){.case-sideways .sw-paper-stage{width:min(100%,calc(38svh * 1.7778))}.sw-lockup{width:min(48%,24svh)}.sw-actors{height:clamp(66px,13svh,86px)}.sw-landing{height:45px}}
+.case-sideways .case-actions{translate:0 calc(0px - var(--landing-peek,0px))}
+.with-camera .sw-debut .sw-lockup{visibility:hidden}
+.sw-jump i[data-impact]::before,.sw-jump i[data-impact]::after{content:"";position:absolute;bottom:9px;width:19px;height:4px;border-radius:100%;background:#3d3427;animation:sw-footfall .19s ease-out both}
+.sw-jump i::before{left:65px;rotate:21deg;--kick:-8px}
+.sw-jump i::after{right:66px;rotate:-21deg;--kick:8px}
+@keyframes sw-footfall{from{opacity:0;scale:.2}30%{opacity:1}to{opacity:0;translate:var(--kick) -5px}}
