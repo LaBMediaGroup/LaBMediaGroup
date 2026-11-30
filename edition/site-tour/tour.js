@@ -410,7 +410,83 @@
   const cue = ballcap.querySelector(".bp-cue");
   const cueLabel = cue.querySelector(".bp-cue-label");
   let roomVisible = false;
+  const flight = ballcap.querySelector(".bp-flight");
+  const roomName = ballcap.querySelector(".bp-room-name");
+  const floorPlate = ballcap.querySelector(".bp-landing");
+  let travel = 0;
+  let flightRequested = false;
+  let requestedTime = -1;
+  let renderedFrame = false;
+
+  async function loadFlight() {
+    if (flightRequested) return;
+    flightRequested = true;
+    flight.preload = "auto";
+    try {
+      // A local copy gives both scroll directions the same seekable range,
+      // including on static hosts that ignore HTTP range requests.
+      const response = await fetch(flight.dataset.src);
+      if (!response.ok) throw new Error("Camera sequence unavailable");
+      flight.src = URL.createObjectURL(await response.blob());
+    } catch {
+      flight.src = flight.dataset.src;
+    }
+  }
+  // Seek one frame at a time. A new wheel or touch event can replace the
+  // destination while Safari is decoding the previous request.
+  function seekFlight() {
+    if (!Number.isFinite(flight.duration) || flight.readyState < 2 || flight.seeking) return;
+    const next = Math.round(travel * 60) / 24;
+    if (next === requestedTime) return;
+    requestedTime = next;
+    flight.currentTime = Math.min(next, flight.duration - .001);
+  }
+  function paintFlight() {
+    flight.style.opacity = renderedFrame ? String(Math.min(1, travel * 16)) : "0";
+    // Hold the full-resolution desk still once the camera reaches its final pose.
+    const onFloor = travel >= .999 && floorPlate.naturalWidth > 0;
+    ballcap.toggleAttribute("data-floor", onFloor);
+    const location = onFloor || (renderedFrame && travel > .68) ? "Studio floor" : "Control room";
+    if (roomName.textContent !== location) roomName.textContent = location;
+    const away = onFloor || (renderedFrame && travel > .06);
+    if (away !== ballcap.hasAttribute("data-away")) {
+      ballcap.toggleAttribute("data-away", away);
+      updateCue();
+    }
+  }
+  floorPlate.addEventListener("load", paintFlight);
+  flight.addEventListener("loadeddata", () => {
+    renderedFrame = travel < .04;
+    seekFlight();
+    paintFlight();
+  });
+  flight.addEventListener("seeked", () => {
+    renderedFrame = true;
+    seekFlight();
+    paintFlight();
+  });
+  flight.addEventListener("error", () => {
+    renderedFrame = false;
+    paintFlight();
+  });
+  function moveCamera(progress) {
+    if (travel === progress) return;
+    travel = progress;
+    ballcap.style.setProperty("--room-shade",String(1 - .35 * progress));
+    if (progress > .55 && !floorPlate.hasAttribute("src")) floorPlate.src = floorPlate.dataset.src;
+    seekFlight();
+    paintFlight();
+    const portrait = matchMedia("(orientation:portrait)").matches;
+    const origin = portrait ? 89 : 82;
+    const center = portrait ? 50 - 13 * easeRange(.68, 1, progress) : 50;
+    flight.style.objectPosition = blend(origin, center, Math.min(1, progress * 1.7)) + (portrait ? "% 45%" : "% 42%");
+  }
   function updateCue() {
+    if (ballcap.hasAttribute("data-away")) {
+      cueLabel.textContent = "Back to forecast";
+      cue.firstElementChild.textContent = "↶";
+      return;
+    }
     const playing = !forecast.paused && !forecast.ended;
     cueLabel.textContent = playing ? "Pause forecast" : forecast.ended ? "Replay forecast" : "Play forecast";
     cue.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
@@ -430,7 +506,12 @@
   }
   for (const event of ["play","pause","ended","error"]) forecast.addEventListener(event,updateCue);
   cue.hidden = false;
-  cue.addEventListener("click",()=>forecast.paused ? playForecast() : forecast.pause());
+  cue.addEventListener("click", () => {
+    if (ballcap.hasAttribute("data-away")) {
+      window.scrollBy({top:ballcap.getBoundingClientRect().top-mast.offsetHeight,behavior:off() ? "instant" : "smooth"});
+    } else if (forecast.paused) playForecast();
+    else forecast.pause();
+  });
   new MutationObserver(()=>{forecast.muted = sound.getAttribute("aria-pressed") !== "true";})
     .observe(sound,{attributes:true,attributeFilter:["aria-pressed"]});
   document.addEventListener("visibilitychange",()=>{if (document.hidden) showRoom(false);});
@@ -1321,6 +1402,7 @@
     frame = 0;
     if (!active) {
       const room = forecast.getBoundingClientRect();
+      moveCamera(0);
       showRoom(room.bottom>innerHeight*.30 && room.top<innerHeight*.70);
       const rect=swBoardFrame.getBoundingClientRect();
       setAct(rect.bottom>innerHeight*.33 && rect.top<innerHeight*.68);
@@ -1342,7 +1424,11 @@
       return;
     }
     const width = run.clientWidth;
-    showRoom(distances[1]<height*.12 && distances[2]>height*.58);
+    const pastMonitor = -distances[1] / height;
+    if (pastMonitor > -.85 && pastMonitor < 2.76) loadFlight();
+    const position = easeRange(.28, 1.62, pastMonitor);
+    if (pastMonitor < 2.76 || travel > 0) moveCamera(position);
+    showRoom(distances[1]<height*.12 && position<.06);
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
@@ -1397,8 +1483,8 @@
       // Sweet Babe shares the first 0.95H with #open's pinned 3D Macro Showcase,
       // then holds cleanly flat & playable before the vinyl spins off the platter.
       chapters[0].style.setProperty("--step", px(height * 2.28));
-      // Hold the broadcast desk through a full phone scroll before the slash enters.
-      chapters[1].style.setProperty("--step", px(height * 1.93));
+      // Land on the monitor, travel onto the floor, then hold before Sideways enters.
+      chapters[1].style.setProperty("--step", px(height * 2.72));
       chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
       chapters[3].style.setProperty("--overlap", px(height * 1.65));
     }
