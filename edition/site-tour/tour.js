@@ -410,6 +410,7 @@
   const cue = ballcap.querySelector(".bp-cue");
   const cueLabel = cue.querySelector(".bp-cue-label");
   let roomVisible = false;
+  let monitorHold = .08;
   const flight = ballcap.querySelector(".bp-flight");
   const roomName = ballcap.querySelector(".bp-room-name");
   const floorPlate = ballcap.querySelector(".bp-landing");
@@ -1425,10 +1426,18 @@
     }
     const width = run.clientWidth;
     const pastMonitor = -distances[1] / height;
-    if (pastMonitor > -.85 && pastMonitor < 2.76) loadFlight();
-    const position = easeRange(.28, 1.62, pastMonitor);
-    if (pastMonitor < 2.76 || travel > 0) moveCamera(position);
-    showRoom(distances[1]<height*.12 && position<.06);
+    if (pastMonitor > -.85 && pastMonitor < 2.96) loadFlight();
+    // Small scrolls during the report extend the hold. When Bart signs off,
+    // the next scroll starts the dolly from the viewer’s actual position.
+    if (pastMonitor <= 0) monitorHold = .08;
+    if (travel === 0 && roomVisible && !forecast.paused) {
+      monitorHold = Math.max(monitorHold, Math.min(.88, pastMonitor));
+    }
+    const position = easeRange(monitorHold, 1.84, pastMonitor);
+    if (pastMonitor < 2.96 || travel > 0) moveCamera(position);
+    const inBallcap = distances[1] < height*.12 && distances[2] > height*.86;
+    const finishingReport = roomVisible && !forecast.paused;
+    showRoom(inBallcap && (position < .06 || finishingReport));
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
@@ -1484,7 +1493,7 @@
       // then holds cleanly flat & playable before the vinyl spins off the platter.
       chapters[0].style.setProperty("--step", px(height * 2.28));
       // Land on the monitor, travel onto the floor, then hold before Sideways enters.
-      chapters[1].style.setProperty("--step", px(height * 2.72));
+      chapters[1].style.setProperty("--step", px(height * 2.94));
       chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
       chapters[3].style.setProperty("--overlap", px(height * 1.65));
     }

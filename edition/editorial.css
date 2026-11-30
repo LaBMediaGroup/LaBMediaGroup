@@ -152,7 +152,26 @@
 .intro-next small {color:#DED63D; letter-spacing:.06em}
 .intro-alt .intro-next {color:#36332c}
 .intro-alt .intro-next small {color:#9b451f}
-#foot {display:grid;grid-template-columns:1fr auto auto;align-items:center}
+#foot {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px 24px;
+  padding-block:clamp(20px,3vw,40px) max(20px,env(safe-area-inset-bottom));
+}
+#foot .footer-brands {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding-bottom:10px;
+  border-bottom:1px solid #938a763d;
+}
+#foot .footer-brands > img {display:block;width:clamp(108px,12vw,165px);height:auto}
+#foot nav {gap:0 clamp(14px,2vw,30px)}
+#foot nav a {display:inline-flex;align-items:center;min-height:44px}
+#foot a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .ballcap-banner {padding:clamp(44px,7vw,92px) var(--gutter);background:#101210;border-top:1px solid #938a762f;border-bottom:1px solid #938a762f;color:#f2ecdb}
 .ballcap-banner-inner {max-width:1280px;margin:0 auto;display:grid;gap:clamp(16px,2.4vw,26px)}
 .ballcap-banner .byline {color:#c5c4b5}
@@ -171,9 +190,14 @@
   .intro-detail, .studio-detail {font-size:15px}
   .intro-bar {gap:10px}
   .hold-cue {width:100%; justify-content:center}
-  #foot {grid-template-columns:1fr}
+  #foot {grid-template-columns:minmax(0,1fr);row-gap:2px}
+  #foot .footer-brands {margin-bottom:4px}
+  #foot nav {font-size:12.5px;column-gap:clamp(8px,2.3vw,16px)}
   .film-credit {grid-template-columns:1fr;gap:16px;padding:22px 20px}
   .ballcap-cta {width:fit-content}
+}
+@media(max-width:375px) {
+  #foot nav[aria-label="Directory"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-height:500px) and (orientation:landscape) {
   .studio-line {font-size:clamp(28px,5vw,44px);max-width:30ch}
@@ -206,9 +230,9 @@
 
 #open .pin:has(#pull-status:not(:empty)) .open-slug {visibility:hidden}
 
-#foot .crew-mark {display:inline-flex;align-items:center;min-height:44px;opacity:.75}
+#foot .crew-mark {display:inline-flex;align-items:center;min-height:44px;opacity:.94}
 #foot .crew-mark:is(:hover,:focus-visible) {opacity:1}
-#foot .crew-mark img {display:block;width:104px;height:auto}
+#foot .crew-mark img {display:block;width:clamp(108px,11vw,150px);height:auto}
 
 @media (pointer:coarse) {
   html,body {background-color:#0b0a09}
