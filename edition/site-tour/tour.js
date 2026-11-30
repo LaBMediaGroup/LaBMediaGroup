@@ -748,7 +748,7 @@
     if (playerReady || (data.event !== "ready" && data.method !== "ping")) return;
     playerReady=true;
     clearTimeout(fallbackTimer);
-    for (const value of ["playing","timeupdate","pause","seeked","ended","bufferstart","bufferend"]) {
+    for (const value of ["playing","timeupdate","pause","seeked","ended","bufferstart","bufferend","playbackratechange"]) {
       player.contentWindow.postMessage({method:"addEventListener",value}, playerOrigin);
     }
     if (contact) playOnContact();
@@ -759,7 +759,7 @@
   // Columns 0–3 are the original keys, 4–7 the breakdowns and 8–9 the downward looks.
   const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
   const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]];
-  // All watch poses share a floor line. Cells 4–7 rise, load each leg and pass through center.
+  // The resting, leaning and reaction cels share a common shoe baseline.
   const watchSheet = new Image();
   const spectators = [...paperStage.querySelectorAll(".sw-spectator")].map(button => ({
     button, pose:0, rest:0, blinkAt:0, breathPhase:0, sequence:null, step:0, due:0, priority:0, encore:false
@@ -770,12 +770,64 @@
     smile:[[1,120],[3,640],[1,130]],
     laugh:[[1,110],[3,330],[1,100],[3,260],[1,140]]
   };
-  // Seconds in Joe's 2024 edit: torch, vegetable run, handshake,
-  // dog, character merchandise, and the return to the studio mark.
-  const reelBeats = [[20,1,"detail"],[30,0,"laugh"],[50,1,"smile"],
-    [60,0,"detail"],[80,1,"notice"],[90,0,"detail"]];
-  let watching=false, watchTimer=0, reelState="waiting", lastSecond=null;
+  // End times in seconds within each piece of acting. The opening and recovery
+  // drawings keep the held expression readable on the small player.
+  const filmActions = {
+    peer:    [[4,.16],[1,.38],[2,1.18],[1,1.44],[4,1.68]],
+    focus:   [[8,.33],[4,.56],[0,1.48],[4,1.78]],
+    brace:   [[8,.88],[4,1.20]],
+    recoil:  [[9,.78],[8,1.14],[10,1.88],[8,2.13]],
+    share:   [[8,.19],[10,1.14],[8,1.43]],
+    laugh:   [[10,.32],[4,.50],[3,.98],[1,1.12],[3,1.52],[4,1.78]],
+    approve: [[4,.20],[1,.40],[3,1.31],[1,1.48],[4,1.69]]
+  };
+  // The two tracks follow picture time in Sideways Studio's 2024 reel.
+  // Joe leads on the skull push-in and the produce chase. Al answers each take.
+  const pictureCues = [
+    [
+      [2.98,"focus"],[10.95,"share"],[16.78,"brace"],
+      [19.73,"focus"],[20.54,"recoil"],[26.94,"peer"],
+      [29.12,"share"],[30.94,"laugh"],[34.14,"share"],
+      [39.38,"peer"],[46.05,"share"],[51.85,"laugh"],
+      [55.20,"focus"],[60.64,"laugh"],[65.83,"brace"],
+      [73.17,"peer"],[78.04,"share"],[82.43,"share"],
+      [86.72,"focus"],[92.92,"share"]
+    ],[
+      [5.06,"peer"],[8.06,"focus"],[13.88,"brace"],
+      [19.51,"peer"],[20.87,"recoil"],[24.08,"focus"],
+      [30.00,"peer"],[32.13,"share"],[36.20,"focus"],
+      [42.19,"share"],[49.97,"approve"],[53.22,"peer"],
+      [59.12,"share"],[61.86,"recoil"],[67.18,"share"],
+      [71.12,"focus"],[76.92,"peer"],[81.11,"brace"],
+      [84.32,"peer"],[90.16,"share"]
+    ]
+  ];
+  let watching=false, watchTimer=0, reelState="waiting";
+  let pictureSecond=null, pictureTick=0, pictureRate=1;
 
+  function pictureTime(now) {
+    if (pictureSecond===null) return null;
+    // Vimeo usually reports time four times a second. Stop extrapolating
+    // if playback stalls before it can send a buffering event.
+    return pictureSecond+(reelState==="playing" ? Math.min(.35,(now-pictureTick)/1000)*pictureRate : 0);
+  }
+  function pictureReaction(i,second) {
+    if (second===null) return null;
+    const cues=pictureCues[i];
+    for (let c=cues.length-1;c>=0;c--) {
+      const [start,action]=cues[c];
+      if (start>second) continue;
+      const elapsed=second-start;
+      const key=filmActions[action].find(([,until])=>elapsed<until);
+      if (!key) return null;
+      // The shoulders recoil and settle over the planted shoes. The laugh
+      // has two smaller compressions as the chest catches its breath.
+      const recoil=action==="recoil" ? Math.sin(Math.min(1,elapsed/.52)*Math.PI) : 0;
+      const chuckle=action==="laugh" && key[0]===3 ? Math.abs(Math.sin((elapsed-.50)*Math.PI*2.25)) : 0;
+      return {pose:key[0],shear:(i===0 ? 1 : -1)*.027*recoil,compression:.018*chuckle};
+    }
+    return null;
+  }
   function idleDelay() { return 5300 + Math.random()*5200; }
   function gesture(actor, name, priority, now) {
     if (actor.sequence && actor.priority >= priority) return;
@@ -837,7 +889,8 @@
   function stopWatching() {
     watching=false;
     clearTimeout(watchTimer);
-    lastSecond=null;
+    pictureSecond=null;
+    pictureRate=1;
     reelState="waiting";
     for (const actor of spectators) {
       actor.button.hidden=true;
@@ -847,7 +900,21 @@
   function followReel({event,data}) {
     const seconds=data?.seconds;
     const now=performance.now();
+    if (event==="playbackratechange" && data?.playbackRate>0) {
+      pictureSecond=pictureTime(now);
+      pictureTick=now;
+      pictureRate=data.playbackRate;
+      return;
+    }
+    if (Number.isFinite(seconds)) {
+      pictureSecond=seconds;
+      pictureTick=now;
+    } else if (event==="pause" || event==="bufferstart") {
+      pictureSecond=pictureTime(now);
+      pictureTick=now;
+    }
     if (event==="playing" || event==="bufferend") {
+      pictureTick=now;
       reelState="playing";
       for (const actor of spectators) {
         if (!Number.isFinite(actor.due)) actor.due=now+idleDelay();
@@ -858,23 +925,14 @@
       if (reelState!=="ended") reelState=event==="pause" ? "paused" : "buffering";
     } else if (event==="ended" && reelState!=="ended") {
       reelState="ended";
+      pictureSecond=null;
       for (const [i,actor] of spectators.entries()) {
         actor.encore=true;
         if (!actor.sequence) actor.due=now+450+i*1350;
       }
       paintWatch();
-    } else if (event==="seeked") {
-      lastSecond=seconds;
-    } else if (event==="timeupdate" && Number.isFinite(seconds)) {
-      if (watching && reelState==="playing" && lastSecond!==null && seconds-lastSecond<1.5) {
-        for (const [at,i,name] of reelBeats) {
-          if (lastSecond<at && at<=seconds) {
-            gesture(spectators[i],name,1,now);
-            paintWatch();
-          }
-        }
-      }
-      lastSecond=seconds;
+    } else if (event==="timeupdate" && reelState==="waiting" && seconds>0) {
+      reelState="playing";
     }
   }
   for (const [i,actor] of spectators.entries()) {
@@ -900,9 +958,11 @@
   // Joe's laughing cel already has closed eyes. Al's fingertip covers his far lens in cel 2.
   const watchEyes=[
     [[177,96,188,99],[177,96,188,98],[177,97,188,100],null,
-      [174,85,185,88],[141,61,152,64],[137,68,147,70],[134,61,144,63]],
+      [174,85,185,88],[137,62,149,65],[137,68,147,70],[144,60,156,64],
+      [153,62,166,65],null,null],
     [[70,87,56,87],[71,85,57,85],[67,84],[69,83,55,83],
-      [85,83,72,83],[103,53,90,54],[110,62,96,63],[110,53,97,54]]
+      [85,83,72,83],[116,56,103,56],[110,62,96,63],[110,56,95,58],
+      [98,70,84,71],null,null]
   ];
   function drawLid(x,y,rx,ry,tilt,closed) {
     actInk.save();
@@ -928,10 +988,13 @@
     const lift=(1-Math.cos(phase))*.5;
     actInk.save();
     actInk.translate(x,baseline);
+    const cue=actor.priority>=2 || reelState==="ended" ? null : pictureReaction(i,pictureTime(now));
     actInk.scale(scale,scale*(1+.014*lift));
+    if (cue) actInk.transform(1,0,cue.shear,1-cue.compression,0,0);
     actInk.translate(-128,-250);
-    actInk.drawImage(watchSheet,actor.pose*256,i*256,256,256,0,0,256,256);
-    const elapsed=now-actor.blinkAt, eyes=watchEyes[i][actor.pose];
+    const pose=cue?.pose ?? actor.pose;
+    actInk.drawImage(watchSheet,pose*256,i*256,256,256,0,0,256,256);
+    const elapsed=now-actor.blinkAt, eyes=watchEyes[i][pose];
     if (eyes && elapsed>=0 && elapsed<180) {
       const closed=Math.min(1,elapsed/46,(180-elapsed)/72);
       drawLid(eyes[0],eyes[1],i===0 ? 5.8 : 4.2,i===0 ? 4.7 : 3.3,.2,closed);
@@ -1042,7 +1105,7 @@
   castSheet.onload=()=>{sizeAct();setAct(actWanted);};
   const nearCast=new IntersectionObserver(entries=>{
     if (!entries.some(entry=>entry.isIntersecting)) return;
-    watchSheet.src="/edition/site-tour/sideways-spectators.webp?v=stances-1";
+    watchSheet.src="/edition/site-tour/sideways-spectators.webp?v=reel-acting-2";
     castSheet.src="/edition/site-tour/sideways-cast.webp?v=watch-reel";nearCast.disconnect();
   },{rootMargin:"120% 0px"});
   nearCast.observe(swCase);
