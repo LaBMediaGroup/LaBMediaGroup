@@ -759,11 +759,10 @@
   // Columns 0–3 are the original keys, 4–7 the breakdowns and 8–9 the downward looks.
   const joeCues = [[0,4],[.28,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]];
   const alCues = [[0,4],[.36,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]];
-  // The watch drawings share the throw's shoe anchors. An actor holds a cel
-  // between beats, so the canvas sleeps until a gesture actually changes it.
+  // All watch poses share a floor line. Cells 4–7 rise, load each leg and pass through center.
   const watchSheet = new Image();
   const spectators = [...paperStage.querySelectorAll(".sw-spectator")].map(button => ({
-    button, pose:0, sequence:null, step:0, due:0, priority:0, encore:false
+    button, pose:0, rest:0, blinkAt:0, breathPhase:0, sequence:null, step:0, due:0, priority:0, encore:false
   }));
   const gestures = {
     notice:[[1,240],[0,180]],
@@ -777,10 +776,13 @@
     [60,0,"detail"],[80,1,"notice"],[90,0,"detail"]];
   let watching=false, watchTimer=0, reelState="waiting", lastSecond=null;
 
-  function idleDelay() { return 5500 + Math.random()*8500; }
+  function idleDelay() { return 5300 + Math.random()*5200; }
   function gesture(actor, name, priority, now) {
     if (actor.sequence && actor.priority >= priority) return;
-    actor.sequence=gestures[name];
+    // Travel through the half-rise on the way into and out of a bent gesture.
+    const approach=actor.pose>=5 ? [[4,125],[0,100]] : [];
+    const recover=actor.rest ? [[0,130],[4,150],[6,160]] : [];
+    actor.sequence=[...approach,...gestures[name],...recover];
     actor.step=0;
     actor.priority=priority;
     actor.due=now;
@@ -790,13 +792,18 @@
     if (!watching) return;
     const now=performance.now();
     for (const [i,actor] of spectators.entries()) {
+      if (now-actor.blinkAt>=180) actor.blinkAt=now+2000+Math.random()*2400;
       if (now < actor.due) continue;
       if (!actor.sequence) {
         if (actor.encore) {
           gesture(actor,i===0 ? "smile" : "detail",1,now);
           actor.encore=false;
         } else if (reelState!=="paused" && reelState!=="buffering") {
-          gesture(actor,Math.random()<.7 ? "notice" : "detail",0,now);
+          const planted=actor.rest;
+          actor.rest=planted===5 || (!planted && i===1) ? 7 : 5;
+          actor.sequence=planted ? [[6,225]] : [[4,170],[6,195]];
+          actor.step=0;
+          actor.priority=0;
         } else { actor.due=Infinity; continue; }
       }
       const key=actor.sequence[actor.step++];
@@ -804,7 +811,7 @@
         actor.pose=key[0];
         actor.due=now+key[1];
       } else {
-        actor.pose=0;
+        actor.pose=actor.rest;
         actor.sequence=null;
         actor.priority=0;
         actor.due=now+(actor.encore ? 450+i*1350 : idleDelay());
@@ -812,14 +819,18 @@
     }
     drawAct(actEnd);
     const next=Math.min(...spectators.map(actor=>actor.due));
-    if (Number.isFinite(next)) watchTimer=setTimeout(paintWatch,Math.max(1,Math.ceil(next-performance.now())));
+    // Sample the quiet movement at animation-cel speed, waking earlier for a gesture key.
+    watchTimer=setTimeout(paintWatch,Math.max(1,Math.min(50,Math.ceil(next-performance.now()))));
   }
   function startWatching() {
     if (watching || !actPlaying || actTime<actEnd || !watchSheet.naturalWidth) return;
     watching=true;
-    for (const actor of spectators) {
+    const now=performance.now();
+    for (const [i,actor] of spectators.entries()) {
       actor.button.hidden=false;
-      actor.due=performance.now()+idleDelay();
+      actor.breathPhase=Math.random()*Math.PI*2;
+      actor.blinkAt=now+700+i*1100+Math.random()*850;
+      actor.due=now+2900+i*2300+Math.random()*1000;
     }
     paintWatch();
   }
@@ -830,7 +841,7 @@
     reelState="waiting";
     for (const actor of spectators) {
       actor.button.hidden=true;
-      Object.assign(actor,{pose:0,sequence:null,encore:false,priority:0});
+      Object.assign(actor,{pose:0,rest:0,sequence:null,encore:false,priority:0});
     }
   }
   function followReel({event,data}) {
@@ -885,6 +896,49 @@
     }
     return cel;
   }
+  // Centers of the near and far eyes in each registered 256 px drawing.
+  // Joe's laughing cel already has closed eyes. Al's fingertip covers his far lens in cel 2.
+  const watchEyes=[
+    [[177,96,188,99],[177,96,188,98],[177,97,188,100],null,
+      [174,85,185,88],[141,61,152,64],[137,68,147,70],[134,61,144,63]],
+    [[70,87,56,87],[71,85,57,85],[67,84],[69,83,55,83],
+      [85,83,72,83],[103,53,90,54],[110,62,96,63],[110,53,97,54]]
+  ];
+  function drawLid(x,y,rx,ry,tilt,closed) {
+    actInk.save();
+    actInk.translate(x,y);
+    actInk.rotate(tilt);
+    actInk.beginPath();
+    actInk.ellipse(0,0,rx,ry,0,0,2*Math.PI);
+    actInk.clip();
+    const edge=ry*(2.25*closed-1.12);
+    actInk.fillStyle="#dfad88";
+    actInk.fillRect(-rx,-ry,2*rx,edge+ry);
+    actInk.beginPath();
+    const lash=edge-closed*ry*.85;
+    actInk.moveTo(-rx,lash-ry*.4);
+    actInk.quadraticCurveTo(0,lash+ry*.4,rx,lash);
+    actInk.strokeStyle="#422d22";
+    actInk.lineWidth=1.45;
+    actInk.stroke();
+    actInk.restore();
+  }
+  function drawWatcher(actor,i,x,baseline,scale,now) {
+    const phase=now*(2*Math.PI/(i===0 ? 3900 : 4550))+actor.breathPhase;
+    const lift=(1-Math.cos(phase))*.5;
+    actInk.save();
+    actInk.translate(x,baseline);
+    actInk.scale(scale,scale*(1+.014*lift));
+    actInk.translate(-128,-250);
+    actInk.drawImage(watchSheet,actor.pose*256,i*256,256,256,0,0,256,256);
+    const elapsed=now-actor.blinkAt, eyes=watchEyes[i][actor.pose];
+    if (eyes && elapsed>=0 && elapsed<180) {
+      const closed=Math.min(1,elapsed/46,(180-elapsed)/72);
+      drawLid(eyes[0],eyes[1],i===0 ? 5.8 : 4.2,i===0 ? 4.7 : 3.3,.2,closed);
+      if (eyes.length===4) drawLid(eyes[2],eyes[3],i===0 ? 3.5 : 2,i===0 ? 3.7 : 2.7,.22,closed);
+    }
+    actInk.restore();
+  }
   function drawAct(time) {
     if (!actInk || !castSheet.naturalWidth || !stageWidth) return;
     const w = stageWidth, h = stageHeight, size = Math.min(h*1.04, w*.35);
@@ -895,9 +949,9 @@
     const y = h-size*250/256, scale = size/256;
     actInk.clearRect(0,0,w,h);
     if (watching) {
+      const now=performance.now();
       for (const [i,actor] of spectators.entries()) {
-        const x=i===0 ? joe : al;
-        actInk.drawImage(watchSheet,actor.pose*256,i*256,256,256,x-size/2,y,size,size);
+        drawWatcher(actor,i,i===0 ? joe : al,h,scale,now);
       }
       return;
     }
@@ -975,7 +1029,7 @@
       const direction=i===0 ? 1 : -1;
       actor.button.style.left=px(stageWidth/2-direction*gap/2+direction*size*.07);
       actor.button.style.width=px(size*.61);
-      actor.button.style.height=px(size*(i===0 ? .79 : .85));
+      actor.button.style.height=px(size*.96);
     }
     frameX = swBoardFrame.offsetLeft - actCanvas.parentElement.offsetLeft + swBoardFrame.clientLeft;
     frameY = swBoardFrame.offsetTop - actCanvas.parentElement.offsetTop + swBoardFrame.clientTop;
@@ -988,7 +1042,7 @@
   castSheet.onload=()=>{sizeAct();setAct(actWanted);};
   const nearCast=new IntersectionObserver(entries=>{
     if (!entries.some(entry=>entry.isIntersecting)) return;
-    watchSheet.src="/edition/site-tour/sideways-spectators.webp";
+    watchSheet.src="/edition/site-tour/sideways-spectators.webp?v=stances-1";
     castSheet.src="/edition/site-tour/sideways-cast.webp?v=watch-reel";nearCast.disconnect();
   },{rootMargin:"120% 0px"});
   nearCast.observe(swCase);
