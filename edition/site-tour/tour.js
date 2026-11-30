@@ -15,7 +15,7 @@
   addEventListener("hashchange",openIndex);
   openIndex();
   const sbCase = find(".case-sweetbabe");
-  const sbTurntable = find(".sb-turntable");
+  const vinyl = find(".sb-vinyl");
   const sbDeck = find(".sb-deck");
   const sbArm = find(".sb-arm");
   const sbStatus = find(".sb-status");
@@ -39,7 +39,7 @@
   // outer groove = 0:00 (-12deg), inner groove near label = 5:01 (+6.5deg), rest = -28deg.
   const ARM_REST = -28, ARM_START = -12, ARM_END = 6.5;
   let armAngle = ARM_REST, armDrag = null, lifted = false, stageInVal = 1, pendingSeek = null;
-  let angle = 0, entrySpin = 0, vel = 0.042, lastSound = -Infinity;
+  let angle = 0, entrySpin = 0, exitSpin = 0, vel = 0.042, lastSound = -Infinity;
   let drag = null, dragged = false, lastDragT = 0, sbInView = true, spinRaf = 0, lastSpinT = 0;
   const BASE_RPM = 0.042;
   const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -111,7 +111,7 @@
     needleDrop.pause();
   }
   function applyTurn() {
-    deck.style.setProperty("--turn", ((angle + entrySpin) % 360).toFixed(2) + "deg");
+    deck.style.setProperty("--turn", ((angle + entrySpin + exitSpin) % 360).toFixed(2) + "deg");
   }
   function turn(degrees) {
     angle = (angle + degrees) % 360;
@@ -595,10 +595,6 @@
   let crossing, studioUnavailable = true;
   const comparing = Object.hasOwn(modes,requested);
   let preview = comparing && requested !== "beaker" ? requested : null;
-  const slashBar = document.createElement("div");
-  slashBar.className = "ballcap-slash-bar";
-  slashBar.setAttribute("aria-hidden", "true");
-  surfaces[1].append(slashBar);
   const glassMask = find("#glass-aperture use");
   const rim = find(".glass-rim");
   const fracture = find(".sw-fracture");
@@ -733,41 +729,37 @@
       menus.push(select);
     }
   }
-  const stylus = sbArm.querySelector(".sb-stylus-pulse");
+  function clearRecordExit() {
+    sbCase.classList.remove("record-exiting");
+    surfaces[0].style.removeProperty("--deck-alpha");
+    vinyl.style.removeProperty("transform");
+    sbArm.style.removeProperty("--cut-angle");
+    exitSpin = 0;
+    applyTurn();
+  }
 
-  // The camera stays on the deck. The stylus scores a line, then the two
-  // edges part along that same line to expose the tunnel underneath.
-  function paintNeedleCut(t, width) {
-    const cutting = t > 0 && t < .98;
-    sbCase.classList.toggle("needle-cutting", cutting);
-    if (!cutting) {
-      sbArm.style.removeProperty("--cut-angle");
-      slashBar.style.clipPath = "inset(100% 0 0)";
-      return t >= .98 ? "none" : "inset(100% 0 0)";
+  function paintRecordExit(t, width) {
+    if (t <= 0 || t >= 1) {
+      clearRecordExit();
+      return t >= 1 ? "none" : "inset(100% 0 0)";
     }
-    const drop = easeRange(0, .16, t);
-    sbArm.style.setProperty("--cut-angle", blend(armAngle, ARM_END, drop) + "deg");
+    sbCase.classList.add("record-exiting");
+    const park = easeRange(0, .2, t);
+    const lift = easeRange(.10, .57, t);
+    const travel = unit((t - .23) / .77);
+    const sweep = travel * travel;
+    sbArm.style.setProperty("--cut-angle", blend(armAngle, ARM_REST, park) + "deg");
+    surfaces[0].style.setProperty("--deck-alpha", 1 - easeRange(.34, .71, t));
 
-    // Both panels are pinned during the overlap. Measure the rendered tip
-    // so the cut stays registered across deck sizes, zoom and orientation.
-    const tip = stylus.getBoundingClientRect();
-    const frameBox = surfaces[1].getBoundingClientRect();
-    const x = tip.left + tip.width / 2 - frameBox.left;
-    const y = tip.top + tip.height / 2 - frameBox.top;
-    const trace = easeRange(.12, .48, t);
-    const spread = easeRange(.39, .98, t);
-    const top = blend(y, -2, trace);
-    const bottom = blend(y, height + 2, trace);
-    const lineAt = row => x + (y - row) * .34;
-    const half = 2.5 * trace;
-    const leftAt = row => blend(lineAt(row) - half, -2, spread);
-    const rightAt = row => blend(lineAt(row) + half, width + 2, spread);
-    const shape = (lt, rt, rb, lb) =>
-      `polygon(${px(lt)} ${px(top)}, ${px(rt)} ${px(top)}, ${px(rb)} ${px(bottom)}, ${px(lb)} ${px(bottom)})`;
-    const lt = leftAt(top), lb = leftAt(bottom);
-    const lip = (2 * half + 9 * Math.sin(Math.PI * spread)) * (1 - spread);
-    slashBar.style.clipPath = shape(lt, lt + lip, lb + lip, lb);
-    return shape(lt, rightAt(top), rightAt(bottom), lb);
+    // Carry the playing disc over the incoming frame. Its reflections tilt
+    // with the vinyl while the printed label keeps turning beneath them.
+    const x = width * (.025 * lift + .96 * sweep);
+    const y = -height * (.055 * lift + .38 * sweep);
+    const depth = Math.min(height, width) * (.17 * lift + .12 * sweep);
+    vinyl.style.transform = `translate3d(${px(x)},${px(y)},${px(depth)}) rotateZ(${-17 * lift}deg) rotateX(${50 * lift}deg) rotateY(${-16 * travel}deg)`;
+    exitSpin = 420 * (.30 * lift + .70 * sweep);
+    applyTurn();
+    return "none";
   }
   // The two image edges break apart at the visitor's last slider position.
   function splitSeam(t,seam,width) {
@@ -823,7 +815,7 @@
       frameGate.style.borderRadius = px(10*crop);
       filmFrame.style.setProperty("--divide",wipe.value+"%");
       // Open the rough drawing along Ballcap's forward slash. Measure it in pixels
-      // so its angle matches the stylus cut on both a tall phone and a wide screen.
+      // to hold its angle on both a tall phone and a wide screen.
       const gateW = blend(width,f.w,crop), gateH = blend(height,f.h,crop);
       const lean = .34*gateH;
       const advance = easeRange(.41,.79,t);
@@ -947,8 +939,8 @@
       progress[i] = raw;
       let mask = d>0 ? "inset(100% 0 0)" : "none";
       if (i===1) {
-        mask = paintNeedleCut(t, width);
-        if (t>.42 && !excerpt.paused) silence();
+        mask = paintRecordExit(raw, width);
+        if (raw>.12 && !excerpt.paused) silence();
         if (t>.12) closeVenuePop();
       }
       if (i===2) {
@@ -989,7 +981,7 @@
     });
     if (active && !preview && chapters[0]) {
       // Sweet Babe shares the first 0.95H with #open's pinned 3D Macro Showcase,
-      // then holds cleanly flat & playable before Ballcap's diagonal parchment slash begins.
+      // then holds cleanly flat & playable before the vinyl spins off the platter.
       chapters[0].style.setProperty("--step", px(height * 2.28));
       chapters[2].style.setProperty("--step", px(height * (1.32 + 1.65 - .86)));
       chapters[3].style.setProperty("--overlap", px(height * 1.65));
@@ -1004,9 +996,7 @@
       for (const property of ["opacity","visibility","pointer-events","clip-path","transform","transform-origin","--arrived","--leaving"])
         panel.style.removeProperty(property);
     });
-    sbCase.classList.remove("needle-cutting");
-    sbArm.style.removeProperty("--cut-angle");
-    slashBar.style.clipPath = "inset(100% 0 0)";
+    clearRecordExit();
     rim.style.opacity = 0;
     swCase.classList.remove("is-boarding");
     swCase.style.removeProperty("--board-ui");

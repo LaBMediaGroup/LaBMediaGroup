@@ -116,7 +116,14 @@
   transform:translateZ(var(--arm-z,24px)) rotate(var(--cut-angle,var(--arm-deg,-28deg)));transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .2s;
   filter:drop-shadow(0 16px 20px rgba(0,0,0,.76));
 }
-.needle-cutting .sb-arm {transition:none}
+.sb-vinyl {position:absolute;inset:0;transform-style:preserve-3d}
+.sb-disc::after {content:"";position:absolute;inset:48.6%;border-radius:50%;background:#0c0b08;pointer-events:none}
+.case-sweetbabe.record-exiting {z-index:1}
+.work-run.with-camera .record-exiting .work-panel {pointer-events:none}
+.record-exiting :is(.sb-play,.sb-caption,.projects-head,.sb-marquee,.sb-demo-callout) {opacity:var(--leaving,1)}
+.record-exiting :is(.sb-backdrop,.deck-light,.sb-beam,.sb-platter-rim,.sb-spindle,.sb-arm) {opacity:var(--deck-alpha,1)}
+.record-exiting .sb-arm {transition:none}
+.record-exiting .sb-vinyl {will-change:transform}
 .sb-arm .sb-arm-hit {pointer-events:stroke;cursor:grab;touch-action:none}
 .sb-arm .sb-arm-hit-head {pointer-events:fill;cursor:grab;touch-action:none}
 .sb-deck.arm-held .sb-arm {--arm-z:38px;transition:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.88))}
@@ -225,11 +232,6 @@
 }
 .case-sweetbabe .watch-demo {font:500 12px/1 var(--mono);color:#c7c1b0}
 
-/* Ballcap parchment diagonal slash overlay during 01 -> 02 handoff */
-.ballcap-slash-bar {
-  position:absolute;inset:0;z-index:5;pointer-events:none;background:#eee9df;
-  clip-path:inset(100% 0 0);will-change:clip-path;
-}
 /* ── Exhibit 02: Ballcap Productions (Director's Viewfinder On Set ↔ In the Film) ── */
 .case-ballcap {--paper:#101210;--type:#fff9ee;--acid:#e9fb56}
 .case-ballcap .work-panel {transform-origin:50% 45%}
