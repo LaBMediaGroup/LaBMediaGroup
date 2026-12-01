@@ -424,6 +424,11 @@
   const back = ballcap.querySelector(".bp-back");
   const roomName = ballcap.querySelector(".bp-room-name");
   const forecastPoster = broadcast.poster;
+  const forecastCaptions = broadcast.querySelector("track");
+  function syncBroadcastSound() {
+    broadcast.muted = sound.getAttribute("aria-pressed") !== "true";
+    if (forecastCaptions.isConnected) forecastCaptions.track.mode = broadcast.muted ? "showing" : "disabled";
+  }
   const deskArrival = 3.17;
   let atDesk = false, roomVisible = false, userPaused = false;
   let signoffY = null, entryY = null, exitStep = null;
@@ -439,7 +444,7 @@
     back.hidden = !atDesk;
   }
   function playBroadcast() {
-    broadcast.muted = sound.getAttribute("aria-pressed") !== "true";
+    syncBroadcastSound();
     if (broadcast.error) broadcast.load();
     broadcast.play().catch(updateCue);
   }
@@ -458,6 +463,9 @@
   }
   function switchScene(desk, play = true) {
     atDesk = desk;
+    if (desk) forecastCaptions.remove();
+    else if (!forecastCaptions.isConnected) broadcast.append(forecastCaptions);
+    syncBroadcastSound();
     signoffY = null;
     entryY = desk ? scrollY : null;
     userPaused = !play;
@@ -479,7 +487,7 @@
     if (play) playBroadcast();
     updateCue();
   }
-  function roomScroll(visible, distance, pinned) {
+  function roomScroll(visible, distance, canEnter) {
     const y = scrollY;
     const lastY = previousRoomY;
     const down = y > lastY;
@@ -500,7 +508,7 @@
     // Measure from the actual sign-off, including when Bart finished a little
     // before the panel reached the sticky header.
     const afterSignoff = broadcast.ended && y - (signoffY ?? lastY) >= 10;
-    if (afterSignoff || (pinned && distance > .9)) switchScene(true);
+    if (afterSignoff && canEnter) switchScene(true);
   }
   broadcast.addEventListener("ended", () => {
     if (!atDesk) signoffY = scrollY;
@@ -514,6 +522,7 @@
     }
     updateCue();
   });
+  broadcast.addEventListener("loadedmetadata",syncBroadcastSound);
   broadcast.addEventListener("timeupdate", () => cameraCrop(broadcast.currentTime));
   if (broadcast.requestVideoFrameCallback) {
     const followCamera = (_, frame) => {
@@ -540,7 +549,7 @@
     switchScene(false, true);
     if (active) window.scrollBy({top:ballcap.getBoundingClientRect().top-mast.offsetHeight,behavior:"instant"});
   });
-  new MutationObserver(()=>{broadcast.muted = sound.getAttribute("aria-pressed") !== "true";})
+  new MutationObserver(syncBroadcastSound)
     .observe(sound,{attributes:true,attributeFilter:["aria-pressed"]});
   document.addEventListener("visibilitychange",()=>{if (document.hidden) {roomVisible=false;broadcast.pause();}});
   addEventListener("edition:media",()=>{if (off()) {broadcast.pause();if(atDesk && broadcast.currentTime < deskArrival) broadcast.currentTime = deskArrival;}});
@@ -783,7 +792,7 @@
     const slant = height*.34;
     const foot = blend(-slant-8,width+8,easeRange(0,1,t));
     const tip = foot+slant;
-    const lip = 6*Math.sin(Math.PI*t);
+    const lip = Math.min(12, width*.015)*Math.sin(Math.PI*t);
     cutEdge.style.clipPath = `polygon(${px(tip-lip)} 0,${px(tip)} 0,${px(foot)} 100%,${px(foot-lip)} 100%)`;
     return `polygon(0 0,${px(tip)} 0,${px(foot)} 100%,0 100%)`;
   }
@@ -1416,14 +1425,23 @@
 
   }
 
+  let crackArmed = false;
   function paintFracture(t, width) {
+    if (t < .32) crackArmed = true;
+    if (t >= .50 && crackArmed) {
+      crackArmed = false;
+      if (t < .60) playFoley("split");
+    }
     const finished = t >= .999;
     fracture.hidden = t <= 0 || t >= .78;
     pencil.hidden = t <= .035 || t >= .56;
     if (t <= 0 || finished) return finished ? "none" : "inset(100% 0 0)";
 
-    const spread = easeRange(.56,.78,t);
-    const distance = (width*.5 + Math.min(height*.48,350)*.24 + 4)*spread;
+    const spread = easeRange(.50,.78,t);
+    // The first opening trails the graphite. Its two edges become the full room reveal.
+    const traced = easeRange(.185,.41,t);
+    const hairline = Math.min(width*.018,10)*traced;
+    const distance = blend(hairline, width*.5 + Math.min(height*.48,350)*.24 + 4, spread);
     const scale = Math.min(height*.48,350)/345;
     if (!pencil.hidden) drawBoneScore(t,width,scale);
     else score.style.opacity = t >= .56 ? 1-easeRange(.56,.59,t) : 0;
@@ -1435,14 +1453,23 @@
       bone.style.opacity = easeRange(.035,.16,t);
       halves.forEach((half,i) => half.setAttribute("transform", `translate(${(i ? 1 : -1)*distance/scale} 0)`));
     }
-    if (t<=.56) return "inset(100% 0 0)";
+    if (!traced) return "inset(100% 0 0)";
     if (spread >= 1) return "none";
     const center = width/2, midY = height*.48;
-    const seam = [[center+(boneSeam[0][0]-192)*scale,-2],
-      ...boneSeam.map(([x,y]) => [center+(x-192)*scale,midY+(y-250.5)*scale]),
-      [center+(199-192)*scale,height+2]];
+    const lengthen = easeRange(.41,.57,t);
+    const first = boneSeam[0], last = boneSeam[boneSeam.length-1];
+    const tipY = blend(first[1],last[1],traced);
+    const seam = [[center+(first[0]-192)*scale,blend(midY+(first[1]-250.5)*scale,-2,lengthen)]];
+    for (let i=1; i<boneSeam.length; i++) {
+      const [x,y] = boneSeam[i], [ax,ay] = boneSeam[i-1];
+      const u = unit((tipY-ay)/(y-ay));
+      seam.push([center+(blend(ax,x,u)-192)*scale,midY+(blend(ay,y,u)-250.5)*scale]);
+      if (u<1) break;
+    }
+    if (lengthen) seam.push([center+(last[0]-192)*scale,blend(midY+(last[1]-250.5)*scale,height+2,lengthen)]);
+    const edgeWidth = i => i===0 || i===seam.length-1 ? distance*lengthen : distance;
     const side = (point,offset) => px(point[0]+offset)+" "+px(point[1]);
-    return "polygon("+[...seam.map(p=>side(p,-distance)),...seam.reverse().map(p=>side(p,distance))].join(",")+")";
+    return "polygon("+[...seam.map((p,i)=>side(p,-edgeWidth(i))),...seam.map((p,i)=>side(p,edgeWidth(i))).reverse()].join(",")+")";
   }
   function paintJourney() {
     frame = 0;
@@ -1450,7 +1477,7 @@
       studioPanel.style.removeProperty("--studio-exit");
       const room = broadcast.getBoundingClientRect();
       roomScroll(room.bottom>innerHeight*.30 && room.top<innerHeight*.70,
-        (mast.offsetHeight - ballcap.getBoundingClientRect().top) / height, false);
+        (mast.offsetHeight - ballcap.getBoundingClientRect().top) / height, true);
       const rect=swBoardFrame.getBoundingClientRect();
       setAct(rect.bottom>innerHeight*.33 && rect.top<innerHeight*.68);
       return;
@@ -1474,7 +1501,7 @@
     const studioExit = easeRange(0, 1, (top + height - siteIndex.getBoundingClientRect().top) / height);
     studioPanel.style.setProperty("--studio-exit", studioExit.toFixed(3));
     const pastMonitor = -distances[1] / height;
-    roomScroll(distances[1] < height*.12 && distances[2] > height*.1, pastMonitor, true);
+    roomScroll(distances[1] < height*.12 && distances[2] > height*.1, pastMonitor, distances[2] >= height*.86);
     for (let i=1; i<chapters.length; i++) {
       const d = distances[i];
       const raw = unit(1-d/(height*(i === 3 ? 1.65 : .86)));
@@ -1504,7 +1531,7 @@
         surfaces[2].style.visibility = raw >= .999 ? "hidden" : "";
       }
       const panel=surfaces[i];
-      const arrival = i === 1 ? easeRange(.72,.98,t) : easeRange(.88,1,raw);
+      const arrival = i === 1 ? easeRange(.72,.98,t) : i === 3 ? easeRange(.73,.82,raw) : easeRange(.88,1,raw);
       const exit = i === 1 ? easeRange(.02,.28,t) : easeRange(0,.14,raw);
       panel.style.setProperty("--arrived",arrival.toFixed(3));
       surfaces[i-1].style.setProperty("--leaving",(1-exit).toFixed(3));

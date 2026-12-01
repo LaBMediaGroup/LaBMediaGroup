@@ -99,6 +99,10 @@ function playFoley(kind) {
       knock(1100, 670, .13, .033);
       knock(1660, 890, .054, .029, .019);
       break;
+    case "split":
+      brush(2100, .15, .046, .002);
+      knock(750, 340, .09, .038, .011);
+      break;
     case "shoe":
       brush(920, .19, .13, .02);
       knock(270, 155, .11, .065, .032);
@@ -290,6 +294,7 @@ function openFilm(id, trigger) {
   player.controls = true;
   player.playsInline = true;
   player.poster = f.img;
+  player.muted = !soundOn;
   player.src = f.full;
   const aside = document.createElement("aside");
   const meta = document.createElement("small");
