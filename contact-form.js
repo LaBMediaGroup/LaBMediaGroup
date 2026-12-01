@@ -67,7 +67,12 @@
       label.append(input);
       group.append(label);
     });
-    details.append(group);
+    const disclosure = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Add a little more detail';
+    disclosure.append(summary,group);
+    disclosure.open = drafts.get(type)?.some(answer=>answer.trim()) || false;
+    details.append(disclosure);
 
   }
 

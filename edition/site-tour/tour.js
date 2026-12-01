@@ -147,10 +147,10 @@
     sbCase?.classList.toggle("is-engaged", engaged);
     if (sbStatus && !armDrag) {
       sbStatus.textContent = playing
-        ? "Now playing · drag needle to seek"
+        ? "Pause Beautiful Girl"
         : drag !== null
           ? "Scratching live"
-          : "Drop the needle anywhere to seek";
+          : excerpt.currentTime > 0 && !excerpt.ended ? "Resume Beautiful Girl" : "Drop the needle to hear Kyle.";
     }
     if (!playing && !armDrag) {
       const restDrop = stageInVal > 0.72 ? ARM_START : ARM_REST;
@@ -170,13 +170,8 @@
   // Scroll-driven 3D Macro Showcase auto-demo:
   // Beat 1 (0.00->0.34): Macro spinning grooves in 3D pitch
   // Beat 2 (0.34->0.68): Tonearm drops & sweeps inward showing radius=song-time seek live
-  // Beat 3 (0.68->0.92): Tonearm resets to 0:00 while custom Detroit venue signs sweep in
+  // Beat 3 (0.68->0.92): Tonearm returns to the outer groove
   // Beat 4 (0.92->1.00): Flat, ready, immediately playable!
-  const demoStep = find("#sbDemoCallout .sb-demo-step");
-  const demoBadge = find("#sbDemoCallout .sb-demo-badge");
-  const demoTitle = find("#sbDemoCallout .sb-demo-title");
-  const demoSub = find("#sbDemoCallout .sb-demo-sub");
-  let lastDemoBeat = -1;
   const recordContacts = [
     { at: .20, sound: "record-seat", armed: false },
     { at: .40, sound: "stylus", armed: false },
@@ -193,26 +188,6 @@
     entrySpin = 420 * stageInVal * stageInVal;
     applyTurn();
     if (excerpt.paused && !armDrag) {
-      const beat = stageInVal < 0.34 ? 1 : stageInVal < 0.68 ? 2 : 3;
-      if (beat !== lastDemoBeat && demoStep && demoTitle && demoSub && demoBadge) {
-        lastDemoBeat = beat;
-        if (beat === 1) {
-          demoStep.textContent = "01 / 03";
-          demoBadge.textContent = "LIVE VINYL";
-          demoTitle.textContent = "Spin & scratch real grooves";
-          demoSub.textContent = "Built directly from sweetbabemusic.com";
-        } else if (beat === 2) {
-          demoStep.textContent = "02 / 03";
-          demoBadge.textContent = "SEEK 0:00 / 5:01";
-          demoTitle.textContent = "Needle radius = song time";
-          demoSub.textContent = "Drag closer to center to jump ahead";
-        } else {
-          demoStep.textContent = "03 / 03";
-          demoBadge.textContent = "LIVE ROOMS";
-          demoTitle.textContent = "Hand-built venue signs";
-          demoSub.textContent = "Tap any Detroit bar sign to inspect it";
-        }
-      }
       if (stageInVal < 0.28) {
         setArm(ARM_REST, false);
         updateGrooveVisual(0, stageInVal > 0.12);
@@ -228,7 +203,6 @@
         const demoProg = 0.82 * eased;
         setArm(armFor(demoProg), false);
         updateGrooveVisual(demoProg, true);
-        if (demoBadge) demoBadge.textContent = "SEEK " + fmtTime(demoProg * songLength()) + " / " + fmtTime(songLength());
       } else if (stageInVal < 0.90) {
         // Glide cleanly back to 0:00 outer groove so turntable lands ready to play
         const u = clamp01((stageInVal - 0.68) / 0.22);
@@ -330,7 +304,6 @@
   });
   function showPlayback() {
     play.setAttribute("aria-pressed", String(!excerpt.paused));
-    play.setAttribute("aria-label", excerpt.paused ? "Play Beautiful Girl live" : "Pause Beautiful Girl live");
     syncTurntableState();
   }
   play.addEventListener("click", () => {
@@ -342,6 +315,7 @@
     const startSec = excerpt.currentTime > 0 && excerpt.currentTime < songLength() - 1 ? excerpt.currentTime : 0;
     startAt(startSec);
   });
+  excerpt.addEventListener("playing", () => sbCase.classList.add("has-listened"), {once:true});
   excerpt.addEventListener("play",showPlayback);
   excerpt.addEventListener("pause",showPlayback);
   excerpt.addEventListener("ended",() => { setArm(ARM_REST, true); showPlayback(); });

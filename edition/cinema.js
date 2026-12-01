@@ -345,15 +345,12 @@
     let lastProgress, lastEntryKey;
     const heroLabels = $$(".open-h1, .open-now, .open-cue, .open-slug, .film-project-link", pin);
     const sbTurntable = $(".sb-turntable", sites);
-    const sbCallout = $("#sbDemoCallout", sites);
     function clearSeamVars() {
       lastEntryKey = undefined;
       sites.classList.remove("pre-stage", "approaching");
       for (const prop of [
         "--stage-in", "--sb-stage-alpha", "--sb-in-x", "--sb-in-y", "--sb-in-scale",
-        "--sb-rx", "--sb-ry", "--sb-rz", "--sb-light-alpha", "--sb-ui-alpha",
-        "--sb-marq-alpha", "--sb-marq-y", "--sb-marq-rx",
-        "--sb-callout-alpha", "--sb-callout-y", "--sb-demo-prog"
+        "--sb-rx", "--sb-ry", "--sb-rz", "--sb-light-alpha", "--sb-ui-alpha"
       ]) {
         sites.style.removeProperty(prop);
         sbTurntable?.style.removeProperty(prop);
@@ -379,8 +376,6 @@
         sites.style.setProperty("--sb-stage-alpha", "0");
         sites.style.setProperty("--sb-light-alpha", "0");
         sites.style.setProperty("--sb-ui-alpha", "0");
-        sites.style.setProperty("--sb-marq-alpha", "0");
-        sites.style.setProperty("--sb-callout-alpha", "0");
         if (sbBackdrop) sbBackdrop.style.setProperty("--sb-bg-alpha", "0");
       } else if (approaching) {
         // Locked 3D Macro Pull Feature Showcase:
@@ -391,7 +386,7 @@
         const b1 = smooth(0.0, 0.34, stageIn);
         const b2 = smooth(0.34, 0.68, stageIn);
         const b3 = smooth(0.68, 0.92, stageIn);
-        introAlpha = enterIntro * (1 - smooth(0.0, 0.24, stageIn));
+        introAlpha = enterIntro * (1 - smooth(0.0, 0.095, stageIn));
         introY = "0px";
         introScale = (1 - 0.14 * smooth(0.0, 0.28, stageIn)).toFixed(3);
         const rx = 58 - 8 * b1 - 24 * b2 - 26 * b3;
@@ -406,19 +401,10 @@
         sites.style.setProperty("--sb-in-scale", sc.toFixed(3));
         sites.style.setProperty("--sb-in-x", inX.toFixed(2) + "vw");
         sites.style.setProperty("--sb-in-y", inY.toFixed(2) + "svh");
-        sites.style.setProperty("--sb-stage-alpha", smooth(0.02, 0.20, stageIn).toFixed(3));
+        sites.style.setProperty("--sb-stage-alpha", smooth(0.095, 0.20, stageIn).toFixed(3));
         if (sbBackdrop) sbBackdrop.style.setProperty("--sb-bg-alpha", smooth(0.02, 0.24, stageIn).toFixed(3));
         sites.style.setProperty("--sb-light-alpha", smooth(0.55, 0.92, stageIn).toFixed(3));
-        const mT = smooth(0.66, 0.90, stageIn);
-        sites.style.setProperty("--sb-marq-alpha", mT.toFixed(3));
-        sites.style.setProperty("--sb-marq-y", (30 * (1 - mT)).toFixed(1) + "px");
-        sites.style.setProperty("--sb-marq-rx", (34 * (1 - mT)).toFixed(1) + "deg");
         sites.style.setProperty("--sb-ui-alpha", smooth(0.84, 0.98, stageIn).toFixed(3));
-        const calloutAlpha = smooth(0.08, 0.17, stageIn) * (1 - smooth(0.91, 0.98, stageIn));
-        const calloutY = 14 * (1 - smooth(0.08, 0.17, stageIn)) - 96 * smooth(0.64, 0.78, stageIn);
-        sites.style.setProperty("--sb-callout-alpha", calloutAlpha.toFixed(3));
-        sites.style.setProperty("--sb-callout-y", calloutY.toFixed(1) + "px");
-        sites.style.setProperty("--sb-demo-prog", clamp((stageIn - 0.06) / 0.84, 0, 1).toFixed(3));
       } else {
         introAlpha = 0;
         sites.style.setProperty("--sb-rx", "0deg");
@@ -429,12 +415,7 @@
         sites.style.setProperty("--sb-in-y", "0px");
         sites.style.setProperty("--sb-stage-alpha", "1");
         sites.style.setProperty("--sb-light-alpha", "1");
-        sites.style.setProperty("--sb-marq-alpha", "1");
-        sites.style.setProperty("--sb-marq-y", "0px");
-        sites.style.setProperty("--sb-marq-rx", "0deg");
         sites.style.setProperty("--sb-ui-alpha", "1");
-        sites.style.setProperty("--sb-callout-alpha", "0");
-        sites.style.setProperty("--sb-demo-prog", "1");
         if (sbBackdrop) sbBackdrop.style.setProperty("--sb-bg-alpha", "1");
       }
       statement.style.setProperty("--reveal", introAlpha.toFixed(3));
@@ -465,13 +446,13 @@
       const overlapSpan = Math.max(1, (r.bottom - pinH) - sr.top);
       const sitesPast = head - sr.top;
       const stageIn = r.bottom <= head + 2 ? 1 : sr.top >= head ? 0 : clamp(sitesPast / overlapSpan, 0, 1);
-      const enterIntro = smooth(0.19, 0.31, p);
+      const enterIntro = smooth(0.19, 0.25, p);
       const gasVis = smooth(0.14, 0.29, p) * (1 - smooth(0.05, 0.45, stageIn));
       const key = `${p.toFixed(4)}|${stageIn.toFixed(4)}`;
       if (force || key !== lastEntryKey) {
         applySeam(stageIn, enterIntro);
         pin.style.setProperty("--gas-vis", gasVis.toFixed(3));
-        const lettersOpacity = (1 - smooth(0.27, 0.37, p)).toFixed(3);
+        const lettersOpacity = (1 - smooth(0.075, 0.19, p)).toFixed(3);
         out.style.opacity = lettersOpacity;
         if (!ink.ok) M.style.opacity = lettersOpacity;
         const labelFade = (1 - smooth(0.02, 0.11, p)).toFixed(3);

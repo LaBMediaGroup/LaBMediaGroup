@@ -65,6 +65,8 @@
 #contactForm .inquiry-person label:first-child {margin-top:11px;--phase:-2s}
 #contactForm .inquiry-person label:last-child {--phase:-4s}
 #contactForm .inquiry-details:empty {display:none}
+#contactForm .inquiry-details summary {width:fit-content;min-height:44px;align-content:center;padding-inline:6px;color:inherit;font:500 14px/1.4 var(--sans,system-ui);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#contactForm .inquiry-details summary:focus-visible {outline:2px solid #ffd9a5;outline-offset:2px}
 #contactForm .inquiry-details fieldset {padding-inline:3% 0;gap:12px}
 #contactForm .inquiry-details legend {color:var(--quiet);font:12px/1.4 var(--mono,monospace);margin:0 0 8px;padding:0}
 #contactForm .inquiry-details label {--phase:-1.25s}

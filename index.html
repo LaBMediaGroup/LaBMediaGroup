@@ -15,13 +15,13 @@
 <script defer src="/title-sequence/shared/work.js?v=film-program-1"></script><script defer src="/edition/home.js?v=report-cut-1"></script>
 <link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
-<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=session-preview-1"></script>
+<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=first-listen"></script>
 <link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=report-cut-1"><script defer src="/edition/site-tour/tour.js?v=report-cut-1"></script>
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=first-listen"><script defer src="/edition/site-tour/tour.js?v=first-listen"></script>
 <script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=tool-idea-1"></script><link rel="stylesheet" href="/edition/editorial.css?v=footer-marks-1">
-<link rel="stylesheet" href="/edition/inquiry.css?v=studio-note-1">
+<script defer src="/contact-form.js?v=first-listen"></script><link rel="stylesheet" href="/edition/editorial.css?v=footer-marks-1">
+<link rel="stylesheet" href="/edition/inquiry.css?v=first-listen">
 <link rel="stylesheet" href="/edition/golden-hour.css?v=session-preview-1">
 <script defer src="/sun-calc.js?v=detroit-1"></script><script defer src="/edition/golden-hour.js?v=field-1"></script>
 </head>
@@ -150,12 +150,17 @@ if (location.hash === "#from-ballcap") {
               <circle class="sb-arm-hit-head" cx="120" cy="236" r="36" fill="transparent"/>
             </svg>
           </div>
-          <button class="sb-play listen" type="button" aria-pressed="false" aria-label="Play Beautiful Girl live">
-            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-            <svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
-          </button>
         </div>
-        <p class="sb-caption"><i class="sb-live-dot" aria-hidden="true"></i><span class="sb-status">Drop the needle anywhere to seek</span><span class="sb-time" aria-live="off">0:00 / 5:01</span></p>
+        <div class="sb-caption">
+          <button class="sb-play listen" type="button" aria-pressed="false" title="Beautiful Girl · live">
+            <span class="sb-play-icon" aria-hidden="true">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </span>
+            <span class="sb-status">Drop the needle to hear Kyle.</span>
+          </button>
+          <span class="sb-time" aria-live="off">0:00 / 5:01</span>
+        </div>
       </div>
       <div class="sb-marquee" aria-label="Metro Detroit rooms featured on sweetbabemusic.com. Tap a sign to inspect it.">
         <div class="sb-track">
@@ -179,12 +184,6 @@ if (location.hash === "#from-ballcap") {
           <p class="sb-venue-addr"></p>
           <button type="button" class="sb-venue-visit" data-tour-open="sweetbabe">Open sweetbabemusic.com ↗</button>
         </div>
-      </div>
-      <div class="sb-demo-callout" id="sbDemoCallout" aria-hidden="true">
-        <div class="sb-demo-top"><span class="sb-demo-step">01 / 03</span><span class="sb-demo-badge">LIVE VINYL</span></div>
-        <strong class="sb-demo-title">Spin &amp; scratch real grooves</strong>
-        <span class="sb-demo-sub">Built from sweetbabemusic.com</span>
-        <span class="sb-demo-meter"><i></i></span>
       </div>
       <div class="case-actions"><button type="button" class="case-open sb-cta" data-tour-open="sweetbabe">Try Sweet Babe ↗</button><button type="button" class="watch-demo" data-demo="sweetbabe">See full tour (9s)</button></div>
     </div></div>
@@ -398,11 +397,11 @@ if (location.hash === "#from-ballcap") {
       <label class="inquiry-brief"><span id="brief-prompt">What would you like to make?</span>
         <textarea name="message" rows="3" maxlength="4500" required></textarea>
       </label>
-      <div class="inquiry-details"></div>
       <div class="inquiry-person">
         <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
         <label>Reply email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
       </div>
+      <div class="inquiry-details"></div>
       <label class="contact-trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
       <button type="submit" class="inquiry-send"><span>Send to Bobby</span><i aria-hidden="true">↗</i></button>
       </div>
