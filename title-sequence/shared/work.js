@@ -4,6 +4,7 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "gone",
+   "runtime": "4:55",
    "title": "Gone",
    "year": "2026",
    "img": "/images/gone/gone-poster.jpg",
@@ -32,6 +33,7 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "scattered",
+   "runtime": "4:49",
    "title": "Scattered",
    "year": "2026",
    "img": "/assets/scattered-still.webp",
@@ -60,6 +62,7 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "trail",
+   "runtime": "3:49",
    "title": "Trail Dead",
    "year": "2025",
    "img": "/assets/trail.webp",
@@ -88,6 +91,7 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "lookout",
+   "runtime": "5:05",
    "title": "Lookout",
    "year": "2025",
    "img": "/assets/lookout.webp",
@@ -116,6 +120,7 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "boy",
+   "runtime": "5:05",
    "title": "It’s a Boy",
    "year": "2026",
    "img": "/images/itsaboy/poster.jpg",

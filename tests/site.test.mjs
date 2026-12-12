@@ -41,6 +41,10 @@ const realPages = htmlFiles.filter((file) => !redirectStubs.includes(file));
    page furniture (nav, footer, assistant, checklist) that would sit over the app. The usage
    dashboard is the original; Explore (the walkable pond with Labcoon) is an unlinked beta. */
 const unlistedApps = ['ai-usage.html', 'explore.html', 'field.html'];
+/* The All work index and the Cut Room show the work itself, like the Reel: the shared nav
+   and footer, but no floating assistant or flight checklist over the films. Room Light is
+   a full-screen tool with its own compact header, like Golden Hour (sun.html). */
+const editorialShells = ['work.html', 'films.html'];
 const jsFiles = byExtension('.js');
 const jsonFiles = byExtension('.json');
 
@@ -273,7 +277,7 @@ test('primary navigation and Explore footer links stay in sync', () => {
     return tail.slice(0, end);
   };
   const expectedNav = hrefs(section(read(pages[0]), /<nav\b[^>]*class=["']nav-primary["']/, /<\/nav>/i));
-  const footerGroups = ['Resources', 'Tools', 'Studio', 'Elsewhere'];
+  const footerGroups = ['Work', 'Tools', 'Notebook', 'Studio', 'Elsewhere'];
   const group = (html, heading) => hrefs(section(html, new RegExp(`<h3>${heading}</h3>`, 'i'), /<\/div>/i));
   const expectedFooter = Object.fromEntries(footerGroups.map((heading) => [heading, group(read(pages[0]), heading)]));
 
@@ -322,7 +326,7 @@ test('local file references resolve', async (t) => {
 test('floating assistant coverage matches page intent', () => {
   for (const file of realPages) {
     const html = read(file);
-    if ([...unlistedApps, 'index.html', 'portfolio.html', 'events.html','sun.html'].includes(file)) {
+    if ([...unlistedApps, ...editorialShells, 'index.html', 'portfolio.html', 'events.html','sun.html', 'room-light.html'].includes(file)) {
       assert.doesNotMatch(html, /assistant-widget\.js/);
       continue;
     }
@@ -335,7 +339,7 @@ test('floating assistant coverage matches page intent', () => {
 test('flight checklist follows visitors without exposing the private usage page', () => {
   for (const file of realPages) {
     const html = read(file);
-    if ([...unlistedApps, 'index.html', 'portfolio.html', 'events.html'].includes(file)) assert.doesNotMatch(html, /flight-checklist\.js/);
+    if ([...unlistedApps, ...editorialShells, 'index.html', 'portfolio.html', 'events.html', 'room-light.html'].includes(file)) assert.doesNotMatch(html, /flight-checklist\.js/);
     else assert.match(html, /flight-checklist\.js/, `${file} is missing the persistent flight checklist`);
   }
   const checklist = read('flight-checklist.js');
@@ -437,7 +441,7 @@ test('every published page carries the shared nav and footer', () => {
     }
     // The film-led home and Reel have intentionally compact editorial shells.
     // Validate their real navigation rather than requiring the directory template.
-    if (['index.html', 'portfolio.html', 'sun.html'].includes(file)) {
+    if (['index.html', 'portfolio.html', 'sun.html', 'room-light.html'].includes(file)) {
       assert.match(html, /<header\b/);
       assert.match(html, /<nav\b/);
       assert.match(html, /<footer\b/);

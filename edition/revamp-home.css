@@ -1,0 +1,39 @@
+/* Revamp (filmmaker who builds websites): the new pieces on the home page.
+   Loaded last so it only adds to the edition styles. */
+
+/* Masthead: All work sits after the section links, quieter. */
+.mast nav a.nav-all{opacity:.78}
+.mast nav a.nav-all:is(:hover,:focus-visible){opacity:1}
+@media (max-width:620px){.mast nav a.nav-all{display:none}}
+
+/* Client / Concept labels on the showcase. */
+.case-tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.case-copy .case-tag{color:inherit;border:1px solid currentColor;border-radius:3px;padding:2px 6px;margin-left:2px}
+.bp-mast .bp-tag{display:inline-block;margin-top:6px;color:#f2ecdbcc}
+.sp-sleeve .sp-tag{position:absolute;left:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);z-index:3;color:#f6efe2;background:#0b0a09b8;border:1px solid #f6efe266;border-radius:3px;padding:6px 9px}
+.projects-head .work-link{margin-left:16px}
+
+/* Built around whatever you're into. */
+.topics{padding:clamp(56px,8vw,120px) var(--gutter);background:#0e0f0d;color:#f2ecdb;border-top:1px solid #938a762f}
+.topics-in{max-width:1280px;margin:0 auto;display:grid;gap:clamp(18px,2.4vw,28px)}
+.topics h2{font:400 clamp(38px,5.3vw,78px)/1 var(--serif);letter-spacing:-.045em;margin:0;max-width:16ch}
+.topics-lede{font:400 clamp(15px,1.2vw,18px)/1.55 var(--sans,system-ui);color:#c5c4b5;max-width:52ch;margin:0}
+.topic-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #938a7640}
+.topic-list li{display:grid;grid-template-columns:minmax(200px,.55fr) minmax(0,1.4fr) auto;gap:6px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid #938a7640}
+.topic-list .t-who{font:12px/1.4 var(--mono);color:#b8b2a0;text-transform:uppercase;letter-spacing:.06em}
+.topic-list a{font:400 clamp(24px,2.4vw,38px)/1.05 var(--serif);letter-spacing:-.02em;color:#f6efe2;text-decoration:none}
+.topic-list a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.topic-list .t-kind{font:12px/1.4 var(--mono);color:#b8b2a0;white-space:nowrap}
+.topics-all,.catalog-all{justify-self:start;display:inline-flex;align-items:center;gap:.45em;min-height:44px;font:13px var(--mono);color:#f2ecdb;text-decoration:underline;text-underline-offset:5px}
+.topics :focus-visible{outline:2px solid #f2a33a;outline-offset:4px}
+@media (max-width:720px){
+  .topic-list li{grid-template-columns:minmax(0,1fr) auto}
+  .topic-list .t-who{grid-column:1/-1}
+}
+
+/* Films: eight playable cuts, four across on wide screens. */
+.catalog-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px}
+@media (min-width:1100px){
+  #film-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #film-list .film-row strong{font-size:clamp(26px,2.3vw,40px)}
+}

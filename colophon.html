@@ -6,20 +6,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How This Site Is Built | LaB Media</title>
-<meta name="description" content="Thirteen pages, one design system, no framework, no build step, and no first-party cookies. What it took and what broke along the way.">
+<meta name="description" content="Sixteen pages, one design system, no framework, no build step, and no first-party cookies. What it took and what broke along the way.">
 <link rel="canonical" href="https://labmedia.work/colophon.html">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://labmedia.work/colophon.html">
 <meta property="og:site_name" content="LaB Media">
 <meta property="og:title" content="How This Site Is Built">
-<meta property="og:description" content="Thirteen pages, one design system, no framework, no build step, and no first-party cookies.">
+<meta property="og:description" content="Sixteen pages, one design system, no framework, no build step, and no first-party cookies.">
 <meta property="og:image" content="https://labmedia.work/images/og/colophon.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How This Site Is Built">
-<meta name="twitter:description" content="Thirteen pages, one design system, no framework, no build step, and no first-party cookies.">
+<meta name="twitter:description" content="Sixteen pages, one design system, no framework, no build step, and no first-party cookies.">
 <meta name="twitter:image" content="https://labmedia.work/images/og/colophon.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -132,9 +132,16 @@
       <img class="nav-logo is-mark" src="images/TheLaB-mark.png" alt="LaB Media : back to the LaB" width="61" height="26">
     </a>
     <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
-      <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="resources.html">Resources</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li class="nav-drop">
+        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Films
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+        </button>
+        <div class="nav-drop-menu">
+          <a href="films.html">The Cut Room</a>
+          <a href="portfolio.html">Production Notes</a>
+        </div>
+      </li>
       <li class="nav-drop">
         <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
@@ -151,15 +158,21 @@
           <a href="assistant.html">LaB Assistant</a>
         </div>
       </li>
-      <li class="nav-drop" data-current="true">
+      <li class="nav-drop">
+        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Notebook
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+        </button>
+        <div class="nav-drop-menu">
+          <a href="resources.html">Resources</a>
+          <a href="events.html">Events</a>
+        </div>
+      </li>
+      <li class="nav-drop">
         <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">About
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
         </button>
         <div class="nav-drop-menu">
           <a href="contact.html">About LaB</a>
-
-          <hr class="nav-sep" aria-hidden="true">
-
         </div>
       </li>
       </ul></nav>
@@ -181,7 +194,7 @@
   <div class="rule"><span class="mono">Colophon</span><i></i><span class="mono" style="color:var(--faint)">Updated August 2026</span></div>
   <div class="hero-def">
     <div>
-      <h1>Thirteen pages, one <em>design system.</em></h1>
+      <h1>Sixteen pages, one <em>design system.</em></h1>
       <p class="lede">This site has no framework or build step. It&rsquo;s hand-written HTML, CSS and
       JavaScript on free hosting, plus one small Cloudflare Worker that protects the assistant&rsquo;s
       optional AI phrasing. If you&rsquo;re a filmmaker who also tinkers, this is the part you might find useful.</p>
@@ -205,7 +218,7 @@
   </div>
 
   <dl class="figs">
-    <div class="fig"><dt>Pages</dt><dd>13</dd></div>
+    <div class="fig"><dt>Pages</dt><dd>16</dd></div>
     <div class="fig"><dt>Stylesheets</dt><dd>02</dd></div>
     <div class="fig"><dt>Themes</dt><dd>05</dd></div>
     <div class="fig"><dt>Cloud Worker</dt><dd>01</dd></div>
@@ -492,12 +505,14 @@
     <div class="foot-top">
       <div>
         <img class="foot-mark" src="images/TheLaB-mark.png" alt="The LaB" width="122" height="52" loading="lazy" decoding="async">
-        <p class="foot-blurb">A small film studio and a public notebook, run out of Shelby Township, Michigan.</p>
+        <p class="foot-blurb">Websites and films by Bobby Baldwin, made in Shelby Township, Michigan.</p>
       </div>
       <div class="foot-col">
-        <h3>Resources</h3>
+        <h3>Work</h3>
         <ul>
-          <li><a href="resources.html">The Notebook</a></li>
+          <li><a href="work.html">All Work</a></li>
+          <li><a href="films.html">The Cut Room</a></li>
+          <li><a href="portfolio.html">Production Notes</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -512,12 +527,16 @@
         </ul>
       </div>
       <div class="foot-col">
+        <h3>Notebook</h3>
+        <ul>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
         <h3>Studio</h3>
         <ul>
-          <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="events.html">Events</a></li>
           <li><a href="contact.html">About LaB</a></li>
-
         </ul>
       </div>
       <div class="foot-col">

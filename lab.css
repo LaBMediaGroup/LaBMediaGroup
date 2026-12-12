@@ -573,7 +573,7 @@ input,textarea,select{font:inherit;color:inherit}
    the middle one holding every link in a 3x4 sub-grid: 12 cells for a list
    that had grown to 15, so three links spilled into an unplanned fourth
    column and the reading order stopped matching the grouping. */
-.foot-top{display:grid;grid-template-columns:minmax(230px,1.3fr) repeat(4,minmax(0,.75fr));gap:var(--s-7) clamp(20px,2.6vw,48px);padding-bottom:var(--s-7)}
+.foot-top{display:grid;grid-template-columns:minmax(230px,1.3fr) repeat(5,minmax(0,.7fr));gap:var(--s-7) clamp(20px,2.6vw,48px);padding-bottom:var(--s-7)}
 .foot-mark{height:52px;width:auto;opacity:.9;margin-bottom:var(--s-4)}
 .foot-blurb{color:var(--dim);font-size:var(--t-sm);max-width:34ch;line-height:1.7}
 .foot-col h3{

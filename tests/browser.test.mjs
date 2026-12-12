@@ -791,7 +791,8 @@ test('mobile homepage leads with the websites and working tools', async () => {
   try {
     await page.goto(baseURL + '/');
     const sections = await page.locator('main > section').evaluateAll(items => items.map(item => item.id));
-    assert.deepEqual(sections.slice(0, 3), ['open', 'sites', 'tools']);
+    // The sites lead; the any-topic list sits between them and the tools.
+    assert.deepEqual(sections.slice(0, 4), ['open', 'sites', 'topics', 'tools']);
     assert.ok(sections.indexOf('films') > sections.indexOf('tools'));
     assert.deepEqual(await page.locator('[data-site]').evaluateAll(items => items.map(item => item.dataset.site)),
       ['sweetbabe', 'ballcap', 'sideways', 'splitbone']);
@@ -805,22 +806,50 @@ test('mobile homepage leads with the websites and working tools', async () => {
   }
 });
 
-test('all three selected films open in place and return to their row', async () => {
+test('every playable film opens in place and returns to its row', async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
     await page.goto(baseURL + '/#films');
     const rows = page.locator('#film-list [data-film]');
     await rows.first().waitFor();
-    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), ['moz', 'brass', 'lejuice']);
-    for (const id of ['moz', 'brass', 'lejuice']) {
+    // Client films first, then the shorts. The Pandys is YouTube-only and lives in the Cut Room.
+    const cuts = {
+      moz: '/pond/film-full/moz.mp4', brass: '/pond/film-full/brass.mp4', lejuice: '/pond/film-full/lejuice.mp4',
+      scattered: '/videos/scattered-48hfp-2026.mp4', gone: '/pond/film-full/gone.mp4', boy: '/pond/film-full/boy.mp4',
+      trail: '/pond/film-full/trail.mp4', lookout: '/pond/film-full/lookout.mp4'
+    };
+    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), Object.keys(cuts));
+    for (const [id, src] of Object.entries(cuts)) {
       await page.locator('[data-film="' + id + '"]').click();
-      assert.equal(await page.locator('#viewer[open] video').getAttribute('src'), '/pond/film-full/' + id + '.mp4');
+      assert.equal(await page.locator('#viewer[open] video').getAttribute('src'), src);
       await page.keyboard.press('Escape');
       await page.waitForFunction(id => document.activeElement.dataset.film === id, id);
     }
   } finally {
     await page.close();
   }
+});
+
+test('the Cut Room reaches all nine films and plays the one a link names', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(baseURL + '/films.html#brass');
+    const clips = page.locator('.cr-clip');
+    await clips.first().waitFor();
+    assert.equal(await clips.count(), 9);
+    assert.equal(await page.locator('.cr-clip[aria-current="true"]').getAttribute('aria-label'), 'Anthony Brass, Artist film, 10:01');
+    assert.equal(await page.locator('.cr-list li').count(), 9);
+    await page.locator('.cr-play').click();
+    assert.equal(await page.locator('.cr-screen video.is-full').getAttribute('src'), '/pond/film-full/brass.mp4');
+    await clips.nth(8).click();
+    assert.match(page.url(), /#pandys$/);
+    await page.locator('.cr-play').click();
+    assert.match(await page.locator('.cr-screen iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/ZXYtZmIRiRI/);
+    await page.goto(baseURL + '/work.html#films');
+    await page.locator('#grid-films .wk-card').first().waitFor();
+    assert.equal(await page.locator('#grid-films .wk-card').count(), 9);
+    assert.equal(await page.locator('.wk-group[data-group="websites"]').isHidden(), true);
+  } finally { await page.close(); }
 });
 
 test('the homepage keeps the record playable and links the three short previews to their projects', async () => {

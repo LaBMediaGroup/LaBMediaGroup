@@ -5,7 +5,9 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const phone = matchMedia("(max-width:720px)");
 const viewer = $("#viewer"),
   viewerBody = $("#viewer-body");
-const films = window.LAB_WORK.films.filter(film => ["moz", "brass", "lejuice"].includes(film.id));
+// Every film with a playable cut, client work first. The Pandys (YouTube only) lives in the Cut Room.
+const filmOrder = ["moz", "brass", "lejuice", "scattered", "gone", "boy", "trail", "lookout"];
+const films = filmOrder.map((id) => window.LAB_WORK.films.find((film) => film.id === id)).filter((film) => film && film.full);
 const sites = ["sweetbabe", "ballcap", "sideways", "splitbone"].map((id) =>
   window.LAB_WORK.websites.find((site) => site.id === id),
 );
@@ -346,7 +348,7 @@ films.forEach((f) => {
   const duration = document.createElement("span");
   duration.className = "film-runtime";
   duration.textContent = f.runtime;
-  frame.append(still(f.indexStill), duration);
+  frame.append(still(f.indexStill || f.img), duration);
 
   const title = document.createElement("strong");
   title.textContent = f.title;

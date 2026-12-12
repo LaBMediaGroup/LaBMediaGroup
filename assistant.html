@@ -231,9 +231,16 @@ main{background:var(--paper)}
       <img class="nav-logo is-mark" src="images/TheLaB-mark.png" alt="LaB Media : back to the LaB" width="61" height="26">
     </a>
     <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
-      <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="resources.html">Resources</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li class="nav-drop">
+        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Films
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+        </button>
+        <div class="nav-drop-menu">
+          <a href="films.html">The Cut Room</a>
+          <a href="portfolio.html">Production Notes</a>
+        </div>
+      </li>
       <li class="nav-drop" data-current="true">
         <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
@@ -251,14 +258,20 @@ main{background:var(--paper)}
         </div>
       </li>
       <li class="nav-drop">
+        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Notebook
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+        </button>
+        <div class="nav-drop-menu">
+          <a href="resources.html">Resources</a>
+          <a href="events.html">Events</a>
+        </div>
+      </li>
+      <li class="nav-drop">
         <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">About
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
         </button>
         <div class="nav-drop-menu">
           <a href="contact.html">About LaB</a>
-
-          <hr class="nav-sep" aria-hidden="true">
-
         </div>
       </li>
       </ul></nav>
@@ -333,12 +346,14 @@ main{background:var(--paper)}
     <div class="foot-top">
       <div>
         <img class="foot-mark" src="images/TheLaB-mark.png" alt="The LaB" width="122" height="52" loading="lazy" decoding="async">
-        <p class="foot-blurb">A small film studio and a public notebook, run out of Shelby Township, Michigan.</p>
+        <p class="foot-blurb">Websites and films by Bobby Baldwin, made in Shelby Township, Michigan.</p>
       </div>
       <div class="foot-col">
-        <h3>Resources</h3>
+        <h3>Work</h3>
         <ul>
-          <li><a href="resources.html">The Notebook</a></li>
+          <li><a href="work.html">All Work</a></li>
+          <li><a href="films.html">The Cut Room</a></li>
+          <li><a href="portfolio.html">Production Notes</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -353,12 +368,16 @@ main{background:var(--paper)}
         </ul>
       </div>
       <div class="foot-col">
+        <h3>Notebook</h3>
+        <ul>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
         <h3>Studio</h3>
         <ul>
-          <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="events.html">Events</a></li>
           <li><a href="contact.html">About LaB</a></li>
-
         </ul>
       </div>
       <div class="foot-col">
