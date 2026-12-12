@@ -107,28 +107,6 @@ test('pages load cleanly in mobile Chromium', async (t) => {
   }
 });
 
-test('the website tour lets pointer events reach all three film rows', async () => {
-  for (const mobile of [false,true]) {
-    const page=await browser.newPage({viewport:{width:mobile?390:1280,height:844},isMobile:mobile,hasTouch:mobile});
-    try {
-      await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
-      await page.goto(baseURL+'/#films',{waitUntil:'domcontentloaded'});
-      for (const id of ['moz','brass','lejuice']) {
-        const row=page.locator('#film-list [data-film="'+id+'"]');
-        await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-        if (mobile) await row.tap();
-        else {
-          await row.hover();
-          await page.waitForFunction(id=>document.querySelector('#film-list [data-film="'+id+'"]').classList.contains('previewing'),id);
-          await row.click();
-        }
-        assert.equal(await page.locator('#viewer[open] .screening video').getAttribute('src'),'/pond/film-full/'+id+'.mp4');
-        await page.locator('#close-viewer').click();
-      }
-    } finally {await page.close()}
-  }
-});
-
 test('Golden Hour links a shoot window, camera angle and lighting study', async () => {
   const page = await browser.newPage({viewport:{width:390,height:844},timezoneId:'America/Los_Angeles',reducedMotion:'reduce'});
   await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
@@ -786,332 +764,77 @@ test('a mobile shed arrival gives the fridge a usable scroll hold', async t => {
   }finally{await page.close();}
 });
 
-test('mobile homepage leads with the websites and working tools', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+/* The redesign (ui/): the home showcases MOZ Interiors and Anthony Brass, the Subjects list
+   re-skins the page, and only LaB's own films appear (the Ballcap shorts live on bcp). */
+test('the home opens on the showcase films and plays them in the player', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
     await page.goto(baseURL + '/');
-    const sections = await page.locator('main > section').evaluateAll(items => items.map(item => item.id));
-    // The sites lead; the any-topic list sits between them and the tools.
-    assert.deepEqual(sections.slice(0, 4), ['open', 'sites', 'topics', 'tools']);
-    assert.ok(sections.indexOf('films') > sections.indexOf('tools'));
-    assert.deepEqual(await page.locator('[data-site]').evaluateAll(items => items.map(item => item.dataset.site)),
-      ['sweetbabe', 'ballcap', 'sideways', 'splitbone']);
-    assert.match(await page.locator('.case-ballcap .case-copy').innerText(), /short films/i);
-    await page.locator('.site-picker summary').tap();
-    assert.match(await page.locator('[data-site="ballcap"]').innerText(), /short films/i);
-    assert.ok(await page.locator('#gold-feature a[href*="sun.html"]').count());
-    assert.ok(await page.locator('#room-feature a[href*="room-light.html"]').count());
-  } finally {
-    await page.close();
-  }
+    assert.equal(await page.locator('.hero-title').textContent(), 'MOZ Interiors');
+    await page.locator('.hero-channels button').nth(1).click();
+    assert.equal(await page.locator('.hero-title').textContent(), 'Anthony Brass');
+    assert.equal(await page.locator('.hero-case').getAttribute('href'), '/case.html?p=brass');
+    await page.locator('.hero-play').click();
+    assert.equal(await page.locator('dialog.player[open] video').getAttribute('src'), '/pond/film-full/brass.mp4');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('dialog.player[open]').count(), 0);
+  } finally { await page.close(); }
 });
 
-test('every playable film opens in place and returns to its row', async () => {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+test('picking a subject re-skins the page and the Ballcap shorts stay off the site', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   try {
-    await page.goto(baseURL + '/#films');
-    const rows = page.locator('#film-list [data-film]');
-    await rows.first().waitFor();
-    // Client films first, then the shorts. The Pandys is YouTube-only and lives in the Cut Room.
-    const cuts = {
-      moz: '/pond/film-full/moz.mp4', brass: '/pond/film-full/brass.mp4', lejuice: '/pond/film-full/lejuice.mp4',
-      scattered: '/videos/scattered-48hfp-2026.mp4', gone: '/pond/film-full/gone.mp4', boy: '/pond/film-full/boy.mp4',
-      trail: '/pond/film-full/trail.mp4', lookout: '/pond/film-full/lookout.mp4'
-    };
-    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), Object.keys(cuts));
-    for (const [id, src] of Object.entries(cuts)) {
-      await page.locator('[data-film="' + id + '"]').click();
-      assert.equal(await page.locator('#viewer[open] video').getAttribute('src'), src);
-      await page.keyboard.press('Escape');
-      await page.waitForFunction(id => document.activeElement.dataset.film === id, id);
-    }
-  } finally {
-    await page.close();
-  }
+    await page.goto(baseURL + '/#subjects');
+    await page.locator('.subject[data-id="sweetbabe"]').click();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.subject), 'sweetbabe');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(21, 19, 11)');
+    assert.equal(await page.locator('.subject-panel a.btn').first().getAttribute('href'), '/case.html?p=sweetbabe');
+    assert.equal(await page.locator('.subject').count(), 8);
+    const films = await page.evaluate(() => window.LAB.films.map((f) => f.id));
+    assert.deepEqual(films, ['moz', 'brass', 'lejuice', 'pandys']);
+    const text = await page.evaluate(() => document.body.innerText);
+    for (const short of ['Scattered', 'Trail Dead', 'Lookout', 'It’s a Boy']) assert.ok(!text.includes(short), short + ' should not be on the home page');
+  } finally { await page.close(); }
 });
 
-test('the Cut Room reaches all nine films and plays the one a link names', async () => {
+test('the Cut Room holds the four films and plays the one a link names', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
     await page.goto(baseURL + '/films.html#brass');
-    const clips = page.locator('.cr-clip');
+    const clips = page.locator('.clip');
     await clips.first().waitFor();
-    assert.equal(await clips.count(), 9);
-    assert.equal(await page.locator('.cr-clip[aria-current="true"]').getAttribute('aria-label'), 'Anthony Brass, Artist film, 10:01');
-    assert.equal(await page.locator('.cr-list li').count(), 9);
-    await page.locator('.cr-play').click();
-    assert.equal(await page.locator('.cr-screen video.is-full').getAttribute('src'), '/pond/film-full/brass.mp4');
-    await clips.nth(8).click();
+    assert.equal(await clips.count(), 4);
+    assert.equal(await page.locator('.clip[aria-current="true"]').getAttribute('aria-label'), 'Anthony Brass, Artist film, 10:01');
+    await page.locator('.cut-play').click();
+    assert.equal(await page.locator('dialog.player[open] video').getAttribute('src'), '/pond/film-full/brass.mp4');
+    await page.keyboard.press('Escape');
+    await clips.nth(3).click();
     assert.match(page.url(), /#pandys$/);
-    await page.locator('.cr-play').click();
-    assert.match(await page.locator('.cr-screen iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/ZXYtZmIRiRI/);
+    await page.locator('.cut-play').click();
+    assert.match(await page.locator('dialog.player[open] iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/ZXYtZmIRiRI/);
+  } finally { await page.close(); }
+});
+
+test('All work filters by kind and every project opens its case study in its own look', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
     await page.goto(baseURL + '/work.html#films');
-    await page.locator('#grid-films .wk-card').first().waitFor();
-    assert.equal(await page.locator('#grid-films .wk-card').count(), 9);
-    assert.equal(await page.locator('.wk-group[data-group="websites"]').isHidden(), true);
+    await page.locator('.work-row').first().waitFor();
+    assert.equal(await page.locator('.work-list li:not([hidden])').count(), 4);
+    await page.locator('[data-filter="all"]').click();
+    assert.equal(await page.locator('.work-list li:not([hidden])').count(), 14);
+    await page.goto(baseURL + '/case.html?p=sideways');
+    assert.equal(await page.locator('h1').innerText(), 'Sideways Studio');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.subject), 'sideways');
+    assert.equal(await page.locator('.case-next').getAttribute('href'), '/case.html?p=splitbone');
   } finally { await page.close(); }
 });
 
-test('the homepage keeps the record playable and links the three short previews to their projects', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+test('old homepage links still land on the right page', async () => {
+  const page = await browser.newPage();
   try {
-    await page.goto(baseURL + '/#sites');
-    const record = page.locator('.record');
-    await record.press('ArrowRight');
-    assert.ok(await record.evaluate(el => !!el.style.getPropertyValue('--turn')));
-    assert.equal(await page.locator('.site-case input[type="range"], .station-visit').count(), 0);
-    for (const [selector, url] of [
-      ['.bp-cta', 'https://bcp.labmedia.work/films/scattered/'],
-      ['.sw-cta', 'https://ssa.labmedia.work/'],
-      ['.sp-cta', 'https://splitbone-room.labmedia.work/']
-    ]) assert.equal(await page.locator(selector).getAttribute('href'), url);
-    assert.equal(await page.locator('.sw-board-frame iframe').count(), 0);
-    assert.equal(await page.locator('.sw-reel-link').getAttribute('href'), 'https://vimeo.com/938684872');
-    await page.locator('[data-demo="sweetbabe"]').click();
-    assert.equal(await page.locator('#feature-viewer video').getAttribute('src'), '/title-sequence/previews/sweetbabe.mp4');
-    await page.locator('#close-demo').click();
+    await page.goto(baseURL + '/#fly'); await page.waitForURL(/skybound\.html$/);
+    await page.goto(baseURL + '/#directory'); await page.waitForURL(/directory\/index\.html#directory$/);
+    await page.goto(baseURL + '/#contact'); assert.equal(new URL(page.url()).hash, '#start');
   } finally { await page.close(); }
-});
-
-test('the homepage displays the LaB beaker and links directly to projects with motion reduced', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  try {
-    await page.goto(baseURL);
-    const mark = page.locator('#open .still-title img');
-    await mark.evaluate(img => img.decode());
-    assert.ok(await mark.isVisible());
-    assert.equal(await mark.getAttribute('src'), '/images/WhiteBeakerLogo.png');
-    assert.equal(await page.locator('#openGL').isVisible(), false);
-    await page.getByRole('link', { name: 'View websites' }).click();
-    assert.ok(await page.getByRole('heading', { name: 'Selected sites.' }).isVisible());
-    assert.equal(await page.locator('#sites > .projects-head:first-child').count(), 1);
-    await page.locator('.case-sweetbabe .case-open').click();
-    assert.ok(await page.locator('#viewer[open]').isVisible());
-  } finally {
-    await page.close();
-  }
-});
-
-test('pulling the filmed title drains on early release and refreshes after a full pull', async () => {
-  const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-  try {
-    await page.goto(baseURL);
-    await page.waitForSelector('#open.has-frame');
-    const input = await page.context().newCDPSession(page);
-    const touch = (type,y) => input.send('Input.dispatchTouchEvent',{
-      type, touchPoints:y ? [{x:120,y}] : []
-    });
-    const cue = page.locator('#pull-status');
-    for (const distance of [50,145]) {
-      await touch('touchStart',240);
-      for (let d=10;d<=distance;d+=5) await touch('touchMove',240+d);
-      if (distance === 50) {
-        assert.equal(await cue.textContent(),'Pull to refresh');
-        await touch('touchEnd');
-        assert.equal(await cue.textContent(),'');
-      } else {
-        assert.equal(await cue.textContent(),'Release to refresh');
-        assert.equal(await page.locator('.open-slug').isVisible(),false);
-        await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),touch('touchEnd')]);
-        assert.equal(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type),'reload');
-      }
-    }
-  } finally {await page.close();}
-});
-
-test('the mobile intro leads into three reversible project handoffs and ends with the film credit', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  try {
-    await page.goto(baseURL);
-    await page.waitForSelector('#open.has-frame');
-    const run = page.locator('.work-run.with-camera');
-    await run.waitFor();
-    await page.evaluate(() => {
-      const travel = document.querySelector('#open').offsetHeight - document.querySelector('.pin').offsetHeight;
-      scrollTo(0, travel * .38);
-    });
-    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.studio-intro')).opacity) > .99);
-    assert.match(await page.locator('.studio-intro').innerText(), /I’m Bobby/);
-    const panels = run.locator('.work-panel');
-    const stops = await run.locator('.site-case').evaluateAll(chapters => {
-      const mast = document.querySelector('.mast').offsetHeight;
-      const halfway = document.querySelector('.work-panel').offsetHeight * .43;
-      return chapters.map(ch => ch.getBoundingClientRect().top + scrollY - mast - halfway);
-    });
-    const shapes = ['', 'url(', 'polygon(', 'polygon('];
-    let firstSplit;
-    for (const i of [1, 2, 3, 2]) {
-      await page.evaluate(y => scrollTo(0, y), stops[i]);
-      await page.waitForFunction(({ i, shape }) =>
-        getComputedStyle(document.querySelectorAll('.work-panel')[i]).clipPath.startsWith(shape), { i, shape: shapes[i] });
-      const panelTop = await panels.nth(i).evaluate(el => el.getBoundingClientRect().top);
-      const headerBottom = await page.locator('.mast').evaluate(el => el.getBoundingClientRect().bottom);
-      assert.ok(Math.abs(panelTop-headerBottom)<2, 'incoming project stays pinned during the reveal');
-      if (i === 2) {
-        const mask = await panels.nth(i).evaluate(el => getComputedStyle(el).clipPath);
-        if (firstSplit) assert.equal(mask, firstSplit);
-        firstSplit = mask;
-      }
-    }
-    assert.equal(await page.locator('main > #films + #contact:last-of-type').count(), 1);
-    assert.equal(await page.locator('footer > a:last-child').getAttribute('href'), 'https://bcp.labmedia.work/');
-    await page.setViewportSize({ width: 320, height: 568 });
-    await page.evaluate(() => {
-      const travel = document.querySelector('#open').offsetHeight - document.querySelector('.pin').offsetHeight;
-      scrollTo(0, travel * .70);
-    });
-    await page.waitForFunction(() => {
-      const title = document.querySelector('#sites-heading');
-      const rect = title.getBoundingClientRect();
-      return Number(getComputedStyle(title).opacity) === 1 && rect.width > 200 && rect.right <= innerWidth;
-    });
-  } finally { await page.close(); }
-});
-
-test('the Ballcap footer link opens from its mark or name and Back restores the homepage', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  const cutStarted = [];
-  await page.exposeFunction('trackBallcapCut', () => cutStarted.push(true));
-  await page.addInitScript(() => {
-    new MutationObserver(() => {
-      if (document.querySelector('.ballcap-cut')) {
-        window.trackBallcapCut();
-      }
-    }).observe(document, { childList: true, subtree: true });
-  });
-  const destination = 'https://bcp.labmedia.work/';
-  await page.route(destination, route => route.fulfill({ contentType: 'text/html', body: '<title>Ballcap</title>' }));
-  try {
-    await page.goto(baseURL);
-    for (const [target, reducedMotion] of [['.bp-mark', 'no-preference'], ['strong', 'reduce']]) {
-      await page.emulateMedia({ reducedMotion });
-      cutStarted.length = 0;
-      await Promise.all([
-        page.waitForURL(destination),
-        page.locator('.film-credit ' + target).tap(),
-      ]);
-      assert.equal(cutStarted.length > 0, reducedMotion === 'no-preference');
-      await page.goBack();
-      assert.equal(await page.locator('.ballcap-cut').count(), 0);
-      assert.equal(await page.locator('.film-credit').getAttribute('href'), destination);
-    }
-  } finally { await page.close(); }
-});
-
-test('the Ballcap arrival settles into the filmed title and only plays on the return link', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
-  await page.addInitScript(() => {
-    window.sawBeakerArrival = false;
-    new MutationObserver(records => {
-      if (records.some(r => [...r.addedNodes].some(n => n.classList?.contains('beaker-arrival'))))
-        window.sawBeakerArrival = true;
-    }).observe(document, {childList:true, subtree:true});
-  });
-  try {
-    await page.goto(baseURL + '/#from-ballcap');
-    await page.waitForSelector('#open.has-frame');
-    assert.ok(await page.evaluate(() => window.sawBeakerArrival));
-    await page.waitForSelector('.beaker-arrival', {state:'detached'});
-    assert.equal(new URL(page.url()).hash, '');
-    await page.reload();
-    assert.equal(await page.evaluate(() => window.sawBeakerArrival), false);
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await page.goto(baseURL + '/?still#from-ballcap');
-    assert.equal(await page.evaluate(() => window.sawBeakerArrival), false);
-    assert.ok(await page.locator('.still-title').isVisible());
-  } finally {await page.close();}
-});
-
-test('the phone comparison switches project cameras in place and respects reduced motion', async () => {
-  const page = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
-  try {
-    await page.goto(baseURL + '/?motion=fly#sites');
-    const headingMenu = page.locator('.projects-head .motion-compare');
-    assert.equal(await headingMenu.inputValue(), 'fly');
-    const panel = page.locator('.case-ballcap .work-panel');
-    await page.evaluate(() => {
-      const caseTop = document.querySelector('.case-ballcap').getBoundingClientRect().top + scrollY;
-      scrollTo(0, caseTop - document.querySelector('.mast').offsetHeight - .925*document.querySelector('.work-panel').offsetHeight);
-    });
-    await page.waitForFunction(() => document.querySelector('.case-ballcap .work-panel').style.transform.includes('rotate('));
-    const oldY = await page.evaluate(()=>scrollY);
-    await page.locator('.case-ballcap select').evaluate(el => {
-      el.value='side';
-      el.dispatchEvent(new Event('change', {bubbles:true}));
-    });
-    assert.equal(await headingMenu.inputValue(),'side');
-    assert.equal(new URL(page.url()).searchParams.get('motion'),'side');
-    assert.ok(Math.abs(await page.evaluate(()=>scrollY)-oldY)<2);
-    assert.match(await panel.evaluate(el=>el.style.transform),/rotateY/);
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForFunction(()=>!document.querySelector('.work-run.with-camera'));
-    assert.equal(await panel.evaluate(el=>el.style.transform),'');
-    await page.goto(baseURL);
-    assert.equal(await page.locator('.motion-compare').count(),0);
-  } finally { await page.close(); }
-});
-
-test('the Ballcap story returns to the open project index after a fresh scroll at the end', async () => {
-  const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
-  try {
-    await page.goto(baseURL+'/crossing/index.html#story');
-    assert.equal(await page.locator('.cross').getAttribute('src'),null);
-    assert.equal(await page.locator('#story .interaction video').count(),1);
-    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
-    await page.waitForTimeout(350);
-    assert.equal(new URL(page.url()).hash,'#story');
-    await page.mouse.wheel(0,180);
-    await page.waitForURL(baseURL+'/#site-index');
-    assert.ok(await page.locator('#site-index[open]').isVisible());
-    assert.equal(await page.locator('#site-index .project').count(),4);
-    await page.goBack();
-    assert.match(page.url(),/crossing\/index\.html#story$/);
-  } finally {await page.close();}
-});
-
-test('the studio preview crosses a stationary record and returns to the same camera frame', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
-  try {
-    await page.goto(baseURL + '/?motion=studio', { waitUntil: 'domcontentloaded' });
-    const camera = page.locator('.studio-crossing');
-    await camera.waitFor({ state: 'attached' });
-    const record = page.locator('.record');
-    const ballcap = page.locator('.case-ballcap');
-    async function scrollCrossing(progress) {
-      await ballcap.evaluate((el, t) => {
-        const mast = document.querySelector('.mast').offsetHeight;
-        const overlap = parseFloat(getComputedStyle(el).getPropertyValue('--overlap'));
-        window.scrollBy({top: el.getBoundingClientRect().top - mast - (1-t)*overlap, behavior: 'instant'});
-      }, progress);
-    }
-    await scrollCrossing(-.1);
-    await record.tap();
-    const recordSize = await record.boundingBox();
-    async function middleFrame() {
-      await scrollCrossing(.47);
-      // A partial alpha here would expose Sweet Babe's title through the set.
-      await page.waitForFunction(() => {
-        const canvas = document.querySelector('.studio-crossing');
-        return canvas.getContext('2d').getImageData(canvas.width/2, canvas.height/2, 1, 1).data[3] === 255
-          && document.querySelector('.case-ballcap .work-panel').style.opacity === '0';
-      });
-      return camera.evaluate(c => c.toDataURL());
-    }
-    const middle = await middleFrame();
-    assert.deepEqual(await record.boundingBox(), recordSize);
-    await scrollCrossing(1);
-    const slider = ballcap.getByRole('slider');
-    await slider.focus();
-    await slider.press('ArrowRight');
-    assert.equal(await slider.inputValue(), '29');
-    // Wait for the camera to paint the actual return frame after the scroll.
-    await scrollCrossing(.47);
-    await page.waitForFunction(expected =>
-      document.querySelector('.studio-crossing').toDataURL() === expected, middle);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await camera.waitFor({ state: 'hidden' });
-    assert.equal(await page.locator('.work-run.with-camera').count(), 0);
-  } finally {
-    await page.close();
-  }
 });

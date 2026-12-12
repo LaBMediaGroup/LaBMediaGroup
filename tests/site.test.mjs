@@ -41,10 +41,10 @@ const realPages = htmlFiles.filter((file) => !redirectStubs.includes(file));
    page furniture (nav, footer, assistant, checklist) that would sit over the app. The usage
    dashboard is the original; Explore (the walkable pond with Labcoon) is an unlinked beta. */
 const unlistedApps = ['ai-usage.html', 'explore.html', 'field.html'];
-/* The All work index and the Cut Room show the work itself, like the Reel: the shared nav
-   and footer, but no floating assistant or flight checklist over the films. Room Light is
+/* The redesigned pages (All work, the Cut Room, case studies) share the new home's own
+   header and footer, like the Reel has its own: no floating assistant or checklist over the films. Room Light is
    a full-screen tool with its own compact header, like Golden Hour (sun.html). */
-const editorialShells = ['work.html', 'films.html'];
+const editorialShells = ['work.html', 'films.html', 'case.html'];
 const jsFiles = byExtension('.js');
 const jsonFiles = byExtension('.json');
 
@@ -441,7 +441,7 @@ test('every published page carries the shared nav and footer', () => {
     }
     // The film-led home and Reel have intentionally compact editorial shells.
     // Validate their real navigation rather than requiring the directory template.
-    if (['index.html', 'portfolio.html', 'sun.html', 'room-light.html'].includes(file)) {
+    if (['index.html', 'portfolio.html', 'sun.html', 'room-light.html', ...editorialShells].includes(file)) {
       assert.match(html, /<header\b/);
       assert.match(html, /<nav\b/);
       assert.match(html, /<footer\b/);
