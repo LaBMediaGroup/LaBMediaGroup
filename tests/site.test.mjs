@@ -41,8 +41,8 @@ const realPages = htmlFiles.filter((file) => !redirectStubs.includes(file));
    page furniture (nav, footer, assistant, checklist) that would sit over the app. The usage
    dashboard is the original; Explore (the walkable pond with Labcoon) is an unlinked beta. */
 const unlistedApps = ['ai-usage.html', 'explore.html', 'field.html'];
-/* The redesigned pages (All work, the Cut Room, case studies) share the new home's own
-   header and footer, like the Reel has its own: no floating assistant or checklist over the films. Room Light is
+/* work.html, films.html and case.html are redirects into the one-page home in this version;
+   kept here so a full page in their place gets the home's treatment. Room Light is
    a full-screen tool with its own compact header, like Golden Hour (sun.html). */
 const editorialShells = ['work.html', 'films.html', 'case.html'];
 const jsFiles = byExtension('.js');

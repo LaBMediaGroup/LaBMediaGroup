@@ -764,77 +764,55 @@ test('a mobile shed arrival gives the fridge a usable scroll hold', async t => {
   }finally{await page.close();}
 });
 
-/* The redesign (ui/): the home showcases MOZ Interiors and Anthony Brass, the Subjects list
-   re-skins the page, and only LaB's own films appear (the Ballcap shorts live on bcp). */
-test('the home opens on the showcase films and plays them in the player', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  try {
-    await page.goto(baseURL + '/');
-    assert.equal(await page.locator('.hero-title').textContent(), 'MOZ Interiors');
-    await page.locator('.hero-channels button').nth(1).click();
-    assert.equal(await page.locator('.hero-title').textContent(), 'Anthony Brass');
-    assert.equal(await page.locator('.hero-case').getAttribute('href'), '/case.html?p=brass');
-    await page.locator('.hero-play').click();
-    assert.equal(await page.locator('dialog.player[open] video').getAttribute('src'), '/pond/film-full/brass.mp4');
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('dialog.player[open]').count(), 0);
-  } finally { await page.close(); }
-});
-
-test('picking a subject re-skins the page and the Ballcap shorts stay off the site', async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-  try {
-    await page.goto(baseURL + '/#subjects');
-    await page.locator('.subject[data-id="sweetbabe"]').click();
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.subject), 'sweetbabe');
-    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(21, 19, 11)');
-    assert.equal(await page.locator('.subject-panel a.btn').first().getAttribute('href'), '/case.html?p=sweetbabe');
-    assert.equal(await page.locator('.subject').count(), 8);
-    const films = await page.evaluate(() => window.LAB.films.map((f) => f.id));
-    assert.deepEqual(films, ['moz', 'brass', 'lejuice', 'pandys']);
-    const text = await page.evaluate(() => document.body.innerText);
-    for (const short of ['Scattered', 'Trail Dead', 'Lookout', 'It’s a Boy']) assert.ok(!text.includes(short), short + ' should not be on the home page');
-  } finally { await page.close(); }
-});
-
-test('the Cut Room holds the four films and plays the one a link names', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  try {
-    await page.goto(baseURL + '/films.html#brass');
-    const clips = page.locator('.clip');
-    await clips.first().waitFor();
-    assert.equal(await clips.count(), 4);
-    assert.equal(await page.locator('.clip[aria-current="true"]').getAttribute('aria-label'), 'Anthony Brass, Artist film, 10:01');
-    await page.locator('.cut-play').click();
-    assert.equal(await page.locator('dialog.player[open] video').getAttribute('src'), '/pond/film-full/brass.mp4');
-    await page.keyboard.press('Escape');
-    await clips.nth(3).click();
-    assert.match(page.url(), /#pandys$/);
-    await page.locator('.cut-play').click();
-    assert.match(await page.locator('dialog.player[open] iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/ZXYtZmIRiRI/);
-  } finally { await page.close(); }
-});
-
-test('All work filters by kind and every project opens its case study in its own look', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  try {
-    await page.goto(baseURL + '/work.html#films');
-    await page.locator('.work-row').first().waitFor();
-    assert.equal(await page.locator('.work-list li:not([hidden])').count(), 4);
-    await page.locator('[data-filter="all"]').click();
-    assert.equal(await page.locator('.work-list li:not([hidden])').count(), 14);
-    await page.goto(baseURL + '/case.html?p=sideways');
-    assert.equal(await page.locator('h1').innerText(), 'Sideways Studio');
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.subject), 'sideways');
-    assert.equal(await page.locator('.case-next').getAttribute('href'), '/case.html?p=splitbone');
-  } finally { await page.close(); }
-});
-
 test('old homepage links still land on the right page', async () => {
   const page = await browser.newPage();
   try {
     await page.goto(baseURL + '/#fly'); await page.waitForURL(/skybound\.html$/);
     await page.goto(baseURL + '/#directory'); await page.waitForURL(/directory\/index\.html#directory$/);
-    await page.goto(baseURL + '/#contact'); assert.equal(new URL(page.url()).hash, '#start');
+    await page.goto(baseURL + '/#contact'); assert.equal(new URL(page.url()).hash, '#about');
+    await page.goto(baseURL + '/case.html?p=brass'); await page.waitForURL(/\/#brass$/);
+    assert.equal(await page.locator('#sheet[open] h2').textContent(), 'Anthony Brass');
+  } finally { await page.close(); }
+});
+
+/* The compact version (pocket/): one short page. Only LaB's own films are here; the Ballcap
+   shorts live on bcp.labmedia.work. */
+test('the compact home opens projects in a sheet and keeps the Ballcap shorts off the site', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(baseURL + '/');
+    const tiles = page.locator('.grid .tile');
+    await tiles.first().waitFor();
+    assert.equal(await tiles.count(), 8);
+    await tiles.first().click();
+    assert.equal(await page.locator('#sheet[open] h2').textContent(), 'MOZ Interiors');
+    assert.match(page.url(), /#moz$/);
+    await page.locator('#sheet .pill.solid').click();
+    assert.equal(await page.locator('#player[open] video').getAttribute('src'), '/pond/film-full/moz.mp4');
+    await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
+    assert.deepEqual(await page.evaluate(() => window.LAB.films.map((f) => f.id)), ['moz', 'brass', 'lejuice', 'pandys']);
+    const text = await page.evaluate(() => document.body.innerText);
+    for (const short of ['Scattered', 'Trail Dead', 'Lookout', 'It’s a Boy']) assert.ok(!text.includes(short), short + ' should not be on the page');
+  } finally { await page.close(); }
+});
+
+test('swiping the film reel shifts the mood colours and the lists open one at a time', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(baseURL + '/#films');
+    await page.locator('.slide').first().waitFor();
+    assert.equal(await page.locator('.slide').count(), 4);
+    const before = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--m1').trim());
+    await page.locator('[data-swipe="1"]').click();
+    await page.waitForFunction(() => document.querySelector('.ring b').textContent === 'Anthony Brass');
+    const after = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--m1').trim());
+    assert.notEqual(before, after);
+    const details = page.locator('.acc details');
+    await details.nth(2).locator('summary').click();
+    assert.deepEqual(await details.evaluateAll((d) => d.map((x) => x.open)), [false, false, true, false]);
+    await page.locator('.menu-btn').click();
+    assert.equal(await page.locator('#menu').isVisible(), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#menu').isVisible(), false);
   } finally { await page.close(); }
 });

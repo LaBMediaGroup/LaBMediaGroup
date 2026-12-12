@@ -4,17 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LaB Media · Bobby Baldwin · Websites and films</title>
-<meta name="description" content="Bobby Baldwin designs and builds websites around whatever they’re for, and makes films: MOZ Interiors, Anthony Brass, LéJuice. Shelby Township, Michigan.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="Bobby Baldwin designs websites and makes films for musicians, artists, studios and shops. MOZ Interiors, Anthony Brass, Sweet Babe. Shelby Township, Michigan.">
+<meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://labmedia.work/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/">
-<meta property="og:title" content="LaB Media · Bobby Baldwin"><meta property="og:description" content="Websites designed around their subject, and films.">
+<meta property="og:title" content="LaB Media · Bobby Baldwin"><meta property="og:description" content="Websites and films for musicians, artists, studios and shops.">
 <meta property="og:image" content="https://labmedia.work/assets/lab-media-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LaB Media · Bobby Baldwin"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/WhiteBeakerLogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,600&family=Yellowtail&family=Oswald:wght@600;700&family=Caveat:wght@700&family=Rye&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%C3%A9%E2%80%99%27.%26-" rel="stylesheet">
 <script>
 /* Old links into the previous homepage still land somewhere sensible. */
 (function(){var h=location.hash,q=location.search;
@@ -22,182 +19,127 @@ if(h==='#fly')location.replace('/skybound.html');
 else if(h==='#pond')location.replace('/explore.html');
 else if(h==='#gone'||h==='#scattered')location.replace('/portfolio.html'+q+h);
 else if(h==='#directory')location.replace('/directory/index.html'+q+h);
-else if(['#work','#make','#golden-hour','#wind','#drone-school'].indexOf(h)>-1)location.replace('/field.html'+q+h);
-else if(h==='#sites'||h==='#site-index')history.replaceState(null,'','#subjects');
-else if(h==='#contact')history.replaceState(null,'','#start');
+else if(['#make','#golden-hour','#wind','#drone-school'].indexOf(h)>-1)location.replace('/field.html'+q+h);
+else if(h==='#sites'||h==='#site-index'||h==='#subjects')history.replaceState(null,'','#work');
+else if(h==='#contact'||h==='#start')history.replaceState(null,'','#about');
 else if(h==='#from-ballcap')history.replaceState(null,'',location.pathname+q);})();
 </script>
-<link rel="stylesheet" href="/ui/site.css?v=studio-1">
-<script defer src="/ui/data.js?v=studio-1"></script>
-<script defer src="/ui/shell.js?v=studio-1"></script>
-<script defer src="/ui/home.js?v=studio-1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pocket/pocket.css?v=compact-1">
+<noscript><style>.loader,.cursor,.pills .menu-btn,.motion{display:none!important}</style></noscript>
+<script defer src="/ui/data.js?v=compact-1"></script>
+<script defer src="/pocket/pocket.js?v=compact-1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head on-media">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="LaB Media home"><img src="/images/WhiteBeakerLogo.png" alt="" width="22" height="18">LaB Media</a>
-    <nav class="site-nav" id="siteNav" aria-label="Site">
-      <a href="/work.html">Work</a><a href="/films.html">Films</a><a href="tools.html">Tools</a><a href="#about">About</a>
-    </nav>
-    <div class="head-actions">
-      <button type="button" class="motion-btn" aria-pressed="false" title="Turn moving previews on or off"><span>Motion on</span></button>
-      <a class="btn" href="#start">Start a project</a>
-    </div>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span></button>
-  </div>
+<div class="mood" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true"><div class="loader-in"><span class="loader-n">0%</span><img src="/images/WhiteBeakerLogo.png" alt=""><span class="loader-t">Loading<br>LaB Media</span></div></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="corner">
+  <a class="logo" href="/" aria-label="LaB Media home"><img src="/images/WhiteBeakerLogo.png" alt="" width="20" height="16">LaB Media</a>
+  <div style="display:flex;gap:16px;align-items:center"><span class="clock" aria-hidden="true"></span><button type="button" class="pill motion" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:10px">Motion on</button></div>
 </header>
+<div class="pills">
+  <a class="pill" href="#about" data-ask>Start a project</a>
+  <button type="button" class="pill solid menu-btn" aria-expanded="false" aria-controls="menu">Menu <i aria-hidden="true"></i></button>
+</div>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Site">
+    <a href="#work">Work</a><a href="#films">Films</a><a href="#do">What I do</a><a href="#about">About</a><a href="tools.html">Tools</a>
+  </nav>
+  <div class="menu-foot"><a href="#about" data-ask>Start a project</a><a href="contact.html#emailLink">Email</a><a href="https://www.instagram.com/thisislabmedia/">Instagram</a><a href="https://www.youtube.com/@ThisIsLabMedia">YouTube</a></div>
+</div>
 
 <main id="main">
-  <h1 class="vh">LaB Media: websites and films by Bobby Baldwin</h1>
-
-  <section class="hero" aria-label="Showcase films">
-    <div class="hero-media"></div>
-    <div class="hero-intro wrap"><p>Bobby Baldwin designs and builds websites around whatever they’re for, and makes films. Shelby Township, Michigan.</p></div>
-    <div class="hero-body wrap">
-      <div class="hero-channels" role="group" aria-label="Showcase film">
-        <button type="button" aria-pressed="true">01 MOZ Interiors</button>
-        <button type="button" aria-pressed="false">02 Anthony Brass</button>
-      </div>
-      <p class="hero-title" aria-live="polite">MOZ Interiors</p>
-      <p class="hero-meta"><span>Commercial</span><span>2024</span><span>6:02</span></p>
-      <p class="hero-line">A one-day brand film for a Detroit interior design studio, built around the spaces themselves.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn hero-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg><span>Watch the film (6:02)</span></button>
-        <a class="btn ghost hero-case" href="/case.html?p=moz">Case study</a>
-      </div>
+  <section class="hero" aria-label="Reel">
+    <div class="hero-copy">
+      <p class="now">Now showing <b>MOZ Interiors — Commercial</b> <button type="button">Open</button></p>
+      <h1>Websites and films for musicians, artists, studios and shops.</h1>
     </div>
   </section>
 
-  <section class="section" id="subjects" aria-labelledby="subjects-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">Subjects</p>
-        <h2 class="h-section" id="subjects-h">Every project starts with its subject.</h2>
-        <p class="lede">A musician, a painter, a recording studio. Each site and film is shaped around who it’s for. Pick one and this page takes on its look.</p>
-      </div>
-      <div class="subjects-grid">
-        <ul class="subject-list" aria-label="Projects by subject"></ul>
-        <div class="subject-panel" aria-live="polite"></div>
-      </div>
-      <p class="vh" id="subjects-status" role="status" aria-live="polite"></p>
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">Work<sup>08</sup></h2><p class="label">Tap one to open it</p></div>
+    <div class="grid"></div>
+  </section>
+
+  <section class="sec swipe" id="films" aria-labelledby="films-h">
+    <div class="sec-head"><h2 id="films-h">Films<sup>04</sup></h2><p class="label">Swipe · the colour follows</p></div>
+    <div class="swipe-track" tabindex="0" aria-label="Films. Swipe or use the arrow keys."></div>
+    <div class="swipe-bar">
+      <div class="ring"><i aria-hidden="true"></i><span>Mood<b>MOZ Interiors</b></span></div>
+      <div class="arrows"><button type="button" data-swipe="-1" aria-label="Previous film">←</button><button type="button" data-swipe="1" aria-label="Next film">→</button></div>
     </div>
   </section>
 
-  <section class="section" id="films" aria-labelledby="films-h">
-    <div class="wrap">
-      <div class="section-head split">
-        <div><p class="label">Films</p><h2 class="h-section" id="films-h">Brand films and portraits.</h2></div>
-        <a class="link arrow" href="/films.html">Open the Cut Room</a>
-      </div>
-      <div class="film-grid" id="films-lead"></div>
-      <div class="film-grid small" id="films-more" style="margin-top:clamp(28px,4vw,48px)"></div>
+  <section class="sec" id="do" aria-labelledby="do-h">
+    <div class="sec-head"><h2 id="do-h">What I do</h2><p class="label">One at a time</p></div>
+    <div class="acc">
+      <details name="do" open>
+        <summary><span class="n">01</span><strong>Websites</strong><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>A site built around its subject, from your own work, words and look. A record player for a musician, a walk-through for a recording studio. Designed and coded by hand, fast on a phone, nothing to log into.</p>
+          <ul><li><a href="https://sweetbabemusic.com">Sweet Babe ↗</a></li><li><a href="https://sideways.labmedia.work/">Sideways Studio (concept) ↗</a></li><li><a href="https://splitbone-room.labmedia.work/">Splitbone Studios (concept) ↗</a></li><li><a href="https://bcp.labmedia.work/">Ballcap Productions ↗</a></li></ul></div>
+      </details>
+      <details name="do">
+        <summary><span class="n">02</span><strong>Films</strong><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>Brand films, artist portraits and music videos. Most are shot in a day. The short films I make with my crew live on Ballcap Productions.</p>
+          <ul><li><a href="#moz">MOZ Interiors — Commercial</a></li><li><a href="#brass">Anthony Brass — Artist film</a></li><li><a href="#lejuice">LéJuice — Commercial</a></li><li><a href="#pandys">The Pandys — Music video</a></li></ul></div>
+      </details>
+      <details name="do">
+        <summary><span class="n">03</span><strong>Tools</strong><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>Free tools I made for my own shoots. No accounts, nothing to install.</p>
+          <ul><li><a href="sun.html">Golden Hour</a></li><li><a href="room-light.html">Room Light</a></li><li><a href="ideas.html">Story generator</a></li><li><a href="droneweather.html">Drone weather</a></li><li><a href="skybound.html">Drone guide</a></li><li><a href="assistant.html">LaB Assistant</a></li><li><a href="tools.html">All tools</a></li></ul></div>
+      </details>
+      <details name="do">
+        <summary><span class="n">04</span><strong>How it works</strong><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>You tell me who it’s for and what you have. I come back with a direction built from your own material, then design, build or shoot it. Changes after launch? Text them over.</p>
+          <ul><li>1 · Your subject first</li><li>2 · A direction, then the build or the shoot</li><li>3 · Updates by text</li></ul></div>
+      </details>
     </div>
   </section>
 
-  <section class="section" id="craft" aria-labelledby="craft-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">How it’s made</p>
-        <h2 class="h-section" id="craft-h">Designed and built by hand.</h2>
-      </div>
-      <div class="craft-grid">
-        <article><h3>Your subject first</h3><p>Every site starts from your own work, words and look. A record player for a musician, a walk-through for a recording studio. No templates.</p></article>
-        <article><h3>Built from scratch</h3><p>Plain HTML, CSS and JavaScript, written for you. Fast on a phone, readable by search engines, and nothing to log into.</p></article>
-        <article><h3>Films that match</h3><p>The same person shoots your film and builds your site, so they look like they belong together.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="tools" aria-labelledby="tools-h">
-    <div class="wrap">
-      <div class="section-head split">
-        <div><p class="label">Tools</p><h2 class="h-section" id="tools-h">Tools I made for my own shoots.</h2></div>
-        <a class="link arrow" href="tools.html">All tools</a>
-      </div>
-      <ul class="tool-list">
-        <li><a href="/sun.html"><strong>Golden Hour</strong><span>When the light goes gold, for any day, and which way the sun will be.</span></a></li>
-        <li><a href="/room-light.html"><strong>Room Light</strong><span>Pick a look and see where to put your lights.</span></a></li>
-        <li><a href="/ideas.html"><strong>Story generator</strong><span>Shuffle until a short-film premise sticks.</span></a></li>
-        <li><a href="/droneweather.html"><strong>Drone weather</strong><span>Wind, gusts and cloud for a flight today.</span></a></li>
-        <li><a href="/skybound.html"><strong>Drone guide</strong><span>From first sim hours to a legal first flight.</span></a></li>
-        <li><a href="/assistant.html"><strong>LaB Assistant</strong><span>Where to find music, sound, stock or software.</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="about" aria-labelledby="about-h">
-    <div class="wrap start-grid">
-      <div class="about">
-        <div class="about-photo"><img src="/assets/bobby.webp" alt="Bobby on set" width="1600" height="1094" loading="lazy"></div>
-        <h2 class="h-section" id="about-h">I’m Bobby.</h2>
-        <p>LaB Media is me, in Shelby Township, Michigan. I design and build websites, and I shoot and cut films. Most weekends I’m on set with <a class="link" href="https://bcp.labmedia.work/">Ballcap Productions</a>, the crew I make short films with.</p>
-        <p>Have a business, a band or a craft that deserves better than a template? Tell me about it.</p>
-      </div>
-      <div id="start">
-        <p class="label">Start a project</p>
-        <h2 class="h-section" style="margin:14px 0 28px">What are we making?</h2>
-        <form class="form" id="start-form" data-endpoint="https://sideways.labmedia.work/api/lab-contact">
-          <div class="two">
-            <label class="field">Your name<input name="name" autocomplete="name" maxlength="120" required></label>
-            <label class="field">Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-          </div>
-          <fieldset class="kinds"><legend>Project type</legend>
-            <label><input type="radio" name="kind" value="Website"><span>Website</span></label>
-            <label><input type="radio" name="kind" value="Film"><span>Film</span></label>
-            <label><input type="radio" name="kind" value="Website and film"><span>Both</span></label>
-            <label><input type="radio" name="kind" value="Something else"><span>Something else</span></label>
-          </fieldset>
-          <label class="field">Message<textarea name="message" maxlength="4500" required placeholder="Who it’s for, what you have, and when you need it."></textarea></label>
-          <label class="trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn" type="submit">Send</button><a class="link" href="contact.html#emailLink">Or email me</a></div>
-          <p class="form-status" id="start-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="start">
+      <img src="/assets/bobby.webp" alt="Bobby on set" width="1600" height="1094" loading="lazy">
+      <div><h2 id="about-h">Got something worth showing?</h2><p>I’m Bobby. LaB Media is me, in Shelby Township, Michigan. Most weekends I’m on set with <a href="https://bcp.labmedia.work/">Ballcap Productions</a>.</p></div>
+      <div class="acts"><button type="button" class="pill solid" data-ask>Start a project</button><a class="pill" href="contact.html#emailLink">Email me</a></div>
     </div>
   </section>
 
   <noscript>
-    <section class="section"><div class="wrap">
+    <section class="sec">
       <nav id="plainDirectory" aria-label="Tools without scripts"><h2>Tools</h2><ul><li><a href="sun.html">Golden Hour</a></li><li><a href="ideas.html">Story generator</a></li><li><a href="droneweather.html">Drone weather</a></li><li><a href="skybound.html">Drone guide</a></li><li><a href="assistant.html">LaB Assistant</a></li></ul></nav>
-      <h2>Work</h2>
-      <ul>
+      <h2>Work</h2><ul>
         <li><a href="https://www.youtube.com/watch?v=HtF4L9RpkaU">MOZ Interiors — Commercial</a></li>
         <li><a href="https://www.youtube.com/watch?v=CPvxM8GrCg8">Anthony Brass — Artist film</a></li>
         <li><a href="/pond/film-full/lejuice.mp4">LéJuice — Commercial</a></li>
         <li><a href="https://www.youtube.com/watch?v=ZXYtZmIRiRI">The Pandys — Music video</a></li>
         <li><a href="https://sweetbabemusic.com">Sweet Babe — Website</a></li>
-        <li><a href="https://sideways.labmedia.work/">Sideways Studio — Website (concept)</a></li>
-        <li><a href="https://splitbone-room.labmedia.work/">Splitbone Studios — Website (concept)</a></li>
-        <li><a href="https://bcp.labmedia.work/">Ballcap Productions — Website</a></li>
       </ul>
-    </div></section>
+    </section>
   </noscript>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand"><a class="logo" href="/"><img src="/images/WhiteBeakerLogo.png" alt="" width="22" height="18">LaB Media</a><p>Websites and films by Bobby Baldwin, made in Shelby Township, Michigan.</p></div>
-      <nav aria-label="Directory">
-        <h2>Work</h2>
-        <ul><li><a href="/work.html">All work</a></li><li><a href="/films.html">Films</a></li><li><a href="portfolio.html">Production notes</a></li></ul>
-      </nav>
-      <nav aria-label="Tools and notebook">
-        <h2>Tools</h2>
-        <ul><li><a href="tools.html">All tools</a></li><li><a href="resources.html">Notebook</a></li><li><a href="events.html">Events</a></li><li><a id="pondWord" href="/explore.html">Explore with Labcoon</a></li></ul>
-      </nav>
-      <nav aria-label="Find Bobby online">
-        <h2>Elsewhere</h2>
-        <ul><li><a href="https://www.youtube.com/@ThisIsLabMedia">YouTube</a></li><li><a href="https://www.instagram.com/thisislabmedia/">Instagram</a></li><li><a href="https://www.linkedin.com/in/baldwinrobert/">LinkedIn</a></li><li><a href="contact.html">About LaB</a></li></ul>
-      </nav>
-    </div>
-    <div class="foot-bottom">
-      <span>Made in Shelby Twp, MI</span>
-      <a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60" loading="lazy"></a>
-      <span>© 2026 LaB Media</span>
-    </div>
-  </div>
+<footer class="foot">
+  <span>Made in Shelby Twp, MI · © 2026 LaB Media</span>
+  <nav aria-label="Directory"><a href="tools.html">Tools</a><a href="resources.html">Notebook</a><a href="events.html">Events</a><a href="portfolio.html">Production notes</a><a href="contact.html">About LaB</a><a id="pondWord" href="/explore.html">Explore with Labcoon</a></nav>
+  <nav aria-label="Find Bobby online"><a href="https://www.youtube.com/@ThisIsLabMedia">YouTube</a><a href="https://www.instagram.com/thisislabmedia/">Instagram</a><a href="https://www.linkedin.com/in/baldwinrobert/">LinkedIn</a><a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60" loading="lazy"></a></nav>
 </footer>
+
+<dialog class="sheet" id="sheet" aria-label="Project"><button type="button" class="pill x" data-close>Close</button><div class="sheet-body"></div></dialog>
+<dialog class="player" id="player" aria-label="Film player"><div class="player-bar"><strong id="player-title"></strong><button type="button" class="pill" data-close>Close</button></div><div class="player-screen"></div></dialog>
+<dialog id="ask" aria-labelledby="ask-h">
+  <form class="form" id="ask-form" data-endpoint="https://sideways.labmedia.work/api/lab-contact">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="ask-h">Start a project</h2><button type="button" class="pill" data-close>Close</button></div>
+    <label class="field">Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+    <label class="field">Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label class="field">What are we making?<textarea name="message" maxlength="4500" required placeholder="Who it’s for, what you have, and when you need it."></textarea></label>
+    <label class="trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="pill solid" type="submit">Send</button><a class="pill" href="contact.html#emailLink">Or email me</a></div>
+    <p id="ask-status" role="status" aria-live="polite" style="margin:0;color:var(--dim)"></p>
+  </form>
+</dialog>
 </body>
 </html>
