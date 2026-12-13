@@ -1,446 +1,3129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain">
-<title>LaB Media · Custom websites and tools by Bobby Baldwin</title>
-<meta name="description" content="I’m Bobby. I build custom websites and tools in Shelby Township, Michigan. Try a site, plan a shoot, or tell me what you have in mind.">
-<meta name="theme-color" content="#0b0a09"><link rel="canonical" href="https://labmedia.work/">
-<meta property="og:title" content="LaB Media · Bobby Baldwin"><meta property="og:description" content="Custom websites and hands-on tools from Shelby Township, Michigan."><meta property="og:image" content="https://labmedia.work/assets/lab-media-share.jpg"><meta property="og:url" content="https://labmedia.work/"><meta property="og:type" content="website">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LaB Media · Custom websites and tools by Bobby Baldwin">
+<meta charset="utf-8">
+<link rel="canonical" href="https://labmedia.work/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09" id="theme-meta">
+<title>LaB Media — Bobby Baldwin, Shelby Township</title>
+<meta name="description" content="Custom websites, films and tools by Bobby Baldwin at LaB Media in Shelby Township, Michigan.">
+<meta property="og:title" content="LaB Media">
+<meta property="og:description" content="Custom websites, films and tools by Bobby Baldwin in Shelby Township, Michigan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://labmedia.work/a/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/images/WhiteBeakerLogo.png"><link rel="preload" href="/assets/regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Rye&display=swap&text=EAGLS" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=UnifrakturMaguntia&family=Yellowtail&family=Tilt+Neon&family=Oswald:wght@600;700&display=swap&text=.ABCDEFGHIJLMNOPQRSTUVWYabcdefgilmnoprstuvwy%C2%B7" rel="stylesheet"><link rel="stylesheet" href="/edition/home.css?v=phase2-v1">
-<script>document.documentElement.classList.add("work-sequence");if(location.hash==="#fly")location.replace("/skybound.html");if(location.hash==="#pond")location.replace("/explore.html");if(['#gone','#scattered'].includes(location.hash))location.replace('/portfolio.html'+location.search+location.hash);if(location.hash==='#directory')location.replace('/directory/index.html'+location.search+location.hash);if(['#work','#make','#golden-hour','#wind','#drone-school'].includes(location.hash))location.replace('/field.html'+location.search+location.hash);</script>
-<script defer src="/edition/vendor/gsap.min.js?v=a54d1eac0991"></script><script defer src="/edition/vendor/ScrollTrigger.min.js?v=a3c80b659767"></script>
-<script defer src="/title-sequence/shared/work.js?v=film-program-1"></script><script defer src="/edition/home.js?v=report-cut-1"></script>
-<link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
-<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=first-listen"></script>
-<link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M7 11V7h4M25 11V7h-4M7 21v4h4M25 21v4h-4' stroke='%23ffd23a' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ebe6db'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+:root{
+  --tint:#0b0a09;
+  --disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,monospace;
+  --cam:cubic-bezier(.22,1,.36,1);
+  --rack:cubic-bezier(.65,0,.35,1);
+  --out:cubic-bezier(.2,.8,.2,1);
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;max-width:100%;overflow:hidden}
+body{
+  margin:0;
+  background:color-mix(in oklab,#0b0a09 82%,var(--tint));
+  color:#efe9de;
+  font:16px/1.5 var(--sans);
+  transition:background-color .55s ease;
+  overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+h1,h2,h3,p{margin:0;font-weight:400}
+a{color:inherit}
 
-<link rel="stylesheet" href="/edition/site-tour/tour.css?v=first-listen"><script defer src="/edition/site-tour/tour.js?v=first-listen"></script>
-<script defer src="/home-refresh.js?v=8697b0d87699"></script>
-<script defer src="/contact-form.js?v=first-listen"></script><link rel="stylesheet" href="/edition/editorial.css?v=footer-marks-1">
-<link rel="stylesheet" href="/edition/inquiry.css?v=first-listen">
-<link rel="stylesheet" href="/edition/golden-hour.css?v=session-preview-1">
-<script defer src="/sun-calc.js?v=detroit-1"></script><script defer src="/edition/golden-hour.js?v=field-1"></script>
+/* ---- viewfinder canvas ---- */
+#view{
+  position:fixed;inset:0;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;
+  cursor:grab;
+}
+#view.drag{cursor:grabbing}
+body.wide #view{cursor:default}
+
+.layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.layer.back{
+  filter:blur(7px) grayscale(1) brightness(.3);
+  will-change:opacity,filter;
+}
+.layer.front{
+  clip-path:inset(var(--ft) var(--fr) var(--fb) var(--fl) round 4px);
+  will-change:filter,clip-path;
+}
+.wall{
+  position:absolute;left:0;top:0;
+  transform-origin:0 0;
+  will-change:transform;
+}
+
+/* ---- wall tiles ---- */
+.tile{
+  position:absolute;overflow:hidden;border-radius:8px;
+  background:#1c1b18 center/cover;
+  box-shadow:0 0 0 0 transparent;
+  transition:box-shadow .4s var(--cam);
+}
+.tile.txt{display:grid;place-items:center;font-family:var(--serif);font-style:italic}
+.t-hi{background:#e8e3d8;color:#17150f;font-size:min(30vw,180px)}
+.t-3d{
+  background:#0e0d16;
+  background-image:
+    linear-gradient(rgba(155,140,255,.26) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(155,140,255,.26) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.t-3d .mark{
+  font:400 min(30vw,190px)/1 var(--disp);
+  font-style:normal;color:#9b8cff;
+  transform:perspective(420px) rotateX(16deg) rotateY(-18deg);
+  text-shadow:5px 5px 0 #2a2350;
+}
+.t-tl{
+  background:radial-gradient(circle at 50% 44%,#ffcf8a 0,#ff8a3d 26%,#2a1608 66%,#0b0a09 100%);
+}
+.t-tl .mark{
+  font-family:var(--disp);font-style:normal;
+  font-size:min(19vw,124px);line-height:.9;
+  color:#0b0a09;mix-blend-mode:multiply;
+  letter-spacing:.02em;
+}
+.t-say{background:#ff5b5b;color:#17150f;font-size:min(20vw,130px)}
+
+/* wide-angle per-tile caption (fades in smoothly when pulled back to 24mm) */
+.tcap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:calc(var(--cap-pad,20px) * 1.9) var(--cap-pad,20px) var(--cap-pad,20px);
+  background:linear-gradient(transparent,rgba(11,10,9,.92) 62%);
+  color:#efe9de;
+  font:600 var(--cap-fs,32px)/1.15 var(--sans);
+  letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  opacity:0;
+  transition:opacity .36s ease;
+  pointer-events:none;
+}
+body.wide .layer.front .tcap{opacity:1}
+body.wide .layer.front .tile.active{
+  box-shadow:0 0 0 var(--tile-ring,5px) var(--tc,#ffd23a);
+}
+
+/* ---- viewfinder frame (tracks the lens dynamically between 50mm and 24mm) ---- */
+.frame{
+  position:fixed;z-index:3;pointer-events:none;
+  left:var(--vfl,var(--fl));right:var(--vfr,var(--fr));
+  top:var(--vft,var(--ft));bottom:var(--vfb,var(--fb));
+  transition:transform .4s var(--cam);
+}
+.frame i{
+  position:absolute;width:24px;height:24px;
+  border:2px solid rgba(255,255,255,.9);
+  transition:border-color .38s ease,transform .48s var(--cam),opacity .35s ease;
+}
+.frame i:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0}
+.frame i:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0}
+.frame i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0}
+.frame i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0}
+.frame.lock i{border-color:#ffd23a}
+.frame.lock i:nth-child(1){transform:translate(3px,3px)}
+.frame.lock i:nth-child(2){transform:translate(-3px,3px)}
+.frame.lock i:nth-child(3){transform:translate(3px,-3px)}
+.frame.lock i:nth-child(4){transform:translate(-3px,-3px)}
+body.wide .frame i{border-color:rgba(255,255,255,.42)}
+.frame .cross{
+  position:absolute;left:50%;top:50%;
+  width:16px;height:16px;margin:-8px;opacity:.68;
+  transition:opacity .32s ease,transform .42s var(--cam);
+}
+.frame .cross::before,.frame .cross::after{content:"";position:absolute;background:#fff}
+.frame .cross::before{left:7px;top:0;width:2px;height:16px}
+.frame .cross::after{top:7px;left:0;height:2px;width:16px}
+body.wide .frame .cross{opacity:0;transform:scale(.5)}
+.frame.pull{transform:scale(.975)}
+
+.lower{
+  position:fixed;z-index:3;
+  left:var(--fl);right:var(--fr);
+  top:calc(100% - var(--fb) + 12px);
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  pointer-events:none;
+  transition:opacity .3s ease,transform .4s var(--cam);
+}
+.lower b{font-weight:600;font-size:16px}
+.lower span{font-size:13.5px;opacity:.75;text-align:right}
+.lower .sw{display:inline-block;transition:opacity .2s ease,transform .3s var(--cam)}
+.lower.chg .sw{opacity:0;transform:translateY(4px)}
+body.wide .lower{opacity:0;transform:translateY(6px)}
+
+/* ---- top HUD: timecode + camera focal-length selector (24mm | 50mm) ---- */
+.hud{
+  position:fixed;z-index:12;
+  left:18px;right:18px;
+  top:calc(14px + var(--sat));
+  display:flex;justify-content:space-between;align-items:center;
+  font:12px var(--mono);
+  pointer-events:none;
+}
+.hud .l{display:flex;align-items:center;gap:7px;opacity:.88}
+.rec-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#ff4a3d;animation:blink 1s steps(2) infinite;
+}
+@keyframes blink{50%{opacity:.18}}
+
+.lens-sw{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:2px;padding:3px;
+  border-radius:99px;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(11,10,9,.52);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.lens-sw button{
+  border:0;border-radius:99px;padding:6px 11px;
+  background:transparent;color:rgba(239,233,222,.68);
+  font:500 12px/1 var(--mono);letter-spacing:.01em;
+  transition:background .28s ease,color .28s ease,transform .14s var(--out);
+}
+.lens-sw button.on{
+  background:#ffd23a;color:#0b0a09;font-weight:600;
+}
+.lens-sw button.press{transform:scale(.94)}
+
+/* ---- focal-length zoom ring scale (appears during lens travel) ---- */
+.zring{
+  position:fixed;z-index:5;left:50%;
+  bottom:calc(109px + var(--sab));
+  transform:translateX(-50%);
+  width:min(210px,56vw);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .28s ease;
+}
+.zring.show{opacity:1}
+.zring .ticks{
+  position:relative;height:14px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.zring .ticks i{width:1px;height:5px;background:rgba(239,233,222,.34)}
+.zring .ticks i.maj{height:10px;background:rgba(239,233,222,.72)}
+.zring .needle{
+  position:absolute;bottom:0;left:100%;
+  width:2px;height:14px;margin-left:-1px;
+  background:#ffd23a;border-radius:1px;
+}
+.zring .znums{
+  display:flex;justify-content:space-between;
+  margin-top:4px;font:10px/1 var(--mono);opacity:.65;
+}
+
+.dots{
+  position:fixed;z-index:4;left:50%;
+  bottom:calc(64px + var(--sab));
+  transform:translateX(-50%);
+  display:grid;grid-template-columns:repeat(3,6px);gap:5px;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+.dots i{
+  width:6px;height:6px;border-radius:2px;background:#fff;opacity:.24;
+  transition:opacity .25s ease,transform .35s var(--cam);
+}
+.dots i.on{opacity:1;transform:scale(1.22)}
+body.wide .dots{opacity:0}
+
+/* ---- bottom camera exposure bar (live mm, f-stop, shutter, ISO, EV) ---- */
+.exp{
+  position:fixed;z-index:4;left:18px;right:18px;
+  bottom:calc(49px + var(--sab));
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font:11.5px/1.2 var(--mono);font-variant-numeric:tabular-nums;
+  opacity:.74;
+  pointer-events:none;
+}
+.exp .meter{
+  display:flex;align-items:baseline;gap:9px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.exp .mm{color:#ffd23a;font-weight:600}
+.exp .ev{opacity:.7;transition:color .2s ease}
+.exp .ev.hot{color:#ffd23a;opacity:1}
+.exp .right{white-space:nowrap;opacity:.72}
+
+.hint{
+  position:fixed;z-index:4;left:18px;right:18px;
+  top:calc(var(--ft) - 38px);
+  text-align:center;font-family:var(--serif);font-style:italic;font-size:17px;
+  opacity:0;transition:opacity .5s ease;pointer-events:none;
+}
+.hint.show{opacity:.84}
+body.wide .hint{opacity:0}
+
+/* ---- The Drop project sheet (full-color, camera-eased) ---- */
+.proj{
+  position:fixed;z-index:20;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  background:var(--pbg,#e8e3d8);
+  color:var(--pfg,#14120e);
+  visibility:hidden;
+  pointer-events:none;
+}
+.proj.open{visibility:visible;pointer-events:auto}
+.proj.open.contact-arriving{pointer-events:none}
+.proj .in{
+  max-width:600px;width:100%;margin:0 auto;
+  padding:calc(20px + var(--sat)) 22px calc(120px + var(--sab));
+  transition:transform .38s var(--cam);
+}
+.proj .grab{
+  display:block;width:44px;height:5px;border-radius:9px;
+  background:currentColor;opacity:.32;margin:0 auto 40px;
+}
+.proj h2{
+  font-family:var(--disp);
+  font-size:clamp(54px,16.5vw,98px);
+  line-height:.88;letter-spacing:.01em;
+}
+/* The heading receives focus on open; keep visible rings on interactive controls. */
+.proj #ptitle:focus{outline:none}
+.proj .meta{
+  display:flex;flex-wrap:wrap;gap:4px 14px;
+  font:12px/1.4 var(--mono);opacity:.74;margin-top:12px;
+}
+.proj .line{
+  font-family:var(--serif);
+  font-size:clamp(19px,5.2vw,22px);
+  line-height:1.36;margin-top:14px;max-width:34ch;
+}
+
+/* showcases: show the real work */
+.showcase{
+  margin-top:26px;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .55s ease .24s,transform .7s var(--cam) .24s;
+}
+.proj.open .showcase{opacity:1;transform:none}
+.showcase + .showcase{margin-top:30px}
+
+/* scroll-triggered reveal (Sweet Babe spinning record desktop showcase) */
+.reveal{
+  margin-top:38px;padding-top:28px;
+  border-top:2px solid color-mix(in oklab,currentColor 22%,transparent);
+  opacity:.15;transform:translateY(22px);filter:blur(4px);
+  transition:opacity .7s ease,transform .8s var(--cam),filter .7s ease;
+}
+.reveal.inview{opacity:1;transform:none;filter:blur(0)}
+.reveal .kicker{
+  font:11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  opacity:.72;
+}
+.reveal .rline{
+  font-family:var(--serif);font-style:italic;
+  font-size:21px;line-height:1.3;margin:6px 0 18px;max-width:30ch;
+}
+
+.cap{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  margin-top:10px;font:12px/1.4 var(--mono);opacity:.78;
+}
+.cap b{font-weight:600}
+.cap span:last-child{text-align:right}
+
+/* phone frame */
+.phone{
+  width:min(68vw,270px);max-width:100%;margin:0 auto;
+  border-radius:36px;padding:9px;background:#0d0c0a;
+  box-shadow:0 30px 56px -26px rgba(0,0,0,.58),inset 0 0 0 1.5px rgba(255,255,255,.14);
+}
+.phone .scr{
+  position:relative;aspect-ratio:485/900;border-radius:28px;
+  overflow:hidden;background:#0b0a09;cursor:pointer;
+}
+.phone .scr img{display:block;width:100%;height:auto;will-change:transform}
+.phone .scr .ps{
+  position:absolute;right:10px;bottom:10px;
+  padding:5px 10px;border-radius:99px;
+  background:rgba(11,10,9,.72);color:#fff;
+  font:11px var(--mono);opacity:0;transition:opacity .28s ease;
+}
+.phone .scr.paused .ps{opacity:1}
+
+.tdots{display:flex;justify-content:center;gap:8px;margin-top:13px}
+.tdots button{
+  width:28px;height:6px;padding:0;border:0;border-radius:9px;
+  background:currentColor;opacity:.26;
+  transition:opacity .35s ease,width .45s var(--cam);
+}
+.tdots button.on{opacity:.9;width:44px}
+
+/* dual phone showcase (Tools) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.duo .phone{width:100%;border-radius:24px;padding:6px}
+.duo .phone .scr{border-radius:18px;cursor:pointer}
+.duo a{text-decoration:none;display:block;transition:transform .2s var(--out)}
+.duo a:active{transform:scale(.97)}
+
+/* desktop browser frame */
+.browser{
+  border-radius:12px;overflow:hidden;background:#161512;
+  box-shadow:0 28px 56px -28px rgba(0,0,0,.56);
+}
+.browser .bar{display:flex;align-items:center;gap:5px;padding:8px 10px}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
+.browser .bar span{
+  flex:1;margin-left:8px;padding:3px 10px;border-radius:6px;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.76);
+  font:11px var(--mono);text-align:center;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.browser .vp{
+  position:relative;aspect-ratio:1100/696;overflow:hidden;background:#0b0a09;
+}
+.browser .vp > img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .85s ease;
+}
+.browser .vp > img.on{opacity:1}
+
+/* interactive vinyl record overlay (Sweet Babe desktop) */
+.rec-disc{
+  position:absolute;left:34.36%;top:8.76%;width:31.27%;aspect-ratio:1;
+  border-radius:50%;touch-action:none;cursor:grab;will-change:transform;
+}
+.rec-disc:active{cursor:grabbing}
+.rec-disc img{width:100%;height:100%;display:block;pointer-events:none}
+
+/* film player & stills */
+.player{
+  position:relative;display:block;border-radius:12px;overflow:hidden;
+  background:#0b0a09;aspect-ratio:16/9;text-decoration:none;
+}
+.player img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(1);transition:transform 12s cubic-bezier(.3,0,.2,1);
+}
+.proj.open .player img{transform:scale(1.07)}
+.player .pl{
+  position:absolute;left:12px;bottom:12px;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px 8px 8px;border-radius:99px;
+  background:rgba(15,14,12,.76);color:#efe9de;
+  font:600 14px var(--sans);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.player .pl i{position:relative;width:30px;height:30px;border-radius:50%;background:#efe9de;flex:none}
+.player .pl i::after{
+  content:"";position:absolute;left:12px;top:9px;
+  border-left:10px solid #0f0e0c;border-top:6px solid transparent;border-bottom:6px solid transparent;
+}
+.stills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stills img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+
+/* The Drop facts list */
+.proj .facts{margin-top:26px;border-top:2px solid currentColor}
+.proj .facts div{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;
+  padding:13px 0;
+  border-bottom:1px solid color-mix(in oklab,currentColor 24%,transparent);
+  opacity:0;transform:translateY(12px);
+}
+.proj.open .facts div{
+  animation:rise .52s var(--cam) forwards;
+  animation-delay:calc(.26s + var(--i) * .05s);
+}
+@keyframes rise{to{opacity:1;transform:none}}
+.proj .facts b{font:700 18.5px/1.2 var(--sans);letter-spacing:-.02em}
+.proj .facts span{font:12px/1.35 var(--mono);opacity:.76;text-align:right;max-width:17ch}
+
+.proj .go{
+  display:inline-block;margin-top:22px;font-weight:600;
+  text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px;
+}
+
+/* bottom close pill (The Drop style, camera-eased) */
+.backb{
+  position:fixed;z-index:22;left:50%;
+  bottom:calc(18px + var(--sab));
+  transform:translate(-50%,170%);
+  border:0;border-radius:99px;padding:14px 22px;
+  background:var(--pfg,#14120e);color:var(--pbg,#e8e3d8);
+  font-weight:600;font-size:15px;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.45);
+  transition:transform .48s var(--cam);
+  pointer-events:none;
+}
+.backb.visible{transform:translate(-50%,0);pointer-events:auto}
+.backb.press{transform:translate(-50%,0) scale(.95);transition-duration:.12s}
+
+.toast{
+  position:fixed;z-index:30;left:50%;
+  top:calc(16px + var(--sat));
+  transform:translate(-50%,-190%);
+  background:#efe9de;color:#0b0a09;
+  padding:10px 16px;border-radius:12px;font-size:14px;
+  transition:transform .42s var(--cam);
+  max-width:88vw;text-align:center;pointer-events:none;
+}
+.toast.visible{transform:translate(-50%,0)}
+
+/* soft scrim so the bottom pill never sits on top of readable content */
+.pscrim{
+  position:fixed;z-index:21;left:0;right:0;bottom:0;
+  height:calc(104px + var(--sab));
+  background:linear-gradient(to bottom,transparent,var(--pbg,#e8e3d8) 72%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none;
+}
+.pscrim.visible{opacity:1}
+
+/* film cards on project pages (poster + muted loop, opens the film player) */
+.player{border:0;padding:0;width:100%;cursor:pointer;color:inherit;font:inherit}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.player video.on{opacity:1}
+.player:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.player .pl{z-index:1}
+
+/* tile with a looping clip (front layer only) */
+.browser .vp .loopv,.phone .scr .loopv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile.cast-tile{background:#f3e9d3}
+.tile .sideways-cast{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.sideways-mini{margin:0;background:#f6efdf;border:1px solid #252923;border-radius:10px;overflow:hidden}
+.sideways-mini canvas{display:block;width:100%;height:auto;aspect-ratio:600/492;background:url('a/ssa-hero-loop.jpg') center/cover}
+.sideways-mini + .browser{margin-top:18px}
+.sideways-stage{position:relative}
+.sw-reel-slot{
+  position:absolute;left:18.333333%;top:48.373984%;width:63.333333%;height:43.445122%;
+  pointer-events:none;visibility:hidden;overflow:hidden;border-radius:6px;background:#161917;
+}
+.sw-reel-slot iframe{display:block;border:0;width:100%;height:100%}
+.reel-player-ready .sw-reel-slot,.reel-fallback .sw-reel-slot{visibility:visible;pointer-events:auto}
+.sw-reel-preview{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#171917}
+.sw-reel-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sw-reel-preview span{position:relative;background:#ffcf58;padding:8px 12px;border-radius:99px;font:700 12px var(--sans)}
+.sw-reel-slot .sw-reel-preview,.reel-fallback .sw-reel-slot iframe,.reel-player-ready .sw-reel-preview{display:none}
+.reel-fallback:not(.reel-player-ready) .sw-reel-preview{display:grid}
+.sideways-mini .sw-reel-actions{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:0 14px 12px;color:#292e2d}
+.sw-reel-actions a{font:600 13px/1.4 var(--sans);color:inherit;text-underline-offset:3px}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* facts rows that link out */
+.proj .facts a{text-decoration:none;color:inherit}
+.proj .facts a b::after{content:" ↗";font-weight:400;opacity:.6}
+.proj .go + .go{margin-left:18px}
+.proj .go.btn{background:none;border:0;border-bottom:2px solid currentColor;color:inherit;font:inherit;font-weight:600;padding:0 0 2px;cursor:pointer}
+
+/* 3D gallery */
+.kick{font:11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.74;margin:30px 0 10px}
+.wide-still{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trio img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:#0b0a09}
+.trio img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.compare{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0b0a09;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.compare .night{clip-path:inset(0 0 0 var(--cut,50%))}
+.compare .seam{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:#efe9de;pointer-events:none}
+.compare .seam::after{
+  content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;border-radius:50%;
+  background:#efe9de;box-shadow:0 4px 14px rgba(0,0,0,.4);
+}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.compare .tag{position:absolute;top:10px;padding:4px 9px;border-radius:99px;background:rgba(11,10,9,.66);color:#efe9de;font:11px var(--mono);pointer-events:none}
+.compare .tag.l{left:10px}.compare .tag.r{right:10px}
+
+/* Say hi: guided inquiry (same questions as the live labmedia.work form) */
+.ask{margin-top:24px}
+.ask fieldset{border:0;margin:0;padding:0;min-width:0}
+.ask legend{font:600 15px/1.3 var(--sans);margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{
+  display:inline-block;padding:10px 15px;border-radius:99px;
+  border:1.5px solid currentColor;font:600 15px/1 var(--sans);
+  transition:background .2s ease,color .2s ease;
+}
+.chips input:checked + span{background:#14120e;color:var(--pbg,#ff5b5b);border-color:#14120e}
+.chips input:focus-visible + span{outline:3px solid #14120e;outline-offset:2px}
+.ask .fld{display:block;margin-top:16px}
+.ask .fld > span{display:block;font:600 14px/1.3 var(--sans);margin-bottom:6px}
+.ask .fld > span em{font-style:normal;font-weight:400;opacity:.72}
+.ask input[type=text],.ask input[type=email],.ask textarea{
+  width:100%;padding:12px 13px;border-radius:10px;
+  border:1.5px solid rgba(20,18,14,.55);background:rgba(255,255,255,.38);
+  color:#14120e;font:16px/1.4 var(--sans);
+}
+.ask input:focus,.ask textarea:focus{outline:none;border-color:#14120e;background:rgba(255,255,255,.6)}
+.ask textarea{min-height:120px;resize:vertical}
+.ask .more{margin-top:4px}
+.ask .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ask .send{
+  margin-top:20px;width:100%;padding:15px 20px;border:0;border-radius:99px;
+  background:#14120e;color:var(--pbg,#ff5b5b);font:600 16px/1 var(--sans);
+}
+.ask .send[disabled]{opacity:.6}
+.ask .stat{margin-top:12px;font:13px/1.45 var(--mono);min-height:1.45em}
+.ask .stat a{font-weight:600}
+.ask .note{margin-top:10px;font:12px/1.45 var(--mono);opacity:.74}
+.sent{margin-top:24px;padding:20px;border-radius:14px;background:#14120e;color:var(--pbg,#ff5b5b)}
+.sent h3{font:400 44px/1 var(--disp)}
+.sent p{margin-top:8px;font-family:var(--serif);font-size:19px;line-height:1.35}
+.sent button{margin-top:14px;background:none;border:0;border-bottom:2px solid currentColor;color:inherit;font:600 15px var(--sans);padding:0 0 2px}
+@media(max-width:380px){.ask .row2{grid-template-columns:1fr}}
+
+/* ---- film player (our own: streams the film from this site, camera-monitor styling) ---- */
+.fp{
+  position:fixed;inset:0;z-index:40;background:#050505;color:#efe9de;
+  display:flex;flex-direction:column;
+  opacity:0;transition:opacity .32s ease;
+}
+.fp[hidden]{display:none}
+.fp.on{opacity:1}
+.fp-top{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:calc(12px + var(--sat)) 16px 10px;font:12px var(--mono);
+}
+.fp-top .fp-t{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-top .fp-t i{width:8px;height:8px;border-radius:50%;background:#ff4a3d;flex:none;opacity:.25}
+.fp.playing .fp-top .fp-t i{opacity:1;animation:blink 1s steps(2) infinite}
+.fp-x{
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);
+  border-radius:99px;padding:8px 14px;font:600 13px var(--sans);flex:none;
+}
+.fp-stage{position:relative;flex:1;display:grid;place-items:center;min-height:0;padding:0 12px}
+.fp-gate{position:relative;width:100%;max-width:calc((100vh - 170px) * 16 / 9);aspect-ratio:16/9;max-height:100%}
+.fp-gate video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.fp-gate b{position:absolute;width:18px;height:18px;border:2px solid rgba(255,255,255,.55);pointer-events:none}
+.fp-gate b:nth-of-type(1){left:-6px;top:-6px;border-right:0;border-bottom:0}
+.fp-gate b:nth-of-type(2){right:-6px;top:-6px;border-left:0;border-bottom:0}
+.fp-gate b:nth-of-type(3){left:-6px;bottom:-6px;border-right:0;border-top:0}
+.fp-gate b:nth-of-type(4){right:-6px;bottom:-6px;border-left:0;border-top:0}
+.fp-big{
+  position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;
+  border:0;background:rgba(239,233,222,.92);transition:opacity .25s ease,transform .25s var(--out);
+}
+.fp-big::after{content:"";position:absolute;left:29px;top:22px;border-left:20px solid #0b0a09;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.fp.playing .fp-big{opacity:0;transform:scale(.9);pointer-events:none}
+.fp-wait{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.2);border-top-color:#ffd23a;animation:spin .9s linear infinite;display:none}
+.fp.waiting .fp-wait{display:block}
+.fp.waiting .fp-big{opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fp-msg{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;font-size:14px}
+.fp-msg a{font-weight:600}
+.fp-bar{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px calc(14px + var(--sab));
+  font:12px var(--mono);font-variant-numeric:tabular-nums;
+  transition:opacity .35s ease,transform .35s var(--cam);
+}
+.fp.idle .fp-bar,.fp.idle .fp-top{opacity:0;transform:translateY(6px)}
+.fp.idle{cursor:none}
+.fp-bar button{
+  width:40px;height:40px;flex:none;border-radius:50%;border:0;
+  background:rgba(255,255,255,.08);display:grid;place-items:center;
+}
+.fp-bar button svg{width:18px;height:18px;fill:currentColor}
+.fp-scrub{position:relative;flex:1;height:32px;cursor:pointer;touch-action:none}
+.fp-scrub i{position:absolute;left:0;top:14px;height:4px;border-radius:2px}
+.fp-scrub .tr{right:0;background:rgba(255,255,255,.16)}
+.fp-scrub .bf{background:rgba(255,255,255,.3);width:0}
+.fp-scrub .pg{background:#ffd23a;width:0}
+.fp-scrub .kn{top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#ffd23a;left:0}
+.fp-scrub:focus-visible{outline:2px solid #ffd23a;outline-offset:2px;border-radius:4px}
+.fp-tc{min-width:4.4em;text-align:center}
+@media(max-width:520px){.fp-bar{gap:8px}.fp-bar .fp-fs{display:none}}
+
+/* permanent Say hi: bottom right on the wall, top right on project pages */
+.cta{
+  position:fixed;z-index:12;right:18px;
+  bottom:calc(67px + var(--sab));
+  border:0;border-radius:99px;padding:11px 18px;
+  background:#ffd23a;color:#0b0a09;font:600 15px/1 var(--sans);
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
+  transition:transform .4s var(--cam),opacity .3s ease,background .3s ease,color .3s ease;
+}
+.cta:active{transform:scale(.96)}
+.fx-toggle{
+  position:fixed;z-index:13;top:calc(9px + var(--sat));left:50%;
+  transform:translateX(-50%);min-height:40px;padding:0 10px;
+  border:1px solid rgba(239,233,222,.3);border-radius:99px;
+  background:#151413;color:#efe9de;font:600 11px/1 var(--mono);
+}
+.fx-toggle.inproj{left:16px;z-index:23;transform:none}
+.fx-toggle:focus-visible{outline:2px solid #ffd23a;outline-offset:3px}
+.cta:focus-visible{outline:3px solid #efe9de;outline-offset:3px}
+.cta.inproj{
+  z-index:23;bottom:auto;top:calc(14px + var(--sat));right:16px;
+  background:#14120e;color:var(--pbg,#e8e3d8);padding:10px 16px;font-size:14px;
+}
+.cta.away{opacity:0;pointer-events:none;transform:translateY(8px)}
+.cta.inproj.away{transform:translateY(-8px)}
+.endcta{
+  display:block;width:100%;margin-top:34px;padding:16px 20px;border:0;border-radius:99px;
+  background:#14120e;color:var(--pbg,#e8e3d8);font:600 16px/1 var(--sans);
+}
+
+/* Contact cue: one viewfinder-style signal lock, then hand off to the form. */
+.contact-cue{
+  position:fixed;z-index:24;inset:0;display:grid;place-items:center;
+  pointer-events:none;overflow:hidden;color:#fff3ea;
+}
+.contact-cue::before{
+  content:"";position:absolute;inset:0;background:#201719;
+  opacity:.94;
+}
+.contact-cue::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(transparent 44%,rgba(255,91,91,.18) 48%,#ff7972 50%,rgba(255,91,91,.14) 52%,transparent 56%);
+  animation:contact-scan 460ms cubic-bezier(.45,0,.24,1) both;
+}
+.contact-cue span{
+  position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+  padding:15px 23px;
+  background:linear-gradient(#ff7972,#ff7972) left top/12px 1px,
+    linear-gradient(#ff7972,#ff7972) left top/1px 12px,
+    linear-gradient(#ff7972,#ff7972) right bottom/12px 1px,
+    linear-gradient(#ff7972,#ff7972) right bottom/1px 12px;
+  background-repeat:no-repeat;
+  font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  animation:contact-lock 420ms var(--cam) both;
+}
+.contact-cue i{
+  width:7px;height:7px;border-radius:50%;background:#ff7972;
+  box-shadow:0 0 13px rgba(255,121,114,.8);
+}
+@keyframes contact-scan{
+  from{transform:translateY(-52%);opacity:.3}
+  46%{opacity:.85}
+  to{transform:translateY(52%);opacity:0}
+}
+@keyframes contact-lock{
+  from{opacity:0;transform:scale(1.16)}
+  48%{opacity:1;transform:scale(1)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* A quiet end-credit strip below the viewfinder controls. */
+.end-credit{
+  position:fixed;z-index:6;left:0;right:0;bottom:0;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  min-height:42px;padding:0 18px var(--sab);
+  border-top:1px solid rgba(239,233,222,.14);
+  background:#100f0d;color:#d4cec3;font:11px/1.2 var(--mono);
+}
+.end-credit[inert]{visibility:hidden}
+.end-credit a,.shelby-credit{
+  min-height:42px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  color:inherit;text-decoration:none;background:none;border:0;padding:0;font:inherit;
+}
+.end-credit a:hover,.shelby-credit:hover{color:#fff1df}
+.end-credit :is(a,button):focus-visible{outline:2px solid #ffd23a;outline-offset:2px}
+.end-credit .bp-slash{color:#d4ed4a}
+.shelby-credit{position:relative}
+.shelby-mark{color:#ffa194}
+.shelby-petal{position:absolute;z-index:1;bottom:18px;right:4px;pointer-events:none;color:#ffa194}
+@media(max-width:360px){.end-credit{padding-inline:11px;font-size:10px}.end-credit a,.shelby-credit{gap:4px}}
+.bp-cut{
+  position:fixed;inset:0;z-index:35;pointer-events:none;
+  display:grid;place-items:center;
+  background:#151714;color:#f5edda;
+}
+.bp-cut b{font:700 clamp(52px,13vw,114px)/1 var(--sans);letter-spacing:-.12em;padding-right:.12em}
+.bp-cut i{font-style:normal;color:#d4ed4a}
+
+/* Each project borrows the relevant client's visual language. */
+/* The record is the surface, not a player embedded in a card. */
+.proj.case-sb{background:radial-gradient(ellipse min(70vw,650px) 590px at 50% 240px,#ded63d17,transparent 74%),#12110d;color:#efe5bd}
+.case-sb .in,.case-ab .in,.case-moz .in{max-width:760px}
+.sb-case-showcase{margin:clamp(34px,7vw,65px) 0 36px;padding:0;border:0}
+.sb-case-deck{position:relative;width:min(72vw,465px);aspect-ratio:1;margin:0 auto;isolation:isolate}
+.sb-case-deck .rec-disc{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border:1px solid #d7ccb626;box-shadow:0 25px 64px #000a,0 0 72px #ded63d0d;cursor:pointer}
+.sb-case-deck .rec-disc:active{cursor:grabbing}
+.sb-case-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 18deg,transparent 30deg,#f2eedf21 45deg,transparent 62deg 197deg,#f2eedf16 225deg,transparent 245deg);mask:radial-gradient(circle,transparent 43%,#000 44%);mix-blend-mode:screen}
+.sb-case-arm{position:absolute;z-index:1;right:-6%;top:-4%;width:46%;transform-origin:82% 11.92%;pointer-events:none;touch-action:none;overflow:visible;filter:drop-shadow(0 8px 14px #0009)}
+.sb-case-arm .sb-arm-hit{pointer-events:stroke;touch-action:none;cursor:grab}
+.sb-case-arm:active .sb-arm-hit{cursor:grabbing}
+.sb-case-play{position:absolute;z-index:3;right:-3%;bottom:-1%;display:grid;place-items:center;width:clamp(49px,10vw,58px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:#ded63d;color:#151411;box-shadow:0 7px 20px #0008,0 0 0 5px #12110dcc;cursor:pointer}
+.sb-case-play svg{width:21px;height:21px;fill:currentColor}
+.sb-case-play .i-play{margin-left:3px}
+.sb-case-play .i-stop,.sb-case-play[aria-pressed=true] .i-play{display:none}
+.sb-case-play[aria-pressed=true] .i-stop{display:block}
+.sb-case-play:focus-visible{outline:2px solid #fff1c1;outline-offset:5px}
+.sb-case-caption{text-align:center;margin:28px 0 0;font:12px/1.5 var(--mono);color:#d3c599;letter-spacing:.02em}
+.sb-case-caption output:not([hidden]){display:block;margin-top:3px;color:#aaa07c;font-variant-numeric:tabular-nums}
+.sb-case-range:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.sb-case-range:focus{display:block;margin:10px auto;width:min(70%,320px);accent-color:#ded63d}
+.sb-case-status{text-align:center;font-size:13px}
+.proj.open .sb-case-deck .rec-disc img{animation:sb-case-flip .55s .15s cubic-bezier(.24,.74,.22,1) backwards}
+@keyframes sb-case-flip{from{transform:perspective(680px) rotateY(-87deg) scale(.92);opacity:.68}to{transform:none;opacity:1}}
+.proj .onset-card{margin:24px 0 0}
+.onset-card img{display:block;width:100%;border-radius:10px}
+.onset-card figcaption{margin-top:8px;font:12px var(--mono)}
+/* The site's gig poster and the two paths it was built to serve. */
+.sb-story{margin:clamp(42px,8vw,84px) 0 24px;border-top:1px solid #e3d58555}
+.sb-story p{margin:0}
+.sb-story .sb-story-kicker{margin:0 0 10px;color:#ddd164;font:12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sb-story h3{margin:0 0 12px;font:clamp(31px,6.2vw,54px)/.97 var(--serif);letter-spacing:-.04em}
+.sb-story .sb-story-copy{color:#e2d5b0;font:17px/1.48 var(--sans);max-width:42ch}
+.sb-gig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:25px 0 34px}
+.sb-gig img{display:block;width:100%;height:auto;background:#241d14}
+.sb-gig time{display:block;margin-top:4px;color:#f0e6bd;font:14px/1.45 var(--mono)}
+.sb-gig .sb-gig-city{margin:4px 0 16px;color:#d4c498;font:13px/1.4 var(--mono)}
+.sb-story-links{display:flex;flex-wrap:wrap;gap:5px 20px;margin-top:13px}
+.sb-story-links a{display:inline-flex;align-items:center;min-height:44px;color:#eadd70;text-underline-offset:5px;font-weight:650}
+.sb-book{border-top:1px solid #e3d58555;padding-top:25px}
+@media(max-width:580px){.sb-gig{grid-template-columns:minmax(0,1fr)}.sb-gig img{max-width:350px}}
+/* Practical 3D work: lead with the uses, then show the studies. */
+.proj.case-3d{background:#13141a;color:#f0edf9}
+.case-3d .in{max-width:920px}
+.case-3d .line{max-width:48ch}
+.scene-block{padding:24px 0 4px;margin:32px 0 46px;border-top:1px solid #d9d4ee55}
+.scene-overline{margin:0 0 8px;font:12px/1.4 var(--mono);color:#c9bafa;letter-spacing:.06em;text-transform:uppercase}
+.scene-block h3{font:clamp(32px,6vw,64px)/1 var(--serif);letter-spacing:-.046em;margin:0 0 12px}
+.scene-copy{font:17px/1.5 var(--sans);color:#ddd8ec;max-width:57ch;margin:0 0 16px}
+.scene-block figure{margin:0}
+.scene-monitor{position:relative;aspect-ratio:16/9;background:#090b0f;overflow:hidden}
+.scene-monitor img,.scene-feature img,.scene-feature video{display:block;width:100%;height:auto}
+.scene-monitor img{height:100%;object-fit:contain}
+.scene-monitor b{position:absolute;top:12px;left:12px;background:#101118df;color:#eee;padding:6px 8px;font:11px var(--mono);pointer-events:none}
+.scene-picks{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 0}
+.scene-picks button{min-height:44px;padding:5px 12px;border:1px solid #c4b6eb50;color:inherit;background:#22212b}
+.scene-picks button[aria-pressed=true]{background:#d8caff;color:#141120;border-color:#d8caff}
+.scene-picks button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.scene-note{font:12px/1.5 var(--mono);color:#c8bdd6;margin-top:10px}
+.scene-feature{overflow:hidden;background:#1b1616}
+.garage-shot{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0b0a09}
+.garage-shot img,.garage-shot video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.garage-shot video{opacity:0}
+.garage-shot video.has-frame{opacity:1}
+.garage-shot button{position:absolute;z-index:1;bottom:10px;right:10px;min-height:44px;padding:0 13px;border-radius:30px;background:#111217e8;color:#f4edf8;border:1px solid #e8deed70;font:12px var(--mono)}
+.trio .garage-shot{grid-column:1/-1}
+.scene-prop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.scene-prop img{display:block;width:100%;height:auto}
+@media(max-width:580px){.scene-prop{grid-template-columns:minmax(0,1fr)}}
+.proj.case-sw{color:#1a1b1d;background-color:#fbf3e2;background-image:radial-gradient(#3c3d3429 1px,transparent 1px);background-size:18px 18px}
+.case-sw .in{max-width:800px}
+.case-sw .line{font-family:var(--sans);font-weight:650;max-width:37ch}
+/* Sideways' case carries the original studio's ink, paper and lettering, not the LaB case grid. */
+.proj.case-sw{background-color:#fff5e4}
+.case-sw .in{max-width:1180px;padding-inline:clamp(21px,5vw,72px)}
+.case-sw .grab{margin-bottom:clamp(38px,5vw,65px)}
+.case-sw .showcase,.case-sw .facts{max-width:800px}
+.case-sw .line{font-size:clamp(19px,2.3vw,26px);max-width:39ch}
+.ssa-case-name{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.ssa-case-sign{display:block;width:100%;max-width:1050px;padding-bottom:clamp(2px,1vw,10px)}
+.ssa-case-logo{position:relative;display:block;width:100%;aspect-ratio:443.9/106;transform:rotate(-3deg);transform-origin:0 85%}
+.proj.open .ssa-case-logo{animation:ssa-ref-land .8s cubic-bezier(.3,1.7,.5,1) .10s backwards}
+.ssa-mark-vectors{display:block;width:100%;height:100%;overflow:visible}
+.ssa-case-ink{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .18s ease-out}
+.ssa-case-ink.is-playing{opacity:1}
+.ssa-case-source{position:absolute;width:2px;height:2px;left:0;top:0;opacity:0;overflow:hidden;pointer-events:none}
+.ssa-case-play{position:absolute;left:60.2%;top:11%;width:14%;height:67%;display:grid;place-items:center;background:none;color:#17181c}
+.ssa-case-play span{display:block;width:100%;height:100%;animation:ssa-ref-nudge 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.ssa-case-play svg{display:block;width:100%;height:100%;overflow:visible}
+.ssa-case-play path{fill:#f6b73c;stroke:#17181c;stroke-width:7;stroke-linejoin:round}
+.ssa-case-play:hover span,.ssa-case-play:focus-visible span{animation:none;transform:rotate(-5deg) scale(1.1)}
+.ssa-case-play:focus-visible{outline:2px solid #17181c;border-radius:10px;outline-offset:4px}
+.ssa-case-scribble{display:block;width:31%;margin:-3% 0 0 20%;position:relative;pointer-events:none}
+.ssa-case-scribble svg{display:block;width:100%;height:auto;overflow:visible}
+.ssa-case-pen{opacity:0;filter:drop-shadow(0 3px 0 #17181c32)}
+.ssa-case-scribble .pen-ready .ssa-case-pen{opacity:1}
+.case-sw .sideways-mini{border:2px solid #17181c;border-radius:17px;box-shadow:0 4px #17181c;background:#f8efdb}
+.case-sw .sw-reel-actions{padding-top:10px}
+.case-sw .sw-reel-actions a{border:2px solid #17181c;border-radius:999px;background:#fff5e4;padding:8px 13px;text-decoration:none;box-shadow:0 3px #17181c}
+@keyframes ssa-ref-land{
+  0%{opacity:0;transform:translateY(clamp(-46px,-7vw,-22px)) rotate(-11deg) scale(.89)}
+  55%{opacity:1}
+  100%{transform:rotate(-3deg)}
+}
+@keyframes ssa-ref-nudge{
+  0%,55%,100%{transform:translateX(0) scale(1)}
+  68%{transform:translateX(-5%) scale(.94,1.05)}
+  82%{transform:translateX(6%) scale(1.07,.95)}
+}
+.ssa-case-beat{margin:22px 0 0;padding:14px 0;border-top:1px solid #3333;font-size:16px}
+.ssa-case-beat b{background:#ffcb55;padding:1px 5px}
+.brass-highlight{margin:24px 0 0}
+.brass-highlight video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1b2621}
+.brass-highlight figcaption{margin:8px 0 0;font:600 13px/1.45 var(--sans)}
+
+/* dots: tap to jump */
+.dots{pointer-events:auto;grid-template-columns:repeat(3,16px);gap:0}
+.dots button{width:16px;height:16px;padding:0;border:0;background:none;display:grid;place-items:center}
+.dots button i{display:block}
+.dots button:focus-visible{outline:2px solid #ffd23a;border-radius:3px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .ssa-case-pen{opacity:1}
+}
+</style>
 </head>
 <body>
+<noscript>
+  <style>body{overflow:auto}.end-credit,#view,.hud,.cta,.fx-toggle{display:none!important}</style>
+  <main style="max-width:38rem;padding:2rem;margin:auto;color:#f7eddb">
+    <h1>LaB Media</h1><p>Custom websites, films and tools by Bobby Baldwin.</p>
+    <nav aria-label="LaB Media pages"><ul>
+      <li><a href="/sun.html">Golden Hour</a></li>
+      <li><a href="/room-light.html">Room Light</a></li>
+      <li><a href="/ideas.html">Story generator</a></li>
+      <li><a href="/droneweather.html">Drone weather</a></li>
+      <li><a href="/skybound.html">SkyBound</a></li>
+      <li><a href="/assistant.html">LaB Assistant</a></li>
+      <li><a href="/tools.html">All tools</a></li>
+      <li><a href="/resources.html">Resources</a></li>
+      <li><a href="/portfolio.html">Films</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul></nav>
+  </main>
+</noscript>
+<div id="view" aria-label="Drag or flick to move through the work. Tap the frame to open what is in it.">
+  <div class="layer back" id="backLayer"><div class="wall" id="wb"></div></div>
+  <div class="layer front" id="front"><div class="wall" id="wf"></div></div>
+</div>
+
+<div class="frame" id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="cross"></span></div>
+<div class="lower" id="lower"><b class="sw" id="lname">hi.</b><span class="sw" id="lline">Bobby · Shelby Township</span></div>
+<p class="hint" id="hint">Drag to look around. Tap the frame to open.</p>
+
+<div class="hud">
+  <span class="l"><span class="rec-dot"></span><span id="tc">00:00:00:00</span></span>
+  <div class="lens-sw" id="lens-sw" role="group" aria-label="Camera focal length">
+    <button type="button" id="b-wide" aria-pressed="false">24mm</button>
+    <button type="button" id="b-tight" aria-pressed="true" class="on">50mm</button>
+  </div>
+</div>
+
+<div class="zring" id="zring" aria-hidden="true">
+  <div class="ticks">
+    <i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i>
+    <span class="needle" id="zneedle"></span>
+  </div>
+  <div class="znums"><span>24mm</span><span>35</span><span>50mm</span></div>
+</div>
+
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="exp">
+  <span class="meter">
+    <span class="mm" id="m-mm">50mm</span>
+    <span id="m-f">f/4.0</span>
+    <span id="m-sh">1/100</span>
+    <span id="m-iso">ISO 200</span>
+    <span class="ev" id="m-ev">±0.0</span>
+  </span>
+  <span class="right" id="exp-r">LaB Media</span>
+</div>
+<button class="cta" id="cta" type="button">Say hi</button>
+<button class="fx-toggle" id="fxToggle" type="button" aria-label="Site sound effects" aria-pressed="true">FX on</button>
+<footer class="end-credit" id="endCredit" aria-label="LaB Media credits">
+  <a id="ballcapLink" href="https://bcp.labmedia.work/" aria-label="Film work at Ballcap Productions"><b aria-hidden="true">B<span class="bp-slash">/</span>P</b> Ballcap <span aria-hidden="true">↗</span></a>
+  <button type="button" class="shelby-credit" id="shelbyCredit" aria-label="Made in Shelby Township with love">Made in Shelby Twp with <span class="shelby-mark" aria-hidden="true">❤️</span></button>
+</footer>
+
+<article class="proj" id="proj" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ptitle">
+  <div class="in" id="pin"></div>
+</article>
+<div class="pscrim" id="pscrim" aria-hidden="true"></div>
+<button class="backb" id="backb" type="button">Back to viewfinder</button>
+
+<div class="fp" id="fp" role="dialog" aria-modal="true" aria-labelledby="fpTitle" hidden>
+  <div class="fp-top">
+    <span class="fp-t"><i></i><span id="fpTitle">Film</span></span>
+    <button class="fp-x" id="fpClose" type="button">Close</button>
+  </div>
+  <div class="fp-stage">
+    <div class="fp-gate">
+      <video id="fpv" playsinline preload="metadata"></video>
+      <b></b><b></b><b></b><b></b>
+      <button class="fp-big" id="fpBig" type="button" aria-label="Play"></button>
+      <span class="fp-wait" aria-hidden="true"></span>
+    </div>
+    <p class="fp-msg" id="fpMsg" role="status"></p>
+  </div>
+  <div class="fp-bar">
+    <button type="button" id="fpPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path id="fpPlayIcon" d="M7 4.5v15l13-7.5z"/></svg></button>
+    <span class="fp-tc" id="fpCur">0:00</span>
+    <div class="fp-scrub" id="fpScrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+      <i class="tr"></i><i class="bf"></i><i class="pg"></i><i class="kn"></i>
+    </div>
+    <span class="fp-tc" id="fpDur">0:00</span>
+    <button type="button" id="fpMute" aria-label="Mute"><svg viewBox="0 0 24 24"><path id="fpMuteIcon" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+    <button type="button" id="fpFs" class="fp-fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 0h2v5h-5v-2h3z"/></svg></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-if (location.hash === "#from-ballcap") {
-  history.replaceState(history.state, "", location.pathname + location.search);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const layer = document.createElement("div");
-    layer.className = "beaker-arrival";
-    layer.setAttribute("aria-hidden","true");
-    const mark = new Image();
-    mark.src = "/edition/beaker-arrival.svg";
-    layer.append(mark);
-    document.body.append(layer);
-    setTimeout(() => layer.remove(), 1400);
+(()=>{
+// ---- projects (The Drop's wording, colors & structure; Sweet Babe stays yellow)
+// Each tile also carries photometric exposure metadata (iso, f-stop, shutter, scene brightness lv 0..1)
+// so the camera's meter realistically steps as you pan across brighter or darker work.
+const P=[
+  {
+    k:'sb', n:'Sweet Babe', d:'Website', c:'#e6d64b',
+    img:'a/sb-desk.jpg',
+    exp:{iso:1600,f:1.8,sh:50,lv:.22}, // dark stage/vinyl screen
+    meta:['Website','Live acoustic music','Metro Detroit'],
+    line:'A site for Kyle Keaser’s live act — built around the rooms he’s played, live recordings, and booking in a few taps.',
+    show:'sb',
+    facts:[],
+  },
+  {
+    k:'sw', n:'Sideways Studio', wn:'Sideways', d:'Website · redesign', c:'#2fb5e8',
+    cast:true,
+    exp:{iso:320,f:3.2,sh:60,lv:.86}, // bright warm studio paper
+    meta:['Website · redesign preview','Animation studio','Metro Detroit'],
+    line:'A redesign for Al and Joe’s two-person animation shop. The name is the showreel: every letter of SIDEWAYS is a window onto their work.',
+    show:'sw',
+    facts:[
+      ['32 projects','Filters by kind of work'],
+      ['The 2024 reel','1:35'],
+      ['Pencil to picture','Drag to wipe board to final'],
+      ['A name that plays their work','Tap a letter to open it'],
+      ['A contact form you fill like a sentence','Goes to Joe']
+    ],
+    link:['ssa.labmedia.work','https://ssa.labmedia.work/']
+  },
+  {
+    k:'moz', n:'MOZ Interiors', wn:'MOZ', d:'Film · 6:02', c:'#c9c3b8',
+    img:'a/moz.jpg', still:'a/moz-still.jpg', stills:['a/moz.jpg','a/moz-still.jpg'], dur:'6:02',
+    exp:{iso:400,f:2.8,sh:50,lv:.72}, // bright architectural interior
+    meta:['Brand film','2024','6:02'],
+    line:'A film for MOZ Interiors, moving through the textures, light and character of a Detroit-designed space.',
+    show:'film', film:'moz',
+    filmCaption:['Inside the finished spaces','Material, light and proportion'],
+    link:['MOZ Interiors','https://www.mozinteriors.com/'],
+    facts:[
+      ['Brand film','One day in the finished spaces'],
+      ['Filmed','July 1, 2024'],
+      ['Camera and edit','Me on A-cam · Larry on B-cam'],
+      ['Running time','6:02']
+    ]
+  },
+  {
+    k:'ab', n:'Anthony Brass', wn:'A. Brass', d:'Film · 10:01', c:'#2f9c7f',
+    img:'a/brass.jpg', still:'a/brass-still.jpg', stills:['a/brass.jpg','a/brass-still.jpg'], dur:'10:01',
+    exp:{iso:1250,f:2.0,sh:50,lv:.32}, // moody painter studio
+    meta:['Artist spotlight','2024','10:01'],
+    line:'Anthony Brass makes vivid paintings and murals inspired by the small things in nature we tend to pass by. In this short film, he takes us through his Ferndale home studio and talks about the work in his own words.',
+    show:'film', film:'ab',
+    filmTitle:'Fine Art Full of Life',
+    filmCaption:['Inside the studio','Where Anthony paints on wood panels'],
+    link:['Anthony’s artwork','https://www.anthonybrass.com/'],
+    facts:[
+      ['Working full-time as an artist','Since 2019'],
+      ['Written and narrated','Anthony Brass'],
+      ['Filmed in Ferndale','March 4, 2024 · natural light'],
+      ['Behind the camera','Bobby Baldwin · Larry Asmar']
+    ]
+  },
+  {
+    k:'hi', n:'hi.', title:'About me', d:'Bobby · Shelby Township', c:'#e8e3d8',
+    txt:'hi.', cls:'t-hi',
+    exp:{iso:200,f:4.0,sh:100,lv:.96}, // bright warm cream paper
+    meta:['Bobby Baldwin','LaB Media','Shelby Township, MI'],
+    line:'I’m Bobby. I make films and build websites in Metro Detroit. A band’s site should feel like the band, and a tool for a shoot should be something I’d actually use in the field.',
+    show:'about', facts:[]
+  },
+  {
+    k:'3d', n:'3D work', d:'Scenes built in Blender', c:'#9b8cff',
+    img:'a/3d/news-anchor.webp',
+    exp:{iso:1600,f:2.8,sh:50,lv:.36},
+    meta:['Blender','Virtual sets, web scenes & props'],
+    line:'A fictional newsroom you can shoot in. A real recording studio you can step into on the web. Two different reasons to build a whole room in Blender.',
+    show:'3d',
+    facts:[]
+  },
+  {
+    k:'tl', n:'Tools', d:'Golden Hour · Room Light', c:'#ff8a3d',
+    txt:'<span class="mark">TOOLS</span>', cls:'t-tl',
+    exp:{iso:640,f:2.5,sh:50,lv:.48}, // golden hour glow
+    meta:['Tools I made','Free to use'],
+    line:'Small tools that make work, and life, a little easier.',
+    show:'tools',
+    facts:[
+      ['Golden Hour','Shoot time and sun direction','https://labmedia.work/sun.html'],
+      ['Room Light','Where to place your lights','https://labmedia.work/room-light.html'],
+      ['Story generator','Shoot ideas','https://labmedia.work/ideas.html'],
+      ['Drone weather','Before you fly','https://labmedia.work/droneweather.html'],
+      ['Drone guide','Where and how to fly','https://labmedia.work/skybound.html'],
+      ['LaB Assistant','Ask about a shoot','https://labmedia.work/assistant.html']
+    ]
+  },
+  {
+    k:'ssa', n:'Sideways · Al & Joe', wn:'Al & Joe', d:'Ready when you are', c:'#2fb5e8',
+    cast:true, same:'sw',
+    exp:{iso:320,f:3.2,sh:60,lv:.84} // bright cream site
+  },
+  {
+    k:'say', n:'Say hi', d:'Contact', c:'#ff5b5b',
+    txt:'say hi', cls:'t-say',
+    exp:{iso:500,f:2.8,sh:50,lv:.58},
+    meta:['Website · Video · Tool · Something else'],
+    line:'Making something? Tell me about it.',
+    show:'form',
+    facts:[
+      ['Website','Built from scratch'],
+      ['Video','Brand, doc, social'],
+      ['Tool','For your shoot or your shop']
+    ]
+  }
+];
+
+// standard 1/3-stop camera tables so meter values always read like real glass & sensor stops
+const ISO_STOPS=[100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200];
+const F_STOPS=[1.4,1.6,1.8,2.0,2.2,2.5,2.8,3.2,3.5,4.0,4.5,5.0,5.6];
+const SH_STOPS=[50,60,80,100,125];
+const WIDE_EXP={iso:800,f:2.8,sh:50,lv:.50};
+
+const snapStop=(val,arr)=>{
+  let best=arr[0], bd=1e9;
+  for(let i=0;i<arr.length;i++){const d=Math.abs(arr[i]-val);if(d<bd){bd=d;best=arr[i]}}
+  return best;
+};
+
+// 3x3 wall, hi. in the center
+const ORDER=['sb','sw','moz','ab','hi','3d','tl','ssa','say'];
+const byK=k=>P.find(p=>p.k===k);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+const view=$('#view'), backLayer=$('#backLayer'), wb=$('#wb'), wf=$('#wf'), front=$('#front'),
+      frame=$('#frame'), lower=$('#lower'), lname=$('#lname'), lline=$('#lline'),
+      proj=$('#proj'), pin=$('#pin'), backb=$('#backb'),
+      bWide=$('#b-wide'), bTight=$('#b-tight'), zring=$('#zring'), zneedle=$('#zneedle'),
+      mMm=$('#m-mm'), mF=$('#m-f'), mSh=$('#m-sh'), mIso=$('#m-iso'), mEv=$('#m-ev'),
+      dots=$('#dots'), hint=$('#hint'), toast=$('#toast'),
+      expR=$('#exp-r'), themeMeta=$('#theme-meta'), pscrim=$('#pscrim'), cta=$('#cta');
+
+// ---- quiet camera sounds, made in the browser (no files). Silent until the first touch,
+// and 'ambient' on Safari so the ring/silent switch mutes them and they never stop someone's music.
+// Each sound is built once, sample by sample, and normalised to a fixed quiet peak.
+let actx=null, SND=null;
+function audio(){
+  if(!actx){
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(_){}
+    actx=new C();
+    audioMaster=actx.createGain();audioMaster.gain.value=sfxOn?1:0;audioMaster.connect(actx.destination);
+  }
+  if(actx.state==='suspended')actx.resume().catch(()=>{});
+  if(!SND)SND={in:buildZoom(false),out:buildZoom(true),shutter:buildShutter(),pencil:buildPencilTick()};
+  return actx;
+}
+function makeBuf(sec,peakDb,fill){
+  const sr=actx.sampleRate,n=Math.round(sec*sr),x=new Float32Array(n);
+  fill(x,sr);
+  let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(x[i]));
+  const k=pk?Math.pow(10,peakDb/20)/pk:0;
+  const b=actx.createBuffer(1,n,sr),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=x[i]*k;
+  return b;
+}
+// RBJ biquad, coefficients refreshed by the caller so a centre frequency can sweep
+function bq(){let x1=0,x2=0,y1=0,y2=0,c=[0,0,0,0,0];
+  return{set(type,f,q,sr){const w=2*Math.PI*f/sr,al=Math.sin(w)/(2*q),cs=Math.cos(w),a0=1+al;
+      c=type==='bp'?[al/a0,0,-al/a0,-2*cs/a0,(1-al)/a0]:[(1+cs)/2/a0,-(1+cs)/a0,(1+cs)/2/a0,-2*cs/a0,(1-al)/a0]},
+    run(x){const y=c[0]*x+c[1]*x1+c[2]*x2-c[3]*y1-c[4]*y2;x2=x1;x1=x;y2=y1;y1=y;return y}}}
+const env=(t,a,d)=>t<0?0:t<a?t/a:Math.exp(-(t-a)/d);
+// zoom ring: a soft whir that rises going in and falls going out, with three faint detent ticks
+function buildZoom(out){
+  return makeBuf(.7,-30,(x,sr)=>{
+    const wf=bq(),tf=bq();tf.set('hp',3800,.7,sr);
+    for(let i=0;i<x.length;i++){
+      const t=i/sr,u=Math.min(1,t/.62);
+      if(i%32===0)wf.set('bp',out?2200*Math.pow(750/2200,u):900*Math.pow(2400/900,u),1.4,sr);
+      const swell=Math.sin(Math.PI*Math.min(1,t/.62));
+      let v=wf.run(Math.random()*2-1)*swell*swell;
+      let tick=0;for(const at of [.12,.27,.42])tick+=env(t-at,.001,.004);
+      v+=tf.run(Math.random()*2-1)*tick*.55;
+      x[i]=v;
+    }
+  });
+}
+// shutter: mirror up (click + small thump), curtain, mirror down
+function buildShutter(){
+  return makeBuf(.2,-20,(x,sr)=>{
+    const a=bq(),c=bq(),d=bq();a.set('bp',2600,.9,sr);c.set('hp',4200,.7,sr);d.set('bp',1900,1.1,sr);
+    let ph=0;
+    for(let i=0;i<x.length;i++){
+      const t=i/sr,n=Math.random()*2-1;
+      let v=a.run(n)*env(t,.001,.008);
+      ph+=2*Math.PI*(150*Math.pow(55/150,Math.min(1,t/.06)))/sr;
+      v+=Math.sin(ph)*env(t,.002,.018)*.35;
+      v+=c.run(n)*env(t-.045,.001,.004)*.5;
+      v+=d.run(n)*env(t-.085,.001,.012)*.8;
+      x[i]=v;
+    }
+  });
+}
+function buildPencilTick(){
+  return makeBuf(.085,-31,(x,sr)=>{for(let i=0;i<x.length;i++){
+    const t=i/sr;
+    x[i]=(.72*Math.sin(2*Math.PI*740*t)+.23*Math.sin(2*Math.PI*1330*t))*env(t,.003,.022);
+  }});
+}
+function play(k){
+  if(!interacted||!sfxOn)return;const a=audio();if(!a||!SND)return;
+  const s=a.createBufferSource();s.buffer=SND[k];s.connect(audioMaster);s.start();
+}
+const zoomSound=out=>play(out?'out':'in');
+const shutterSound=()=>play('shutter');
+
+let interacted=false, audioMaster=null, sfxOn=true;
+const fxToggle=$('#fxToggle');
+try{sfxOn=localStorage.getItem('lm3-sfx')!=='off'}catch(_){}
+function showSfx(){
+  fxToggle.textContent=sfxOn?'FX on':'FX off';
+  fxToggle.setAttribute('aria-pressed',String(sfxOn));
+  if(audioMaster)audioMaster.gain.value=sfxOn?1:0;
+}
+showSfx();
+const markInteracted=e=>{
+  if(!e.isTrusted||!sfxOn)return;
+  if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+  if(!interacted||actx?.state!=='running'){interacted=true;audio()}
+};
+for(const event of ['pointerdown','pointerup','click','keydown','touchend']){
+  addEventListener(event,markInteracted,{capture:true,passive:true});
+}
+fxToggle.addEventListener('click',()=>{
+  sfxOn=!sfxOn;
+  try{localStorage.setItem('lm3-sfx',sfxOn?'on':'off')}catch(_){}
+  showSfx();
+  if(sfxOn){interacted=true;play('pencil')}
+});
+const buzz=()=>{if(!interacted)return;try{navigator.vibrate&&navigator.vibrate(7)}catch(_){}};
+let toastT;
+const say=t=>{
+  toast.textContent=t;toast.classList.add('visible');
+  clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('visible'),2200);
+};
+
+// subtle press feedback (eased, no bounce)
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.lens-sw button,.backb');
+  if(!b)return;
+  b.classList.add('press');
+  const up=()=>{b.classList.remove('press');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+});
+
+dots.innerHTML=ORDER.map((k,i)=>{const t=byK(k);return `<button type="button" data-i="${i}" aria-label="${t.title||t.n}"><i></i></button>`}).join('');
+const dotEls=[...dots.querySelectorAll('i')];
+dots.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||isOpen||zooming)return;
+  const i=+b.dataset.i;
+  if(zoomedOut){setZoom(false,i);return}
+  goto(i);
+});
+
+// ---- wall geometry & camera state
+let W=innerWidth, H=innerHeight;
+let tw=320, th=260, gap=28, wallW=0, wallH=0;
+let F={l:0,t:0,r:0,b:0,w:0,h:0};
+let WF={l:0,t:0,r:0,b:0}; // wide-angle viewfinder bracket rectangle around the 3x3 grid
+let wide={x:0,y:0,s:.4};
+let centers=[], tilePos=[], frontTiles=[];
+let ox=0, oy=0, camX=0, camY=0, camS=1;
+let vx=0, vy=0, cur=4;
+let panRaf=0, followRaf=0, zoomRaf=0, zringT=0;
+let zoomedOut=false, zooming=false, isOpen=false, openedFrom='wall', openIdx=4;
+
+// ---- optical filter & live auto-exposure meter state
+let focusBlur=0;
+const meter={
+  mm:50, tMm:50,
+  logIso:Math.log2(200), tLogIso:Math.log2(200),
+  f:4.0, tF:4.0,
+  sh:100, tSh:100,
+  lv:.96, tLv:.96,
+  ev:0
+};
+
+function applyOpticalFilter(){
+  // combine lens rack-focus blur with subtle sensor auto-exposure compensation
+  const parts=[];
+  if(focusBlur>.05)parts.push(`blur(${focusBlur.toFixed(2)}px)`);
+  if(!reduce&&Math.abs(meter.ev)>.04){
+    const br=Math.max(.88,Math.min(1.12,1+meter.ev*.085));
+    parts.push(`brightness(${br.toFixed(3)})`);
+  }
+  front.style.filter=parts.join(' ');
+}
+
+const setFocus=b=>{focusBlur=b;applyOpticalFilter()};
+
+// compute real-time scene exposure target from what is currently inside the viewfinder
+function updateMeterTarget(){
+  if(zoomedOut&&!zooming){
+    meter.tLogIso=Math.log2(WIDE_EXP.iso);
+    meter.tF=WIDE_EXP.f;
+    meter.tSh=WIDE_EXP.sh;
+    meter.tLv=WIDE_EXP.lv;
+    meter.tMm=24;
+    return;
+  }
+  // blend exposure across nearby tiles based on distance to viewfinder center (center-weighted metering!)
+  const c=fc();
+  let wSum=0, logIsoSum=0, fSum=0, shSum=0, lvSum=0;
+  // distance in tile steps on each axis, so neighbours above and below (closer in px) don't bleed more than side ones
+  const falloff=.31, sx=tw+gap, sy=th+gap;
+  for(let i=0;i<centers.length;i++){
+    const nx=(centers[i].x+ox-c.x)/sx, ny=(centers[i].y+oy-c.y)/sy, d2=nx*nx+ny*ny;
+    const w=Math.exp(-d2/(2*falloff*falloff));
+    const ex=byK(ORDER[i]).exp;
+    wSum+=w;
+    logIsoSum+=w*Math.log2(ex.iso);
+    fSum+=w*ex.f;
+    shSum+=w*ex.sh;
+    lvSum+=w*ex.lv;
+  }
+  if(wSum>0){
+    const zoomMix=Math.max(0,Math.min(1,(50-meter.mm)/26));
+    const sceneLogIso=logIsoSum/wSum;
+    const sceneF=fSum/wSum;
+    const sceneSh=shSum/wSum;
+    const sceneLv=lvSum/wSum;
+    meter.tLogIso=sceneLogIso*(1-zoomMix)+Math.log2(WIDE_EXP.iso)*zoomMix;
+    meter.tF=sceneF*(1-zoomMix)+WIDE_EXP.f*zoomMix;
+    meter.tSh=sceneSh*(1-zoomMix)+WIDE_EXP.sh*zoomMix;
+    meter.tLv=sceneLv*(1-zoomMix)+WIDE_EXP.lv*zoomMix;
   }
 }
-</script>
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast"><a class="brand" id="navBrand" href="#main" aria-label="LaB Media home"><span class="brand-flask-wrap"><img class="brand-flask" src="/images/WhiteBeakerLogo.png" alt="" width="34" height="34"></span><span class="brand-word" aria-hidden="true">LAB<b class="brand-gap"></b>MEDIA</span></a><nav aria-label="Sections"><a href="#sites" data-sec="sites">Websites</a><a href="#tools" data-sec="tools">Tools</a><a href="#films" data-sec="films">Films</a><span class="nav-rail" id="navRail" aria-hidden="true"></span></nav><button id="sound" aria-pressed="false" aria-label="Enable sound" title="Sound"><span aria-hidden="true">◖))</span><small>Off</small></button><a class="reach" href="#contact" data-sec="contact" aria-label="Contact Bobby">Contact<b class="reach-name"> Bobby</b> <span aria-hidden="true">↗</span></a></header>
-<main id="main">
-<section id="open" class="title-reel" aria-labelledby="open-h">
-  <div class="pin">
-    <div class="still-title" aria-hidden="true"><span>LaB</span><span>Media</span></div>
-    <span id="pull-status" role="status" aria-live="polite"></span>
-    <canvas id="introGas" class="intro-gas" aria-hidden="true"></canvas>
-    <canvas id="openGL" aria-hidden="true"></canvas>
-    <p class="mono open-slug">Shelby Township · Michigan</p>
-    <h1 id="open-h" class="open-h1"><span class="vh">LaB Media · </span>Custom websites &amp; working tools.</h1>
-    <p class="mono open-now">On screen <b>Sideways Studio</b></p>
-    <div class="studio-intro" id="studio">
-      <div class="intro-layer intro-front">
-        <div class="intro-frame">
-          <p class="intro-kicker">Bobby Baldwin · Shelby Township, MI</p>
-          <p class="studio-line">I’m Bobby. I build <em>custom websites</em> around the people who use them.</p>
-          <p class="studio-detail">Every client gets their own world—plus working tools I make for my own shoots.</p>
-          <div class="intro-bar">
-            <button type="button" class="hold-cue" id="holdCue" aria-pressed="false"><i></i><span>Hold to flip perspective</span></button>
-            <a class="intro-next" href="#sites"><span>Some sites I made</span><small>01 — 04 ↓</small></a>
-          </div>
-        </div>
-      </div>
-      <div class="intro-layer intro-alt" aria-hidden="true">
-        <div class="intro-frame">
-          <p class="intro-kicker">The honest version · Zero templates</p>
-          <p class="studio-line">No agency fluff. No stock grids. <em>Just real craft</em> built from scratch.</p>
-          <p class="studio-detail">A spinning record for a musician. A 3D pine garage for a studio. Tools I actually open in the field.</p>
-          <div class="intro-bar">
-            <span class="hold-cue is-active"><i></i><span>Release to return</span></span>
-            <span class="intro-next"><span>Some sites I made</span><small>01 — 04 ↓</small></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <a class="film-project-link" href="#sites">Some sites I made <span aria-hidden="true">↓</span></a>
-  </div>
-</section>
-<section id="sites" class="projects with-tour" aria-labelledby="sites-heading">
-  <svg class="glass-template" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs><path id="lab-glass" d="M620 24H693C733 24 733 80.5 693 80.5H675.5V173L814 401Q857 471 777 471H463Q392 471 428 402L567.5 173V80.5H548C506 80.5 506 24 548 24Z"/><path id="lab-ticks" d="M548 80.5H693 M568 109H601 M568 137H593 M568 165H605"/>
-          <clipPath id="glass-aperture" clipPathUnits="userSpaceOnUse"><use href="#lab-glass"/></clipPath>
-        </defs>
-  </svg>
-  <div class="work-run">
-  <article class="site-case case-sweetbabe" data-exhibit="sweetbabe" aria-labelledby="case-sweetbabe">
-    <div class="case-stage"><div class="work-panel">
-      <div class="sb-backdrop" aria-hidden="true"></div>
-      <div class="sb-beam" aria-hidden="true"></div>
-      <div class="deck-light" aria-hidden="true"></div>
-      <header class="projects-head"><h2 id="sites-heading">Some sites I made</h2><a class="index-shortcut" href="#site-index">All four ↓</a><button class="motion-toggle" id="motion" aria-pressed="false">Pause motion</button></header>
-      <div class="case-copy"><small><span>01 / 04</span> Kyle Keaser · Live music</small><h3 class="case-title" id="case-sweetbabe">Sweet Babe</h3></div>
-      <div class="sb-stage">
-        <div class="sb-turntable">
-          <div class="sb-deck">
-            <span class="sb-platter-rim" aria-hidden="true"></span>
-            <div class="sb-vinyl">
-              <button class="record sb-disc" type="button" aria-label="Spin or scratch the Sweet Babe record. Drag, flick, tap or use arrow keys.">
-                <span class="sb-groove-ring" aria-hidden="true"></span>
-                <span class="sb-label"><img src="/edition/site-tour/sweetbabe-label.webp" alt="" width="600" height="599"></span>
-              </button>
-              <div class="sb-sheen" aria-hidden="true"></div>
-            </div>
-            <span class="sb-spindle" aria-hidden="true"></span>
-            <svg class="sb-arm" viewBox="0 0 200 272" fill="none" role="slider" tabindex="0" aria-label="Tonearm needle position in Beautiful Girl, Live. Drag inward toward center to seek ahead." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <defs>
-                <linearGradient id="sbArmTube" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#f7f4ea"/>
-                  <stop offset="48%" stop-color="#c9c3b3"/>
-                  <stop offset="100%" stop-color="#6f6a5c"/>
-                </linearGradient>
-                <radialGradient id="sbGimbal" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#4e493c"/>
-                  <stop offset="55%" stop-color="#221f18"/>
-                  <stop offset="100%" stop-color="#0f0e0b"/>
-                </radialGradient>
-                <linearGradient id="sbWeight" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#5e5849"/>
-                  <stop offset="50%" stop-color="#2c2820"/>
-                  <stop offset="100%" stop-color="#14120e"/>
-                </linearGradient>
-                <linearGradient id="sbShell" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#3c372c"/>
-                  <stop offset="100%" stop-color="#16140f"/>
-                </linearGradient>
-              </defs>
-              <!-- Machined counterweight & gimbal base housing -->
-              <rect x="155" y="2" width="22" height="16" rx="4" transform="rotate(6 166 10)" fill="url(#sbWeight)" stroke="#7a7360" stroke-width="1.4"/>
-              <circle cx="164" cy="34" r="24" fill="url(#sbGimbal)" stroke="#5b5546" stroke-width="2"/>
-              <circle cx="164" cy="34" r="15" fill="none" stroke="#3d382d" stroke-width="1.5"/>
-              <circle cx="164" cy="34" r="7.5" fill="#DED63D" stroke="#0d0c09" stroke-width="1.5"/>
-              <!-- 3D shaded metallic S-curve arm tube + highlight -->
-              <path d="M164 34 L152 192 Q150 218 128 232" stroke="#14120e" stroke-width="10.5" stroke-linecap="round" opacity=".55"/>
-              <path d="M164 34 L152 192 Q150 218 128 232" stroke="url(#sbArmTube)" stroke-width="7.5" stroke-linecap="round"/>
-              <path d="M162.5 36 L150.5 191 Q148.5 215 128 229" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
-              <!-- Finger-lift lever + 3D headshell cartridge -->
-              <path d="M137 224 L152 232" stroke="#DED63D" stroke-width="2.6" stroke-linecap="round"/>
-              <g transform="rotate(-30 121 234)">
-                <rect x="102" y="222" width="38" height="23" rx="5" fill="url(#sbShell)" stroke="#DED63D" stroke-width="2"/>
-                <rect x="108" y="227" width="18" height="5" rx="1.5" fill="rgba(222,214,61,.38)"/>
-              </g>
-              <circle class="sb-stylus-halo" cx="114" cy="239" r="17" fill="rgba(222,214,61,.16)" stroke="rgba(222,214,61,.55)" stroke-width="1.5"/>
-              <circle class="sb-stylus-pulse" cx="114" cy="239" r="5.5" fill="#DED63D"/>
-              <!-- Wide full-arm + headshell drag hit zone -->
-              <path class="sb-arm-hit" d="M164 34 L152 192 Q150 218 114 239" stroke="transparent" stroke-width="64" stroke-linecap="round" fill="none"/>
-              <circle class="sb-arm-hit-head" cx="120" cy="236" r="36" fill="transparent"/>
-            </svg>
-          </div>
-        </div>
-        <div class="sb-caption">
-          <button class="sb-play listen" type="button" aria-pressed="false" title="Beautiful Girl · live">
-            <span class="sb-play-icon" aria-hidden="true">
-              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-            </span>
-            <span class="sb-status">Drop the needle to hear Kyle.</span>
-          </button>
-          <span class="sb-time" aria-live="off">0:00 / 5:01</span>
-        </div>
-      </div>
-      <div class="sb-marquee" aria-label="Metro Detroit rooms featured on sweetbabemusic.com. Tap a sign to inspect it.">
-        <div class="sb-track">
-          <button type="button" class="sb-v v-straycat" data-venue="straycat"><b>Stray Cat Lounge<svg class="ic-martini" viewBox="0 0 26 28" aria-hidden="true"><path class="glass" d="M3 5h18l-9 10z"/><path class="glass" d="M12 15v9M7.5 25h9"/><circle class="olive" cx="13.5" cy="8.4" r="2.3"/><path class="pick" d="M10 11.5L22 2"/></svg></b></button>
-          <button type="button" class="sb-v v-dodge" data-venue="dodge"><b>New Dodge Lounge</b></button>
-          <button type="button" class="sb-v v-olddetroit" data-venue="olddetroit"><b><small>Old</small><span class="od"><i>D</i>etroit</span><small>Bar · Grille</small></b></button>
-          <button type="button" class="sb-v v-oasis" data-venue="oasis"><b><svg class="mug" viewBox="0 0 32 32" aria-hidden="true"><path class="steam" d="M11 9c-2-2 2-3 0-6M16 9c-2-2 2-3 0-6M21 9c-2-2 2-3 0-6"/><path d="M6 12h18v8a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M24 14h2.5a3.5 3.5 0 0 1 0 7H23.5"/></svg><span class="do"><span>Dessert Oasis</span><small>Coffee Roasters</small></span></b></button>
-          <button type="button" class="sb-v v-eagles" data-venue="eagles"><b><small>Rochester</small><span class="eg">Eagles</span></b></button>
-          <span class="sb-v v-straycat" data-venue="straycat" aria-hidden="true"><b>Stray Cat Lounge<svg class="ic-martini" viewBox="0 0 26 28" aria-hidden="true"><path class="glass" d="M3 5h18l-9 10z"/><path class="glass" d="M12 15v9M7.5 25h9"/><circle class="olive" cx="13.5" cy="8.4" r="2.3"/><path class="pick" d="M10 11.5L22 2"/></svg></b></span>
-          <span class="sb-v v-dodge" data-venue="dodge" aria-hidden="true"><b>New Dodge Lounge</b></span>
-          <span class="sb-v v-olddetroit" data-venue="olddetroit" aria-hidden="true"><b><small>Old</small><span class="od"><i>D</i>etroit</span><small>Bar · Grille</small></b></span>
-          <span class="sb-v v-oasis" data-venue="oasis" aria-hidden="true"><b><svg class="mug" viewBox="0 0 32 32" aria-hidden="true"><path class="steam" d="M11 9c-2-2 2-3 0-6M16 9c-2-2 2-3 0-6M21 9c-2-2 2-3 0-6"/><path d="M6 12h18v8a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M24 14h2.5a3.5 3.5 0 0 1 0 7H23.5"/></svg><span class="do"><span>Dessert Oasis</span><small>Coffee Roasters</small></span></b></span>
-          <span class="sb-v v-eagles" data-venue="eagles" aria-hidden="true"><b><small>Rochester</small><span class="eg">Eagles</span></b></span>
-        </div>
-      </div>
-      <div class="sb-venue-pop" id="sbVenuePop" hidden role="dialog" aria-label="Venue sign detail">
-        <div class="sb-venue-card">
-          <div class="sb-venue-top"><span>SIDE A · REAL SIGN DETAIL</span><button type="button" class="sb-venue-close" aria-label="Close venue preview">×</button></div>
-          <div class="sb-venue-sign"></div>
-          <p class="sb-venue-note"></p>
-          <p class="sb-venue-addr"></p>
-          <button type="button" class="sb-venue-visit" data-tour-open="sweetbabe">Open sweetbabemusic.com ↗</button>
-        </div>
-      </div>
-      <div class="case-actions"><button type="button" class="case-open sb-cta" data-tour-open="sweetbabe">Try Sweet Babe ↗</button><button type="button" class="watch-demo" data-demo="sweetbabe">See full tour (9s)</button></div>
-    </div></div>
-  </article>
-  <article id="ballcap-exhibit" class="site-case case-ballcap" data-exhibit="ballcap" aria-labelledby="case-ballcap">
-    <div class="case-stage"><div class="work-panel">
-      <div class="bp-broadcast">
-        <div class="bp-room">
-          <video playsinline muted preload="none" poster="/edition/site-tour/bp-newsroom.webp?v=complete-report"
-            data-desk-src="/edition/site-tour/bp-desk-scene.mp4" data-floor-poster="/edition/site-tour/bp-studio-floor.webp"
-            data-src="/edition/site-tour/bp-newsroom.mp4?v=complete-report" aria-label="Bart Jones gives the forecast on the foreground monitor in the Ballcap News control room.">
-            <track kind="captions" srclang="en" label="English" src="/edition/site-tour/bp-forecast.vtt" default>
-          </video>
-        </div>
-        <header class="bp-mast"><h3 id="case-ballcap">Ballcap Productions</h3></header>
-        <div class="bp-story">
-          <p class="bp-location">Ballcap News <span>/</span> <span class="bp-room-name">Control room</span></p>
-          <h4>Scattered</h4>
-          <p class="bp-logline">Meteorologist Bart Jones has more than the weather to worry about.</p>
-          <div class="bp-controls">
-            <button class="bp-cue" type="button" hidden><span aria-hidden="true">▶</span> <span class="bp-cue-label">Play forecast</span></button>
-            <button type="button" class="bp-back bp-watch" aria-label="Back to forecast" hidden>↶ Forecast</button>
-            <a class="bp-watch" href="https://bcp.labmedia.work/films/scattered/#screening">Watch the film ↗</a>
-          </div>
-        </div>
-      </div>
-    </div></div>
-    <figure class="bp-floor-still">
-      <img src="/edition/site-tour/bp-studio-floor.webp" width="1440" height="810" alt="The anchor desk on the Ballcap News studio floor." loading="lazy">
-      <figcaption>Ballcap News / Studio floor</figcaption>
-    </figure>
-  </article>
-  <article id="sideways-exhibit" class="site-case case-sideways" data-exhibit="sideways" aria-labelledby="case-sideways">
-    <div class="case-stage"><div class="work-panel">
-      <div class="case-copy">
-        <small><span>03 / 04</span> Al &amp; Joe · Animation</small>
-      </div>
-      <div class="sw-paper-stage">
-        <h3 class="sw-lockup" id="case-sideways" aria-label="Sideways Studio">
-          <img src="/edition/site-tour/sideways-wordmark.svg" alt="" width="380" height="106">
-          <svg class="sw-signature" viewBox="0 0 430 215" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-            <g transform="matrix(1 0 -.19 1 32.3 0)">
-              <path d="M88,100 C92,94 98,88 97,81 C96,74 92,71 87,71 C80,71 72,71 65,73 C58,76 53,80 49,84 C42,91 35,100 32,108 C29,115 29,122 30,127 C31,132 35,136 40,138 C48,142 56,145 64,149 C70,152 77,157 81,162 C84,166 86,170 86,173 C86,178 83,183 79,187 C74,190 67,192 61,192 C55,192 50,190 47,187 C42,183 38,180 34,176"/>
-              <path d="M143,70 C140,105 131,150 132,162 C133,172 142,172 150,167"/>
-              <path d="M104,106 L153,95"/>
-              <path d="M176,102 C174,125 174,150 180,160 C186,170 198,168 204,156 C210,140 211,118 212,102 C211,125 211,150 216,160 C220,167 226,167 230,162"/>
-              <path d="M263,119 C252,112 240,124 240,140 C240,158 248,168 258,167 C268,166 276,152 277,138 C282,110 290,80 297,54 C290,90 280,140 281,158 C282,168 288,170 295,165"/>
-              <path d="M318,108 C316,130 313,152 315,162 C316,168 320,169 325,165"/>
-              <path d="M369,105 C354,104 344,122 344,138 C344,156 354,168 367,167 C382,166 392,150 392,132 C392,116 382,104 366,107"/>
-              <path d="M321,86 L328,89"/>
-            </g>
-          </svg>
-        </h3>
-        <div class="sw-actor-stage">
-          <canvas class="sw-actors" role="img" aria-label="Joe tosses a pencil to Al. Al throws it into the reel, and both lean down to watch the reel."></canvas>
-          <button type="button" class="sw-spectator" aria-label="Get Joe’s attention" hidden></button>
-          <button type="button" class="sw-spectator" aria-label="Get Al’s attention" hidden></button>
-          <span class="sw-reel-pencil" aria-hidden="true" hidden>
-            <img src="/edition/site-tour/sideways-reel-pencil.webp" alt="">
-            <svg viewBox="0 0 162 288" fill="none" stroke="white" stroke-width="4.4" stroke-linejoin="round">
-              <path d="M52 42 59 20Q65 0 84 5L143 24Q163 30 157 49L151 74Z"/>
-              <path d="m20 142 25-80 99 31-26 81"/>
-              <path d="M5 170Q13 183 23 181L54 177Q62 175 70 182L94 202Q99 209 113 205L42 281Q29 292 20 278L4 183Q3 177 5 170Z M38 282 98 207"/>
-            </svg>
-          </span>
-        </div>
-        <div class="sw-board-frame">
-          <img class="sw-reel-poster" src="/edition/site-tour/sideways-reel-poster.webp" alt="A passenger looks at her phone on a train in Sideways Studio’s animation reel" width="1280" height="720" loading="lazy">
-          <a class="sw-reel-link" href="https://vimeo.com/938684872">Watch the 2024 reel ↗</a>
-        </div>
-        <div class="sw-landing">
-          <a href="#splitbone-exhibit" class="sw-next" hidden>Splitbone <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="sw-jump" aria-hidden="true" hidden><i></i><i></i></div>
-      </div>
-      <div class="bp-cut-edge" aria-hidden="true" hidden></div>
-      <div class="sw-fracture" aria-hidden="true" hidden>
-        <div class="fracture-paper"></div>
-        <div class="fracture-bone">
-          <svg viewBox="120 78 144 345" focusable="false">
-            <defs>
-              <image id="fracture-art" href="/edition/site-tour/fracture-print.webp" x="120" y="78" width="144" height="345"/>
-              <clipPath id="fracture-foot"><path d="M120 78H264V336H219Q222 354 236 370Q252 388 241 408Q235 420 226 417Q218 418 213 410Q206 397 200 398Q197 396 193 405Q185 422 174 419Q165 419 160 408Q154 397 160 377Q163 366 170 355L175 336H120Z"/></clipPath>
-              <clipPath id="fracture-left"><path d="M196 100L192 113 193 134 186 178 184 204 188 235 194 271l-2 10 4 12 -1 15 6 13 -3 14 5 16 -4 15 3 10 -3 21V465H80V75Z"/></clipPath>
-              <clipPath id="fracture-right"><path d="M196 100L192 113 193 134 186 178 184 204 188 235 194 271l-2 10 4 12 -1 15 6 13 -3 14 5 16 -4 15 3 10 -3 21V465H320V75Z"/></clipPath>
-              <g id="fracture-print" clip-path="url(#fracture-foot)"><use href="#fracture-art"/></g>
-            </defs>
-            <g class="bone-left"><use href="#fracture-print" clip-path="url(#fracture-left)"/></g>
-            <g class="bone-right"><use href="#fracture-print" clip-path="url(#fracture-right)"/></g>
-            <polyline class="fracture-score" fill="none" stroke="#453123" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-      <div class="case-actions"><a class="case-open sw-cta" href="https://ssa.labmedia.work/">Visit Sideways Studio ↗</a></div>
-      <div class="exit-pencil" aria-hidden="true" hidden>
-        <svg viewBox="0 0 131 220" focusable="false">
-          <g stroke="#171419" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
-            <path fill="#edbf45" d="M37 39 119 64 92 151Q91 157 87 162L34 209Q24 218 20 206L6 139Q5 135 7 127Z"/>
-            <path fill="#ffdd73" stroke="none" d="M38 42 47 46 18 132 8 128Z"/>
-            <path fill="#fff9ea" stroke="none" d="M53 46 81 54 53 143 32 146 22 136Z"/>
-            <path fill="#fac56c" d="m7 127 7-5q5-2 11 6l10 12 31-4q7-1 11 3l13 12q1 5-6 12l-51 47q-9 6-12-4L6 141q-2-8 1-14Z"/>
-            <path fill="#eca148" stroke="none" d="m37 143 30-4q5-1 9 4l11 10-56 53Z"/>
-            <path fill="none" d="m35 141-11 64"/>
-            <path fill="#28251e" stroke="none" d="m20 194 8 4 11-3-9 13q-6 5-8-3Z"/>
-            <path fill="#4967df" d="m34 44 9-30q4-13 16-11l54 17q15 3 13 17l-7 32Z"/>
-            <path fill="#79abfa" stroke="none" d="m39 42 8-28q3-8 10-8l6 2q-7 3-9 12l-7 24Z"/>
-            <path fill="#f2937e" d="M59 4q0 17 15 24 20 10 30-10Z"/>
-            <path fill="#ffe4b6" stroke="none" d="m62 7 38 12-3 3-35-11Z"/>
-          </g>
-        </svg>
-      </div>
-    </div></div>
-  </article>
-  <article id="splitbone-exhibit" class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
-    <div class="case-stage"><div class="work-panel">
-      <div class="sp-sleeve">
-        <img class="sp-photo" src="/edition/site-tour/sb-workshop-small.webp" srcset="/edition/site-tour/sb-workshop-small.webp 1030w, /edition/site-tour/sb-workshop-large.webp 2240w" sizes="100vw" width="2250" height="2250" loading="eager" fetchpriority="low" decoding="async" alt="A musician beside the red kit in Splitbone’s pine-lined recording room.">
-        <h3 id="case-splitbone"><img src="/edition/site-tour/sb-studio-sign.webp" width="920" height="305" alt="Splitbone Studios" loading="eager" fetchpriority="low"></h3>
-        <div class="sp-session">
-          <button class="sp-listen" type="button" aria-label="Play White Lightning by Queen Jayne" aria-pressed="false" hidden>
-            <span class="sp-play-icon" aria-hidden="true"></span>
-            <span><small>Queen Jayne</small><strong>White Lightning</strong></span>
-          </button>
-          <a class="sp-visit" href="https://splitbone-room.labmedia.work/">Enter the studio <span aria-hidden="true">↗</span></a>
-        </div>
-        <small class="sp-credit">Photo by Gabriel Boink</small>
-        <audio class="sp-audio" preload="none" src="https://splitbone-room.labmedia.work/audio/white-lightning-preview.m4a"></audio>
-      </div>
-    </div></div>
-  </article>
-  </div>
-  <details class="site-picker" id="site-index"><summary>All four sites</summary>
-  <div class="project-wall">
-    <button type="button" class="project sweetbabe" data-site="sweetbabe">
-      <img src="/edition/projects/kyle.webp" alt="" loading="lazy">
-      <span class="project-credit">Kyle Keaser / Live music</span>
-      <strong>Sweet<br><em>Babe</em></strong>
-      <span class="project-link">Open site <span aria-hidden="true">↗</span></span>
-    </button>
-    <button type="button" class="project ballcap" data-site="ballcap">
-      <img src="/edition/projects/cap.svg" alt="" loading="lazy">
-      <strong>Ballcap</strong><span class="project-credit">Our short films</span>
-      <span class="project-link" aria-label="Open site">↗</span>
-    </button>
-    <button type="button" class="project sideways" data-site="sideways">
-      <img src="/edition/projects/pencil.webp" alt="" loading="lazy">
-      <strong>Sideways<br><em>Studios</em></strong><span class="project-credit">Animation</span>
-      <span class="project-link" aria-label="Open site">↗</span>
-    </button>
-    <button type="button" class="project splitbone" data-site="splitbone">
-      <img src="/edition/projects/room.webp" alt="" loading="lazy">
-      <span class="project-credit">Recording studio concept</span><strong>Splitbone</strong>
-      <span class="project-link" aria-label="Open site">↗</span>
-    </button>
-  </div>
-  </details>
-</section>
-<section id="tools" class="tool-section golden-tools" aria-labelledby="light-kit-title">
-  <header class="kit-heading"><h2 id="light-kit-title">The lighting kit</h2></header>
-  <div class="kit-entries">
-    <article id="gold-feature">
-      <a class="kit-entry gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">
-        <img src="/edition/light-study/side.webp" width="120" height="82" loading="lazy" alt="">
-        <span><strong>Golden Hour</strong><small>Find your shoot time and sun direction.</small></span><b aria-hidden="true">↗</b>
-      </a>
-      <details class="kit-preview"><summary>Preview sunset in Detroit</summary>
-    <div class="gold-finder" id="goldFinder" hidden>
-      <div class="gold-still">
-        <div class="gold-exposure" aria-hidden="true"></div>
-        <div class="gold-location"><span>Detroit, MI</span><label><span class="vh">Shoot date in Detroit</span><input type="date" id="goldDate" required></label></div>
-        <div class="gold-compass" aria-hidden="true"><i></i><span>N</span><b></b></div>
-        <div class="gold-reading"><span id="goldPhase"></span><strong id="goldClock"></strong></div>
-      </div>
-      <div class="gold-scrub">
-        <div><label for="goldTime">Shoot time</label><span id="goldLeft"></span></div>
-        <input type="range" id="goldTime" min="-90" max="30" step="1" value="-20">
-        <div class="gold-foot"><span id="goldBearing"></span><span id="goldSunset"></span></div>
-      </div>
-    </div>
-      </details>
-    </article>
-    <article id="room-feature">
-      <a class="kit-entry" href="/room-light.html#interview">
-        <img src="/edition/light-study/interview-key.webp" width="120" height="82" loading="lazy" alt="">
-        <span><strong>Room Light</strong><small>Pick a look and see where to place your lights.</small></span><b aria-hidden="true">↗</b>
-      </a>
-    </article>
-    <nav class="kit-links" aria-label="More tools">
-      <a href="/ideas.html?shoot=1">Story generator</a><a href="/droneweather.html">Drone weather</a><a href="/skybound.html">Drone guide</a><a href="/assistant.html">LaB Assistant</a>
-    </nav>
-    <a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a>
-  </div>
-</section>
-<section id="films" class="catalog" aria-labelledby="catalog-title">
-  <div class="catalog-head"><h2 id="catalog-title">Three films<span>.</span></h2></div>
-  <div id="film-list"></div>
-</section>
-<section id="contact" class="contact desk-card" aria-labelledby="contact-title">
-  <div class="inquiry-caption"><span>A note to Bobby</span><a class="contact-email" href="/contact.html#emailLink" data-user="Bobby" data-domain="LaBMediadot" data-tld="com">Email Bobby ↗</a></div>
-  <form id="contactForm" class="inquiry" data-endpoint="https://sideways.labmedia.work/api/lab-contact" hidden>
-    <fieldset class="inquiry-body" aria-label="Project inquiry">
-      <div class="inquiry-scene">
-        <div class="inquiry-print"><img src="/assets/bobby.webp" width="1600" height="1094" alt="Bobby on set" loading="lazy"></div>
-        <h2 id="contact-title">What are<br><em>we making?</em></h2>
-        <fieldset class="inquiry-types"><legend>What kind of project?</legend>
-        <div class="type-options" role="group" aria-label="Project type, optional"></div>
-      </fieldset>
-      </div>
-      <div class="inquiry-editor">
-      <div class="type-dock" hidden></div>
-      <label class="inquiry-brief"><span id="brief-prompt">What would you like to make?</span>
-        <textarea name="message" rows="3" maxlength="4500" required></textarea>
-      </label>
-      <div class="inquiry-person">
-        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>Reply email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-      </div>
-      <div class="inquiry-details"></div>
-      <label class="contact-trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" class="inquiry-send"><span>Send to Bobby</span><i aria-hidden="true">↗</i></button>
-      </div>
+
+let lastMeterT=performance.now();
+function meterLoop(now){
+  const dt=Math.min(50,Math.max(8,now-lastMeterT));
+  lastMeterT=now;
+  if(!isOpen){
+    const k=reduce?1:Math.min(1,dt/240);
+    meter.logIso+=(meter.tLogIso-meter.logIso)*k;
+    meter.f+=(meter.tF-meter.f)*k;
+    meter.sh+=(meter.tSh-meter.sh)*k;
+    meter.lv+=(meter.tLv-meter.lv)*k;
+
+    // EV briefly swings positive when moving onto a brighter subject, negative onto darker, then settles to 0.0
+    const rawEv=(meter.tLv-meter.lv)*2.6;
+    meter.ev=Math.max(-1.7,Math.min(1.7,rawEv));
+
+    const dispIso=snapStop(Math.pow(2,meter.logIso),ISO_STOPS);
+    const dispF=snapStop(meter.f,F_STOPS);
+    const dispSh=snapStop(meter.sh,SH_STOPS);
+    const dispMm=Math.round(meter.mm);
+    const evSnap=Math.round(meter.ev*3)/3;
+
+    mMm.textContent=`${dispMm}mm`;
+    mF.textContent=`f/${dispF.toFixed(1)}`;
+    mSh.textContent=`1/${dispSh}`;
+    mIso.textContent=`ISO ${dispIso}`;
+    if(Math.abs(evSnap)<.15){
+      mEv.textContent='±0.0';
+      mEv.classList.remove('hot');
+    }else{
+      mEv.textContent=(evSnap>0?'+':'')+evSnap.toFixed(1);
+      mEv.classList.add('hot');
+    }
+    applyOpticalFilter();
+  }
+  requestAnimationFrame(meterLoop);
+}
+
+function readSafe(name){
+  const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+  return Number.isFinite(v)?v:0;
+}
+
+// Sideways: registered Joe (row 0) and Al (row 1) cels from the existing site tour.
+const stageW=600, stageH=492, tileScenes=new Map();
+const wallCasts=new Map();
+let projectCast=null, castMedia, castExit=0;
+const castImage=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src});
+function loadCast(){
+  return castMedia||(castMedia=Promise.all([
+    castImage('a/ssa-al-joe-cels.webp'),castImage('a/ssa-pencil-prop.webp'),
+    castImage('a/ssa-al-joe-waiting.webp'),castImage('a/ssa-al-joe-travel.webp')
+  ]).catch(()=>null));
+}
+const unitCast=t=>Math.min(1,Math.max(0,t));
+const easeCast=t=>{t=unitCast(t);return t*t*(3-2*t)};
+function castPose(cues,t){
+  let n=cues[0][1];for(const [at,i] of cues){if(t<at)break;n=i}return n;
+}
+// Registered travel accents from the original cast and landing sheets.
+function drawCastTravel(c,media,row,x,y,size,travel,outbound){
+  const r=unitCast(travel);
+  const keys=[
+    [0,3,0,0],
+    [.10,3,0,0],
+    [.20,0,4,0],
+    [.34,3,1,8],
+    [.47,3,2,0],
+    [.57,0,4,0],
+    [.70,3,1,8],
+    [.83,3,2,0],
+    [.94,3,3,0]
+  ];
+  let key=keys[0];
+  for(const k of keys){if(r<k[0])break;key=k}
+  c.save();c.translate(x,y-key[3]*size/255);
+  if(outbound)c.scale(-1,1);
+  c.drawImage(media[key[1]],key[2]*256,row,256,256,-size/2,0,size,size);
+  c.restore();
+}
+function paintSideways(c,media,now,exit=null){
+  const sheet=media[2], size=255, floor=366, y=floor-size*250/256;
+  const j=castPose([[0,5],[.72,6],[1.08,7],[2.14,5]],now);
+  const a=castPose([[0,5],[.40,7],[1.41,5],[2.26,6],[2.57,5]],now);
+  c.fillStyle='#f3e9d3';c.fillRect(0,0,stageW,stageH);
+  const light=c.createRadialGradient(300,180,38,300,196,435);
+  light.addColorStop(0,'rgba(255,247,222,.68)');light.addColorStop(1,'rgba(131,98,63,.13)');
+  c.fillStyle=light;c.fillRect(0,0,stageW,stageH);
+  c.fillStyle='rgba(58,39,26,.20)';
+  const joeRun=exit===null?0:unitCast((exit-.27)/.43);
+  const alRun=exit===null?0:unitCast((exit-.56)/.42);
+  const xj=187-365*easeCast(joeRun),xa=413+365*easeCast(alRun);
+  for(const x of [xj,xa]){
+    c.beginPath();c.ellipse(x,floor+2,49,7,0,0,Math.PI*2);c.fill();
+  }
+  if(exit===null){
+    c.drawImage(sheet,j*256,0,256,256,xj-size/2,y,size,size);
+    c.drawImage(sheet,a*256,256,256,256,xa-size/2,y,size,size);
+  }else{
+    // Joe gets the cue first. Al straightens his cap, then follows.
+    const actors=[[xj,0,joeRun,exit<.10?j:6],[xa,256,alRun,exit<.17?a:9]];
+    actors.forEach(([x,row,run,hold])=>{
+      if(!run){c.drawImage(sheet,hold*256,row,256,256,x-size/2,y,size,size);return}
+      drawCastTravel(c,media,row,x,y,size,run,true);
+    });
+  }
+}
+function exitSideways(s,done){
+  if(!s?.media||reduce||!s.target.isConnected)return false;
+  const still=Number(s.target.dataset.sceneFrame)||0;let start=null;
+  const frame=now=>{
+    castExit=0;
+    if(!isOpen)return;
+    if(!s.target.isConnected){done();return}
+    if(start===null)start=now;
+    const t=Math.min(1,(now-start)/1060);
+    paintSideways(s.inks[0],s.media,still,t);
+    s.canvas[0].dataset.castExit=t.toFixed(2);
+    for(let i=1;i<s.inks.length;i++){s.inks[i].drawImage(s.canvas[0],0,0);s.canvas[i].dataset.castExit=t.toFixed(2)}
+    if(t<1)castExit=requestAnimationFrame(frame);else done();
+  };
+  castExit=requestAnimationFrame(frame);return true;
+}
+const reelOrigin='https://player.vimeo.com';
+let pencilOutline;
+function reelPencilOutline(img){
+  if(pencilOutline)return pencilOutline;
+  const out=document.createElement('canvas');
+  const w=out.width=img.naturalWidth,h=out.height=img.naturalHeight;
+  const g=out.getContext('2d');
+  g.drawImage(img,0,0);
+  const orig=g.getImageData(0,0,w,h),mask=g.createImageData(w,h);
+  const solid=(x,y)=>x>=0&&x<w&&y>=0&&y<h&&orig.data[(y*w+x)*4+3]>145;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(!solid(x,y)||(solid(x-4,y)&&solid(x+4,y)&&solid(x,y-4)&&solid(x,y+4)))continue;
+    const i=(y*w+x)*4;mask.data.set([112,104,86,190],i);
+  }
+  g.putImageData(mask,0,0);return pencilOutline=out;
+}
+function paintSidewaysReel(c,media,t){
+  const [sheet,pencil,waiting]=media, size=155, y=226-size*250/256;
+  // Carry the same lead-and-follow into the next shot, then let them plant their feet.
+  const je=reduce?1:easeCast((t+1.18)/.60),ae=reduce?1:easeCast((t+.92)/.60);
+  const xj=165-255*(1-je),xa=435+255*(1-ae);
+  const j=castPose([[0,4],[.24,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]],t);
+  const a=castPose([[0,4],[.27,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]],t);
+  const x=110,sy=238,w=380,h=213.75, dock=[x+w*.418,sy+h*.43];
+  c.fillStyle='#f6efdf';c.fillRect(0,0,600,492);
+  c.strokeStyle='rgba(55,63,68,.09)';c.lineWidth=1;
+  for(let yy=18;yy<492;yy+=24){c.beginPath();c.moveTo(0,yy+.5);c.lineTo(600,yy+.5);c.stroke()}
+  c.fillStyle='#252923';c.beginPath();c.roundRect(x-5,sy-5,w+10,h+10,12);c.fill();
+  c.fillStyle='#fdf8e9';c.beginPath();c.roundRect(x,sy,w,h,7);c.fill();
+  // Use the prop's alpha contour so the final cel and target register.
+  const dockHeight=57, dockWidth=dockHeight*131/220;
+  c.drawImage(reelPencilOutline(pencil),dock[0]-dockWidth/2,dock[1]-dockHeight/2,dockWidth,dockHeight);
+  c.fillStyle='#50584b';c.font='600 13px ui-monospace,monospace';c.textAlign='center';
+  c.fillText('SIDEWAYS STUDIO / 2024 REEL',300,sy+h-20);
+  c.fillStyle='rgba(26,28,23,.14)';for(const x of [xj,xa]){c.beginPath();c.ellipse(x,228,36,4,0,0,Math.PI*2);c.fill()}
+  const landed=t>=2.70;
+  const hold=t<0;
+  if(je<1)drawCastTravel(c,media,0,xj,y,size,je,false);
+  else c.drawImage(landed||hold?waiting:sheet,(landed?0:hold?5:j)*256,0,256,256,xj-size/2,y,size,size);
+  if(ae<1)drawCastTravel(c,media,256,xa,y,size,ae,false);
+  else c.drawImage(landed||hold?waiting:sheet,(landed?0:hold?5:a)*256,256,256,256,xa-size/2,y,size,size);
+  if(t<0||t>2.70)return;
+  const jh=[[170,108],[45,193],[229,48],[150,180],[207,107],[69,198],[213,152],[212,109]];
+  const ah=[[91,164],[48,124],[92,119],[45,233],[64,163],[32,67],[75,174],[53,158]];
+  const hand=(origin,p)=>[origin+(p[0]-128)*size/256,y+p[1]*size/256];
+  const arc=(p,q,f,lift)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f-4*f*(1-f)*lift];
+  let p,angle=-.36,ph=34;
+  if(t<1.09)p=hand(xj,jh[j]||jh[0]);
+  else if(t<1.55){const f=unitCast((t-1.09)/.46);p=arc(hand(xj,jh[2]),hand(xa,ah[1]),f,39);angle+=Math.PI*2*f}
+  else if(t<2.08){p=hand(xa,ah[a]||ah[1]);angle=.15}
+  else {
+    const f=unitCast((t-2.08)/.62);p=arc(hand(xa,ah[5]),dock,f,13);
+    angle=(Math.PI*2+.15)*(1-easeCast(f));ph=34+(57-34)*easeCast(f);
+  }
+  c.save();c.translate(...p);c.rotate(angle);c.drawImage(pencil,-ph*131/440,-ph/2,ph*131/220,ph);c.restore();
+}
+function wireSidewaysReel(s){
+  const box=s.target.closest('.sideways-mini');
+  const slot=box.querySelector('.sw-reel-slot');
+  s.arm=()=>{
+    if(s.armed)return;
+    s.armed=true;s.played=false;
+    const player=document.createElement('iframe');
+    player.title='Sideways Studio 2024 Animation Reel';player.allow='autoplay; fullscreen; picture-in-picture';player.allowFullscreen=true;
+    player.tabIndex=-1;
+    player.src=reelOrigin+'/video/938684872?muted=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0';
+    s.player=player;
+    const showPlayer=()=>{
+      clearTimeout(s.fallbackTimer);box.classList.remove('reel-fallback');
+      box.classList.add('reel-player-ready');player.tabIndex=0;
+      if(s.visible)player.contentWindow?.postMessage({method:'play'},reelOrigin);
+    };
+    s.onMessage=e=>{
+      if(e.origin!==reelOrigin||e.source!==player.contentWindow)return;
+      let data=e.data;try{if(typeof data==='string')data=JSON.parse(data)}catch{return}
+      if(data?.event==='ready'||data?.method==='ping'){
+        s.ready=true;
+        if(s.landed)showPlayer();
+      }
+    };
+    window.addEventListener('message',s.onMessage);
+    player.addEventListener('load',()=>player.contentWindow?.postMessage({method:'ping'},reelOrigin));
+    slot.append(player);
+    s.land=()=>{
+      if(s.landed)return;
+      s.landed=true;box.classList.add('reel-landed');
+      if(s.ready)showPlayer();
+      else s.fallbackTimer=setTimeout(()=>{if(!s.ready&&box.isConnected)box.classList.add('reel-fallback')},950);
+    };
+    if(reduce)s.land();else runCast(s);
+  };
+}
+
+function castEnd(s){
+  if(s&&s.raf){cancelAnimationFrame(s.raf);s.raf=0}
+  if(s&&s.idle){clearTimeout(s.idle);s.idle=0;if(s.wall)s.played=false}
+}
+function dropCast(s){
+  if(!s)return;castEnd(s);clearTimeout(s.fallbackTimer);castObserver.unobserve(s.target);tileScenes.delete(s.target);
+  if(s.onMessage)window.removeEventListener('message',s.onMessage);
+  if(s.player)s.player.remove();
+}
+function runCast(s){
+  const canRun=()=>s.visible&&s.target.isConnected&&document.visibilityState==='visible'&&
+    (s.wall?!isOpen:isOpen&&proj.classList.contains('open'));
+  if(!canRun()){
+    castEnd(s);
+    if(s.landed)s.player?.contentWindow?.postMessage({method:'pause'},reelOrigin);
+    return;
+  }
+  if(!s.wall&&!reduce&&!s.armed){s.arm();return}
+  if(s.raf||s.played||s.loading)return;
+  s.loading=true;
+  loadCast().then(media=>{
+    s.loading=false;if(!media||!canRun()||s.played)return;
+    s.media=media;
+    const paint=t=>{
+      if(s.wall)paintSideways(s.inks[0],media,t);
+      else paintSidewaysReel(s.inks[0],media,t);
+      for(let i=1;i<s.inks.length;i++)s.inks[i].drawImage(s.canvas[0],0,0);
+      s.canvas.forEach(el=>{el.dataset.sceneFrame=t.toFixed(2);delete el.dataset.castExit});
+    };
+    if(!s.wall&&!s.armed){paint(-1);s.played=true;return}
+    if(!s.wall&&s.landed){paint(3.4);s.played=true;return}
+    if(reduce){paint(s.wall?3.4:-1);s.played=true;return}
+    let start=null, last=-Infinity;
+    const frame=now=>{
+      s.raf=0;if(!canRun())return;
+      if(start===null)start=now;
+      const t=Math.min(3.4,(now-start)/1000-(s.wall?0:1.18));
+      if(!s.wall&&!s.caught&&t>=1.55){s.caught=true;play('pencil')}
+      if(!s.wall&&!s.landed&&t>=2.70){paint(2.70);play('pencil');s.land();last=t}
+      const travel=!s.wall&&t<-.32;
+      if(t-last>=(travel?1/60:1/24)||t===3.4){paint(t);last=t}
+      if(t===3.4){
+        s.played=true;
+        if(s.wall)s.idle=setTimeout(()=>{s.idle=0;s.played=false;runCast(s)},4400);
+      }else s.raf=requestAnimationFrame(frame);
+    };
+    s.raf=requestAnimationFrame(frame);
+  });
+}
+const castObserver=new IntersectionObserver(entries=>{
+  for(const e of entries){
+    const s=tileScenes.get(e.target);if(!s)continue;
+    s.visible=e.isIntersecting&&e.intersectionRatio>=.20;
+    if(!s.visible){s.played=false;runCast(s)}else runCast(s);
+  }
+},{threshold:[0,.20]});
+function watchCast(canvas,wall){
+  if(!canvas.length)return null;
+  const target=canvas[0];
+  const s={target,canvas,wall,inks:canvas.map(el=>el.getContext('2d')),visible:false,raf:0,played:false,loading:false};
+  tileScenes.set(target,s);castObserver.observe(target);
+  if(!wall)wireSidewaysReel(s);
+  return s;
+}
+function syncCast(){
+  for(const s of tileScenes.values())runCast(s);
+}
+document.addEventListener('visibilitychange',syncCast);
+
+function build(){
+  for(const cast of wallCasts.values())dropCast(cast);
+  wallCasts.clear();
+  W=innerWidth; H=innerHeight;
+  tw=Math.round(Math.min(Math.max(W*.8,260),600));
+  th=Math.round(tw*.82);
+  gap=Math.round(tw*.09);
+  wallW=3*tw+2*gap;
+  wallH=3*th+2*gap;
+
+  const fw=Math.round(Math.min(W*.76,540));
+  const fh=Math.round(Math.min(fw*.8,H*.5));
+  const fl=Math.round((W-fw)/2);
+  const ft=Math.round((H-fh)/2-H*.03);
+  F={l:fl,t:ft,r:W-fl-fw,b:H-ft-fh,w:fw,h:fh};
+
+  // wide-angle 24mm lens pull-back fit
+  const padX=Math.max(18,Math.round(W*.05));
+  const topPad=readSafe('--sat')+76;
+  const botPad=readSafe('--sab')+74;
+  const availW=Math.max(200,W-padX*2);
+  const availH=Math.max(200,H-topPad-botPad);
+  const ws=Math.min(availW/wallW,availH/wallH,.7);
+  wide={
+    s:ws,
+    x:(W-wallW*ws)/2,
+    y:topPad+(availH-wallH*ws)/2
+  };
+  const wm=8;
+  WF={
+    l:Math.max(10,wide.x-wm),
+    t:Math.max(topPad-12,wide.y-wm),
+    r:Math.max(10,W-(wide.x+wallW*ws)-wm),
+    b:Math.max(botPad-12,H-(wide.y+wallH*ws)-wm)
+  };
+
+  const rs=document.documentElement.style;
+  rs.setProperty('--fl',F.l+'px');
+  rs.setProperty('--fr',F.r+'px');
+  rs.setProperty('--ft',F.t+'px');
+  rs.setProperty('--fb',F.b+'px');
+  rs.setProperty('--cap-fs',Math.round(12.5/ws)+'px');
+  rs.setProperty('--cap-pad',Math.round(8/ws)+'px');
+  rs.setProperty('--tile-ring',(2.2/ws).toFixed(2)+'px');
+
+  const html=front=>ORDER.map((k,i)=>{
+    const t=byK(k), col=i%3, rw=Math.floor(i/3);
+    const x=col*(tw+gap), y=rw*(th+gap);
+    tilePos[i]={x,y,w:tw,h:th};
+    centers[i]={x:x+tw/2,y:y+th/2};
+    const label=t.wn||(t.k==='hi'?'About me':t.n);
+    const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}`;
+    const bg=t.img?`background-image:url(${t.img});`:'';
+    // looping clip only on the sharp front layer; the blurred back layer keeps the still
+    const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
+    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tcap">${label}</span></div>`;
+  }).join('');
+
+  wb.innerHTML=html(false);
+  wf.innerHTML=html(true);
+  frontTiles=[...wf.children];
+  ORDER.forEach((key,i)=>{
+    if(!byK(key).cast)return;
+    const pair=[wf,wb].map(w=>w.querySelector(`[data-i="${i}"] .sideways-cast`)).filter(Boolean);
+    const cast=watchCast(pair,true);
+    if(cast)wallCasts.set(i,cast);
+  });
+  updateActiveTile(cur);
+}
+
+const fc=()=>({x:F.l+F.w/2,y:F.t+F.h/2});
+const targetFor=i=>{const c=fc();return{x:c.x-centers[i].x,y:c.y-centers[i].y}};
+
+function setApertureGeometry(p){
+  // p=0 -> tight 50mm viewfinder frame, p=1 -> wide 24mm full-wall frame
+  const k=1-p;
+  // clip-path smoothly opens like a lens field-of-view widening
+  front.style.clipPath=`inset(${(F.t*k).toFixed(1)}px ${(F.r*k).toFixed(1)}px ${(F.b*k).toFixed(1)}px ${(F.l*k).toFixed(1)}px round ${(4*k).toFixed(1)}px)`;
+  // blurred outer layer lifts smoothly in sync with the lens opening
+  backLayer.style.opacity=(1-p).toFixed(3);
+  // viewfinder corner brackets pull outward optically from the 50mm frame to frame the 24mm wide wall
+  const rs=document.documentElement.style;
+  rs.setProperty('--vfl',(F.l+(WF.l-F.l)*p).toFixed(1)+'px');
+  rs.setProperty('--vfr',(F.r+(WF.r-F.r)*p).toFixed(1)+'px');
+  rs.setProperty('--vft',(F.t+(WF.t-F.t)*p).toFixed(1)+'px');
+  rs.setProperty('--vfb',(F.b+(WF.b-F.b)*p).toFixed(1)+'px');
+  // focal-length needle tracks 24mm (0%) <-> 50mm (100%)
+  zneedle.style.left=((1-p)*100).toFixed(1)+'%';
+}
+
+function renderWall(x,y,s){
+  camX=x; camY=y; camS=s;
+  const tr=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+  wb.style.transform=tr;
+  wf.style.transform=tr;
+}
+
+function updateActiveTile(i){
+  frontTiles.forEach((el,j)=>el.classList.toggle('active',j===i));
+  dotEls.forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+
+let labelTimer=0;
+function setCurrent(i,force){
+  if(i===cur&&!force)return;
+  cur=i;
+  const t=byK(ORDER[i]);
+  updateActiveTile(i);
+  document.documentElement.style.setProperty('--tint',t.c);
+  clearTimeout(labelTimer);
+  if(force){
+    lname.textContent=t.n;
+    lline.textContent=t.d;
+    lower.classList.remove('chg');
+    return;
+  }
+  lower.classList.add('chg');
+  labelTimer=setTimeout(()=>{
+    lname.textContent=t.n;
+    lline.textContent=t.d;
+    lower.classList.remove('chg');
+  },130);
+}
+
+function nearestTo(x,y){
+  const c=fc();let best=0,bd=1e9;
+  for(let i=0;i<centers.length;i++){
+    const d=Math.hypot(centers[i].x+x-c.x,centers[i].y+y-c.y);
+    if(d<bd){bd=d;best=i}
+  }
+  return best;
+}
+
+function applyPan(){
+  renderWall(ox,oy,1);
+  const i=nearestTo(ox,oy);
+  const t0=targetFor(i);
+  frame.classList.toggle('lock',Math.hypot(ox-t0.x,oy-t0.y)<2.5);
+  setCurrent(i,false);
+  updateMeterTarget();
+}
+
+function bounds(){
+  const c=fc();
+  return{
+    minX:c.x-centers[8].x-tw*.22,
+    maxX:c.x-centers[0].x+tw*.22,
+    minY:c.y-centers[8].y-th*.22,
+    maxY:c.y-centers[0].y+th*.22
+  };
+}
+
+// smooth camera pan with momentum + rack focus pull (no bounce, no overshoot)
+function goto(i,cb){
+  cancelAnimationFrame(panRaf);cancelAnimationFrame(followRaf);
+  const tg=targetFor(i);
+  if(reduce){
+    ox=tg.x;oy=tg.y;applyPan();setFocus(0);cb&&cb();return;
+  }
+  const x0=ox,y0=oy,dx=tg.x-x0,dy=tg.y-y0,dist=Math.hypot(dx,dy);
+  if(dist<.6){
+    ox=tg.x;oy=tg.y;applyPan();setFocus(0);cb&&cb();return;
+  }
+  const T=Math.min(1250,560+dist*.48);
+  const m=(v,d)=>{
+    if(!d||Math.sign(v)!==Math.sign(d))return 0;
+    const t=v*(T/16);
+    return Math.sign(d)*Math.min(Math.abs(t),Math.abs(d)*2.2);
+  };
+  const mx=m(vx,dx),my=m(vy,dy);
+  const peak=Math.min(3.0,.9+dist/(tw*.9)*1.5);
+  const t0=performance.now();
+  const step=n=>{
+    const t=Math.min(1,(n-t0)/T),t2=t*t,t3=t2*t;
+    const h1=-2*t3+3*t2,hm=t3-2*t2+t;
+    ox=x0+dx*h1+mx*hm;
+    oy=y0+dy*h1+my*hm;
+    setFocus(peak*Math.pow(Math.sin(Math.PI*Math.min(1,t/.82)),1.4));
+    if(t>=1){
+      ox=tg.x;oy=tg.y;applyPan();setFocus(0);vx=vy=0;buzz();cb&&cb();return;
+    }
+    applyPan();
+    panRaf=requestAnimationFrame(step);
+  };
+  panRaf=requestAnimationFrame(step);
+}
+
+// ---- optical lens pull-back (50mm <-> 24mm)
+// Logarithmic magnification + straight-axis projective translation + live focal length & exposure roll
+function camEase(t){
+  const smooth=t*t*(3-2*t);
+  const out=1-Math.pow(1-t,3);
+  return smooth*.45+out*.55;
+}
+
+function updateHudForZoom(){
+  bWide.classList.toggle('on',zoomedOut);
+  bWide.setAttribute('aria-pressed',String(zoomedOut));
+  bTight.classList.toggle('on',!zoomedOut);
+  bTight.setAttribute('aria-pressed',String(!zoomedOut));
+  expR.textContent=zoomedOut?'Tap any frame':'LaB Media';
+}
+
+function setZoom(out,focusIdx){
+  if(zooming||isOpen)return;
+  if(out===zoomedOut)return;
+  cancelAnimationFrame(panRaf);cancelAnimationFrame(followRaf);cancelAnimationFrame(zoomRaf);
+  clearTimeout(zringT);
+  if(typeof focusIdx==='number'){
+    const tg=targetFor(focusIdx);
+    ox=tg.x;oy=tg.y;setCurrent(focusIdx,true);
+  }
+  zooming=true;
+  zoomedOut=out;
+  buzz();
+  zoomSound(out);
+  document.body.classList.toggle('wide',out);
+  updateHudForZoom();
+  hint.classList.remove('show');
+  zring.classList.add('show');
+
+  const fromX=camX, fromY=camY, fromS=camS;
+  const toX=out?wide.x:ox, toY=out?wide.y:oy, toS=out?wide.s:1;
+  const fromLogS=Math.log(fromS), toLogS=Math.log(toS);
+  const fromP=out?0:1, toP=out?1:0;
+  const fromMm=meter.mm, toMm=out?24:50;
+
+  if(reduce){
+    meter.mm=toMm;
+    renderWall(toX,toY,toS);
+    setApertureGeometry(toP);
+    setFocus(0);
+    updateMeterTarget();
+    if(!out)applyPan();
+    zooming=false;
+    zringT=setTimeout(()=>zring.classList.remove('show'),500);
+    return;
+  }
+
+  const D=680, t0=performance.now();
+  const step=n=>{
+    const t=Math.min(1,(n-t0)/D);
+    const e=camEase(t);
+    // true optical zoom: exponential scale + projective linear axis ratio u
+    const s=Math.exp(fromLogS+(toLogS-fromLogS)*e);
+    const u=Math.abs(toS-fromS)>1e-6?(s-fromS)/(toS-fromS):e;
+    const x=fromX+(toX-fromX)*u;
+    const y=fromY+(toY-fromY)*u;
+    const p=fromP+(toP-fromP)*e;
+
+    meter.mm=fromMm+(toMm-fromMm)*e;
+    renderWall(x,y,s);
+    setApertureGeometry(p);
+    // gentle focus breathe while zoom ring travels, pulling sharp just before settle
+    setFocus(2.2*Math.pow(Math.sin(Math.PI*Math.min(1,t/.82)),1.45));
+    updateMeterTarget();
+
+    if(t>=1){
+      meter.mm=toMm;
+      renderWall(toX,toY,toS);
+      setApertureGeometry(toP);
+      setFocus(0);
+      zooming=false;
+      updateMeterTarget();
+      if(!out)applyPan();
+      zringT=setTimeout(()=>zring.classList.remove('show'),650);
+      return;
+    }
+    zoomRaf=requestAnimationFrame(step);
+  };
+  zoomRaf=requestAnimationFrame(step);
+}
+
+bWide.addEventListener('click',()=>setZoom(true));
+bTight.addEventListener('click',()=>setZoom(false));
+
+// hit-test tile index from viewport point (works in both 50mm and 24mm mode)
+function hitTileAt(clientX,clientY){
+  const wx=(clientX-camX)/camS;
+  const wy=(clientY-camY)/camS;
+  for(let i=0;i<tilePos.length;i++){
+    const p=tilePos[i];
+    if(wx>=p.x&&wx<=p.x+p.w&&wy>=p.y&&wy<=p.y+p.h)return i;
+  }
+  return -1;
+}
+
+function tileScreenRect(i){
+  const p=tilePos[i];
+  const l=camX+p.x*camS, t=camY+p.y*camS, w=p.w*camS, h=p.h*camS;
+  return{l,t,r:W-l-w,b:H-t-h,w,h};
+}
+
+// ---- touch & pointer handling (drag, flick, tap, pinch-to-zoom)
+const pointers=new Map();
+let pinchStart=0, pinchFired=false;
+let dragging=false, down=null, last=null, gx=0, gy=0;
+
+const follow=()=>{
+  const k=reduce?1:.62;
+  ox+=(gx-ox)*k;oy+=(gy-oy)*k;
+  applyPan();
+  if(dragging)followRaf=requestAnimationFrame(follow);
+};
+
+view.addEventListener('pointerdown',e=>{
+  if(isOpen||zooming)return;
+  view.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  hint.classList.remove('show');
+
+  if(pointers.size===2){
+    const pts=[...pointers.values()];
+    pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    pinchFired=false;
+    dragging=false;down=null;cancelAnimationFrame(followRaf);view.classList.remove('drag');
+    return;
+  }
+  if(pointers.size>1)return;
+
+  if(zoomedOut){
+    down={x:e.clientX,y:e.clientY,t:performance.now(),wide:true};
+    return;
+  }
+
+  cancelAnimationFrame(panRaf);cancelAnimationFrame(followRaf);setFocus(0);
+  down={x:e.clientX,y:e.clientY,ox,oy,wide:false};
+  last={x:e.clientX,y:e.clientY,t:performance.now()};
+  vx=vy=0;
+});
+
+view.addEventListener('pointermove',e=>{
+  if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+
+  if(pointers.size===2&&pinchStart>20&&!pinchFired){
+    const pts=[...pointers.values()];
+    const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    const ratio=dist/pinchStart;
+    if(!zoomedOut&&ratio<.78){pinchFired=true;setZoom(true)}
+    else if(zoomedOut&&ratio>1.24){pinchFired=true;setZoom(false)}
+    return;
+  }
+
+  if(!down||down.wide||zoomedOut||isOpen||zooming)return;
+  const dx=e.clientX-down.x, dy=e.clientY-down.y;
+  if(!dragging&&Math.hypot(dx,dy)>6){
+    dragging=true;view.classList.add('drag');
+    gx=ox;gy=oy;followRaf=requestAnimationFrame(follow);
+  }
+  if(!dragging)return;
+  const b=bounds();
+  const rb=(v,lo,hi)=>v<lo?lo-(lo-v)*.42:v>hi?hi+(v-hi)*.42:v;
+  gx=rb(down.ox+dx,b.minX,b.maxX);
+  gy=rb(down.oy+dy,b.minY,b.maxY);
+  const n=performance.now(), dt=Math.max(1,n-last.t);
+  // smoothed so one jittery move event doesn't decide the flick
+  vx=vx*.45+(e.clientX-last.x)/dt*16*.55;
+  vy=vy*.45+(e.clientY-last.y)/dt*16*.55;
+  last={x:e.clientX,y:e.clientY,t:n};
+});
+
+function onPointerEnd(e){
+  pointers.delete(e.pointerId);
+  if(pointers.size<2)pinchStart=0;
+  if(!down)return;
+
+  const d=down; down=null;
+  const wasDrag=dragging;
+  dragging=false;
+  cancelAnimationFrame(followRaf);
+  view.classList.remove('drag');
+
+  if(d.wide){
+    if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<12){
+      const hit=hitTileAt(e.clientX,e.clientY);
+      if(hit>=0){
+        setCurrent(hit,true);
+        const tg=targetFor(hit);ox=tg.x;oy=tg.y;
+        openProject(hit,'wide');
+      }else{
+        setZoom(false);
+      }
+    }
+    return;
+  }
+
+  if(!wasDrag){
+    const insideFrame=e.clientX>=F.l&&e.clientX<=F.l+F.w&&e.clientY>=F.t&&e.clientY<=F.t+F.h;
+    if(insideFrame){
+      openProject(cur,'wall');
+    }else{
+      const hit=hitTileAt(e.clientX,e.clientY);
+      if(hit>=0&&hit!==cur)goto(hit);
+      else say('Tap inside the frame to open');
+    }
+    return;
+  }
+
+  if(performance.now()-last.t>90){vx=vy=0}
+  // where the wall would coast to with this much speed; a hard flick can cross more than one tile
+  let i=nearestTo(ox+vx*24,oy+vy*24);
+  const startI=nearestTo(d.ox,d.oy);
+  if(Math.hypot(vx,vy)>9){
+    const col=startI%3, rw=Math.floor(startI/3);
+    const ax=Math.abs(vx), ay=Math.abs(vy);
+    // within ~27° of a diagonal the flick means both axes, so it can reach a corner tile
+    const diag=Math.min(ax,ay)/Math.max(ax,ay)>.5;
+    const clamp=v=>Math.max(0,Math.min(2,v));
+    const nc=clamp(diag||ax>=ay?col-Math.sign(vx):col);
+    const nr=clamp(diag||ay>ax?rw-Math.sign(vy):rw);
+    if(i===startI)i=nr*3+nc;
+    else if(diag){
+      // a diagonal coast tends to land nearer an edge tile than the corner; keep both axes moving
+      let ic=i%3, ir=Math.floor(i/3);
+      if(ic===col)ic=nc;
+      if(ir===rw)ir=nr;
+      i=ir*3+ic;
+    }
+  }
+  goto(i);
+}
+view.addEventListener('pointerup',onPointerEnd);
+view.addEventListener('pointercancel',onPointerEnd);
+
+// desktop trackpad pinch support
+view.addEventListener('wheel',e=>{
+  if(isOpen||zooming||!e.ctrlKey)return;
+  e.preventDefault();
+  if(e.deltaY>3&&!zoomedOut)setZoom(true);
+  else if(e.deltaY<-3&&zoomedOut)setZoom(false);
+},{passive:false});
+
+// keep Tab inside whichever layer is on top (film player, then project page)
+function trapTab(e,root,extra){
+  const ex=[].concat(extra||[]);
+  const els=[...root.querySelectorAll('a[href],button:not([disabled]),input:not([tabindex="-1"]),textarea,[tabindex="0"]')]
+    .filter(el=>el.offsetParent!==null).concat(ex.filter(el=>!el.classList.contains('away')));
+  if(!els.length)return;
+  const i=els.indexOf(document.activeElement);
+  if(e.shiftKey&&(i<=0)){e.preventDefault();els[els.length-1].focus()}
+  else if(!e.shiftKey&&(i===-1||i===els.length-1)){e.preventDefault();els[0].focus()}
+}
+
+// keyboard support
+addEventListener('keydown',e=>{
+  if(fpOpen){fpKey(e);return}
+  if(isOpen){
+    if(e.key==='Escape')closeProject();
+    else if(e.key==='Tab')trapTab(e,proj,[cta,backb,fxToggle]);
+    return;
+  }
+  // Enter on a focused control belongs to that control, not to "open the frame"
+  if(e.key==='Enter'&&e.target.closest&&e.target.closest('button,a,input,textarea'))return;
+  if(e.key==='Escape'&&zoomedOut){setZoom(false);return}
+  if(e.key==='z'||e.key==='Z'){setZoom(!zoomedOut);return}
+  if(zoomedOut)return;
+  const col=cur%3, rw=Math.floor(cur/3);
+  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(m){
+    const nc=col+m[0], nr=rw+m[1];
+    if(nc>=0&&nc<3&&nr>=0&&nr<3){e.preventDefault();goto(nr*3+nc)}
+  }else if(e.key==='Enter'){
+    openProject(cur,'wall');
+  }
+});
+
+// ---- showcases (The Drop's real-work showcases, Sweet Babe record moved down as reveal)
+const bar=u=>`<div class="bar"><i></i><i></i><i></i><span>${u}</span></div>`;
+
+// films stream from this site: long ones as HLS segments, short ones as plain MP4
+const FILMS={
+  moz:{t:'MOZ Interiors',dur:'6:02',src:'film/moz/index.m3u8',hls:true,loop:'film/moz/loop.mp4',yt:'HtF4L9RpkaU'},
+  ab:{t:'Anthony Brass',dur:'10:01',src:'film/ab/index.m3u8',hls:true,loop:'film/ab/loop.mp4',yt:'CPvxM8GrCg8'}
+};
+const filmCard=(k,poster,label)=>`<button type="button" class="player" data-film="${k}" aria-label="${label}">
+  <img src="${poster}" alt="">
+  ${reduce?'':`<video muted loop playsinline preload="none" data-src="${FILMS[k].loop}" aria-hidden="true"></video>`}
+  <span class="pl"><i></i>${label}</span>
+</button>`;
+
+// Say hi: the same guided questions as the live labmedia.work form
+const ASK={
+  Website:['What should this site help people do?','Is there a site to look at?','What needs to work better?'],
+  Video:['What story do you want to tell?','Where will people watch it?','What footage or locations do you have?'],
+  Tool:['What job should the tool make easier?','Who will use it?','What do they use today?'],
+  'Something else':['What do you have in mind?','Who is it for?','Is there a date you’re working toward?']
+};
+const CONTACT_URL='https://sideways.labmedia.work/api/lab-contact';
+const MAIL=['Bobby','LaBMediadot','com'];
+const LIVE_HOST=/^(www\.)?labmedia\.work$/.test(location.hostname);
+let draft={};
+function formHTML(){
+  return `<form class="ask" id="ask" novalidate>
+    <fieldset>
+      <legend>What are you making?</legend>
+      <div class="chips">${Object.keys(ASK).map((k,i)=>`<label><input type="radio" name="kind" value="${k}"${i?'':' checked'}><span>${k}</span></label>`).join('')}</div>
     </fieldset>
-    <div class="inquiry-receipt" hidden>
-      <div class="receipt-mark" aria-hidden="true"><img src="/assets/bobby.webp" alt=""><b>✓</b></div>
-      <h3 tabindex="-1">Got your note.</h3><p class="receipt-copy"></p>
-      <button type="button" class="inquiry-restart">Start another inquiry ↗</button>
+    <label class="fld"><span id="askq">${ASK.Website[0]}</span><textarea name="message" required maxlength="4000" aria-labelledby="askq"></textarea></label>
+    <div class="row2 more">
+      <label class="fld"><span id="ask1">${ASK.Website[1]} <em>optional</em></span><input type="text" name="a1" maxlength="300"></label>
+      <label class="fld"><span id="ask2">${ASK.Website[2]} <em>optional</em></span><input type="text" name="a2" maxlength="300"></label>
     </div>
-    <p class="inquiry-status" role="status" aria-live="polite"></p>
-  </form></section>
-<section id="ballcap-films" class="ballcap-banner" aria-labelledby="ballcap-films-title">
-  <div class="ballcap-banner-inner">
-    <p class="byline"><i></i>More films · Separate studio</p>
-    <a class="film-credit" href="https://bcp.labmedia.work/">
-      <span class="bp-mark" aria-hidden="true">B<i>/</i>P</span>
-      <span class="ballcap-banner-copy">
-        <strong id="ballcap-films-title">See my film work on Ballcap Productions.</strong>
-        <small>LaB Media is where I build websites and tools. Short films, narrative projects, and behind-the-scenes live at Ballcap.</small>
-      </span>
-      <span class="ballcap-cta">Visit Ballcap <b aria-hidden="true">↗</b></span>
-    </a>
-  </div>
-</section>
-<noscript><style>body{overflow:auto;background:#101613;color:#f4f2e9}body>*,#main>*{display:none!important}body>#main{display:block!important}#main>noscript{display:block!important}#plainDirectory{display:grid;gap:1rem;max-width:36rem;margin:auto;padding:10vh 6vw}#plainDirectory a{display:block;padding:.45rem 0;text-decoration:underline}</style>
-<nav id="plainDirectory" aria-label="Directory"><strong>LaB Media · Websites and tools by Bobby Baldwin</strong><a href="https://sweetbabemusic.com">Sweet Babe</a><a href="https://bcp.labmedia.work/">Ballcap Productions · Short films</a><a href="https://ssa.labmedia.work">Sideways Studios</a><a href="https://splitbone-room.labmedia.work">Splitbone studio concept</a><a href="sun.html">Golden hour planner</a><a href="room-light.html">Room Light</a><a href="ideas.html">Story generator</a><a href="droneweather.html">Drone weather</a><a href="skybound.html">Drone guide</a><a href="assistant.html">LaB Assistant</a><a href="/pond/film-full/moz.mp4">MOZ Interiors</a><a href="/pond/film-full/brass.mp4">Anthony Brass</a><a href="/pond/film-full/lejuice.mp4">LéJuice</a><a href="contact.html">Contact Bobby</a></nav></noscript>
-</main>
-<footer id="foot">
-  <div class="footer-brands">
-    <img src="/assets/LaBMedia-mark.png" alt="LaB Media" width="1200" height="230" loading="lazy">
-    <a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60" loading="lazy"></a>
-  </div>
-  <nav aria-label="Directory">
-    <a href="resources.html">Resources</a><a href="tools.html">All tools</a><a id="pondWord" href="/explore.html">Explore with Labcoon</a><a href="directory/index.html">Directory</a>
-  </nav>
-  <nav aria-label="Find Bobby online">
-    <a href="https://www.youtube.com/@ThisIsLabMedia">YouTube</a><a href="https://www.instagram.com/thisislabmedia/">Instagram</a><a href="https://www.linkedin.com/in/baldwinrobert/">LinkedIn</a>
-  </nav>
-</footer>
-<dialog id="feature-viewer" aria-labelledby="feature-name"><div class="demo-bar"><h2 id="feature-name"></h2><button id="close-demo">Close ×</button></div><video controls playsinline muted loop></video><div class="demo-options"><button data-shot="0"></button><button data-shot="1"></button></div><div class="demo-foot"><p class="demo-note"></p><button type="button" class="demo-visit" id="demoVisit">Open live site ↗</button></div></dialog>
-<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-top"><h2 id="viewer-title"></h2><button id="close-viewer">Close <span>×</span></button></div><div id="viewer-body"></div></dialog>
-</body></html>
+    <div class="row2">
+      <label class="fld"><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+      <label class="fld"><span>Your email</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+    </div>
+    <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+    <button class="send" type="submit">Send it</button>
+    <p class="stat" id="askstat" role="status" aria-live="polite"></p>
+    ${LIVE_HOST?'':'<p class="note">Test copy: this form only sends from labmedia.work, so here it opens an email draft instead.</p>'}
+  </form>`;
+}
+
+function sweetBabeStoryHTML(){
+  return `<section class="sb-story" aria-labelledby="sb-gig-title">
+    <div class="sb-gig">
+      <img src="a/sb-baldwin-flyer.webp" alt="Original flyer for Kyle Keaser’s solo set at The Baldwin" loading="lazy" width="640" height="800">
+      <div>
+        <p class="sb-story-kicker">From the gig calendar · Past show</p>
+        <h3 id="sb-gig-title">The Baldwin</h3>
+        <time datetime="2026-12-12T18:00:00-05:00">Dec. 12, 2026 · 6–9 p.m.</time>
+        <p class="sb-gig-city">Kyle Keaser solo · Shelby Township, MI</p>
+        <p class="sb-story-copy">I put the next gig right on the homepage. Tap a date for the flyer, directions and a calendar link. When the set ends, the listing comes off the schedule on its own.</p>
+        <div class="sb-story-links"><a href="https://sweetbabemusic.com/#shows" target="_blank" rel="noopener">See Kyle’s current shows ↗</a></div>
+      </div>
+    </div>
+    <div class="sb-book">
+      <p class="sb-story-kicker">For people putting on a show</p>
+      <h3>Book your own night.</h3>
+      <p class="sb-story-copy">For a venue night, wedding or party, tell Kyle the date and the room, and whether you want him solo or with the full band. The request goes straight to him.</p>
+      <div class="sb-story-links"><a href="https://sweetbabemusic.com/#book" target="_blank" rel="noopener">Open Kyle’s booking form ↗</a><a href="https://sweetbabemusic.com/" target="_blank" rel="noopener">Visit Sweet Babe ↗</a></div>
+    </div>
+  </section>`;
+}
+
+function garageShot(file,alt,button){
+  return `<div class="garage-shot">
+    <img src="a/3d/${file}.webp" alt="${alt}" width="1280" height="720" loading="lazy">
+    ${reduce?'':`<video data-garage-shot src="a/3d/${file}.mp4" muted playsinline preload="none" aria-hidden="true"></video><button type="button" aria-label="${button}">Play shot</button>`}
+  </div>`;
+}
+
+function topShowcaseHTML(p){
+  if(p.show==='sb'){
+    return `<section class="showcase sb-case-showcase" aria-label="Sweet Babe record player">
+      <div class="sb-case-deck">
+        <div class="rec-disc" id="rec" aria-hidden="true"><img src="a/sb-record.webp" alt=""></div>
+        <div class="sb-case-sheen"></div>
+        <svg class="sb-case-arm" id="sbCaseArm" aria-hidden="true" viewBox="0 0 200 260" fill="none">
+          <circle cx="164" cy="31" r="22" fill="#24211a" stroke="#3a362b" stroke-width="2"/>
+          <circle cx="164" cy="31" r="8" fill="#ded63d"/>
+          <path d="M164 31 L150 190 Q148 214 128 226" stroke="#cfcab8" stroke-width="7" stroke-linecap="round"/>
+          <rect x="104" y="218" width="34" height="20" rx="4" transform="rotate(-30 121 228)" fill="#2a271f" stroke="#ded63d" stroke-width="2"/>
+          <path class="sb-arm-hit" d="M164 31 L150 190 Q148 214 124 230" stroke="transparent" stroke-width="46" stroke-linecap="round"/>
+        </svg>
+        <button class="sb-case-play" type="button" id="sbCasePlay" aria-label="Play Beautiful Girl" aria-pressed="false">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+        </button>
+      </div>
+      <p class="sb-case-caption">“Beautiful Girl” · Live at Stray Cat Lounge <output id="sbCaseTime" aria-label="Playback time" hidden>0:00 / 5:01</output></p>
+      <input class="sb-case-range" id="sbCaseSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in Beautiful Girl">
+      <p class="sb-case-status" id="sbCaseStatus" role="status" hidden></p>
+      <audio id="sbCaseAudio" data-track="a/sb-beautiful-girl-live.mp3" preload="auto"></audio>
+    </section>`;
+  }
+  if(p.show==='sw'){
+    return `<div class="showcase">
+      <figure class="sideways-mini" aria-label="Al and Joe’s pencil toss into the Sideways Studio reel">
+        <div class="sideways-stage">
+          <canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>
+          <div class="sw-reel-slot"><a class="sw-reel-preview" href="https://vimeo.com/938684872" target="_blank" rel="noopener"><img src="a/ssa-reel-poster.webp" alt=""><span>Watch reel on Vimeo ↗</span></a></div>
+        </div>
+        <figcaption class="sw-reel-actions">
+          <a href="https://vimeo.com/938684872" target="_blank" rel="noopener">Watch the 2024 reel on Vimeo ↗</a>
+        </figcaption>
+      </figure>
+      <p class="ssa-case-beat"><b>The name is the reel.</b> Al and Joe’s work runs inside the letters, so visitors see what they make before reading a pitch.</p>
+      <p class="ssa-case-beat"><b>From pencil to picture.</b> The redesign lets visitors drag from a storyboard to the finished shot, then filter the work by the kind of animation they need.</p>
+    </div>`;
+  }
+  if(p.show==='film'){
+    const f=FILMS[p.film];
+    const brass=p.k==='ab'?`<figure class="brass-highlight"><video controls playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Anthony Brass painting and artwork highlights"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>On Anthony’s easel: brushwork, pigments, and living color. A silent cut from the film.</figcaption></figure>`:'';
+    return `<div class="showcase">
+      ${filmCard(p.film,p.still,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
+      ${brass}
+      <div class="stills">${p.stills.map(u=>`<img src="${u}" alt="Still from ${p.n}" loading="lazy">`).join('')}</div>
+      ${p.filmCaption?`<p class="cap"><span><b>${p.filmCaption[0]}</b> · ${p.filmCaption[1]}</span><span>${p.meta[1]}</span></p>`:`<p class="cap"><span><b>Plays right here</b> · full film, with sound</span><span>${p.meta[1]}</span></p>`}
+    </div>`;
+  }
+  if(p.show==='form')return formHTML();
+  if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`;
+  if(p.show==='tools'){
+    return `<div class="showcase">
+      <div class="duo">
+        <a href="https://labmedia.work/sun.html" target="_blank" rel="noopener">
+          <div class="phone"><div class="scr"><img src="a/tool-sun.jpg" alt="Golden Hour shoot planner"></div></div>
+          <p class="cap"><span><b>Golden Hour ↗</b> · Find the light before a shoot</span></p>
+        </a>
+        <a href="https://labmedia.work/room-light.html" target="_blank" rel="noopener">
+          <div class="phone"><div class="scr"><img src="a/tool-room.jpg" alt="Room Light field guide"></div></div>
+          <p class="cap"><span><b>Room Light ↗</b> · Plan where your lights go</span></p>
+        </a>
+      </div>
+      <p class="cap"><a href="tools.html">All tools ↗</a><a href="resources.html">Resources ↗</a></p>
+    </div>`;
+  }
+  if(p.show==='3d'){
+    const im=(f,a)=>`<img src="a/3d/${f}.webp" alt="${a}" loading="lazy">`;
+    return `<div class="showcase">
+      <section class="scene-block" aria-labelledby="scene-news-title">
+        <p class="scene-overline">01 / For film · Virtual set</p>
+        <h3 id="scene-news-title">Ballcap News</h3>
+        <p class="scene-copy">A fictional broadcast studio built to render like a real set. The anchor desk, newsroom and control room can each be framed for a different shot. Swap the video-wall graphics for the story you’re filming, or render a clean desk plate to composite an actor into later.</p>
+        <figure>
+          <div class="scene-monitor"><img id="news-scene-frame" src="a/3d/news-anchor.webp" alt="Wide Blender render of the Ballcap News anchor desk and video wall" width="1440" height="810"><b id="news-scene-label" aria-hidden="true">CAM 01 / ANCHOR DESK</b></div>
+          <div class="scene-picks" role="group" aria-label="Choose a rendered camera view">
+            <button type="button" data-news-view="0" aria-pressed="true">Anchor desk</button>
+            <button type="button" data-news-view="1" aria-pressed="false">Control room</button>
+            <button type="button" data-news-view="2" aria-pressed="false">News floor</button>
+          </div>
+          <figcaption class="scene-note">Three rendered views of the studio build.</figcaption>
+        </figure>
+      </section>
+      <section class="scene-block" aria-labelledby="scene-split-title">
+        <p class="scene-overline">02 / For the web · Unlaunched concept</p>
+        <h3 id="scene-split-title">Splitbone Studio</h3>
+        <p class="scene-copy">I recreated the pine-lined recording room so the website could take you inside instead of showing you a gallery of photos. The kit, amps and mixing desk are there to give you a feel for the room before you ever walk in. This was a website mockup, not a live site.</p>
+        <figure class="scene-feature">
+          ${reduce?'<img src="a/3d/splitbone-room.webp" alt="Blender recreation of the Splitbone recording studio" width="960" height="640" loading="lazy">':'<video src="a/3d/splitbone-room.mp4" poster="a/3d/splitbone-room.webp" aria-label="Camera move through the Splitbone recording room" controls playsinline muted preload="none"></video>'}
+        </figure>
+        <p class="scene-note">Camera move through the Blender scene, rendered for the website concept.</p>
+      </section>
+      <section class="scene-block scene-prop" aria-labelledby="scene-cassette-title">
+        <img src="a/3d/cassette.webp" alt="Close-up render of the LaB C60 cassette and its reel hubs" loading="lazy">
+        <div><p class="scene-overline">03 / For an interface · Prop modeling</p><h3 id="scene-cassette-title">LaB C60</h3><p class="scene-copy">A cassette modeled for a mobile app concept, down to the reel hubs and the little screws in the shell. It’s a piece of the interface you can frame like a physical prop.</p></div>
+      </section>
+      <p class="scene-overline">More Blender studies</p>
+      <p class="kick">Ranch house · drag to change the light</p>
+      <div class="compare" id="cmp" style="--cut:50%">
+        <img src="a/3d/house-day.webp" alt="A 1980s ranch house in daylight" loading="lazy">
+        <img class="night" src="a/3d/house-night.webp" alt="The same house at night" loading="lazy">
+        <span class="seam"></span>
+        <span class="tag l">Day</span><span class="tag r">Night</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Day to night">
+      </div>
+      <p class="cap"><span>The same Blender scene with two lighting setups.</span></p>
+      ${garageShot('lm3-garage-rackfocus-clean','The garage: workbench, motorcycle and hatchback in front of the bay doors','Play garage rack focus')}
+      <p class="cap"><span><b>The garage</b> · a rack focus, rendered in Blender</span><span>Moving shot</span></p>
+      <p class="kick">The garage</p>
+      <div class="trio">
+        ${garageShot('lm3-garage-floor-push','Floor-level view of the motorcycle and hatchback under the workbench','Play garage floor-level push')}
+        ${im('garage-crt','An old TV and a stack of tapes on a wire shelf')}
+        ${im('garage-tubes','Glowing vacuum tubes on an amplifier, close up')}
+      </div>
+      <p class="kick">Backwoods log cabin</p>
+      <div class="trio">
+        ${im('cabin-room','The cabin’s great room by lamplight, a fire at the far end')}
+        ${im('cabin-lantern','An oil lantern hanging by the cabin door')}
+        ${im('cabin-hearth','The hearth at night, a pot hanging over the fire')}
+      </div>
+    </div>`;
+  }
+  return '';
+}
+
+let cleanups=[];
+function stopShow(){cleanups.forEach(fn=>fn());cleanups=[]}
+const RACK_EASE='cubic-bezier(.65,0,.35,1)';
+
+function startSweetBabeDeck(){
+  const a=$('#sbCaseAudio'),arm=$('#sbCaseArm'),playButton=$('#sbCasePlay'),range=$('#sbCaseSeek'),time=$('#sbCaseTime'),status=$('#sbCaseStatus');
+  if(!a||!arm||!playButton||!range||!time||!status)return;
+  const hit=arm.querySelector('.sb-arm-hit');
+  const outer=-12, inner=6.5, rest=-28, clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  let angle=rest,drag=null,pending=null,placed=false;
+  let ready=false,disposed=false,wantsPlay=false,trackURL='';
+  const download=new AbortController();
+  const duration=()=>Number.isFinite(a.duration)&&a.duration>0?a.duration:301.17;
+  const fmt=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+  const progress=()=>clamp((pending??a.currentTime)/duration(),0,1);
+  const toAngle=p=>outer+(inner-outer)*p;
+  function setArm(n){angle=n;arm.style.transform='rotate('+n+'deg)'}
+  function paint(p=progress()){
+    range.value=Math.round(1000*p);
+    time.textContent=fmt(p*duration())+' / '+fmt(duration());
+  }
+  function seek(p){
+    const t=clamp(clamp(p,0,1)*duration(),0,Math.max(0,duration()-.18));
+    if(a.readyState>=1){a.currentTime=t;pending=null}else{pending=t}
+    placed=true;setArm(toAngle(clamp(p,0,1)));paint(clamp(p,0,1));
+  }
+  function go(){
+    placed=true;
+    if(!ready){wantsPlay=true;status.textContent='Loading the record…';status.hidden=false;return}
+    wantsPlay=false;status.hidden=true;
+    a.play().catch(()=>{if(!disposed){status.textContent='Tap Play to start the record.';status.hidden=false}});
+  }
+  const preview=(x,y)=>Math.atan2(y,x)*180/Math.PI;
+  a.addEventListener('loadedmetadata',()=>{if(pending!==null){const t=pending;pending=null;a.currentTime=Math.min(t,duration())}paint()});
+  a.addEventListener('play',()=>{playButton.setAttribute('aria-pressed','true');playButton.setAttribute('aria-label','Pause Beautiful Girl');time.hidden=false;setArm(toAngle(progress()))});
+  a.addEventListener('pause',()=>{playButton.setAttribute('aria-pressed','false');playButton.setAttribute('aria-label','Play Beautiful Girl');if(!drag){placed=false;setArm(rest)}});
+  a.addEventListener('timeupdate',()=>{if(!drag){paint();if(placed)setArm(toAngle(progress()))}});
+  a.addEventListener('ended',()=>{placed=false;setArm(rest);paint(0)});
+  playButton.addEventListener('click',()=>{
+    if(wantsPlay&&!ready){wantsPlay=false;status.hidden=true;return}
+    if(!a.paused){a.pause();return}
+    if(a.ended)a.currentTime=0;
+    go();
+  });
+  range.addEventListener('input',()=>seek(Number(range.value)/1000));
+  hit.addEventListener('pointerdown',e=>{
+    e.stopPropagation();e.preventDefault();
+    // The SVG pivot stays put while the arm turns; use the displayed pivot, not the moving box.
+    const pivot=arm.querySelector('circle').getBoundingClientRect();
+    const x=pivot.left+pivot.width/2,y=pivot.top+pivot.height/2;
+    drag={id:e.pointerId,x,y,p:preview(e.clientX-x,e.clientY-y),from:angle,wasPlaying:!a.paused};hit.setPointerCapture(e.pointerId);a.pause();
+  });
+  hit.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const d=(preview(e.clientX-drag.x,e.clientY-drag.y)-drag.p+540)%360-180;
+    setArm(clamp(drag.from+d,rest,inner+1));paint(clamp((angle-outer)/(inner-outer),0,1));
+  });
+  hit.addEventListener('pointerup',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const clicked=Math.abs(angle-drag.from)<1.5;
+    drag=null;
+    if(angle<outer-3&&!clicked){a.pause();placed=false;setArm(rest);paint();return}
+    seek(clicked&&angle<outer-3?progress():clamp((angle-outer)/(inner-outer),0,1));go();
+  });
+  hit.addEventListener('pointercancel',()=>{const resume=drag?.wasPlaying;drag=null;setArm(resume?toAngle(progress()):rest);paint();if(resume)go()});
+  setArm(rest);paint();
+  // The preview CDN may serve an entire audio file even when the browser asks
+  // for a range. Give the needle a seekable local Blob once the case opens.
+  const assignTrack=url=>{
+    if(disposed)return;
+    a.src=url;ready=true;
+    if(wantsPlay)go();
+  };
+  fetch(a.dataset.track,{signal:download.signal}).then(r=>{
+    if(!r.ok)throw Error('Track unavailable');
+    return r.blob();
+  }).then(blob=>{
+    if(disposed)return;
+    trackURL=URL.createObjectURL(blob);assignTrack(trackURL);
+  }).catch(()=>assignTrack(a.dataset.track));
+  cleanups.push(()=>{
+    disposed=true;download.abort();a.pause();a.removeAttribute('src');a.load();
+    if(trackURL)URL.revokeObjectURL(trackURL);
+  });
+}
+
+function startShow(p){
+  stopShow();
+  const projectVideo=[...pin.querySelectorAll('video')];
+  if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
+  if(p.show==='sw')runSidewaysCasePen();
+  if(p.show==='sw')runSidewaysCaseInk();
+
+  if(p.show==='3d'){
+    for(const shot of pin.querySelectorAll('.garage-shot')){
+      const v=shot.querySelector('video'),button=shot.querySelector('button');
+      if(!v||!button)continue;
+      let hold=false,live=true;
+      const play=()=>v.play().catch(()=>{if(live)button.textContent='Play shot'});
+      const io=new IntersectionObserver(([entry])=>{
+        if(!live)return;
+        if(entry.intersectionRatio<.52){v.pause();return}
+        if(!v.ended&&!hold)play()
+      },{root:proj,threshold:.52});
+      io.observe(shot);
+      v.addEventListener('playing',()=>{v.classList.add('has-frame');button.textContent='Pause'});
+      v.addEventListener('pause',()=>{button.textContent=v.ended?'Replay':'Play shot'});
+      v.addEventListener('ended',()=>{button.textContent='Replay'});
+      button.addEventListener('click',()=>{
+        if(!v.paused&&!v.ended){hold=true;v.pause();return}
+        if(v.ended)v.currentTime=0;
+        hold=false;play();
+      });
+      cleanups.push(()=>{live=false;io.disconnect();v.pause()});
+    }
+
+    const views=[
+      ['news-anchor','ANCHOR DESK','Wide Blender render of the Ballcap News anchor desk and video wall'],
+      ['news-control','CONTROL ROOM','Blender render of the control room with multiview monitors'],
+      ['news-floor','NEWS FLOOR','Blender render overlooking the desks of the news floor']
+    ];
+    const frame=$('#news-scene-frame'),label=$('#news-scene-label');
+    const buttons=[...pin.querySelectorAll('[data-news-view]')];
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      const [file,name,alt]=views[i];
+      frame.src='a/3d/'+file+'.webp';frame.alt=alt;
+      label.textContent='CAM 0'+(i+1)+' / '+name;
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    }));
+  }
+  if(p.show==='sb'){
+    startSweetBabeDeck();
+    const rec=document.getElementById('rec');
+    if(rec){
+      const audio=$('#sbCaseAudio'),play=$('#sbCasePlay');
+      let a=0, v=0, lt=performance.now(), drag=null, rRaf=0;
+      const ang=e=>{
+        const r=rec.getBoundingClientRect();
+        return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;
+      };
+      const loop=t=>{
+        const dt=Math.min(40,t-lt); lt=t;
+        if(!drag){const speed=audio&&!audio.paused?.20:0;v+=(speed-v)*Math.min(1,dt/(speed?580:860));a+=v*dt}
+        rec.style.transform=`rotate(${a.toFixed(2)}deg)`;
+        rRaf=requestAnimationFrame(loop);
+      };
+      if(!reduce){
+        rRaf=requestAnimationFrame(loop);
+        cleanups.push(()=>cancelAnimationFrame(rRaf));
+      }
+      rec.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+      rec.addEventListener('pointerdown',e=>{
+        e.stopPropagation();rec.setPointerCapture(e.pointerId);
+        drag={g:ang(e),t:performance.now(),travel:0};v=0;
+      });
+      rec.addEventListener('pointermove',e=>{
+        if(!drag)return;
+        const g=ang(e);let d=g-drag.g;
+        if(d>180)d-=360;if(d<-180)d+=360;
+        const n=performance.now();
+        a+=d; v=d/Math.max(8,n-drag.t); drag={g,t:n,travel:drag.travel+Math.abs(d)};
+        if(reduce)rec.style.transform=`rotate(${a.toFixed(2)}deg)`;
+      });
+      const endRec=e=>{const tapped=drag&&drag.travel<6&&e.type==='pointerup';drag=null;v=Math.max(-2.6,Math.min(2.6,v));if(tapped)play.click()};
+      rec.addEventListener('pointerup',endRec);
+      rec.addEventListener('pointercancel',endRec);
+    }
+  }
+
+  // film cards: muted loop starts once the card is on screen, tap opens the player
+  const cards=[...pin.querySelectorAll('.player[data-film]')];
+  if(cards.length){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{
+      const v=en.target.querySelector('video');if(!v)return;
+      if(en.isIntersecting){
+        if(!v.src)v.src=v.dataset.src;
+        v.play().then(()=>v.classList.add('on')).catch(()=>{});
+      }else v.pause();
+    }),{root:proj,threshold:.35});
+    cards.forEach(c=>{io.observe(c);c.addEventListener('click',()=>openFilm(c.dataset.film,c))});
+    cleanups.push(()=>{io.disconnect();cards.forEach(c=>{const v=c.querySelector('video');v&&v.pause()})});
+  }
+
+  const cmp=document.getElementById('cmp');
+  if(cmp){
+    const r=cmp.querySelector('input');
+    r.addEventListener('input',()=>cmp.style.setProperty('--cut',r.value+'%'));
+  }
+
+  if(p.show==='form')wireForm();
+}
+
+function saveDraft(){
+  const f=document.getElementById('ask');
+  if(!f)return;
+  draft={};
+  new FormData(f).forEach((v,k)=>{if(k!=='company')draft[k]=v});
+}
+
+function wireForm(){
+  const f=document.getElementById('ask');
+  if(!f)return;
+  const stat=document.getElementById('askstat');
+  const q=[$('#askq'),$('#ask1'),$('#ask2')];
+  const setKind=k=>{
+    q[0].textContent=ASK[k][0];
+    q[1].innerHTML=`${ASK[k][1]} <em>optional</em>`;
+    q[2].innerHTML=`${ASK[k][2]} <em>optional</em>`;
+  };
+  // put back anything typed before the page was closed
+  Object.entries(draft).forEach(([k,v])=>{
+    const el=f.elements[k];if(!el)return;
+    if(k==='kind'){const r=f.querySelector(`input[name=kind][value="${v}"]`);if(r)r.checked=true}
+    else el.value=v;
+  });
+  setKind(f.elements.kind.value);
+  f.addEventListener('change',e=>{if(e.target.name==='kind')setKind(e.target.value)});
+
+  const compose=()=>{
+    const k=f.elements.kind.value, d=ASK[k];
+    let t=`Project: ${k}\n\n${d[0]}\n${f.elements.message.value.trim()}`;
+    if(f.elements.a1.value.trim())t+=`\n\n${d[1]}\n${f.elements.a1.value.trim()}`;
+    if(f.elements.a2.value.trim())t+=`\n\n${d[2]}\n${f.elements.a2.value.trim()}`;
+    return t;
+  };
+  const mailHref=()=>`mailto:${MAIL[0]}@${MAIL[1]}.${MAIL[2]}?subject=${encodeURIComponent('Project: '+f.elements.kind.value)}&body=${encodeURIComponent(compose()+'\n\n— '+f.elements.name.value.trim())}`;
+  const fallback=msg=>{stat.innerHTML=`${msg} <a href="${mailHref()}">Open it as an email</a>.`};
+
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=f.elements.name.value.trim(), email=f.elements.email.value.trim(), msg=f.elements.message.value.trim();
+    const bad=!msg?f.elements.message:!name?f.elements.name:!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)?f.elements.email:null;
+    if(bad){
+      stat.textContent=bad===f.elements.email?'That email doesn’t look right.':bad===f.elements.name?'Add your name so I know who to write back to.':'Tell me a little about it first.';
+      bad.focus();return;
+    }
+    if(!LIVE_HOST){location.href=mailHref();stat.textContent='Opening an email draft. The real site sends this straight to me.';return}
+    const btn=f.querySelector('.send');btn.disabled=true;stat.textContent='Sending…';
+    try{
+      const r=await fetch(CONTACT_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name,email,message:compose(),company:f.elements.company.value})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){
+        draft={};
+        f.outerHTML=`<div class="sent" id="sent" tabindex="-1"><h3>Got it.</h3><p>Thanks, ${name.replace(/[<>&]/g,'')}. I’ll write back to ${email.replace(/[<>&]/g,'')} soon.</p><button type="button" id="again">Send another</button></div>`;
+        const s=$('#sent');s.focus();
+        $('#again').addEventListener('click',()=>{s.outerHTML=formHTML();wireForm();$('#ask textarea').focus()});
+        return;
+      }
+      btn.disabled=false;
+      fallback(j.error||'That didn’t go through.');
+    }catch(_){
+      btn.disabled=false;
+      fallback('That didn’t go through.');
+    }
+  });
+}
+
+// ---- open / close project page (Viewfinder frame -> The Drop full-color page)
+function clipForSource(src,idx){
+  if(src==='cta'){
+    const r=cta.getBoundingClientRect();
+    return `inset(${r.top.toFixed(1)}px ${(W-r.right).toFixed(1)}px ${(H-r.bottom).toFixed(1)}px ${r.left.toFixed(1)}px round 99px)`;
+  }
+  if(src==='wide'){
+    const r=tileScreenRect(idx);
+    return `inset(${r.t.toFixed(1)}px ${r.r.toFixed(1)}px ${r.b.toFixed(1)}px ${r.l.toFixed(1)}px round 6px)`;
+  }
+  return `inset(${F.t}px ${F.r}px ${F.b}px ${F.l}px round 4px)`;
+}
+
+let lastFocus=null;
+function sidewaysCaseMark(heading){
+  return `<span class="ssa-case-name">${heading}</span><span class="ssa-case-sign">
+    <span class="ssa-case-logo">
+      <svg class="ssa-mark-vectors" viewBox="-2 0 443.9 106" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="lm3-ssa-letters"><path transform="translate(0.00 78) scale(0.1 -0.1)" d="M278 -14Q225 -14 182.0 -4.5Q139 5 107.0 23.0Q75 41 54.5 66.5Q34 92 26 123L146 176Q153 159 170.5 141.5Q188 124 217.5 113.0Q247 102 289 102Q329 102 351.5 113.5Q374 125 374 147Q374 163 361.5 172.5Q349 182 324.0 189.5Q299 197 262 204Q224 212 185.0 222.5Q146 233 112.0 251.5Q78 270 57.5 300.5Q37 331 37 378Q37 427 63.0 463.5Q89 500 140.5 521.0Q192 542 266 542Q332 542 382.0 525.0Q432 508 465.5 476.5Q499 445 512 401L383 355Q378 377 362.5 393.0Q347 409 323.5 417.5Q300 426 268 426Q229 426 207.5 414.0Q186 402 186 382Q186 366 200.5 355.5Q215 345 242.0 338.0Q269 331 306 323Q345 315 383.5 304.5Q422 294 453.5 276.5Q485 259 503.5 230.5Q522 202 522 157Q522 104 494.0 65.5Q466 27 411.5 6.5Q357 -14 278 -14Z"/><path transform="translate(49.90 78) scale(0.1 -0.1)" d="M62 0V528H223V0ZM143 602Q97 602 72.5 621.5Q48 641 48 677Q48 715 72.5 734.5Q97 754 143 754Q190 754 214.5 734.5Q239 715 239 678Q239 641 214.5 621.5Q190 602 143 602Z"/><path transform="translate(73.50 78) scale(0.1 -0.1)" d="M255 -14Q189 -14 139.5 19.5Q90 53 62.0 115.5Q34 178 34 265Q34 345 58.0 407.0Q82 469 129.5 504.5Q177 540 247 540Q297 540 331.5 522.0Q366 504 389.0 468.0Q412 432 426 377H451Q444 411 438.0 441.5Q432 472 428.5 498.5Q425 525 425 545V720H587V258V0H455L453 156H431Q420 96 396.5 58.5Q373 21 337.5 3.5Q302 -14 255 -14ZM313 116Q344 116 365.5 129.5Q387 143 400.0 164.0Q413 185 419.0 209.0Q425 233 425 254V275Q425 294 420.0 313.0Q415 332 405.5 350.0Q396 368 382.0 382.0Q368 396 349.5 404.0Q331 412 309 412Q276 412 252.5 394.0Q229 376 216.5 343.0Q204 310 204 265Q204 220 217.0 186.5Q230 153 255.0 134.5Q280 116 313 116Z"/><path transform="translate(133.40 78) scale(0.1 -0.1)" d="M313 -14Q247 -14 195.0 3.5Q143 21 106.5 55.0Q70 89 51.0 139.0Q32 189 32 254Q32 317 50.5 370.0Q69 423 103.5 461.5Q138 500 188.5 521.0Q239 542 302 542Q366 542 414.5 521.5Q463 501 494.5 461.0Q526 421 541.0 363.5Q556 306 551 232L138 229V313L459 316L402 277Q409 327 396.0 358.5Q383 390 358.0 404.5Q333 419 304 419Q269 419 242.5 400.0Q216 381 201.0 345.0Q186 309 186 257Q186 175 221.5 138.0Q257 101 312 101Q339 101 357.0 108.5Q375 116 386.5 127.5Q398 139 404.5 153.0Q411 167 415 180L555 150Q547 113 529.5 83.0Q512 53 482.5 31.0Q453 9 411.5 -2.5Q370 -14 313 -14Z"/><path transform="translate(187.10 78) scale(0.1 -0.1)" d="M140 0 12 528H180L245 126H265L346 528H537L621 126H642L704 528H869L741 0H519L446 398H427L359 0Z"/><path transform="translate(331.20 78) scale(0.1 -0.1)" d="M265 -184Q225 -184 183.0 -177.0Q141 -170 103.5 -156.5Q66 -143 39 -121L78 22Q113 -11 162.5 -27.0Q212 -43 258 -43Q311 -43 345.5 -22.5Q380 -2 398.5 40.5Q417 83 420 146L425 233H401Q392 168 369.5 127.0Q347 86 312.5 66.5Q278 47 231 47Q173 47 134.0 76.0Q95 105 75.5 163.5Q56 222 56 309V528H218V349Q218 257 236.5 217.5Q255 178 295 178Q316 178 333.0 190.0Q350 202 362.0 224.0Q374 246 380.5 277.5Q387 309 387 348V528H548V140Q548 77 536.5 25.0Q525 -27 502.5 -66.0Q480 -105 446.0 -131.5Q412 -158 367.0 -171.0Q322 -184 265 -184Z"/><path transform="translate(387.00 78) scale(0.1 -0.1)" d="M278 -14Q225 -14 182.0 -4.5Q139 5 107.0 23.0Q75 41 54.5 66.5Q34 92 26 123L146 176Q153 159 170.5 141.5Q188 124 217.5 113.0Q247 102 289 102Q329 102 351.5 113.5Q374 125 374 147Q374 163 361.5 172.5Q349 182 324.0 189.5Q299 197 262 204Q224 212 185.0 222.5Q146 233 112.0 251.5Q78 270 57.5 300.5Q37 331 37 378Q37 427 63.0 463.5Q89 500 140.5 521.0Q192 542 266 542Q332 542 382.0 525.0Q432 508 465.5 476.5Q499 445 512 401L383 355Q378 377 362.5 393.0Q347 409 323.5 417.5Q300 426 268 426Q229 426 207.5 414.0Q186 402 186 382Q186 366 200.5 355.5Q215 345 242.0 338.0Q269 331 306 323Q345 315 383.5 304.5Q422 294 453.5 276.5Q485 259 503.5 230.5Q522 202 522 157Q522 104 494.0 65.5Q466 27 411.5 6.5Q357 -14 278 -14Z"/></g>
+        </defs>
+        <use href="#lm3-ssa-letters" fill="#17181c"></use>
+      </svg>
+      ${reduce?'':'<canvas class="ssa-case-ink" width="960" height="229" aria-hidden="true"></canvas><span class="ssa-case-source" aria-hidden="true"><video muted loop playsinline preload="metadata" src="a/ssa-case-ink.mp4"></video></span>'}
+      <a class="ssa-case-play" href="https://vimeo.com/938684872" target="_blank" rel="noopener" aria-label="Play the Sideways Studio reel on Vimeo"><span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 Q20 12 36 20.5 L79 43 Q92 50 79 57 L36 79.5 Q20 88 20 70 Q27.5 50 20 30 Z"/></svg></span></a>
+    </span>
+    <span class="ssa-case-scribble" aria-hidden="true">
+      <svg viewBox="0 35 430 170" focusable="false">
+        <g fill="none" stroke="#ef5a3c" stroke-linecap="round" stroke-linejoin="round" transform="translate(32.3 0) skewX(-10.76)"><path d="M88,100 C92,94 98,88 97,81 C96,74 92,71 87,71 C80,71 72,71 65,73 C58,76 53,80 49,84 C42,91 35,100 32,108 C29,115 29,122 30,127 C31,132 35,136 40,138 C48,142 56,145 64,149 C70,152 77,157 81,162 C84,166 86,170 86,173 C86,178 83,183 79,187 C74,190 67,192 61,192 C55,192 50,190 47,187 C42,183 38,180 34,176" stroke-width="17"/><path d="M143,70 C140,105 131,150 132,162 C133,172 142,172 150,167" stroke-width="17"/><path d="M104,106 L153,95" stroke-width="17"/><path d="M176,102 C174,125 174,150 180,160 C186,170 198,168 204,156 C210,140 211,118 212,102 C211,125 211,150 216,160 C220,167 226,167 230,162" stroke-width="17"/><path d="M263,119 C252,112 240,124 240,140 C240,158 248,168 258,167 C268,166 276,152 277,138 C282,110 290,80 297,54 C290,90 280,140 281,158 C282,168 288,170 295,165" stroke-width="17"/><path d="M318,108 C316,130 313,152 315,162 C316,168 320,169 325,165" stroke-width="17"/><path d="M369,105 C354,104 344,122 344,138 C344,156 354,168 367,167 C382,166 392,150 392,132 C392,116 382,104 366,107" stroke-width="17"/><path d="M321,86 L328,89" stroke-width="15"/></g>
+        <image class="ssa-case-pen" href="a/ssa-case-pencil.webp" x="870" y="18" width="86" height="145"/>
+      </svg>
+    </span>
+  </span>`;
+}
+
+// Safari can paint a video outside an SVG foreignObject mask. Only pixels already
+// composited into a standalone canvas may reach the visible wordmark.
+function runSidewaysCaseInk(){
+  const out=pin.querySelector('.ssa-case-ink'),v=pin.querySelector('.ssa-case-source video');
+  if(!out||!v)return;
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;
+  const w=out.width,h=out.height,ctx=out.getContext('2d');
+  const layer=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+  const full=layer(),mask=layer(),scratch=layer(),m=mask.getContext('2d'),f=scratch.getContext('2d');
+  let stopped=false,visible=false,ready=false,raf=0,last=0,revealAt=performance.now()+790;
+  castImage('a/ssa-case-letters.svg').then(img=>{
+    if(stopped)return;
+    full.getContext('2d').drawImage(img,0,0,w,h);
+    m.drawImage(full,0,0);
+    m.globalCompositeOperation='destination-in';
+    const inset=1.55*w/443.9;
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8;
+      // Shift a padded copy, so destination-in clears alpha all the way to its edge.
+      m.drawImage(full,Math.cos(a)*inset,Math.sin(a)*inset);
+    }
+    m.globalCompositeOperation='source-over';ready=true;
+  }).catch(()=>{});
+  const tick=now=>{
+    raf=0;
+    if(stopped||!visible||document.hidden)return;
+    raf=requestAnimationFrame(tick);
+    if(!ready||v.readyState<2||!v.videoWidth||now-last<32||now<revealAt)return;
+    last=now;
+    try{
+      const scale=Math.max(w/v.videoWidth,h/v.videoHeight),vw=v.videoWidth*scale,vh=v.videoHeight*scale;
+      f.drawImage(v,(w-vw)/2,(h-vh)/2,vw,vh);
+      ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);ctx.drawImage(mask,0,0);
+      ctx.globalCompositeOperation='source-in';ctx.drawImage(scratch,0,0);
+      ctx.globalCompositeOperation='source-over';out.classList.add('is-playing');
+    }catch(_){ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h)}
+  };
+  const sync=()=>{
+    if(stopped||!visible||document.hidden){v.pause();cancelAnimationFrame(raf);raf=0;return}
+    v.play().catch(()=>{});
+    if(!raf)raf=requestAnimationFrame(tick);
+  };
+  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.2;sync()},{root:proj,threshold:[0,.2]});
+  io.observe(out);document.addEventListener('visibilitychange',sync);
+  cleanups.push(()=>{stopped=true;io.disconnect();document.removeEventListener('visibilitychange',sync);sync()});
+}
+
+function runSidewaysCasePen(){
+  const svg=pin.querySelector('.ssa-case-scribble svg');
+  if(!svg||reduce)return;
+  const pen=svg.querySelector('image'),strokes=[...svg.querySelectorAll('g path')];
+  const toXY=(path,d)=>{const p=path.getPointAtLength(d);return [p.x+(170-p.y)*.19,p.y]};
+  const moves=[];let time=870,prev=[920,170];
+  for(const [i,path] of strokes.entries()){
+    const len=path.getTotalLength(),head=toXY(path,0),tail=toXY(path,len);
+    const from=prev, lift=i===0?310:(i===7?280:105), dur=i===7?145:Math.max(105,len/.50);
+    path.style.strokeDasharray=`${len+1} ${len+1}`;path.style.strokeDashoffset=len+1;
+    moves.push({t:time,d:lift,xy:f=>[from[0]+(head[0]-from[0])*f,from[1]+(head[1]-from[1])*f-Math.sin(f*Math.PI)*(i===0?45:13)]});
+    time+=lift;moves.push({t:time,d:dur,xy:f=>{path.style.strokeDashoffset=f===0?len+1:len*(1-f);return toXY(path,len*f)}});
+    time+=dur;prev=tail;
+  }
+  const end=prev;
+  moves.push({t:time,d:400,xy:f=>[end[0]+(920-end[0])*f,end[1]+(170-end[1])*f-Math.sin(f*Math.PI)*75]});
+  time+=400;
+  let frame=0,begin=null;
+  const tick=t=>{
+    if(begin===null)begin=t;
+    const dt=t-begin;
+    if(dt<870){frame=requestAnimationFrame(tick);return}
+    svg.classList.add('pen-ready');
+    let xy=[920,170];
+    for(const m of moves){if(dt<m.t)break;xy=m.xy(Math.min(1,(dt-m.t)/m.d));if(dt<m.t+m.d)break}
+    pen.setAttribute('x',xy[0]-16.6);pen.setAttribute('y',xy[1]-142);
+    if(dt<time)frame=requestAnimationFrame(tick);
+  };
+  frame=requestAnimationFrame(tick);
+  cleanups.push(()=>cancelAnimationFrame(frame));
+}
+
+function paintProject(p){
+  dropCast(projectCast);projectCast=null;
+  proj.classList.toggle('case-sb',p.show==='sb');
+  proj.classList.toggle('case-sw',p.show==='sw');
+  proj.classList.toggle('case-ab',p.k==='ab');
+  proj.classList.toggle('case-moz',p.k==='moz');
+  proj.classList.toggle('case-3d',p.show==='3d');
+  const bg=p.show==='sb'?'#12110d':p.show==='sw'?'#fbf3e2':p.show==='3d'?'#13141a':p.c;
+  const fg=p.show==='sb'?'#efe5bd':p.show==='3d'?'#f0edf9':'#14120e';
+  proj.style.setProperty('--pbg',bg);
+  proj.style.setProperty('--pfg',fg);
+  backb.style.setProperty('--pbg',bg);
+  backb.style.setProperty('--pfg',fg);
+  pscrim.style.setProperty('--pbg',bg);
+  themeMeta.setAttribute('content',bg);
+
+  const heading=p.title||p.n;
+  const headline=p.show==='sw'?sidewaysCaseMark(heading):heading;
+  const fact=f=>f[2]?`<a href="${f[2]}" target="_blank" rel="noopener"><b>${f[0]}</b></a><span>${f[1]}</span>`:`<b>${f[0]}</b><span>${f[1]}</span>`;
+  pin.innerHTML=
+    `<span class="grab" aria-hidden="true"></span>`+
+    `<h2 id="ptitle" tabindex="-1">${headline}</h2>`+
+    `<p class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</p>`+
+    `<p class="line">${p.line}</p>`+
+    `${topShowcaseHTML(p)}`+
+    `${p.show==='sb'?sweetBabeStoryHTML():''}`+
+    `${p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
+    `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
+    `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
+    `${p.k==='say'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`;
+  projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
+  cta.classList.toggle('away',p.k==='say');
+  proj.scrollTop=0;
+}
+
+// jump from one project page straight to a related one (Sideways <-> Animation)
+pin.addEventListener('click',e=>{
+  const g=e.target.closest('[data-goto]');
+  if(g&&isOpen)swapTo(g.dataset.goto);
+});
+let contactCue=null, contactInputTimer=0;
+function clearContactCue(){
+  if(contactCue){contactCue.remove();contactCue=null}
+}
+function playContactCue(){
+  clearContactCue();
+  const title=$('#ptitle');
+  // Touch can clear the synchronous focus at the end of its pointer event.
+  requestAnimationFrame(()=>{
+    if(isOpen&&proj.classList.contains('open')&&backb.classList.contains('visible')&&
+      title===$('#ptitle')&&!proj.contains(document.activeElement))title.focus({preventScroll:true});
+  });
+  if(reduce||typeof Element.prototype.animate!=='function')return;
+  const cue=document.createElement('div');
+  cue.className='contact-cue';
+  cue.setAttribute('aria-hidden','true');
+  cue.innerHTML='<span><i></i>Opening channel</span>';
+  document.body.append(cue);
+  contactCue=cue;
+  const cleanup=()=>{if(contactCue===cue)clearContactCue()};
+  cue.animate([
+    {opacity:1},{opacity:1,offset:.48},{opacity:0}
+  ],{duration:540,easing:'cubic-bezier(.22,1,.36,1)'}).finished.then(cleanup,cleanup);
+  pin.animate([
+    {opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}
+  ],{duration:420,delay:110,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+}
+function swapTo(k){
+  const p=byK(k);
+  saveDraft();stopShow();
+  const swap=()=>{paintProject(p);startShow(p);$('#ptitle').focus({preventScroll:true})};
+  if(k==='say'){swap();playContactCue();return}
+  if(reduce){swap();return}
+  const fade=pin.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'});
+  fade.onfinish=()=>{
+    swap();fade.cancel();
+    pin.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+  };
+}
+
+const endCredit=$('#endCredit'), ballcapLink=$('#ballcapLink'), shelbyCredit=$('#shelbyCredit');
+let bpCut=null, bpFallback=0;
+function clearBallcapCut(){
+  clearTimeout(bpFallback);
+  if(bpCut){bpCut.remove();bpCut=null}
+}
+ballcapLink.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||
+    reduce||typeof Element.prototype.animate!=='function')return;
+  e.preventDefault();
+  if(bpCut)return;
+  const panel=document.createElement('div');
+  panel.className='bp-cut';panel.setAttribute('aria-hidden','true');
+  panel.innerHTML='<b>B<i>/</i>P</b>';
+  document.body.append(panel);bpCut=panel;
+  let leaving=false;
+  const go=()=>{if(leaving||bpCut!==panel)return;leaving=true;clearTimeout(bpFallback);location.assign(ballcapLink.href)};
+  const wipe=panel.animate([
+    {clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)'},
+    {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',offset:.78},
+    {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}
+  ],{duration:410,easing:'cubic-bezier(.38,0,.24,1)',fill:'both'});
+  wipe.finished.then(go,go);
+  bpFallback=setTimeout(go,550);
+});
+addEventListener('pageshow',clearBallcapCut);
+function liftHearts(){
+  if(reduce||typeof Element.prototype.animate!=='function'||shelbyCredit.querySelector('.shelby-petal'))return;
+  [-19,0,16].forEach((drift,i)=>{
+    const heart=document.createElement('span');heart.className='shelby-petal';heart.setAttribute('aria-hidden','true');heart.textContent='♥';shelbyCredit.append(heart);
+    const a=heart.animate([
+      {opacity:0,transform:'translate(0,0) scale(.65)'},
+      {opacity:.95,offset:.28},
+      {opacity:0,transform:`translate(${drift}px,${-21-i*5}px) scale(1.1)`}
+    ],{duration:600,delay:i*48,easing:'ease-out',fill:'both'});
+    a.finished.then(()=>heart.remove(),()=>heart.remove());
+  });
+}
+shelbyCredit.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')liftHearts()});
+shelbyCredit.addEventListener('click',liftHearts);
+
+cta.addEventListener('click',()=>{
+  if(fpOpen)return;
+  if(isOpen){swapTo('say');return}
+  openProject(ORDER.indexOf('say'),'cta');
+});
+
+function openProject(idx,src){
+  if(isOpen)return;
+  const tileData=byK(ORDER[idx]);
+  const p=tileData.same?byK(tileData.same):tileData;
+  isOpen=true; openedFrom=src; openIdx=idx;
+  for(const cast of wallCasts.values())cast.played=false;
+  syncCast();
+  endCredit.inert=true;
+  lastFocus=document.activeElement;
+  buzz();
+  if(src!=='cta')shutterSound();
+  frontTiles.forEach(t=>{const v=t.querySelector('video');v&&v.pause()});
+
+  backb.textContent=src==='wide'?'Back to all work':'Back to viewfinder';
+  cta.classList.add('inproj');
+  fxToggle.classList.add('inproj');
+  paintProject(p);
+  proj.setAttribute('aria-hidden','false');
+
+  const revealSheet=()=>{
+    if((p.k==='say'||reduce)&&(src==='wall'||src==='wide')){
+      // The opening tap must not reach a newly visible form or media control.
+      proj.classList.add('contact-arriving');
+      clearTimeout(contactInputTimer);
+      contactInputTimer=setTimeout(()=>proj.classList.remove('contact-arriving'),140);
+    }
+    proj.classList.add('open');
+    syncCast();
+    startShow(p);
+    $('#ptitle').focus({preventScroll:true});
+    if(reduce){
+      proj.style.clipPath='none';
+      backb.classList.add('visible');pscrim.classList.add('visible');
+      if(p.k==='say')playContactCue();
+      return;
+    }
+    if(p.k==='say'){
+      proj.getAnimations().forEach(a=>a.cancel());
+      backb.classList.add('visible');pscrim.classList.add('visible');
+      playContactCue();
+      return;
+    }
+    if(p.show==='sw'){
+      backb.classList.add('visible');pscrim.classList.add('visible');
+      proj.animate([{opacity:.8},{opacity:1}],{duration:190,easing:'ease-out'});
+      return;
+    }
+    const from=clipForSource(src,idx);
+    proj.getAnimations().forEach(a=>a.cancel());
+    proj.animate(
+      [{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],
+      {duration:540,easing:RACK_EASE,fill:'forwards'}
+    );
+    pin.animate(
+      [{opacity:0,transform:'translateY(16px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'blur(0)'}],
+      {duration:500,delay:90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}
+    );
+    setTimeout(()=>{if(isOpen){backb.classList.add('visible');pscrim.classList.add('visible')}},280);
+  };
+
+  if(tileData.cast&&exitSideways(wallCasts.get(idx),revealSheet))return;
+  if(src==='wall'&&p.k!=='say'&&!reduce){
+    frame.classList.add('pull');
+    front.animate(
+      [{filter:'blur(0px)'},{filter:'blur(4.5px)'},{filter:'blur(0px)'}],
+      {duration:240,easing:'ease-in-out'}
+    ).onfinish=()=>{frame.classList.remove('pull');revealSheet()};
+  }else{
+    revealSheet();
+  }
+}
+
+function closeProject(){
+  if(!isOpen)return;
+  if(castExit){cancelAnimationFrame(castExit);castExit=0}
+  dropCast(projectCast);projectCast=null;
+  clearContactCue();
+  clearTimeout(contactInputTimer);
+  proj.classList.remove('contact-arriving');
+  buzz();
+  saveDraft();
+  backb.classList.remove('visible');pscrim.classList.remove('visible');
+  cta.classList.remove('inproj','away');
+  fxToggle.classList.remove('inproj');
+  stopShow();
+  themeMeta.setAttribute('content','#0b0a09');
+
+  const done=()=>{
+    proj.classList.remove('open');
+    proj.setAttribute('aria-hidden','true');
+    proj.getAnimations().forEach(a=>a.cancel());
+    proj.style.clipPath='';
+    pin.style.transform='';
+    isOpen=false;
+    syncCast();
+    endCredit.inert=false;
+    frontTiles.forEach(t=>{const v=t.querySelector('video');v&&v.play().catch(()=>{})});
+    if(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+  };
+
+  if(reduce||!proj.classList.contains('open')){done();return}
+  const to=clipForSource(openedFrom,openIdx);
+  proj.getAnimations().forEach(a=>a.cancel());
+  proj.animate(
+    [{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:to}],
+    {duration:440,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}
+  ).onfinish=done;
+}
+
+backb.addEventListener('click',closeProject);
+
+// swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
+let sy=null, dy=0;
+proj.addEventListener('touchstart',e=>{
+  if(e.target.closest('#rec,#cmp,.ask'))return;
+  if(proj.scrollTop<=0){
+    sy=e.touches[0].clientY; dy=0;
+    pin.style.transition='none';
+  }
+},{passive:true});
+proj.addEventListener('touchmove',e=>{
+  if(sy==null)return;
+  dy=e.touches[0].clientY-sy;
+  if(dy>0){
+    const pull=Math.min(dy*.48,220);
+    pin.style.transform=`translateY(${pull}px) scale(${1-Math.min(dy,420)/2600})`;
+  }
+},{passive:true});
+proj.addEventListener('touchend',()=>{
+  if(sy==null)return;
+  pin.style.transition='';
+  const d=dy; sy=null; dy=0;
+  if(d>110)closeProject();
+  else pin.style.transform='';
+});
+
+// ---- film player: our own controls, the film streams from this site
+const fp=$('#fp'), fpv=$('#fpv'), fpTitle=$('#fpTitle'), fpMsg=$('#fpMsg'),
+      fpBig=$('#fpBig'), fpPlay=$('#fpPlay'), fpPlayIcon=$('#fpPlayIcon'), fpCur=$('#fpCur'), fpDur=$('#fpDur'),
+      fpScrub=$('#fpScrub'), fpMute=$('#fpMute'), fpMuteIcon=$('#fpMuteIcon'), fpFs=$('#fpFs');
+const [fpBf,fpPg,fpKn]=['.bf','.pg','.kn'].map(c=>fpScrub.querySelector(c));
+let fpOpen=false, fpFrom=null, fpHls=null, fpIdleT=0, fpSeeking=false;
+const PLAY='M7 4.5v15l13-7.5z', PAUSE='M6 4h4v16H6zm8 0h4v16h-4z';
+const VOL='M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z';
+const MUTED='M4 9v6h4l5 4V5L8 9zm11.6 3 2.4-2.4-1.1-1.1-2.4 2.4-2.4-2.4-1.1 1.1 2.4 2.4-2.4 2.4 1.1 1.1 2.4-2.4 2.4 2.4 1.1-1.1z';
+const clock=t=>{if(!isFinite(t))t=0;t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,sc=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${sc}`:`${m}:${sc}`};
+
+let hlsLib=null;
+const loadHls=()=>hlsLib||(hlsLib=new Promise((ok,no)=>{
+  const sc=document.createElement('script');
+  sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
+  sc.onload=()=>ok(window.Hls);sc.onerror=no;document.head.appendChild(sc);
+}));
+
+function fpFail(f){
+  fp.classList.remove('waiting');
+  fpMsg.innerHTML=f.yt?`This film won’t play here. <a href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">Watch it on YouTube ↗</a>`:'This film won’t play here right now.';
+}
+
+function fpPaint(){
+  const d=fpv.duration||0, t=fpv.currentTime||0;
+  const pct=d?t/d*100:0;
+  fpPg.style.width=pct+'%';fpKn.style.left=pct+'%';
+  let b=0;for(let i=0;i<fpv.buffered.length;i++)if(fpv.buffered.start(i)<=t+.5)b=Math.max(b,fpv.buffered.end(i));
+  fpBf.style.width=(d?b/d*100:0)+'%';
+  fpCur.textContent=clock(t);fpDur.textContent=clock(d);
+  fpScrub.setAttribute('aria-valuemax',String(Math.round(d)));
+  fpScrub.setAttribute('aria-valuenow',String(Math.round(t)));
+  fpScrub.setAttribute('aria-valuetext',`${clock(t)} of ${clock(d)}`);
+}
+function fpState(){
+  const on=!fpv.paused&&!fpv.ended;
+  fp.classList.toggle('playing',on);
+  fpPlayIcon.setAttribute('d',on?PAUSE:PLAY);
+  fpPlay.setAttribute('aria-label',on?'Pause':'Play');
+  fpMuteIcon.setAttribute('d',fpv.muted?MUTED:VOL);
+  fpMute.setAttribute('aria-label',fpv.muted?'Unmute':'Mute');
+  fpWake();
+}
+function fpWake(){
+  fp.classList.remove('idle');clearTimeout(fpIdleT);
+  if(!fpv.paused&&!fpSeeking)fpIdleT=setTimeout(()=>{if(!fp.contains(document.activeElement)||document.activeElement===fpv||document.activeElement===document.body)fp.classList.add('idle')},2600);
+}
+const fpToggle=()=>{if(fpv.paused||fpv.ended)fpv.play().catch(()=>{});else fpv.pause()};
+
+function openFilm(k,from){
+  const f=FILMS[k];if(!f||fpOpen)return;
+  fpOpen=true;fpFrom=from||document.activeElement;
+  fpTitle.textContent=`${f.t} · ${f.dur}`;
+  fpMsg.textContent='';
+  fp.hidden=false;
+  fp.classList.add('waiting');
+  cta.hidden=true;fxToggle.hidden=true;
+  requestAnimationFrame(()=>fp.classList.add('on'));
+  themeMeta.setAttribute('content','#050505');
+  const start=()=>{fpv.play().catch(()=>{fp.classList.remove('waiting');fpState()})};
+  if(f.hls&&!fpv.canPlayType('application/vnd.apple.mpegurl')){
+    loadHls().then(H=>{
+      if(!fpOpen)return;
+      if(!H||!H.isSupported()){fpFail(f);return}
+      fpHls=new H({maxBufferLength:30});
+      fpHls.on(H.Events.ERROR,(_,d)=>{if(d.fatal)fpFail(f)});
+      fpHls.loadSource(f.src);fpHls.attachMedia(fpv);
+      fpHls.on(H.Events.MANIFEST_PARSED,start);
+    }).catch(()=>fpFail(f));
+  }else{
+    fpv.src=f.src;fpv.onerror=()=>fpFail(f);start();
+  }
+  fpBig.focus({preventScroll:true});
+  fpPaint();fpState();
+}
+function closeFilm(){
+  if(!fpOpen)return;
+  fpOpen=false;
+  fpv.pause();
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  fp.classList.remove('on');
+  cta.hidden=false;fxToggle.hidden=false;
+  const done=()=>{
+    fp.hidden=true;fp.classList.remove('waiting','playing','idle');
+    if(fpHls){fpHls.destroy();fpHls=null}
+    fpv.onerror=null;fpv.removeAttribute('src');fpv.load();
+  };
+  reduce?done():setTimeout(done,320);
+  const p=isOpen?byK(ORDER[openIdx]):null;
+  themeMeta.setAttribute('content',p?proj.style.getPropertyValue('--pbg')||p.c:'#0b0a09');
+  if(fpFrom&&document.contains(fpFrom))fpFrom.focus({preventScroll:true});
+}
+
+fpv.addEventListener('play',fpState);
+fpv.addEventListener('pause',fpState);
+fpv.addEventListener('ended',fpState);
+fpv.addEventListener('volumechange',fpState);
+fpv.addEventListener('waiting',()=>fp.classList.add('waiting'));
+fpv.addEventListener('playing',()=>fp.classList.remove('waiting'));
+fpv.addEventListener('canplay',()=>fp.classList.remove('waiting'));
+fpv.addEventListener('timeupdate',()=>{if(!fpSeeking)fpPaint()});
+fpv.addEventListener('progress',fpPaint);
+fpv.addEventListener('loadedmetadata',fpPaint);
+fpv.addEventListener('click',fpToggle);
+fpBig.addEventListener('click',fpToggle);
+fpPlay.addEventListener('click',fpToggle);
+fpMute.addEventListener('click',()=>{fpv.muted=!fpv.muted});
+$('#fpClose').addEventListener('click',closeFilm);
+fpFs.addEventListener('click',()=>{
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}
+  if(fp.requestFullscreen)fp.requestFullscreen().catch(()=>{});
+  else if(fpv.webkitEnterFullscreen)fpv.webkitEnterFullscreen();
+});
+// iPhone has no element full screen; hide the button there rather than show one that does nothing
+if(!document.fullscreenEnabled&&!fpv.webkitEnterFullscreen)fpFs.hidden=true;
+fp.addEventListener('pointermove',fpWake);
+fp.addEventListener('pointerdown',fpWake);
+
+// scrub: drag anywhere on the bar, the picture follows the finger
+const seekTo=x=>{
+  const r=fpScrub.getBoundingClientRect(), d=fpv.duration||0;
+  const t=Math.max(0,Math.min(1,(x-r.left)/r.width))*d;
+  if(d){fpv.currentTime=t;const pct=t/d*100;fpPg.style.width=pct+'%';fpKn.style.left=pct+'%';fpCur.textContent=clock(t)}
+};
+fpScrub.addEventListener('pointerdown',e=>{fpSeeking=true;fpScrub.setPointerCapture(e.pointerId);seekTo(e.clientX);fpWake()});
+fpScrub.addEventListener('pointermove',e=>{if(fpSeeking)seekTo(e.clientX)});
+const endSeek=()=>{if(!fpSeeking)return;fpSeeking=false;fpPaint();fpWake()};
+fpScrub.addEventListener('pointerup',endSeek);
+fpScrub.addEventListener('pointercancel',endSeek);
+
+function fpKey(e){
+  fpWake();
+  const k=e.key;
+  if(k==='Escape'){e.preventDefault();closeFilm();return}
+  if(k==='Tab'){trapTab(e,fp);return}
+  const onBtn=e.target.closest&&e.target.closest('button');
+  if((k===' '&&!onBtn)||k==='k'){e.preventDefault();fpToggle()}
+  else if(k==='ArrowRight'||k==='l'){e.preventDefault();fpv.currentTime=Math.min(fpv.duration||0,fpv.currentTime+(k==='l'?10:5))}
+  else if(k==='ArrowLeft'||k==='j'){e.preventDefault();fpv.currentTime=Math.max(0,fpv.currentTime-(k==='j'?10:5))}
+  else if(k==='m')fpv.muted=!fpv.muted;
+  else if(k==='f'&&!fpFs.hidden)fpFs.click();
+}
+
+// ---- 24fps viewfinder timecode
+let tcFrame=0;
+const tcEl=$('#tc');
+setInterval(()=>{
+  tcFrame++;
+  const s=Math.floor(tcFrame/24), pad=n=>String(n).padStart(2,'0');
+  tcEl.textContent=`00:${pad(Math.floor(s/60))}:${pad(s%60)}:${pad(tcFrame%24)}`;
+},1000/24);
+
+// ---- boot: arrive with a gentle camera settle onto "hi."
+function init(){
+  build();
+  const tg=targetFor(4);
+  ox=tg.x; oy=tg.y;
+  setApertureGeometry(0);
+  setCurrent(4,true);
+  applyPan();
+  requestAnimationFrame(meterLoop);
+  // Older LaB pages and shared bookmarks still point to the old homepage anchors.
+  if(location.hash==='#directory'){location.replace('/directory/');return}
+  if(location.hash==='#films'){location.replace('/portfolio.html');return}
+  if(location.hash==='#site-index'||location.hash==='#sites'){setZoom(true);return}
+  if(location.hash==='#tools'){
+    const i=ORDER.indexOf('tl');
+    goto(i,()=>openProject(i,'cta'));
+    return;
+  }
+  const showHint=()=>{
+    if(!zoomedOut&&!isOpen)hint.classList.add('show');
+    setTimeout(()=>hint.classList.remove('show'),4700);
+  };
+  if(reduce){setTimeout(showHint,600);return}
+  document.fonts.ready.then(()=>setTimeout(()=>{
+    // Don't start the opening move over someone already using the viewfinder.
+    if(!isOpen&&!zoomedOut&&!zooming&&!pointers.size&&cur===4)tour(showHint);
+  },260));
+}
+
+// opening camera move: drift past A. Brass, Sideways and 3D work, then settle on hi.
+// One continuous curve, easing near each tile like an operator looking, never stopping dead.
+function tour(done){
+  const s0=targetFor(3);
+  const pts=[{x:s0.x+tw*.32,y:s0.y-th*.18},targetFor(1),targetFor(5),targetFor(4)];
+  ox=pts[0].x;oy=pts[0].y;applyPan();
+  const P=[pts[0],...pts,pts[pts.length-1]];
+  const cr=(a,b,c,d,u)=>{const u2=u*u,u3=u2*u;
+    return .5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u2+(-a+3*b-3*c+d)*u3)};
+  const N=pts.length-1, D=3100, t0=performance.now();
+  let px=ox,py=oy,blur=0;
+  cancelAnimationFrame(panRaf);
+  const step=n=>{
+    const t=Math.max(0,Math.min(1,(n-t0)/D));
+    const g=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // ease in and out over the whole move
+    const sg=Math.min(N-1e-6,g*N), k=Math.floor(sg), u=sg-k;
+    const w=u*.5+u*u*(3-2*u)*.5;                       // slow down near each tile
+    ox=cr(P[k].x,P[k+1].x,P[k+2].x,P[k+3].x,w);
+    oy=cr(P[k].y,P[k+1].y,P[k+2].y,P[k+3].y,w);
+    const sp=Math.hypot(ox-px,oy-py);px=ox;py=oy;
+    blur+=(Math.min(2.4,sp*.16)-blur)*.25;setFocus(blur);
+    if(t>=1){const tg=targetFor(4);ox=tg.x;oy=tg.y;applyPan();setFocus(0);done&&done();return}
+    applyPan();
+    panRaf=requestAnimationFrame(step);
+  };
+  panRaf=requestAnimationFrame(step);
+}
+// Build tile geometry before the visible controls can receive input.
+init();
+
+let resizeT=0;
+addEventListener('resize',()=>{
+  clearTimeout(resizeT);
+  resizeT=setTimeout(()=>{
+    const k=cur<0?4:cur;
+    build();
+    const tg=targetFor(k);
+    ox=tg.x; oy=tg.y;
+    if(zoomedOut){
+      renderWall(wide.x,wide.y,wide.s);
+      setApertureGeometry(1);
+    }else{
+      setApertureGeometry(0);
+      applyPan();
+    }
+    setCurrent(k,true);
+    updateMeterTarget();
+  },140);
+});
+})();
+</script>
+</body>
+</html>

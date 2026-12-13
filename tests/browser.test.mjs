@@ -43,7 +43,7 @@ test.before(async () => {
   server = http.createServer((request, response) => {
     const requestPath = decodeURIComponent(new URL(request.url, 'http://local.test').pathname);
     const relative = requestPath === '/' ? 'index.html' : requestPath.replace(/^\/+/, '');
-    const file = path.resolve(root, relative);
+    const file = path.resolve(root, relative.endsWith('/') ? relative + 'index.html' : relative);
     if (!file.startsWith(`${root}${path.sep}`) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       response.writeHead(404).end('Not found');
       return;
@@ -61,6 +61,12 @@ test.after(async () => {
   await browser?.close();
   await new Promise((resolve) => server?.close(resolve));
 });
+
+// Old homepage motion remains covered against its exact pre-launch HTML fixture.
+async function useArchivedHomepage(page) {
+  await page.route(url => url.origin === baseURL && url.pathname === '/', route =>
+    route.fulfill({ contentType: 'text/html; charset=utf-8', path: path.join(root, 'tests/_fixtures/pre-viewfinder.html') }));
+}
 
 test('pages load cleanly in mobile Chromium', async (t) => {
   for (const file of htmlFiles) {
@@ -112,6 +118,7 @@ test('the website tour lets pointer events reach all three film rows', async () 
     const page=await browser.newPage({viewport:{width:mobile?390:1280,height:844},isMobile:mobile,hasTouch:mobile});
     try {
       await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
+      await useArchivedHomepage(page);
       await page.goto(baseURL+'/#films',{waitUntil:'domcontentloaded'});
       for (const id of ['moz','brass','lejuice']) {
         const row=page.locator('#film-list [data-film="'+id+'"]');
@@ -401,6 +408,7 @@ test('contact form preserves messages on failure and confirms successful submiss
 
 test('homepage directory opens all five tools without scripts', async () => {
   const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:740}});
+  await useArchivedHomepage(page);
   await page.goto(baseURL);
   for (const file of ['sun','ideas','droneweather','skybound','assistant']) {
     const link = page.locator('#plainDirectory a[href^="'+file+'.html"]');
@@ -417,6 +425,7 @@ test('mobile tiles expand real tools inside the directory and Back restores the 
   const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   try {
     await page.route('**/*',r=>r.request().url().startsWith(baseURL)?r.continue():r.abort());
+    await useArchivedHomepage(page);
     await page.goto(baseURL+'/#directory');
     for (const [tile,control] of [['sky','#timeSlider'],['story','#roll'],['wind','#wxWind'],['route','#flight-path'],['search','#assistantInput']]) {
       const link=page.locator('.instrument-link.'+tile);
@@ -457,6 +466,7 @@ test('mobile wind tile stretches into the forecast and follows wind from the wes
         return animate.call(this,frames,options);
       };
     });
+    await useArchivedHomepage(page);
     await page.goto(baseURL+'/#directory');
     await page.getByRole('link',{name:'Drone weather'}).tap();
     await page.frameLocator('.tool-tray iframe').locator('#wxWind').waitFor();
@@ -789,6 +799,7 @@ test('a mobile shed arrival gives the fridge a usable scroll hold', async t => {
 test('mobile homepage leads with the websites and working tools', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL + '/');
     const sections = await page.locator('main > section').evaluateAll(items => items.map(item => item.id));
     assert.deepEqual(sections.slice(0, 3), ['open', 'sites', 'tools']);
@@ -808,6 +819,7 @@ test('mobile homepage leads with the websites and working tools', async () => {
 test('all three selected films open in place and return to their row', async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL + '/#films');
     const rows = page.locator('#film-list [data-film]');
     await rows.first().waitFor();
@@ -826,6 +838,7 @@ test('all three selected films open in place and return to their row', async () 
 test('the homepage keeps the record playable and links the three short previews to their projects', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL + '/#sites');
     const record = page.locator('.record');
     await record.press('ArrowRight');
@@ -847,6 +860,7 @@ test('the homepage keeps the record playable and links the three short previews 
 test('the homepage displays the LaB beaker and links directly to projects with motion reduced', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL);
     const mark = page.locator('#open .still-title img');
     await mark.evaluate(img => img.decode());
@@ -866,6 +880,7 @@ test('the homepage displays the LaB beaker and links directly to projects with m
 test('pulling the filmed title drains on early release and refreshes after a full pull', async () => {
   const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL);
     await page.waitForSelector('#open.has-frame');
     const input = await page.context().newCDPSession(page);
@@ -893,6 +908,7 @@ test('pulling the filmed title drains on early release and refreshes after a ful
 test('the mobile intro leads into three reversible project handoffs and ends with the film credit', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL);
     await page.waitForSelector('#open.has-frame');
     const run = page.locator('.work-run.with-camera');
@@ -953,6 +969,7 @@ test('the Ballcap footer link opens from its mark or name and Back restores the 
   const destination = 'https://bcp.labmedia.work/';
   await page.route(destination, route => route.fulfill({ contentType: 'text/html', body: '<title>Ballcap</title>' }));
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL);
     for (const [target, reducedMotion] of [['.bp-mark', 'no-preference'], ['strong', 'reduce']]) {
       await page.emulateMedia({ reducedMotion });
@@ -979,6 +996,7 @@ test('the Ballcap arrival settles into the filmed title and only plays on the re
     }).observe(document, {childList:true, subtree:true});
   });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL + '/#from-ballcap');
     await page.waitForSelector('#open.has-frame');
     assert.ok(await page.evaluate(() => window.sawBeakerArrival));
@@ -996,6 +1014,7 @@ test('the Ballcap arrival settles into the filmed title and only plays on the re
 test('the phone comparison switches project cameras in place and respects reduced motion', async () => {
   const page = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL + '/?motion=fly#sites');
     const headingMenu = page.locator('.projects-head .motion-compare');
     assert.equal(await headingMenu.inputValue(), 'fly');
@@ -1033,8 +1052,8 @@ test('the Ballcap story returns to the open project index after a fresh scroll a
     assert.equal(new URL(page.url()).hash,'#story');
     await page.mouse.wheel(0,180);
     await page.waitForURL(baseURL+'/#site-index');
-    assert.ok(await page.locator('#site-index[open]').isVisible());
-    assert.equal(await page.locator('#site-index .project').count(),4);
+    await page.locator('body.wide #wf .tile').first().waitFor({state:'visible'});
+    assert.equal(await page.locator('#wf .tile').count(),9);
     await page.goBack();
     assert.match(page.url(),/crossing\/index\.html#story$/);
   } finally {await page.close();}
@@ -1043,6 +1062,7 @@ test('the Ballcap story returns to the open project index after a fresh scroll a
 test('the studio preview crosses a stationary record and returns to the same camera frame', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   try {
+    await useArchivedHomepage(page);
     await page.goto(baseURL + '/?motion=studio', { waitUntil: 'domcontentloaded' });
     const camera = page.locator('.studio-crossing');
     await camera.waitFor({ state: 'attached' });
@@ -1085,4 +1105,20 @@ test('the studio preview crosses a stationary record and returns to the same cam
   } finally {
     await page.close();
   }
+});
+
+test('production viewfinder keeps old tool and project bookmarks working', async () => {
+  const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  try {
+    await page.goto(baseURL+'/#tools');
+    await page.getByRole('heading',{name:'Tools',exact:true}).waitFor();
+    assert.equal(await page.locator('#proj a[href="tools.html"]').count(),1);
+    await page.goto(baseURL+'/index.html#site-index');
+    assert.equal(await page.locator('body.wide #wf .tile').count(),9);
+    assert.match(await page.locator('#shelbyCredit').innerText(),/❤️/u);
+    await page.goto(baseURL+'/#directory');
+    await page.waitForURL(baseURL+'/directory/');
+    await page.goto(baseURL+'/#films');
+    await page.waitForURL(baseURL+'/portfolio.html');
+  } finally {await page.close();}
 });

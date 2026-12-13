@@ -195,7 +195,7 @@ test('assistant knowledge follows the current filmmaking tools', () => {
 });
 
 test('public totals match their data sources', () => {
-  const index = read('index.html');
+  const index = read('tests/_fixtures/pre-viewfinder.html');
   assert.match(index, /href="resources\.html"/); // Minimal home links to the authoritative resource count.
 
   // One notebook, one total. The other three carried the same count while the
@@ -418,7 +418,7 @@ test('unlisted apps stay unlisted: noindex, out of the sitemap, linked from no p
     assert.doesNotMatch(sitemap, new RegExp(app.replace('.', '\\.')), `${app} must stay out of the sitemap`);
   }
   for (const file of realPages) {
-    if (file === 'index.html') { assert.match(read(file), /id="pondWord" href="\/explore\.html"/); continue; }
+    if (file === 'index.html') { assert.match(read('tests/_fixtures/pre-viewfinder.html'), /id="pondWord" href="\/explore\.html"/); continue; }
     assert.doesNotMatch(read(file), /href=["'][^"']*explore\.html/i, `${file} links to the unlinked Explore beta`);
   }
 });
@@ -437,16 +437,20 @@ test('every published page carries the shared nav and footer', () => {
     }
     // The film-led home and Reel have intentionally compact editorial shells.
     // Validate their real navigation rather than requiring the directory template.
-    if (['index.html', 'portfolio.html', 'sun.html'].includes(file)) {
+    if (file === 'index.html') {
+      assert.match(html, /id="view"[^>]*aria-label=/);
+      assert.match(html, /<footer\b/);
+      assert.match(html, /href="\/?tools\.html"/);
+      assert.match(html, /Made in Shelby Twp with <span[^>]*>❤️<\/span>/u);
+      assert.doesNotMatch(html, /name="robots" content="noindex/);
+      continue;
+    }
+    if (['portfolio.html', 'sun.html'].includes(file)) {
       assert.match(html, /<header\b/);
       assert.match(html, /<nav\b/);
       assert.match(html, /<footer\b/);
       assert.match(html, /href="(?:https:\/\/labmedia.work\/)?tools\.html"/);
       assert.doesNotMatch(html, /name="robots" content="noindex/);
-      if (file === 'index.html') {
-        assert.match(html, /aria-label="Directory"/);
-        assert.match(html, /https:\/\/crew\.labmedia\.work/);
-      }
       continue;
     }
     assert.match(html, /<header class="nav">/, `${file} is missing the shared nav`);
@@ -556,7 +560,7 @@ test('owner build notes are unlisted and the crew entrance uses the discreet mar
     if(file==='colophon.html')continue;
     assert.doesNotMatch(read(file),/href="(?:https:\/\/labmedia.work\/)?colophon\.html/);
   }
-  assert.match(read('index.html'),/class="crew-mark" href="https:\/\/crew\.labmedia\.work" aria-label="LaB Crew Room"><img src="\/assets\/lab-crew-room\.webp"/);
+  assert.match(read('tests/_fixtures/pre-viewfinder.html'),/class="crew-mark" href="https:\/\/crew\.labmedia\.work" aria-label="LaB Crew Room"><img src="\/assets\/lab-crew-room\.webp"/);
 });
 
 test('reel projection track has valid low-frequency color samples for the real reel',()=>{

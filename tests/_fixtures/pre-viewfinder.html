@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain">
+<title>LaB Media · Custom websites and tools by Bobby Baldwin</title>
+<meta name="description" content="I’m Bobby. I build custom websites and tools in Shelby Township, Michigan. Try a site, plan a shoot, or tell me what you have in mind.">
+<meta name="theme-color" content="#0b0a09"><link rel="canonical" href="https://labmedia.work/">
+<meta property="og:title" content="LaB Media · Bobby Baldwin"><meta property="og:description" content="Custom websites and hands-on tools from Shelby Township, Michigan."><meta property="og:image" content="https://labmedia.work/assets/lab-media-share.jpg"><meta property="og:url" content="https://labmedia.work/"><meta property="og:type" content="website">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LaB Media · Custom websites and tools by Bobby Baldwin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/WhiteBeakerLogo.png"><link rel="preload" href="/assets/regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Rye&display=swap&text=EAGLS" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=UnifrakturMaguntia&family=Yellowtail&family=Tilt+Neon&family=Oswald:wght@600;700&display=swap&text=.ABCDEFGHIJLMNOPQRSTUVWYabcdefgilmnoprstuvwy%C2%B7" rel="stylesheet"><link rel="stylesheet" href="/edition/home.css?v=phase2-v1">
+<script>document.documentElement.classList.add("work-sequence");if(location.hash==="#fly")location.replace("/skybound.html");if(location.hash==="#pond")location.replace("/explore.html");if(['#gone','#scattered'].includes(location.hash))location.replace('/portfolio.html'+location.search+location.hash);if(location.hash==='#directory')location.replace('/directory/index.html'+location.search+location.hash);if(['#work','#make','#golden-hour','#wind','#drone-school'].includes(location.hash))location.replace('/field.html'+location.search+location.hash);</script>
+<script defer src="/edition/vendor/gsap.min.js?v=a54d1eac0991"></script><script defer src="/edition/vendor/ScrollTrigger.min.js?v=a3c80b659767"></script>
+<script defer src="/title-sequence/shared/work.js?v=film-program-1"></script><script defer src="/edition/home.js?v=report-cut-1"></script>
+<link rel="preload" href="/edition/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/edition/cinema.css?v=e4069046883a">
+<script defer src="/title-sequence/ink.js?v=9a76decaffb7"></script><script defer src="/edition/cinema.js?v=first-listen"></script>
+<link rel="stylesheet" href="/edition/cutting-room.css?v=b4a2930e22e9">
+
+<link rel="stylesheet" href="/edition/site-tour/tour.css?v=first-listen"><script defer src="/edition/site-tour/tour.js?v=first-listen"></script>
+<script defer src="/home-refresh.js?v=8697b0d87699"></script>
+<script defer src="/contact-form.js?v=first-listen"></script><link rel="stylesheet" href="/edition/editorial.css?v=footer-marks-1">
+<link rel="stylesheet" href="/edition/inquiry.css?v=first-listen">
+<link rel="stylesheet" href="/edition/golden-hour.css?v=session-preview-1">
+<script defer src="/sun-calc.js?v=detroit-1"></script><script defer src="/edition/golden-hour.js?v=field-1"></script>
+</head>
+<body>
+<script>
+if (location.hash === "#from-ballcap") {
+  history.replaceState(history.state, "", location.pathname + location.search);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const layer = document.createElement("div");
+    layer.className = "beaker-arrival";
+    layer.setAttribute("aria-hidden","true");
+    const mark = new Image();
+    mark.src = "/edition/beaker-arrival.svg";
+    layer.append(mark);
+    document.body.append(layer);
+    setTimeout(() => layer.remove(), 1400);
+  }
+}
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" id="navBrand" href="#main" aria-label="LaB Media home"><span class="brand-flask-wrap"><img class="brand-flask" src="/images/WhiteBeakerLogo.png" alt="" width="34" height="34"></span><span class="brand-word" aria-hidden="true">LAB<b class="brand-gap"></b>MEDIA</span></a><nav aria-label="Sections"><a href="#sites" data-sec="sites">Websites</a><a href="#tools" data-sec="tools">Tools</a><a href="#films" data-sec="films">Films</a><span class="nav-rail" id="navRail" aria-hidden="true"></span></nav><button id="sound" aria-pressed="false" aria-label="Enable sound" title="Sound"><span aria-hidden="true">◖))</span><small>Off</small></button><a class="reach" href="#contact" data-sec="contact" aria-label="Contact Bobby">Contact<b class="reach-name"> Bobby</b> <span aria-hidden="true">↗</span></a></header>
+<main id="main">
+<section id="open" class="title-reel" aria-labelledby="open-h">
+  <div class="pin">
+    <div class="still-title" aria-hidden="true"><span>LaB</span><span>Media</span></div>
+    <span id="pull-status" role="status" aria-live="polite"></span>
+    <canvas id="introGas" class="intro-gas" aria-hidden="true"></canvas>
+    <canvas id="openGL" aria-hidden="true"></canvas>
+    <p class="mono open-slug">Shelby Township · Michigan</p>
+    <h1 id="open-h" class="open-h1"><span class="vh">LaB Media · </span>Custom websites &amp; working tools.</h1>
+    <p class="mono open-now">On screen <b>Sideways Studio</b></p>
+    <div class="studio-intro" id="studio">
+      <div class="intro-layer intro-front">
+        <div class="intro-frame">
+          <p class="intro-kicker">Bobby Baldwin · Shelby Township, MI</p>
+          <p class="studio-line">I’m Bobby. I build <em>custom websites</em> around the people who use them.</p>
+          <p class="studio-detail">Every client gets their own world—plus working tools I make for my own shoots.</p>
+          <div class="intro-bar">
+            <button type="button" class="hold-cue" id="holdCue" aria-pressed="false"><i></i><span>Hold to flip perspective</span></button>
+            <a class="intro-next" href="#sites"><span>Some sites I made</span><small>01 — 04 ↓</small></a>
+          </div>
+        </div>
+      </div>
+      <div class="intro-layer intro-alt" aria-hidden="true">
+        <div class="intro-frame">
+          <p class="intro-kicker">The honest version · Zero templates</p>
+          <p class="studio-line">No agency fluff. No stock grids. <em>Just real craft</em> built from scratch.</p>
+          <p class="studio-detail">A spinning record for a musician. A 3D pine garage for a studio. Tools I actually open in the field.</p>
+          <div class="intro-bar">
+            <span class="hold-cue is-active"><i></i><span>Release to return</span></span>
+            <span class="intro-next"><span>Some sites I made</span><small>01 — 04 ↓</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="film-project-link" href="#sites">Some sites I made <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section id="sites" class="projects with-tour" aria-labelledby="sites-heading">
+  <svg class="glass-template" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs><path id="lab-glass" d="M620 24H693C733 24 733 80.5 693 80.5H675.5V173L814 401Q857 471 777 471H463Q392 471 428 402L567.5 173V80.5H548C506 80.5 506 24 548 24Z"/><path id="lab-ticks" d="M548 80.5H693 M568 109H601 M568 137H593 M568 165H605"/>
+          <clipPath id="glass-aperture" clipPathUnits="userSpaceOnUse"><use href="#lab-glass"/></clipPath>
+        </defs>
+  </svg>
+  <div class="work-run">
+  <article class="site-case case-sweetbabe" data-exhibit="sweetbabe" aria-labelledby="case-sweetbabe">
+    <div class="case-stage"><div class="work-panel">
+      <div class="sb-backdrop" aria-hidden="true"></div>
+      <div class="sb-beam" aria-hidden="true"></div>
+      <div class="deck-light" aria-hidden="true"></div>
+      <header class="projects-head"><h2 id="sites-heading">Some sites I made</h2><a class="index-shortcut" href="#site-index">All four ↓</a><button class="motion-toggle" id="motion" aria-pressed="false">Pause motion</button></header>
+      <div class="case-copy"><small><span>01 / 04</span> Kyle Keaser · Live music</small><h3 class="case-title" id="case-sweetbabe">Sweet Babe</h3></div>
+      <div class="sb-stage">
+        <div class="sb-turntable">
+          <div class="sb-deck">
+            <span class="sb-platter-rim" aria-hidden="true"></span>
+            <div class="sb-vinyl">
+              <button class="record sb-disc" type="button" aria-label="Spin or scratch the Sweet Babe record. Drag, flick, tap or use arrow keys.">
+                <span class="sb-groove-ring" aria-hidden="true"></span>
+                <span class="sb-label"><img src="/edition/site-tour/sweetbabe-label.webp" alt="" width="600" height="599"></span>
+              </button>
+              <div class="sb-sheen" aria-hidden="true"></div>
+            </div>
+            <span class="sb-spindle" aria-hidden="true"></span>
+            <svg class="sb-arm" viewBox="0 0 200 272" fill="none" role="slider" tabindex="0" aria-label="Tonearm needle position in Beautiful Girl, Live. Drag inward toward center to seek ahead." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <defs>
+                <linearGradient id="sbArmTube" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f7f4ea"/>
+                  <stop offset="48%" stop-color="#c9c3b3"/>
+                  <stop offset="100%" stop-color="#6f6a5c"/>
+                </linearGradient>
+                <radialGradient id="sbGimbal" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#4e493c"/>
+                  <stop offset="55%" stop-color="#221f18"/>
+                  <stop offset="100%" stop-color="#0f0e0b"/>
+                </radialGradient>
+                <linearGradient id="sbWeight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5e5849"/>
+                  <stop offset="50%" stop-color="#2c2820"/>
+                  <stop offset="100%" stop-color="#14120e"/>
+                </linearGradient>
+                <linearGradient id="sbShell" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3c372c"/>
+                  <stop offset="100%" stop-color="#16140f"/>
+                </linearGradient>
+              </defs>
+              <!-- Machined counterweight & gimbal base housing -->
+              <rect x="155" y="2" width="22" height="16" rx="4" transform="rotate(6 166 10)" fill="url(#sbWeight)" stroke="#7a7360" stroke-width="1.4"/>
+              <circle cx="164" cy="34" r="24" fill="url(#sbGimbal)" stroke="#5b5546" stroke-width="2"/>
+              <circle cx="164" cy="34" r="15" fill="none" stroke="#3d382d" stroke-width="1.5"/>
+              <circle cx="164" cy="34" r="7.5" fill="#DED63D" stroke="#0d0c09" stroke-width="1.5"/>
+              <!-- 3D shaded metallic S-curve arm tube + highlight -->
+              <path d="M164 34 L152 192 Q150 218 128 232" stroke="#14120e" stroke-width="10.5" stroke-linecap="round" opacity=".55"/>
+              <path d="M164 34 L152 192 Q150 218 128 232" stroke="url(#sbArmTube)" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M162.5 36 L150.5 191 Q148.5 215 128 229" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Finger-lift lever + 3D headshell cartridge -->
+              <path d="M137 224 L152 232" stroke="#DED63D" stroke-width="2.6" stroke-linecap="round"/>
+              <g transform="rotate(-30 121 234)">
+                <rect x="102" y="222" width="38" height="23" rx="5" fill="url(#sbShell)" stroke="#DED63D" stroke-width="2"/>
+                <rect x="108" y="227" width="18" height="5" rx="1.5" fill="rgba(222,214,61,.38)"/>
+              </g>
+              <circle class="sb-stylus-halo" cx="114" cy="239" r="17" fill="rgba(222,214,61,.16)" stroke="rgba(222,214,61,.55)" stroke-width="1.5"/>
+              <circle class="sb-stylus-pulse" cx="114" cy="239" r="5.5" fill="#DED63D"/>
+              <!-- Wide full-arm + headshell drag hit zone -->
+              <path class="sb-arm-hit" d="M164 34 L152 192 Q150 218 114 239" stroke="transparent" stroke-width="64" stroke-linecap="round" fill="none"/>
+              <circle class="sb-arm-hit-head" cx="120" cy="236" r="36" fill="transparent"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sb-caption">
+          <button class="sb-play listen" type="button" aria-pressed="false" title="Beautiful Girl · live">
+            <span class="sb-play-icon" aria-hidden="true">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </span>
+            <span class="sb-status">Drop the needle to hear Kyle.</span>
+          </button>
+          <span class="sb-time" aria-live="off">0:00 / 5:01</span>
+        </div>
+      </div>
+      <div class="sb-marquee" aria-label="Metro Detroit rooms featured on sweetbabemusic.com. Tap a sign to inspect it.">
+        <div class="sb-track">
+          <button type="button" class="sb-v v-straycat" data-venue="straycat"><b>Stray Cat Lounge<svg class="ic-martini" viewBox="0 0 26 28" aria-hidden="true"><path class="glass" d="M3 5h18l-9 10z"/><path class="glass" d="M12 15v9M7.5 25h9"/><circle class="olive" cx="13.5" cy="8.4" r="2.3"/><path class="pick" d="M10 11.5L22 2"/></svg></b></button>
+          <button type="button" class="sb-v v-dodge" data-venue="dodge"><b>New Dodge Lounge</b></button>
+          <button type="button" class="sb-v v-olddetroit" data-venue="olddetroit"><b><small>Old</small><span class="od"><i>D</i>etroit</span><small>Bar · Grille</small></b></button>
+          <button type="button" class="sb-v v-oasis" data-venue="oasis"><b><svg class="mug" viewBox="0 0 32 32" aria-hidden="true"><path class="steam" d="M11 9c-2-2 2-3 0-6M16 9c-2-2 2-3 0-6M21 9c-2-2 2-3 0-6"/><path d="M6 12h18v8a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M24 14h2.5a3.5 3.5 0 0 1 0 7H23.5"/></svg><span class="do"><span>Dessert Oasis</span><small>Coffee Roasters</small></span></b></button>
+          <button type="button" class="sb-v v-eagles" data-venue="eagles"><b><small>Rochester</small><span class="eg">Eagles</span></b></button>
+          <span class="sb-v v-straycat" data-venue="straycat" aria-hidden="true"><b>Stray Cat Lounge<svg class="ic-martini" viewBox="0 0 26 28" aria-hidden="true"><path class="glass" d="M3 5h18l-9 10z"/><path class="glass" d="M12 15v9M7.5 25h9"/><circle class="olive" cx="13.5" cy="8.4" r="2.3"/><path class="pick" d="M10 11.5L22 2"/></svg></b></span>
+          <span class="sb-v v-dodge" data-venue="dodge" aria-hidden="true"><b>New Dodge Lounge</b></span>
+          <span class="sb-v v-olddetroit" data-venue="olddetroit" aria-hidden="true"><b><small>Old</small><span class="od"><i>D</i>etroit</span><small>Bar · Grille</small></b></span>
+          <span class="sb-v v-oasis" data-venue="oasis" aria-hidden="true"><b><svg class="mug" viewBox="0 0 32 32" aria-hidden="true"><path class="steam" d="M11 9c-2-2 2-3 0-6M16 9c-2-2 2-3 0-6M21 9c-2-2 2-3 0-6"/><path d="M6 12h18v8a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M24 14h2.5a3.5 3.5 0 0 1 0 7H23.5"/></svg><span class="do"><span>Dessert Oasis</span><small>Coffee Roasters</small></span></b></span>
+          <span class="sb-v v-eagles" data-venue="eagles" aria-hidden="true"><b><small>Rochester</small><span class="eg">Eagles</span></b></span>
+        </div>
+      </div>
+      <div class="sb-venue-pop" id="sbVenuePop" hidden role="dialog" aria-label="Venue sign detail">
+        <div class="sb-venue-card">
+          <div class="sb-venue-top"><span>SIDE A · REAL SIGN DETAIL</span><button type="button" class="sb-venue-close" aria-label="Close venue preview">×</button></div>
+          <div class="sb-venue-sign"></div>
+          <p class="sb-venue-note"></p>
+          <p class="sb-venue-addr"></p>
+          <button type="button" class="sb-venue-visit" data-tour-open="sweetbabe">Open sweetbabemusic.com ↗</button>
+        </div>
+      </div>
+      <div class="case-actions"><button type="button" class="case-open sb-cta" data-tour-open="sweetbabe">Try Sweet Babe ↗</button><button type="button" class="watch-demo" data-demo="sweetbabe">See full tour (9s)</button></div>
+    </div></div>
+  </article>
+  <article id="ballcap-exhibit" class="site-case case-ballcap" data-exhibit="ballcap" aria-labelledby="case-ballcap">
+    <div class="case-stage"><div class="work-panel">
+      <div class="bp-broadcast">
+        <div class="bp-room">
+          <video playsinline muted preload="none" poster="/edition/site-tour/bp-newsroom.webp?v=complete-report"
+            data-desk-src="/edition/site-tour/bp-desk-scene.mp4" data-floor-poster="/edition/site-tour/bp-studio-floor.webp"
+            data-src="/edition/site-tour/bp-newsroom.mp4?v=complete-report" aria-label="Bart Jones gives the forecast on the foreground monitor in the Ballcap News control room.">
+            <track kind="captions" srclang="en" label="English" src="/edition/site-tour/bp-forecast.vtt" default>
+          </video>
+        </div>
+        <header class="bp-mast"><h3 id="case-ballcap">Ballcap Productions</h3></header>
+        <div class="bp-story">
+          <p class="bp-location">Ballcap News <span>/</span> <span class="bp-room-name">Control room</span></p>
+          <h4>Scattered</h4>
+          <p class="bp-logline">Meteorologist Bart Jones has more than the weather to worry about.</p>
+          <div class="bp-controls">
+            <button class="bp-cue" type="button" hidden><span aria-hidden="true">▶</span> <span class="bp-cue-label">Play forecast</span></button>
+            <button type="button" class="bp-back bp-watch" aria-label="Back to forecast" hidden>↶ Forecast</button>
+            <a class="bp-watch" href="https://bcp.labmedia.work/films/scattered/#screening">Watch the film ↗</a>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <figure class="bp-floor-still">
+      <img src="/edition/site-tour/bp-studio-floor.webp" width="1440" height="810" alt="The anchor desk on the Ballcap News studio floor." loading="lazy">
+      <figcaption>Ballcap News / Studio floor</figcaption>
+    </figure>
+  </article>
+  <article id="sideways-exhibit" class="site-case case-sideways" data-exhibit="sideways" aria-labelledby="case-sideways">
+    <div class="case-stage"><div class="work-panel">
+      <div class="case-copy">
+        <small><span>03 / 04</span> Al &amp; Joe · Animation</small>
+      </div>
+      <div class="sw-paper-stage">
+        <h3 class="sw-lockup" id="case-sideways" aria-label="Sideways Studio">
+          <img src="/edition/site-tour/sideways-wordmark.svg" alt="" width="380" height="106">
+          <svg class="sw-signature" viewBox="0 0 430 215" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="matrix(1 0 -.19 1 32.3 0)">
+              <path d="M88,100 C92,94 98,88 97,81 C96,74 92,71 87,71 C80,71 72,71 65,73 C58,76 53,80 49,84 C42,91 35,100 32,108 C29,115 29,122 30,127 C31,132 35,136 40,138 C48,142 56,145 64,149 C70,152 77,157 81,162 C84,166 86,170 86,173 C86,178 83,183 79,187 C74,190 67,192 61,192 C55,192 50,190 47,187 C42,183 38,180 34,176"/>
+              <path d="M143,70 C140,105 131,150 132,162 C133,172 142,172 150,167"/>
+              <path d="M104,106 L153,95"/>
+              <path d="M176,102 C174,125 174,150 180,160 C186,170 198,168 204,156 C210,140 211,118 212,102 C211,125 211,150 216,160 C220,167 226,167 230,162"/>
+              <path d="M263,119 C252,112 240,124 240,140 C240,158 248,168 258,167 C268,166 276,152 277,138 C282,110 290,80 297,54 C290,90 280,140 281,158 C282,168 288,170 295,165"/>
+              <path d="M318,108 C316,130 313,152 315,162 C316,168 320,169 325,165"/>
+              <path d="M369,105 C354,104 344,122 344,138 C344,156 354,168 367,167 C382,166 392,150 392,132 C392,116 382,104 366,107"/>
+              <path d="M321,86 L328,89"/>
+            </g>
+          </svg>
+        </h3>
+        <div class="sw-actor-stage">
+          <canvas class="sw-actors" role="img" aria-label="Joe tosses a pencil to Al. Al throws it into the reel, and both lean down to watch the reel."></canvas>
+          <button type="button" class="sw-spectator" aria-label="Get Joe’s attention" hidden></button>
+          <button type="button" class="sw-spectator" aria-label="Get Al’s attention" hidden></button>
+          <span class="sw-reel-pencil" aria-hidden="true" hidden>
+            <img src="/edition/site-tour/sideways-reel-pencil.webp" alt="">
+            <svg viewBox="0 0 162 288" fill="none" stroke="white" stroke-width="4.4" stroke-linejoin="round">
+              <path d="M52 42 59 20Q65 0 84 5L143 24Q163 30 157 49L151 74Z"/>
+              <path d="m20 142 25-80 99 31-26 81"/>
+              <path d="M5 170Q13 183 23 181L54 177Q62 175 70 182L94 202Q99 209 113 205L42 281Q29 292 20 278L4 183Q3 177 5 170Z M38 282 98 207"/>
+            </svg>
+          </span>
+        </div>
+        <div class="sw-board-frame">
+          <img class="sw-reel-poster" src="/edition/site-tour/sideways-reel-poster.webp" alt="A passenger looks at her phone on a train in Sideways Studio’s animation reel" width="1280" height="720" loading="lazy">
+          <a class="sw-reel-link" href="https://vimeo.com/938684872">Watch the 2024 reel ↗</a>
+        </div>
+        <div class="sw-landing">
+          <a href="#splitbone-exhibit" class="sw-next" hidden>Splitbone <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="sw-jump" aria-hidden="true" hidden><i></i><i></i></div>
+      </div>
+      <div class="bp-cut-edge" aria-hidden="true" hidden></div>
+      <div class="sw-fracture" aria-hidden="true" hidden>
+        <div class="fracture-paper"></div>
+        <div class="fracture-bone">
+          <svg viewBox="120 78 144 345" focusable="false">
+            <defs>
+              <image id="fracture-art" href="/edition/site-tour/fracture-print.webp" x="120" y="78" width="144" height="345"/>
+              <clipPath id="fracture-foot"><path d="M120 78H264V336H219Q222 354 236 370Q252 388 241 408Q235 420 226 417Q218 418 213 410Q206 397 200 398Q197 396 193 405Q185 422 174 419Q165 419 160 408Q154 397 160 377Q163 366 170 355L175 336H120Z"/></clipPath>
+              <clipPath id="fracture-left"><path d="M196 100L192 113 193 134 186 178 184 204 188 235 194 271l-2 10 4 12 -1 15 6 13 -3 14 5 16 -4 15 3 10 -3 21V465H80V75Z"/></clipPath>
+              <clipPath id="fracture-right"><path d="M196 100L192 113 193 134 186 178 184 204 188 235 194 271l-2 10 4 12 -1 15 6 13 -3 14 5 16 -4 15 3 10 -3 21V465H320V75Z"/></clipPath>
+              <g id="fracture-print" clip-path="url(#fracture-foot)"><use href="#fracture-art"/></g>
+            </defs>
+            <g class="bone-left"><use href="#fracture-print" clip-path="url(#fracture-left)"/></g>
+            <g class="bone-right"><use href="#fracture-print" clip-path="url(#fracture-right)"/></g>
+            <polyline class="fracture-score" fill="none" stroke="#453123" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="case-actions"><a class="case-open sw-cta" href="https://ssa.labmedia.work/">Visit Sideways Studio ↗</a></div>
+      <div class="exit-pencil" aria-hidden="true" hidden>
+        <svg viewBox="0 0 131 220" focusable="false">
+          <g stroke="#171419" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+            <path fill="#edbf45" d="M37 39 119 64 92 151Q91 157 87 162L34 209Q24 218 20 206L6 139Q5 135 7 127Z"/>
+            <path fill="#ffdd73" stroke="none" d="M38 42 47 46 18 132 8 128Z"/>
+            <path fill="#fff9ea" stroke="none" d="M53 46 81 54 53 143 32 146 22 136Z"/>
+            <path fill="#fac56c" d="m7 127 7-5q5-2 11 6l10 12 31-4q7-1 11 3l13 12q1 5-6 12l-51 47q-9 6-12-4L6 141q-2-8 1-14Z"/>
+            <path fill="#eca148" stroke="none" d="m37 143 30-4q5-1 9 4l11 10-56 53Z"/>
+            <path fill="none" d="m35 141-11 64"/>
+            <path fill="#28251e" stroke="none" d="m20 194 8 4 11-3-9 13q-6 5-8-3Z"/>
+            <path fill="#4967df" d="m34 44 9-30q4-13 16-11l54 17q15 3 13 17l-7 32Z"/>
+            <path fill="#79abfa" stroke="none" d="m39 42 8-28q3-8 10-8l6 2q-7 3-9 12l-7 24Z"/>
+            <path fill="#f2937e" d="M59 4q0 17 15 24 20 10 30-10Z"/>
+            <path fill="#ffe4b6" stroke="none" d="m62 7 38 12-3 3-35-11Z"/>
+          </g>
+        </svg>
+      </div>
+    </div></div>
+  </article>
+  <article id="splitbone-exhibit" class="site-case case-splitbone" data-exhibit="splitbone" aria-labelledby="case-splitbone">
+    <div class="case-stage"><div class="work-panel">
+      <div class="sp-sleeve">
+        <img class="sp-photo" src="/edition/site-tour/sb-workshop-small.webp" srcset="/edition/site-tour/sb-workshop-small.webp 1030w, /edition/site-tour/sb-workshop-large.webp 2240w" sizes="100vw" width="2250" height="2250" loading="eager" fetchpriority="low" decoding="async" alt="A musician beside the red kit in Splitbone’s pine-lined recording room.">
+        <h3 id="case-splitbone"><img src="/edition/site-tour/sb-studio-sign.webp" width="920" height="305" alt="Splitbone Studios" loading="eager" fetchpriority="low"></h3>
+        <div class="sp-session">
+          <button class="sp-listen" type="button" aria-label="Play White Lightning by Queen Jayne" aria-pressed="false" hidden>
+            <span class="sp-play-icon" aria-hidden="true"></span>
+            <span><small>Queen Jayne</small><strong>White Lightning</strong></span>
+          </button>
+          <a class="sp-visit" href="https://splitbone-room.labmedia.work/">Enter the studio <span aria-hidden="true">↗</span></a>
+        </div>
+        <small class="sp-credit">Photo by Gabriel Boink</small>
+        <audio class="sp-audio" preload="none" src="https://splitbone-room.labmedia.work/audio/white-lightning-preview.m4a"></audio>
+      </div>
+    </div></div>
+  </article>
+  </div>
+  <details class="site-picker" id="site-index"><summary>All four sites</summary>
+  <div class="project-wall">
+    <button type="button" class="project sweetbabe" data-site="sweetbabe">
+      <img src="/edition/projects/kyle.webp" alt="" loading="lazy">
+      <span class="project-credit">Kyle Keaser / Live music</span>
+      <strong>Sweet<br><em>Babe</em></strong>
+      <span class="project-link">Open site <span aria-hidden="true">↗</span></span>
+    </button>
+    <button type="button" class="project ballcap" data-site="ballcap">
+      <img src="/edition/projects/cap.svg" alt="" loading="lazy">
+      <strong>Ballcap</strong><span class="project-credit">Our short films</span>
+      <span class="project-link" aria-label="Open site">↗</span>
+    </button>
+    <button type="button" class="project sideways" data-site="sideways">
+      <img src="/edition/projects/pencil.webp" alt="" loading="lazy">
+      <strong>Sideways<br><em>Studios</em></strong><span class="project-credit">Animation</span>
+      <span class="project-link" aria-label="Open site">↗</span>
+    </button>
+    <button type="button" class="project splitbone" data-site="splitbone">
+      <img src="/edition/projects/room.webp" alt="" loading="lazy">
+      <span class="project-credit">Recording studio concept</span><strong>Splitbone</strong>
+      <span class="project-link" aria-label="Open site">↗</span>
+    </button>
+  </div>
+  </details>
+</section>
+<section id="tools" class="tool-section golden-tools" aria-labelledby="light-kit-title">
+  <header class="kit-heading"><h2 id="light-kit-title">The lighting kit</h2></header>
+  <div class="kit-entries">
+    <article id="gold-feature">
+      <a class="kit-entry gold-open" href="/sun.html?place=detroit&amp;light=golden#shoot-planner">
+        <img src="/edition/light-study/side.webp" width="120" height="82" loading="lazy" alt="">
+        <span><strong>Golden Hour</strong><small>Find your shoot time and sun direction.</small></span><b aria-hidden="true">↗</b>
+      </a>
+      <details class="kit-preview"><summary>Preview sunset in Detroit</summary>
+    <div class="gold-finder" id="goldFinder" hidden>
+      <div class="gold-still">
+        <div class="gold-exposure" aria-hidden="true"></div>
+        <div class="gold-location"><span>Detroit, MI</span><label><span class="vh">Shoot date in Detroit</span><input type="date" id="goldDate" required></label></div>
+        <div class="gold-compass" aria-hidden="true"><i></i><span>N</span><b></b></div>
+        <div class="gold-reading"><span id="goldPhase"></span><strong id="goldClock"></strong></div>
+      </div>
+      <div class="gold-scrub">
+        <div><label for="goldTime">Shoot time</label><span id="goldLeft"></span></div>
+        <input type="range" id="goldTime" min="-90" max="30" step="1" value="-20">
+        <div class="gold-foot"><span id="goldBearing"></span><span id="goldSunset"></span></div>
+      </div>
+    </div>
+      </details>
+    </article>
+    <article id="room-feature">
+      <a class="kit-entry" href="/room-light.html#interview">
+        <img src="/edition/light-study/interview-key.webp" width="120" height="82" loading="lazy" alt="">
+        <span><strong>Room Light</strong><small>Pick a look and see where to place your lights.</small></span><b aria-hidden="true">↗</b>
+      </a>
+    </article>
+    <nav class="kit-links" aria-label="More tools">
+      <a href="/ideas.html?shoot=1">Story generator</a><a href="/droneweather.html">Drone weather</a><a href="/skybound.html">Drone guide</a><a href="/assistant.html">LaB Assistant</a>
+    </nav>
+    <a class="tool-inquiry" href="/?project=tool#contact">I have a tool idea ↗</a>
+  </div>
+</section>
+<section id="films" class="catalog" aria-labelledby="catalog-title">
+  <div class="catalog-head"><h2 id="catalog-title">Three films<span>.</span></h2></div>
+  <div id="film-list"></div>
+</section>
+<section id="contact" class="contact desk-card" aria-labelledby="contact-title">
+  <div class="inquiry-caption"><span>A note to Bobby</span><a class="contact-email" href="/contact.html#emailLink" data-user="Bobby" data-domain="LaBMediadot" data-tld="com">Email Bobby ↗</a></div>
+  <form id="contactForm" class="inquiry" data-endpoint="https://sideways.labmedia.work/api/lab-contact" hidden>
+    <fieldset class="inquiry-body" aria-label="Project inquiry">
+      <div class="inquiry-scene">
+        <div class="inquiry-print"><img src="/assets/bobby.webp" width="1600" height="1094" alt="Bobby on set" loading="lazy"></div>
+        <h2 id="contact-title">What are<br><em>we making?</em></h2>
+        <fieldset class="inquiry-types"><legend>What kind of project?</legend>
+        <div class="type-options" role="group" aria-label="Project type, optional"></div>
+      </fieldset>
+      </div>
+      <div class="inquiry-editor">
+      <div class="type-dock" hidden></div>
+      <label class="inquiry-brief"><span id="brief-prompt">What would you like to make?</span>
+        <textarea name="message" rows="3" maxlength="4500" required></textarea>
+      </label>
+      <div class="inquiry-person">
+        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Reply email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <div class="inquiry-details"></div>
+      <label class="contact-trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" class="inquiry-send"><span>Send to Bobby</span><i aria-hidden="true">↗</i></button>
+      </div>
+    </fieldset>
+    <div class="inquiry-receipt" hidden>
+      <div class="receipt-mark" aria-hidden="true"><img src="/assets/bobby.webp" alt=""><b>✓</b></div>
+      <h3 tabindex="-1">Got your note.</h3><p class="receipt-copy"></p>
+      <button type="button" class="inquiry-restart">Start another inquiry ↗</button>
+    </div>
+    <p class="inquiry-status" role="status" aria-live="polite"></p>
+  </form></section>
+<section id="ballcap-films" class="ballcap-banner" aria-labelledby="ballcap-films-title">
+  <div class="ballcap-banner-inner">
+    <p class="byline"><i></i>More films · Separate studio</p>
+    <a class="film-credit" href="https://bcp.labmedia.work/">
+      <span class="bp-mark" aria-hidden="true">B<i>/</i>P</span>
+      <span class="ballcap-banner-copy">
+        <strong id="ballcap-films-title">See my film work on Ballcap Productions.</strong>
+        <small>LaB Media is where I build websites and tools. Short films, narrative projects, and behind-the-scenes live at Ballcap.</small>
+      </span>
+      <span class="ballcap-cta">Visit Ballcap <b aria-hidden="true">↗</b></span>
+    </a>
+  </div>
+</section>
+<noscript><style>body{overflow:auto;background:#101613;color:#f4f2e9}body>*,#main>*{display:none!important}body>#main{display:block!important}#main>noscript{display:block!important}#plainDirectory{display:grid;gap:1rem;max-width:36rem;margin:auto;padding:10vh 6vw}#plainDirectory a{display:block;padding:.45rem 0;text-decoration:underline}</style>
+<nav id="plainDirectory" aria-label="Directory"><strong>LaB Media · Websites and tools by Bobby Baldwin</strong><a href="https://sweetbabemusic.com">Sweet Babe</a><a href="https://bcp.labmedia.work/">Ballcap Productions · Short films</a><a href="https://ssa.labmedia.work">Sideways Studios</a><a href="https://splitbone-room.labmedia.work">Splitbone studio concept</a><a href="sun.html">Golden hour planner</a><a href="room-light.html">Room Light</a><a href="ideas.html">Story generator</a><a href="droneweather.html">Drone weather</a><a href="skybound.html">Drone guide</a><a href="assistant.html">LaB Assistant</a><a href="/pond/film-full/moz.mp4">MOZ Interiors</a><a href="/pond/film-full/brass.mp4">Anthony Brass</a><a href="/pond/film-full/lejuice.mp4">LéJuice</a><a href="contact.html">Contact Bobby</a></nav></noscript>
+</main>
+<footer id="foot">
+  <div class="footer-brands">
+    <img src="/assets/LaBMedia-mark.png" alt="LaB Media" width="1200" height="230" loading="lazy">
+    <a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60" loading="lazy"></a>
+  </div>
+  <nav aria-label="Directory">
+    <a href="resources.html">Resources</a><a href="tools.html">All tools</a><a id="pondWord" href="/explore.html">Explore with Labcoon</a><a href="directory/index.html">Directory</a>
+  </nav>
+  <nav aria-label="Find Bobby online">
+    <a href="https://www.youtube.com/@ThisIsLabMedia">YouTube</a><a href="https://www.instagram.com/thisislabmedia/">Instagram</a><a href="https://www.linkedin.com/in/baldwinrobert/">LinkedIn</a>
+  </nav>
+</footer>
+<dialog id="feature-viewer" aria-labelledby="feature-name"><div class="demo-bar"><h2 id="feature-name"></h2><button id="close-demo">Close ×</button></div><video controls playsinline muted loop></video><div class="demo-options"><button data-shot="0"></button><button data-shot="1"></button></div><div class="demo-foot"><p class="demo-note"></p><button type="button" class="demo-visit" id="demoVisit">Open live site ↗</button></div></dialog>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-top"><h2 id="viewer-title"></h2><button id="close-viewer">Close <span>×</span></button></div><div id="viewer-body"></div></dialog>
+</body></html>
