@@ -106,6 +106,9 @@ body.wide #view{cursor:default}
   letter-spacing:.02em;
 }
 .t-say{background:#ff5b5b;color:#17150f;font-size:min(20vw,130px)}
+.t-photo{background:#292823;color:#eee9dc}
+.photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
+.photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
 
 
 /* The wall artwork has a destination, not a generic opening wipe. */
@@ -686,6 +689,7 @@ body.wide .hint{opacity:0}
   border:1px solid rgba(239,233,222,.3);border-radius:99px;
   background:#151413;color:#efe9de;font:600 11px/1 var(--mono);
 }
+@media(max-width:440px){.hud{left:12px;right:12px}.lens-sw button{padding-inline:7px;font-size:11px}.fx-toggle:not(.inproj){left:43%}}
 .fx-toggle.inproj{left:16px;z-index:23;transform:none}
 .fx-toggle:focus-visible{outline:2px solid #ffd23a;outline-offset:3px}
 .cta:focus-visible{outline:3px solid #efe9de;outline-offset:3px}
@@ -934,9 +938,9 @@ body.wide .hint{opacity:0}
 
 <div class="hud">
   <span class="l"><span class="rec-dot"></span><span id="tc">00:00:00:00</span></span>
-  <div class="lens-sw" id="lens-sw" role="group" aria-label="Camera focal length">
-    <button type="button" id="b-wide" aria-pressed="false">24mm</button>
-    <button type="button" id="b-tight" aria-pressed="true" class="on">50mm</button>
+  <div class="lens-sw" id="lens-sw" role="group" aria-label="Viewfinder zoom">
+    <button type="button" id="b-wide" aria-pressed="false">Zoom out</button>
+    <button type="button" id="b-tight" aria-pressed="true" class="on">Zoom in</button>
   </div>
 </div>
 
@@ -1103,11 +1107,11 @@ const P=[
     ]
   },
   {
-    k:'photo', n:'Photography', d:'Gallery in progress', c:'#d9d4bf',
-    img:'a/photography-packard-aerial.webp',
+    k:'photo', n:'Photography', d:'Coming soon', c:'#d9d4bf',
+    txt:'<span class="photo-reserve" aria-hidden="true"><span>Photography</span><small>Coming soon</small></span>', cls:'t-photo',
     exp:{iso:200,f:4.5,sh:250,lv:.72},
-    meta:['Aerial frame','Shelby Township, MI'],
-    line:'A first frame from the Packard Proving Grounds. More photography to come.',
+    meta:['Gallery in progress'],
+    line:'Photography coming soon.',
     show:'photo', facts:[]
   },
   {
@@ -1683,7 +1687,7 @@ function build(){
     centers[i]={x:x+tw/2,y:y+th/2};
     const label=t.wn||(t.k==='hi'?'About me':t.n);
     const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}`;
-    const photo=['3d','moz','ab','photo'].includes(t.k);
+    const photo=['3d','moz','ab'].includes(t.k);
     const bg=t.img&&t.k!=='sb'&&!photo?`background-image:url(${t.img});`:'';
     const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:
       photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.img}" alt="" draggable="false">`:'';
@@ -2226,7 +2230,6 @@ function topShowcaseHTML(p){
       ${p.filmCaption?`<p class="cap"><span><b>${p.filmCaption[0]}</b> · ${p.filmCaption[1]}</span><span>${p.meta[1]}</span></p>`:`<p class="cap"><span><b>Plays right here</b> · full film, with sound</span><span>${p.meta[1]}</span></p>`}
     </div>`;
   }
-  if(p.show==='photo')return `<figure class="onset-card photo-first-frame"><img src="${p.img}" alt="Aerial view of the tree-lined entrance to the Packard Proving Grounds"><figcaption>Packard Proving Grounds · Still from Bobby’s drone footage</figcaption></figure>`;
   if(p.show==='form')return formHTML();
   if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`;
   if(p.show==='tools'){
@@ -2261,14 +2264,16 @@ function topShowcaseHTML(p){
         </figure>
         <p class="scene-copy">A fictional broadcast studio built to render like a real set. The anchor desk, newsroom and control room can each be framed for a different shot. Swap the video-wall graphics for the story you’re filming, or render a clean desk plate to composite an actor into later.</p>
       </section>
-      <section class="scene-block" aria-labelledby="scene-split-title">
-        <p class="scene-overline">02 / For the web · Unlaunched concept</p>
-        <h3 id="scene-split-title">Splitbone Studio</h3>
-        <p class="scene-copy">I recreated the pine-lined recording room so the website could take you inside instead of showing you a gallery of photos. The kit, amps and mixing desk are there to give you a feel for the room before you ever walk in. This was a website mockup, not a live site.</p>
-        <figure class="scene-feature">
-          ${reduce?'<img src="a/3d/splitbone-room.webp" alt="Blender recreation of the Splitbone recording studio" width="960" height="640" loading="lazy">':'<video src="a/3d/splitbone-room.mp4" poster="a/3d/splitbone-room.webp" aria-label="Camera move through the Splitbone recording room" controls playsinline muted preload="none"></video>'}
-        </figure>
-        <p class="scene-note">Camera move through the Blender scene, rendered for the website concept.</p>
+      <section class="scene-block" aria-labelledby="scene-garage-title">
+        <p class="scene-overline">02 / Scene study · Lighting and camera</p>
+        <h3 id="scene-garage-title">The Garage</h3>
+      ${garageShot('lm3-garage-rackfocus-clean','The garage: workbench, motorcycle and hatchback in front of the bay doors','Play garage rack focus')}
+      <p class="cap"><span><b>The garage</b> · a rack focus, rendered in Blender</span><span>Moving shot</span></p>
+      <div class="trio">
+        ${garageShot('lm3-garage-floor-push','Floor-level view of the motorcycle and hatchback under the workbench','Play garage floor-level push')}
+        ${im('garage-crt','An old TV and a stack of tapes on a wire shelf')}
+        ${im('garage-tubes','Glowing vacuum tubes on an amplifier, close up')}
+      </div>
       </section>
       <section class="scene-block scene-prop" aria-labelledby="scene-cassette-title">
         <img src="a/3d/cassette.webp" alt="Close-up render of the LaB C60 cassette and its reel hubs" loading="lazy">
@@ -2284,14 +2289,15 @@ function topShowcaseHTML(p){
         <input type="range" min="0" max="100" value="50" aria-label="Day to night">
       </div>
       <p class="cap"><span>The same Blender scene with two lighting setups.</span></p>
-      ${garageShot('lm3-garage-rackfocus-clean','The garage: workbench, motorcycle and hatchback in front of the bay doors','Play garage rack focus')}
-      <p class="cap"><span><b>The garage</b> · a rack focus, rendered in Blender</span><span>Moving shot</span></p>
-      <p class="kick">The garage</p>
-      <div class="trio">
-        ${garageShot('lm3-garage-floor-push','Floor-level view of the motorcycle and hatchback under the workbench','Play garage floor-level push')}
-        ${im('garage-crt','An old TV and a stack of tapes on a wire shelf')}
-        ${im('garage-tubes','Glowing vacuum tubes on an amplifier, close up')}
-      </div>
+      <section class="scene-block" aria-labelledby="scene-split-title">
+        <p class="scene-overline">For the web · Unlaunched concept</p>
+        <h3 id="scene-split-title">Splitbone Studio</h3>
+        <p class="scene-copy">I recreated the pine-lined recording room so the website could take you inside instead of showing you a gallery of photos. The kit, amps and mixing desk are there to give you a feel for the room before you ever walk in. This was a website mockup, not a live site.</p>
+        <figure class="scene-feature">
+          ${reduce?'<img src="a/3d/splitbone-room.webp" alt="Blender recreation of the Splitbone recording studio" width="960" height="640" loading="lazy">':'<video src="a/3d/splitbone-room.mp4" poster="a/3d/splitbone-room.webp" aria-label="Camera move through the Splitbone recording room" controls playsinline muted preload="none"></video>'}
+        </figure>
+        <p class="scene-note">Camera move through the Blender scene, rendered for the website concept.</p>
+      </section>
       <p class="kick">Backwoods log cabin</p>
       <div class="trio">
         ${im('cabin-room','The cabin’s great room by lamplight, a fire at the far end')}
@@ -2887,7 +2893,6 @@ cta.addEventListener('click',()=>{
 
 
 const WALL_BEATS={
-  photo:{dest:{picture:'.photo-first-frame img'},ms:660,ease:'cubic-bezier(.28,.1,.19,1)'},
   '3d':{dest:{picture:'#news-scene-frame'},ms:660,ease:'cubic-bezier(.42,.02,.25,1)'},
   tl:{dest:{sun:'.duo a:first-child img',room:'.duo a:last-child img'},ms:555,ease:'cubic-bezier(.19,.8,.2,1)'},
   moz:{dest:{picture:'.player img'},ms:600,ease:'cubic-bezier(.37,.1,.23,1)'},
