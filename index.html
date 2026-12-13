@@ -107,6 +107,24 @@ body.wide #view{cursor:default}
 }
 .t-say{background:#ff5b5b;color:#17150f;font-size:min(20vw,130px)}
 
+
+/* The wall artwork has a destination, not a generic opening wipe. */
+.wall-handoff-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.handoff-tool-art{width:100%;height:100%;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;pointer-events:none}
+.handoff-tool-art img{width:22%;height:66%;object-fit:cover;display:block;border-radius:5%;box-shadow:0 4px 16px #130a05a8}
+.t-tl .tool-wall-caption{position:absolute;bottom:8%;left:0;right:0;text-align:center;font:650 clamp(10px,2vw,28px)/1 var(--mono);letter-spacing:.21em;color:#f8e5ca;text-shadow:0 1px 8px #170900}
+.handoff-layer{position:fixed;inset:0;z-index:29;pointer-events:none}
+.handoff-layer>:first-child{display:block;position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.wall-handoff-hidden{visibility:hidden!important}
+.proj .player .case-handoff-photo,.proj.open .player .case-handoff-photo{transform:none;transition:none}
+.case-hi-title .about-hi-glyph{display:inline-block;vertical-align:middle;margin-right:.17em;font:italic .6em/1 var(--serif);text-transform:none;letter-spacing:-.065em}
+.case-say-title .say-hi-glyph{display:inline-block;font-family:var(--serif);font-style:italic;font-size:.82em;font-weight:500;letter-spacing:-.055em;text-transform:none}
+.handoff-monitor-lock{position:absolute;inset:4%;z-index:2;pointer-events:none;
+  background:linear-gradient(#c8b8ff,#c8b8ff) top left/16px 1px no-repeat,
+  linear-gradient(#c8b8ff,#c8b8ff) top left/1px 12px no-repeat,
+  linear-gradient(#c8b8ff,#c8b8ff) bottom right/16px 1px no-repeat,
+  linear-gradient(#c8b8ff,#c8b8ff) bottom right/1px 12px no-repeat}
+
 /* wide-angle per-tile caption (fades in smoothly when pulled back to 24mm) */
 .tcap{
   position:absolute;left:0;right:0;bottom:0;
@@ -1053,7 +1071,7 @@ const P=[
   },
   {
     k:'hi', n:'hi.', title:'About me', d:'Bobby · Shelby Township', c:'#e8e3d8',
-    txt:'hi.', cls:'t-hi',
+    txt:'<span data-wall-handoff="greeting">hi.</span>', cls:'t-hi',
     exp:{iso:200,f:4.0,sh:100,lv:.96}, // bright warm cream paper
     meta:['Bobby Baldwin','LaB Media','Shelby Township, MI'],
     line:'I’m Bobby. I make films and build websites in Metro Detroit. A band’s site should feel like the band. A tattoo shop’s site should help people find the right artist and give the artists a place to show what they do best. And when something is harder than it needs to be, I like building a tool that makes it easier.',
@@ -1070,7 +1088,7 @@ const P=[
   },
   {
     k:'tl', n:'Tools', d:'Golden Hour · Room Light', c:'#ff8a3d',
-    txt:'<span class="mark">TOOLS</span>', cls:'t-tl',
+    txt:'<span class="tool-wall-caption">TOOLS</span><span class="handoff-tool-art"><img data-wall-handoff="sun" src="a/tool-sun.jpg" alt=""><img data-wall-handoff="room" src="a/tool-room.jpg" alt=""></span>', cls:'t-tl',
     exp:{iso:640,f:2.5,sh:50,lv:.48}, // golden hour glow
     meta:['Tools I made','Free to use'],
     line:'Small tools that make work, and life, a little easier.',
@@ -1085,13 +1103,16 @@ const P=[
     ]
   },
   {
-    k:'ssa', n:'Sideways · Al & Joe', wn:'Al & Joe', d:'Ready when you are', c:'#2fb5e8',
-    cast:true, same:'sw',
-    exp:{iso:320,f:3.2,sh:60,lv:.84} // bright cream site
+    k:'photo', n:'Photography', d:'Gallery in progress', c:'#d9d4bf',
+    img:'a/photography-packard-aerial.webp',
+    exp:{iso:200,f:4.5,sh:250,lv:.72},
+    meta:['Aerial frame','Shelby Township, MI'],
+    line:'A first frame from the Packard Proving Grounds. More photography to come.',
+    show:'photo', facts:[]
   },
   {
     k:'say', n:'Say hi', d:'Contact', c:'#ff5b5b',
-    txt:'say hi', cls:'t-say',
+    txt:'<span data-wall-handoff="contact">say hi</span>', cls:'t-say',
     exp:{iso:500,f:2.8,sh:50,lv:.58},
     meta:['Website · Video · Tool · Something else'],
     line:'Making something? Tell me about it.',
@@ -1117,7 +1138,7 @@ const snapStop=(val,arr)=>{
 };
 
 // 3x3 wall, hi. in the center
-const ORDER=['sb','sw','moz','ab','hi','3d','tl','ssa','say'];
+const ORDER=['sb','sw','moz','ab','hi','3d','tl','photo','say'];
 const byK=k=>P.find(p=>p.k===k);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
@@ -1662,8 +1683,10 @@ function build(){
     centers[i]={x:x+tw/2,y:y+th/2};
     const label=t.wn||(t.k==='hi'?'About me':t.n);
     const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}`;
-    const bg=t.img&&t.k!=='sb'?`background-image:url(${t.img});`:'';
-    const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:'';
+    const photo=['3d','moz','ab','photo'].includes(t.k);
+    const bg=t.img&&t.k!=='sb'&&!photo?`background-image:url(${t.img});`:'';
+    const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:
+      photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.img}" alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
     return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tcap">${label}</span></div>`;
@@ -2197,12 +2220,13 @@ function topShowcaseHTML(p){
     const f=FILMS[p.film];
     const brass=p.k==='ab'?`<figure class="brass-highlight"><video controls playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Anthony Brass painting and artwork highlights"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>On Anthony’s easel: brushwork, pigments, and living color. A silent cut from the film.</figcaption></figure>`:'';
     return `<div class="showcase">
-      ${filmCard(p.film,p.still,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
+      ${filmCard(p.film,p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
       ${brass}
-      <div class="stills">${p.stills.map(u=>`<img src="${u}" alt="Still from ${p.n}" loading="lazy">`).join('')}</div>
+      <div class="stills">${[p.still,p.img].map(u=>`<img src="${u}" alt="Still from ${p.n}" loading="lazy">`).join('')}</div>
       ${p.filmCaption?`<p class="cap"><span><b>${p.filmCaption[0]}</b> · ${p.filmCaption[1]}</span><span>${p.meta[1]}</span></p>`:`<p class="cap"><span><b>Plays right here</b> · full film, with sound</span><span>${p.meta[1]}</span></p>`}
     </div>`;
   }
+  if(p.show==='photo')return `<figure class="onset-card photo-first-frame"><img src="${p.img}" alt="Aerial view of the tree-lined entrance to the Packard Proving Grounds"><figcaption>Packard Proving Grounds · Still from Bobby’s drone footage</figcaption></figure>`;
   if(p.show==='form')return formHTML();
   if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`;
   if(p.show==='tools'){
@@ -2226,7 +2250,6 @@ function topShowcaseHTML(p){
       <section class="scene-block" aria-labelledby="scene-news-title">
         <p class="scene-overline">01 / For film · Virtual set</p>
         <h3 id="scene-news-title">Ballcap News</h3>
-        <p class="scene-copy">A fictional broadcast studio built to render like a real set. The anchor desk, newsroom and control room can each be framed for a different shot. Swap the video-wall graphics for the story you’re filming, or render a clean desk plate to composite an actor into later.</p>
         <figure>
           <div class="scene-monitor"><img id="news-scene-frame" src="a/3d/news-anchor.webp" alt="Wide Blender render of the Ballcap News anchor desk and video wall" width="1440" height="810"><b id="news-scene-label" aria-hidden="true">CAM 01 / ANCHOR DESK</b></div>
           <div class="scene-picks" role="group" aria-label="Choose a rendered camera view">
@@ -2236,6 +2259,7 @@ function topShowcaseHTML(p){
           </div>
           <figcaption class="scene-note">Three rendered views of the studio build.</figcaption>
         </figure>
+        <p class="scene-copy">A fictional broadcast studio built to render like a real set. The anchor desk, newsroom and control room can each be framed for a different shot. Swap the video-wall graphics for the story you’re filming, or render a clean desk plate to composite an actor into later.</p>
       </section>
       <section class="scene-block" aria-labelledby="scene-split-title">
         <p class="scene-overline">02 / For the web · Unlaunched concept</p>
@@ -2750,11 +2774,11 @@ function paintProject(p){
   themeMeta.setAttribute('content',bg);
 
   const heading=p.title||p.n;
-  const headline=p.show==='sw'?sidewaysCaseMark(heading):heading;
+  const headline=p.show==='sw'?sidewaysCaseMark(heading):p.k==='hi'?'<span class="about-hi-glyph" aria-hidden="true">hi.</span>'+heading:p.k==='say'?'<span class="say-hi-glyph">say hi</span>':heading;
   const fact=f=>f[2]?`<a href="${f[2]}" target="_blank" rel="noopener"><b>${f[0]}</b></a><span>${f[1]}</span>`:`<b>${f[0]}</b><span>${f[1]}</span>`;
   pin.innerHTML=
     `<span class="grab" aria-hidden="true"></span>`+
-    `<h2 id="ptitle" tabindex="-1">${headline}</h2>`+
+    `<h2 id="ptitle" class="case-${p.k}-title" tabindex="-1">${headline}</h2>`+
     `<p class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</p>`+
     `<p class="line">${p.line}</p>`+
     `${topShowcaseHTML(p)}`+
@@ -2763,6 +2787,7 @@ function paintProject(p){
     `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
     `${p.k==='say'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`;
+  if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
   cta.classList.toggle('away',p.k==='say');
   proj.scrollTop=0;
@@ -2860,11 +2885,107 @@ cta.addEventListener('click',()=>{
   openProject(ORDER.indexOf('say'),'cta');
 });
 
+
+const WALL_BEATS={
+  photo:{dest:{picture:'.photo-first-frame img'},ms:660,ease:'cubic-bezier(.28,.1,.19,1)'},
+  '3d':{dest:{picture:'#news-scene-frame'},ms:660,ease:'cubic-bezier(.42,.02,.25,1)'},
+  tl:{dest:{sun:'.duo a:first-child img',room:'.duo a:last-child img'},ms:555,ease:'cubic-bezier(.19,.8,.2,1)'},
+  moz:{dest:{picture:'.player img'},ms:600,ease:'cubic-bezier(.37,.1,.23,1)'},
+  ab:{dest:{picture:'.player img'},ms:625,ease:'cubic-bezier(.48,.06,.22,1)'},
+  hi:{dest:{greeting:'.about-hi-glyph'},ms:480,ease:'cubic-bezier(.2,.85,.22,1)'},
+  say:{dest:{contact:'.say-hi-glyph'},ms:470,ease:'cubic-bezier(.27,.76,.28,1)'}
+};
+function wallBeatSource(idx,p,src){
+  const beat=WALL_BEATS[p.k];
+  if(!beat||reduce||src==='cta'||typeof Element.prototype.animate!=='function')return [];
+  const tile=frontTiles[idx];
+  return Object.entries(beat.dest).flatMap(([name,selector])=>{
+    const node=tile?.querySelector('[data-wall-handoff="'+name+'"]');
+    if(!node||(node.tagName==='IMG'&&!node.naturalWidth))return [];
+    const rect=node.getBoundingClientRect();
+    if(!rect.width||!rect.height)return [];
+    const bounds=src==='wall'?{top:F.t,left:F.l,right:innerWidth-F.r,bottom:innerHeight-F.b}:{top:0,left:0,right:innerWidth,bottom:innerHeight};
+    const visible={top:Math.max(rect.top,bounds.top),left:Math.max(rect.left,bounds.left),right:Math.min(rect.right,bounds.right),bottom:Math.min(rect.bottom,bounds.bottom)};
+    if(visible.right-visible.left<rect.width*.6||visible.bottom-visible.top<rect.height*.6)return [];
+    return [{node,rect,visible,selector,beat}];
+  });
+}
+function playWallBeat(p,origins){
+  let flights=0;
+  for(let i=0;i<origins.length;i++){
+    const {node,rect,visible,selector,beat}=origins[i];
+    const dest=pin.querySelector(selector);
+    if(!dest)continue;
+    const end=dest.getBoundingClientRect();
+    if(!end.width||end.top>=innerHeight-26)continue;
+    const picture=node.tagName==='IMG',sty=getComputedStyle(node);
+    const layer=document.createElement('div'),travel=node.cloneNode(false);
+    layer.className='handoff-layer';layer.dataset.handoff=p.k;layer.setAttribute('aria-hidden','true');
+    travel.removeAttribute('data-wall-handoff');
+    const fit=(box,cover)=>{
+      const ratio=node.naturalWidth/node.naturalHeight;
+      const w=cover?Math.max(box.width,box.height*ratio):box.width;
+      const h=cover?w/ratio:box.height;
+      return {x:box.left+(box.width-w)/2,y:box.top+(box.height-h)/2,w,h};
+    };
+    const a=picture?fit(rect,sty.objectFit==='cover'):{x:rect.left,y:rect.top,w:rect.width,h:rect.height};
+    const b=picture?fit(end,getComputedStyle(dest).objectFit==='cover'):{x:end.left,y:end.top,w:end.width,h:end.height};
+    if(!picture){
+      travel.textContent=node.textContent;
+      Object.assign(travel.style,{font:sty.font,letterSpacing:sty.letterSpacing,color:sty.color,whiteSpace:'nowrap'});
+    }
+    Object.assign(travel.style,{width:a.w+'px',height:a.h+'px'});
+    layer.append(travel);document.body.append(layer);
+    node.classList.add('wall-handoff-hidden');
+    // Also hide the soft-focus duplicate while the sharp original is traveling.
+    const ghost=wb.querySelector('[data-i="'+openIdx+'"] [data-wall-handoff="'+node.dataset.wallHandoff+'"]');
+    ghost?.classList.add('wall-handoff-hidden');
+    dest.classList.add('wall-handoff-hidden');
+    const clip=(l,t,r,d,radius)=>'inset('+[Math.max(0,t),Math.max(0,innerWidth-r),Math.max(0,innerHeight-d),Math.max(0,l)].map(x=>x+'px').join(' ')+' round '+radius+'px)';
+    const startClip=clip(visible.left,visible.top,visible.right,visible.bottom,p.k==='tl'?5:3);
+    const box=dest.closest('.player,.scr,.scene-monitor')||dest;
+    const rounded=parseFloat(getComputedStyle(box).borderTopLeftRadius)||0;
+    const tailClip=clip(end.left,end.top,end.right,end.bottom,rounded);
+    const dur=beat.ms+(p.k==='tl'?i*70:0),opts={duration:dur,fill:'both',easing:beat.ease};
+    const path=(x,y,sx,sy)=>'translate3d('+x+'px,'+y+'px,0) scale('+sx+','+sy+')';
+    const mover=travel.animate([{transform:path(a.x,a.y,1,1)},{transform:path(b.x,b.y,b.w/a.w,b.h/a.h)}],opts);
+    const matte=picture?layer.animate([{clipPath:startClip},{clipPath:tailClip}],opts):null;
+    const accent=p.k==='3d'?document.createElement('span'):null;
+    let cleared=false;
+    function finish(){
+      if(cleared)return;cleared=true;
+      layer.remove();mover.cancel();matte?.cancel();
+      node.classList.remove('wall-handoff-hidden');ghost?.classList.remove('wall-handoff-hidden');dest.classList.remove('wall-handoff-hidden');
+      window.removeEventListener('resize',finish);proj.removeEventListener('scroll',cancelOnScroll);
+    }
+    function cancelOnScroll(){if(Math.abs(proj.scrollTop)>2)finish()}
+    mover.finished.then(()=>{
+      if(cleared)return;
+      finish();
+      if(accent){
+        accent.className='handoff-monitor-lock';dest.parentElement.append(accent);
+        const light=accent.animate([{opacity:1},{opacity:.8,offset:.3},{opacity:0}],{duration:420});
+        light.finished.then(()=>accent.remove(),()=>accent.remove());
+      }
+    },finish);
+    window.addEventListener('resize',finish,{once:true});
+    proj.addEventListener('scroll',cancelOnScroll,{passive:true});
+    cleanups.push(()=>{finish();accent?.remove()});flights++;
+  }
+  if(flights&&p.show==='film'){
+    const label=pin.querySelector('.player .pl');
+    label?.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,delay:beatDelay(p),fill:'backwards'});
+  }
+  return flights;
+}
+function beatDelay(p){return Math.round(WALL_BEATS[p.k].ms*.68)}
+
 function openProject(idx,src){
   if(isOpen)return;
   const tileData=byK(ORDER[idx]);
   const p=tileData.same?byK(tileData.same):tileData;
   const recordOrigin=p.show==='sb'?recordTileOrigin(idx,src):null;
+  const wallOrigins=wallBeatSource(idx,p,src);
   isOpen=true; openedFrom=src; openIdx=idx;
   for(const cast of wallCasts.values())cast.played=false;
   syncCast();
@@ -2881,7 +3002,7 @@ function openProject(idx,src){
   proj.setAttribute('aria-hidden','false');
 
   const revealSheet=()=>{
-    if((p.k==='say'||reduce)&&(src==='wall'||src==='wide')){
+    if((p.k==='say'||reduce||wallOrigins.length)&&(src==='wall'||src==='wide')){
       // The opening tap must not reach a newly visible form or media control.
       proj.classList.add('contact-arriving');
       clearTimeout(contactInputTimer);
@@ -2891,10 +3012,16 @@ function openProject(idx,src){
     syncCast();
     startShow(p,recordOrigin);
     $('#ptitle').focus({preventScroll:true});
+    const carried=playWallBeat(p,wallOrigins);
     if(reduce){
       proj.style.clipPath='none';
       backb.classList.add('visible');pscrim.classList.add('visible');
       if(p.k==='say')playContactCue();
+      return;
+    }
+    if(carried){
+      backb.classList.add('visible');pscrim.classList.add('visible');
+      proj.animate([{opacity:0},{opacity:1}],{duration:p.k==='3d'?390:310,easing:'cubic-bezier(.35,.1,.2,1)'});
       return;
     }
     if(p.k==='say'){
@@ -2923,7 +3050,7 @@ function openProject(idx,src){
   };
 
   if(tileData.cast&&exitSideways(wallCasts.get(idx),revealSheet))return;
-  if(src==='wall'&&p.k!=='say'&&p.show!=='sb'&&!reduce){
+  if(src==='wall'&&p.k!=='say'&&p.show!=='sb'&&!wallOrigins.length&&!reduce){
     frame.classList.add('pull');
     front.animate(
       [{filter:'blur(0px)'},{filter:'blur(4.5px)'},{filter:'blur(0px)'}],
