@@ -732,6 +732,10 @@ body.wide .hint{opacity:0}
 }
 .end-credit a:hover,.shelby-credit:hover{color:#fff1df}
 .end-credit :is(a,button):focus-visible{outline:2px solid #ffd23a;outline-offset:2px}
+/* The original Crew Room wordmark, quiet at rest with an actual tap target. */
+.end-credit .crew-mark{justify-content:center;min-width:44px;color:inherit}
+.crew-mark img{display:block;width:clamp(63px,16vw,90px);height:auto;opacity:.68;transition:opacity .16s ease}
+.crew-mark:is(:hover,:focus-visible) img{opacity:1}
 .end-credit .bp-slash{color:#d4ed4a}
 .shelby-credit{position:relative}
 .shelby-mark{color:#ffa194}
@@ -932,6 +936,7 @@ body.wide .hint{opacity:0}
 <button class="fx-toggle" id="fxToggle" type="button" aria-label="Site sound effects" aria-pressed="true">FX on</button>
 <footer class="end-credit" id="endCredit" aria-label="LaB Media credits">
   <a id="ballcapLink" href="https://bcp.labmedia.work/" aria-label="Film work at Ballcap Productions"><b aria-hidden="true">B<span class="bp-slash">/</span>P</b> Ballcap <span aria-hidden="true">↗</span></a>
+  <a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60"></a>
   <button type="button" class="shelby-credit" id="shelbyCredit" aria-label="Made in Shelby Township with love">Made in Shelby Twp with <span class="shelby-mark" aria-hidden="true">❤️</span></button>
 </footer>
 
