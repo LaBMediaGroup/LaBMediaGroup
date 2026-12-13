@@ -444,7 +444,7 @@ test('every published page carries the shared nav and footer', () => {
       assert.match(html, /id="shelbyCredit">Mitten Made/);
       assert.match(html, /class="mitten-heart"/);
       assert.match(html, /k:'sb'[^\n]*\n\s+img:'a\/sb-record\.webp'/);
-      assert.match(html, /function cueSweetBabeRecord\(audio\)/);
+      assert.match(html, /function cueSweetBabeRecord\(audio,origin\)/);
       assert.doesNotMatch(html, /name="robots" content="noindex/);
       continue;
     }

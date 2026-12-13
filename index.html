@@ -76,7 +76,11 @@ body.wide #view{cursor:default}
   box-shadow:0 0 0 0 transparent;
   transition:box-shadow .4s var(--cam);
 }
-.tile.record-tile{background-color:#18160f;background-size:auto 90%;background-repeat:no-repeat}
+.tile.record-tile{background-color:#18160f}
+.record-tile-face{position:absolute;left:50%;top:50%;height:90%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%);display:block;pointer-events:none}
+.record-in-flight .record-tile-face{visibility:hidden}
+.sb-travel-record{position:fixed;z-index:29;pointer-events:none;display:block;transform-origin:center}
+.sb-case-deck .rec-disc.is-arriving{visibility:hidden}
 .tile.txt{display:grid;place-items:center;font-family:var(--serif);font-style:italic}
 .t-hi{background:#e8e3d8;color:#17150f;font-size:min(30vw,180px)}
 .t-3d{
@@ -1658,10 +1662,11 @@ function build(){
     centers[i]={x:x+tw/2,y:y+th/2};
     const label=t.wn||(t.k==='hi'?'About me':t.n);
     const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}`;
-    const bg=t.img?`background-image:url(${t.img});`:'';
+    const bg=t.img&&t.k!=='sb'?`background-image:url(${t.img});`:'';
+    const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
-    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tcap">${label}</span></div>`;
+    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tcap">${label}</span></div>`;
   }).join('');
 
   wb.innerHTML=html(false);
@@ -2278,11 +2283,40 @@ let cleanups=[];
 function stopShow(){cleanups.forEach(fn=>fn());cleanups=[]}
 const RACK_EASE='cubic-bezier(.65,0,.35,1)';
 
-function cueSweetBabeRecord(audio){
+function recordTileOrigin(idx,src){
+  if(reduce||src==='cta')return null;
+  const tile=frontTiles[idx],img=tile?.querySelector('.record-tile-face');
+  if(!img?.naturalWidth)return null;
+  const b=img.getBoundingClientRect();
+  if(!b.width||b.left<0||b.top<0||b.right>innerWidth+1||b.bottom>innerHeight+1)return null;
+  const crop=src==='wall'?[F.t-b.top,b.right-(innerWidth-F.r),b.bottom-(innerHeight-F.b),F.l-b.left].map(n=>Math.max(0,n)):[0,0,0,0];
+  if(crop.some(n=>n>b.width*.1))return null;
+  return {img,rect:b,crop};
+}
+
+function cueSweetBabeRecord(audio,origin){
   const disc=$('#rec'),face=disc?.querySelector('img');
   if(reduce||!disc||!face||typeof disc.animate!=='function')return ()=>{};
   // The real record lands over the fixed spindle; the same face then turns in place.
-  const drop=disc.animate([
+  const end=face.getBoundingClientRect();
+  let flyer=null, drop=null;
+  if(origin&&end.width&&end.top+end.height/2<innerHeight){
+    const {img,rect,crop}=origin;
+    flyer=img.cloneNode();
+    flyer.className='sb-travel-record';flyer.setAttribute('aria-hidden','true');
+    Object.assign(flyer.style,{left:`${rect.left}px`,top:`${rect.top}px`,width:`${rect.width}px`,height:`${rect.height}px`});
+    disc.classList.add('is-arriving');
+    document.body.append(flyer);
+    document.body.classList.add('record-in-flight');
+    const dx=end.x+end.width/2-(rect.x+rect.width/2), dy=end.y+end.height/2-(rect.y+rect.height/2);
+    const lift=Math.min(25,rect.width*.10), scale=end.width/rect.width;
+    drop=flyer.animate([
+      {clipPath:'inset('+crop.map(n=>n+'px').join(' ')+')',transform:'perspective(1000px) translate3d(0px,0px,0px) scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)',easing:'cubic-bezier(.3,.2,.5,1)'},
+      {offset:.33,clipPath:'inset(0px)',transform:`perspective(1000px) translate3d(${dx*.23-lift*.24}px,${dy*.24-lift}px,0px) scale(${1+(scale-1)*.24}) rotateZ(-10deg) rotateX(16deg) rotateY(-22deg)`,easing:'cubic-bezier(.45,0,.18,1)'},
+      {transform:`perspective(1000px) translate3d(${dx}px,${dy}px,0px) scale(${scale}) rotateZ(0deg) rotateX(0deg) rotateY(0deg)`}
+    ],{duration:630,fill:'both'});
+  }
+  if(!drop)drop=disc.animate([
     {opacity:0,transform:'perspective(850px) translate3d(-32%,-24%,64px) rotateZ(-23deg) rotateY(-73deg) rotateX(12deg) scale(.94)'},
     {opacity:1,offset:.22,transform:'perspective(850px) translate3d(-22%,-16%,42px) rotateZ(-16deg) rotateY(-49deg) rotateX(8deg) scale(.98)'},
     {opacity:1,offset:.78,transform:'perspective(850px) translate3d(-1%,-1%,6px) rotateZ(-3deg) rotateY(-5deg) rotateX(2deg)'},
@@ -2305,9 +2339,19 @@ function cueSweetBabeRecord(audio){
       {transform:'rotate('+(angle+(isPlaying?360:coast))+'deg)'}
     ],{duration:isPlaying?speedMs:coastMs,iterations:cycle,easing:isPlaying?'linear':'cubic-bezier(.333333,.666667,.666667,1)',fill:'forwards'});
   }
+  function clearFlight(){
+    if(flyer){disc.classList.remove('is-arriving');flyer.remove();flyer=null}
+    document.body.classList.remove('record-in-flight');
+    window.removeEventListener('resize',land);
+    proj.removeEventListener('scroll',land);
+  }
   function land(){
     if(landed||disposed)return;
-    landed=true;drop.cancel();spin(!audio.paused);
+    landed=true;clearFlight();drop.cancel();spin(!audio.paused);
+  }
+  if(flyer){
+    window.addEventListener('resize',land,{once:true});
+    proj.addEventListener('scroll',land,{once:true,passive:true});
   }
   function play(){if(!landed)land();else spin(true)}
   function pause(){if(landed)freeze()}
@@ -2315,16 +2359,16 @@ function cueSweetBabeRecord(audio){
   audio.addEventListener('play',play);
   audio.addEventListener('pause',pause);
   return ()=>{
-    disposed=true;drop.cancel();freeze();
+    disposed=true;clearFlight();drop.cancel();freeze();
     audio.removeEventListener('play',play);audio.removeEventListener('pause',pause);
   };
 }
 
-function startSweetBabeDeck(){
+function startSweetBabeDeck(origin){
   const a=$('#sbCaseAudio'),arm=$('#sbCaseArm'),playButton=$('#sbCasePlay'),range=$('#sbCaseSeek'),time=$('#sbCaseTime'),status=$('#sbCaseStatus');
   if(!a||!arm||!playButton||!range||!time||!status)return;
   const hit=arm.querySelector('.sb-arm-hit');
-  const stopRecordCue=cueSweetBabeRecord(a);
+  const stopRecordCue=cueSweetBabeRecord(a,origin);
   const outer=-12, inner=6.5, rest=-28, clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   let angle=rest,drag=null,pending=null,placed=false;
   let ready=false,disposed=false,wantsPlay=false,trackURL='';
@@ -2403,7 +2447,7 @@ function startSweetBabeDeck(){
   });
 }
 
-function startShow(p){
+function startShow(p,origin){
   stopShow();
   const projectVideo=[...pin.querySelectorAll('video')];
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
@@ -2448,7 +2492,7 @@ function startShow(p){
     }));
   }
   if(p.show==='sb'){
-    startSweetBabeDeck();
+    startSweetBabeDeck(origin);
     const rec=document.getElementById('rec');
     if(rec){
       const audio=$('#sbCaseAudio'),play=$('#sbCasePlay');
@@ -2820,6 +2864,7 @@ function openProject(idx,src){
   if(isOpen)return;
   const tileData=byK(ORDER[idx]);
   const p=tileData.same?byK(tileData.same):tileData;
+  const recordOrigin=p.show==='sb'?recordTileOrigin(idx,src):null;
   isOpen=true; openedFrom=src; openIdx=idx;
   for(const cast of wallCasts.values())cast.played=false;
   syncCast();
@@ -2844,7 +2889,7 @@ function openProject(idx,src){
     }
     proj.classList.add('open');
     syncCast();
-    startShow(p);
+    startShow(p,recordOrigin);
     $('#ptitle').focus({preventScroll:true});
     if(reduce){
       proj.style.clipPath='none';
@@ -2861,7 +2906,7 @@ function openProject(idx,src){
     if(p.show==='sw'||p.show==='sb'){
       backb.classList.add('visible');pscrim.classList.add('visible');
       // Clear the wall quickly so the record's route to the deck stays visible.
-      proj.animate([{opacity:p.show==='sb'?.7:.8},{opacity:1}],{duration:190,easing:'ease-out'});
+      proj.animate([{opacity:p.show==='sb'?0:.8},{opacity:1}],{duration:p.show==='sb'?315:190,easing:'cubic-bezier(.35,.1,.2,1)'});
       return;
     }
     const from=clipForSource(src,idx);
