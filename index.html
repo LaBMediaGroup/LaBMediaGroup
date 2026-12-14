@@ -843,6 +843,58 @@ body.wide .hint{opacity:0}
 .proj .onset-card{margin:24px 0 0}
 .onset-card img{display:block;width:100%;border-radius:10px}
 .onset-card figcaption{margin-top:8px;font:12px var(--mono)}
+/* About: project map. Michigan from us-atlas (Census cartographic boundaries), pins over it as real buttons. */
+.pmap{margin:clamp(40px,8vw,64px) 0 0;border-top:2px solid currentColor;padding-top:14px}
+.pmap-kick{margin:0 0 10px;font:12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.74}
+.pmap h3{margin:0;font:400 clamp(32px,7.4vw,46px)/.98 var(--serif);letter-spacing:-.04em}
+.pmap-sub{margin:10px 0 0;font:15px/1.45 var(--sans);opacity:.82;max-width:40ch}
+.pmap-views{display:flex;margin:18px 0 10px;padding:3px;width:max-content;max-width:100%;border:1px solid #14120e;border-radius:99px}
+.pmap-views button{min-height:40px;padding:0 14px;border:0;border-radius:99px;background:none;color:inherit;font:600 13px/1 var(--sans);transition:background-color .25s ease,color .25s ease}
+.pmap-views button[aria-pressed=true]{background:#14120e;color:#e8e3d8}
+.pmap-views button:focus-visible,.pmap-pin:focus-visible,.pmap-wait button:focus-visible,.pmap-card button:focus-visible{outline:2px solid #14120e;outline-offset:3px}
+.pmap-stage{position:relative;aspect-ratio:1/1.04;overflow:hidden;border-radius:12px;background:#cbd3d0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pmap-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pmap-near{fill:#dcd8cd;stroke:#14120e33;stroke-width:.8}
+.pmap-mi{fill:#f3eee4;stroke:#14120e;stroke-width:1.1;stroke-linejoin:round}
+.pmap-county{fill:none;stroke:#14120e40;stroke-width:.9;stroke-dasharray:3 4}
+.pmap-county.is-area{fill:#3f7d4e24;stroke:#3f7d4e;stroke-dasharray:none;stroke-width:1.3}
+.pmap-dist line{stroke:#14120e;stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
+.pmap-stage :is(path,line){vector-effect:non-scaling-stroke}
+.pmap-o{position:absolute;left:0;top:0;will-change:transform}
+.pmap-lake{font:italic 400 13px/1 var(--serif);color:#14120e8c;white-space:nowrap;translate:-50% -50%;pointer-events:none;transition:opacity .35s ease}
+.pmap-tag{font:600 11px/1.2 var(--sans);white-space:nowrap;pointer-events:none;translate:14px -50%;padding:3px 6px;border-radius:5px;background:#f3eee4e6;transition:opacity .35s ease}
+.pmap-tag.left{translate:calc(-100% - 14px) -50%}
+.pmap-mi-lbl{font:11px/1 var(--mono);white-space:nowrap;translate:-50% -50%;padding:3px 6px;border-radius:99px;background:#14120e;color:#f3eee4;pointer-events:none;transition:opacity .35s ease}
+.pmap-pin{width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.pmap-pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--k);border:2.5px solid #14120e;box-shadow:0 0 0 2px #f3eee4;transition:transform .2s var(--out)}
+.pmap-pin[aria-expanded=true] i{transform:scale(1.35)}
+.pmap-pin.cluster i{width:auto;height:auto;min-width:28px;text-align:center;white-space:nowrap;padding:6px 9px;border-radius:99px;background:#14120e;color:#f3eee4;font:600 12px/1 var(--sans);font-style:normal;border:0}
+.pmap-pin.pop i{animation:pmap-pop .42s var(--out) backwards;animation-delay:var(--d,0ms)}
+@keyframes pmap-pop{from{transform:scale(0);opacity:0}}
+.pmap-hide{opacity:0;visibility:hidden}
+.pmap-card{position:absolute;z-index:3;width:min(270px,calc(100% - 24px));padding:13px 42px 14px 15px;border-radius:12px;background:#14120e;color:#efe9de;box-shadow:0 14px 34px #14120e59;transform-origin:var(--ox,50%) var(--oy,100%);animation:pmap-card .22s var(--out)}
+.pmap-card[hidden]{display:none}
+@keyframes pmap-card{from{opacity:0;transform:scale(.94)}}
+.pmap-card .k{margin:0 0 6px;font:11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#d9cfbb}
+.pmap-card h4{margin:0;font:400 23px/1.02 var(--serif);letter-spacing:-.03em}
+.pmap-card .t{margin:7px 0 0;font:14px/1.42 var(--sans)}
+.pmap-card .w{margin:9px 0 0;font:11.5px/1.4 var(--mono);color:#c6bca7}
+.pmap-card .l{display:inline-block;margin:10px 0 0;padding:6px 0;color:#f3e7c4;font:600 13.5px/1.2 var(--sans);text-underline-offset:3px}
+.pmap-card .l:focus-visible{outline:2px solid #efe9de;outline-offset:2px}
+.pmap-card .x{position:absolute;top:4px;right:4px;width:38px;height:38px;border:0;border-radius:50%;background:none;color:inherit;font:20px/1 var(--sans);cursor:pointer}
+.pmap-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font:12px/1.3 var(--mono);opacity:.8}
+.pmap-legend li{display:flex;align-items:center;gap:7px}
+.pmap-legend i{width:11px;height:11px;border-radius:50%;background:var(--k);border:2px solid #14120e}
+.pmap-legend i.dash{background:none;border-style:dashed}
+.pmap-legend i.area{border-radius:3px;background:#3f7d4e33;border-color:#3f7d4e}
+.pmap-wait{margin:22px 0 0;padding-top:12px;border-top:1px solid color-mix(in oklab,currentColor 24%,transparent)}
+.pmap-wait p{margin:0 0 10px;font:12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.74}
+.pmap-wait ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pmap-wait button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 11px;border:1.5px dashed #14120e;border-radius:99px;background:none;color:inherit;font:600 14px/1.1 var(--sans);text-align:left;cursor:pointer}
+.pmap-wait button i{width:12px;height:12px;border-radius:50%;border:2px dashed #14120e}
+.pmap-wait button[aria-expanded=true]{background:#14120e;color:#efe9de}
+.pmap-wait button[aria-expanded=true] i{border-color:#efe9de}
+@media (prefers-reduced-motion:reduce){.pmap-card,.pmap-pin.pop i{animation:none}}
 /* The site's gig poster and the two paths it was built to serve. */
 .sb-story{margin:clamp(42px,8vw,84px) 0 24px;border-top:1px solid #e3d58555}
 .sb-story p{margin:0}
@@ -1145,7 +1197,7 @@ const P=[
     txt:'<span data-wall-handoff="greeting">hi.</span>', cls:'t-hi',
     exp:{iso:200,f:4.0,sh:100,lv:.96}, // bright warm cream paper
     meta:['Bobby Baldwin','LaB Media','Shelby Township, MI'],
-    line:'I’m Bobby. I make films and build websites in Metro Detroit. A band’s site should feel like the band. A tattoo shop’s site should help people find the right artist and give the artists a place to show what they do best. And when something is harder than it needs to be, I like building a tool that makes it easier.',
+    line:'I’m Bobby. I make films and build websites in Metro Detroit. And when something is harder than it needs to be, I like building a tool that makes it easier.',
     show:'about', facts:[]
   },
   {
@@ -2342,7 +2394,7 @@ function topShowcaseHTML(p){
     </div>`;
   }
   if(p.show==='form')return formHTML()+sayGuideHTML();
-  if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`;
+  if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`+aboutMapHTML();
   if(p.show==='tools'){
     return `<div class="showcase">
       <div class="duo">
@@ -2588,8 +2640,243 @@ function startSweetBabeDeck(origin){
   });
 }
 
+// ---- About: where the work is. Pins are buttons over an SVG of Michigan.
+// Businesses and venues can be exact. Anything near a home stays at town or park level.
+const MAP_KINDS={
+  shop:{c:'#d0482a',label:'Tattoo shop mock-up'},
+  web:{c:'#3f7d4e',label:'Website'},
+  shoot:{c:'#d99a1e',label:'Film shoot'},
+  venue:{c:'#3b5c9e',label:'Screening or award'}
+};
+const MAP_PINS=[
+  {id:'ii',k:'shop',kind:'Mock-up · built to pitch',title:'Independent Ink',lat:42.5405975,lon:-83.0322973,
+   text:'A tattoo studio site I mocked up to pitch the shop. It isn’t their live site.',where:'Van Dyke Ave, Sterling Heights',tag:'Independent Ink',link:['See the mock-up','https://ii.labmedia.work/']},
+  {id:'t4t',k:'shop',kind:'Mock-up · built to pitch',title:'Tit 4 Tat Tattoo Studio',lat:42.6283,lon:-83.0500,
+   text:'A tattoo and piercing site I mocked up to pitch the shop. It isn’t their live site.',where:'Mound Rd, Shelby Township',tag:'Tit 4 Tat',link:['See the mock-up','https://t4t.labmedia.work/']},
+  {id:'ogb',k:'shop',kind:'Mock-up · built to pitch',title:'OG B’z Tattoo',lat:42.6681,lon:-83.0500,
+   text:'A tattoo shop site I mocked up to pitch the shop. It isn’t their live site.',where:'Mound Rd, Shelby Township',tag:'OG B’z',link:['See the mock-up','https://ogb.labmedia.work/']},
+  {id:'sb',k:'web',kind:'Site mock-up · recording studio',title:'Splitbone Studios',lat:42.932,lon:-82.681,area:'St. Clair',
+   text:'A recording studio further out, in St. Clair County. I built mock-ups of a new site for it.',where:'St. Clair County · home studio, so the pin marks the county, not the address',tag:'Splitbone'},
+  {id:'sweet',k:'web',kind:'Website · live',title:'Sweet Babe',lat:42.3350,lon:-83.0560,
+   text:'A site for Kyle Keaser’s live acoustic act: the rooms he’s played, live recordings, and booking in a few taps.',where:'Metro Detroit',tag:'Sweet Babe',link:['Visit Sweet Babe','https://sweetbabemusic.com/']},
+  {id:'ssa',k:'web',kind:'Website · rebuild, not live yet',title:'Sideways Studio',lat:42.3290,lon:-83.0420,
+   text:'A rebuild of Al and Joe’s animation studio site. It isn’t live yet.',where:'Metro Detroit',tag:'Sideways',link:['See the preview','https://ssa.labmedia.work/']},
+  {id:'hook-utica',k:'shoot',kind:'Film · grip',title:'The Hook',lat:42.6264,lon:-83.0336,
+   text:'A drama from ST Park Productions. I did grip work on these shoot days.',when:'Mar 14, Mar 28 and May 23, 2026',where:'Utica',tag:'The Hook'},
+  {id:'hook-loft',k:'shoot',kind:'Film · grip',title:'The Hook · the loft',lat:42.3197,lon:-83.0946,
+   text:'The loft shoot for ST Park’s drama. I did grip work.',when:'Mar 21, 2026',where:'Mexicantown, Detroit',tag:'The Hook'},
+  {id:'cracked',k:'shoot',kind:'Comedy short · grip',title:'Cracked',lat:42.4533,lon:-83.2004,
+   text:'Michael Pickard’s comedy short for Comedy Roll. I did grip work: moving lights and setting up.',when:'Apr 18, 2026',where:'Greenfield Plaza, Oak Park',tag:'Cracked'},
+  {id:'boy',k:'shoot',kind:'48 Hour Film Project',title:'It’s a Boy',lat:42.5392,lon:-82.9494,
+   text:'Our 48 Hour Film Project film. We turned it in late.',when:'Apr 25, 2026',where:'Fraser',tag:'It’s a Boy'},
+  {id:'scattered',k:'venue',kind:'Screening · 48 Hour Film Project',title:'Scattered',lat:42.4147,lon:-83.2534,
+   text:'Our 48 Hour Film Project film screened here.',when:'Aug 2, 2026',where:'Redford Theatre, Lahser Rd at Grand River, Detroit',tag:'Scattered'},
+  {id:'trail-shoot',k:'shoot',kind:'Horror Film Roulette 2025',title:'Trail Dead',lat:42.6560,lon:-83.0720,
+   text:'We shot it in the woods by the park.',when:'Oct 1, 2025',where:'River Bends Park area',tag:'Trail Dead'},
+  {id:'trail-spin',k:'venue',kind:'Horror Film Roulette 2025',title:'Trail Dead · spin night',lat:42.3597,lon:-83.0651,
+   text:'Spin night for Horror Film Roulette, where Trail Dead started.',when:'Sept 5, 2025',where:'Scarab Club, Midtown Detroit',tag:'Spin night'},
+  {id:'trail-award',k:'venue',kind:'Horror Film Roulette 2025 · award',title:'Trail Dead · Best Editing',lat:42.4893,lon:-83.1446,
+   text:'Al and I won Best Editing for Trail Dead.',when:'Oct 26, 2025',where:'Emagine Royal Oak',tag:'Best Editing'}
+];
+// Projects still waiting on a place show in a tray under the map (empty for now).
+const MAP_WAITING=[];
+const MAP_LAKES=[['Lake Superior',47.55,-87.6],['Lake Michigan',44.2,-87.1],['Lake Huron',45.05,-82.95],['Lake St. Clair',42.43,-82.76],['Lake Erie',41.8,-83.2]];
+const MAP_VIEWS={
+  mi:{label:'Michigan',box:[10,12,590,668]},
+  metro:{label:'Metro',ll:[42.25,-83.42,43.22,-82.38]},
+  det:{label:'Detroit',ll:[42.285,-83.29,42.505,-83.01]},
+  mac:{label:'Macomb',ll:[42.515,-83.115,42.69,-82.925]}
+};
+// Shops in order along Mound Rd and Van Dyke; the map shows the distance between neighbours.
+const MAP_SHOPS=['ogb','t4t','ii'];
+
+function aboutMapHTML(){
+  const legend=`<ul class="pmap-legend">${Object.values(MAP_KINDS).map(k=>`<li><i style="--k:${k.c}"></i>${k.label}</li>`).join('')}
+    <li><i class="area"></i>Pinned to the county</li>${MAP_WAITING.length?'<li><i class="dash"></i>Location coming</li>':''}</ul>`;
+  return `<section class="pmap" aria-labelledby="pmapTitle">
+    <p class="pmap-kick">Project map</p>
+    <h3 id="pmapTitle">Where the work is</h3>
+    <p class="pmap-sub">Everything I’ve worked on, LaB or not. Tap a pin to see what it was.</p>
+    <div class="pmap-views" role="group" aria-label="Map view">${Object.entries(MAP_VIEWS).map(([k,v])=>`<button type="button" data-view="${k}" aria-pressed="false">${v.label}</button>`).join('')}</div>
+    <div class="pmap-stage" id="pmapStage" data-view="mi">
+      <svg aria-hidden="true" focusable="false"></svg>
+      <div class="pmap-card" id="pmapCard" role="dialog" aria-modal="false" aria-labelledby="pmapCardTitle" hidden></div>
+    </div>
+    ${legend}
+    ${MAP_WAITING.length?`<div class="pmap-wait">
+      <p>Location coming</p>
+      <ul>${MAP_WAITING.map(w=>`<li><button type="button" data-wait="${w.id}" aria-expanded="false" aria-controls="pmapCard"><i aria-hidden="true"></i>${w.title}</button></li>`).join('')}</ul>
+    </div>`:''}
+  </section>`;
+}
+
+let mapData=null;
+function runAboutMap(){
+  const stage=pin.querySelector('#pmapStage');
+  if(!stage)return;
+  const svg=stage.querySelector('svg'),card=stage.querySelector('#pmapCard');
+  const viewBtns=[...pin.querySelectorAll('.pmap-views button')];
+  let alive=true,vb=null,raf=0,view='mi',box=null,openId=null,opener=null;
+  cleanups.push(()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();removeEventListener('keydown',onKey,true)});
+
+  const xy=(lat,lon)=>{const p=mapData.proj;return [(lon-p.lon0)*p.c*p.k,(p.lat0-lat)*p.k]};
+  const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;
+    const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  const llBox=([la0,lo0,la1,lo1])=>{const a=xy(la1,lo0),b=xy(la0,lo1);return [a[0],a[1],b[0],b[1]]};
+  // Every view is widened to the stage's shape so the SVG and the HTML overlay share one mapping.
+  function fit([x0,y0,x1,y1]){
+    const r=stage.clientWidth/stage.clientHeight,w=x1-x0,h=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;
+    const W=Math.max(w,h*r),H=W/r;return [cx-W/2,cy-H/2,W,H];
+  }
+  const boxFor=k=>MAP_VIEWS[k].box||llBox(MAP_VIEWS[k].ll);
+
+  const shops=MAP_SHOPS.map(id=>MAP_PINS.find(p=>p.id===id));
+  svg.innerHTML=mapData.near.map(d=>`<path class="pmap-near" d="${d}"/>`).join('')+
+    `<path class="pmap-mi" d="${mapData.mi}"/>`+
+    Object.entries(mapData.counties).map(([n,d])=>`<path class="pmap-county${MAP_PINS.some(p=>p.area===n)?' is-area':''}" d="${d}"/>`).join('')+
+    `<g class="pmap-dist">${shops.slice(1).map((b,i)=>{const a=shops[i],p=xy(a.lat,a.lon),q=xy(b.lat,b.lon);
+      return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}).join('')}</g>`;
+  const dist=svg.querySelector('.pmap-dist');
+
+  const over=[];
+  const add=(el,lat,lon)=>{el.classList.add('pmap-o');stage.insertBefore(el,card);const [x,y]=xy(lat,lon);const o={el,x,y};over.push(o);return o};
+  const lakes=MAP_LAKES.map(([n,lat,lon])=>{const s=document.createElement('span');s.className='pmap-lake';s.textContent=n;
+    const o=add(s,lat,lon);o.views=n==='Lake St. Clair'?['metro']:n==='Lake Erie'?['mi']:['mi'];return o});
+  const chips=shops.slice(1).map((b,i)=>{const a=shops[i],s=document.createElement('span'),m=miles(a,b);s.className='pmap-mi-lbl';
+    s.textContent='~'+m.toFixed(m<10?1:0)+' mi';return add(s,(a.lat+b.lat)/2,(a.lon+b.lon)/2)});
+  const pins=MAP_PINS.map((p,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='pmap-pin';b.style.setProperty('--k',MAP_KINDS[p.k].c);b.style.setProperty('--d',i*45+'ms');
+    b.dataset.pin=p.id;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','pmapCard');
+    b.setAttribute('aria-label',`${p.title}, ${p.where.split(' · ')[0]}`);b.innerHTML='<i aria-hidden="true"></i>';
+    const o=add(b,p.lat,p.lon);o.p=p;
+    const t=document.createElement('span');t.className='pmap-tag';t.textContent=p.tag;t.setAttribute('aria-hidden','true');
+    o.tag=add(t,p.lat,p.lon);return o;
+  });
+  const clusters=[];
+
+  // Pins closer than this on screen merge into one numbered button that zooms in.
+  const R=24;
+  function layout(target){
+    const W=stage.clientWidth,H=stage.clientHeight,[x,y,w,h]=target,sx=q=>(q.x-x)/w*W,sy=q=>(q.y-y)/h*H;
+    clusters.forEach(c=>c.el.remove());clusters.length=0;over.splice(0,over.length,...over.filter(o=>!o.cluster));
+    const groups=[];
+    for(const o of pins){
+      const g=groups.find(g=>Math.hypot(sx(g[0])-sx(o),sy(g[0])-sy(o))<R);
+      g?g.push(o):groups.push([o]);
+    }
+    const placed=[];
+    for(const g of groups){
+      if(g.length===1){const o=g[0];o.hidden=false;placed.push([sx(o)-11,sy(o)-11,22,22]);continue}
+      g.forEach(o=>o.hidden=true);
+      const lat=g.reduce((s,o)=>s+o.p.lat,0)/g.length,lon=g.reduce((s,o)=>s+o.p.lon,0)/g.length;
+      const b=document.createElement('button');b.type='button';b.className='pmap-pin cluster';
+      b.setAttribute('aria-label',`${g.length} projects here: ${g.map(o=>o.p.title).join(', ')}. Zoom in`);b.innerHTML=`<i>${g.length}</i>`;
+      const c=add(b,lat,lon);c.cluster=true;c.members=g;clusters.push(c);placed.push([sx(c)-16,sy(c)-14,32,28]);
+      b.addEventListener('click',()=>zoomTo(g));
+    }
+    // Labels only where they fit without covering a pin or another label.
+    const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+    const tagsOn=view!=='mi'&&!(view==='metro');
+    for(const o of pins){
+      let on=false;
+      if(!o.hidden&&(tagsOn||o.p.area&&view==='metro')){
+        const tw=o.p.tag.length*6.6+14;
+        for(const left of [false,true]){
+          const r=[left?sx(o)-14-tw:sx(o)+14,sy(o)-10,tw,20];
+          if(r[0]>0&&r[0]+r[2]<W&&r[1]>0&&r[1]+r[3]<H&&!placed.some(q=>hit(q,r))){placed.push(r);on=true;o.tag.el.classList.toggle('left',left);break}
+        }
+      }
+      o.tag.on=on;
+    }
+  }
+  function paint(){
+    const W=stage.clientWidth,H=stage.clientHeight,[x,y,w,h]=vb;
+    svg.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);
+    for(const o of over)o.el.style.transform=`translate(${((o.x-x)/w*W).toFixed(1)}px,${((o.y-y)/h*H).toFixed(1)}px)`;
+    if(openId)placeCard();
+  }
+  function setVisible(){
+    const show=(o,on)=>{o.el.classList.toggle('pmap-hide',!on);if(o.el.tagName==='BUTTON')o.el.tabIndex=on?0:-1};
+    lakes.forEach(o=>show(o,o.views.includes(view)));
+    chips.forEach(o=>show(o,view==='mac'));
+    pins.forEach(o=>{show(o,!o.hidden);show(o.tag,o.tag.on)});
+    dist.style.opacity=view==='mac'?1:0;
+    stage.dataset.view=view;
+    viewBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  }
+  function go(k,instant,customBox){
+    view=k;box=customBox||boxFor(k);
+    const to=fit(box),from=vb;
+    layout(to);setVisible();
+    if(openId&&pins.find(o=>o.p.id===openId)?.hidden)closeCard(true);
+    cancelAnimationFrame(raf);
+    if(instant||reduce||!from){vb=to;paint();return}
+    const t0=performance.now(),D=760,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+    const step=t=>{if(!alive)return;const e=ease(Math.min(1,(t-t0)/D));vb=from.map((v,i)=>v+(to[i]-v)*e);paint();if(e<1)raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step);
+  }
+  // Zoom to a cluster: its members plus a margin, never tighter than about two miles across.
+  function zoomTo(g){
+    const xs=g.map(o=>o.x),ys=g.map(o=>o.y),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+    const half=Math.max(2.2,(Math.max(...xs)-Math.min(...xs))*.85,(Math.max(...ys)-Math.min(...ys))*.85);
+    go('zoom',false,[cx-half,cy-half,cx+half,cy+half]);
+  }
+
+  function cardHTML(p,waiting){
+    return `<p class="k">${p.kind}</p><h4 id="pmapCardTitle">${p.title}</h4><p class="t">${p.text}</p>`+
+      `<p class="w">${waiting?'Placeholder · ':''}${p.when?p.when+'<br>':''}${p.where}</p>`+
+      `${p.link?`<a class="l" href="${p.link[1]}" target="_blank" rel="noopener">${p.link[0]} ↗</a>`:''}`+
+      `<button type="button" class="x" aria-label="Close">×</button>`;
+  }
+  function placeCard(){
+    const W=stage.clientWidth,H=stage.clientHeight,cw=card.offsetWidth,ch=card.offsetHeight;
+    const o=pins.find(q=>q.p.id===openId);
+    if(!o){card.style.left=(W-cw)/2+'px';card.style.top=(H-ch-12)+'px';card.style.setProperty('--ox','50%');card.style.setProperty('--oy','100%');return}
+    const [x,y,w,h]=vb,px=(o.x-x)/w*W,py=(o.y-y)/h*H;
+    const left=Math.max(12,Math.min(W-cw-12,px-cw/2)),above=py-ch-20>=8,top=above?py-ch-20:Math.max(8,Math.min(H-ch-8,py+20));
+    card.style.left=left+'px';card.style.top=top+'px';
+    card.style.setProperty('--ox',(px-left)+'px');card.style.setProperty('--oy',above?'100%':'0%');
+  }
+  function openCard(id,btn){
+    const p=MAP_PINS.find(q=>q.id===id)||MAP_WAITING.find(q=>q.id===id),waiting=!MAP_PINS.some(q=>q.id===id);
+    if(openId===id){closeCard();return}
+    closeCard(true);openId=id;opener=btn;
+    card.innerHTML=cardHTML(p,waiting);card.hidden=false;btn.setAttribute('aria-expanded','true');
+    placeCard();
+  }
+  function closeCard(silent){
+    if(!openId)return;
+    opener?.setAttribute('aria-expanded','false');card.hidden=true;openId=null;
+    if(!silent&&opener?.isConnected&&!opener.classList.contains('pmap-hide'))opener.focus({preventScroll:true});
+    opener=null;
+  }
+  stage.addEventListener('click',e=>{
+    const b=e.target.closest('.pmap-pin[data-pin]');if(b){openCard(b.dataset.pin,b);return}
+    if(e.target.closest('.x')){closeCard();return}
+    if(!e.target.closest('.pmap-card'))closeCard(true);
+  });
+  pin.querySelector('.pmap-wait')?.addEventListener('click',e=>{const b=e.target.closest('[data-wait]');if(b)openCard(b.dataset.wait,b)});
+  viewBtns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+  // Escape closes the pin card first, not the whole About sheet.
+  function onKey(e){if(e.key==='Escape'&&openId){e.stopImmediatePropagation();e.preventDefault();closeCard()}}
+  addEventListener('keydown',onKey,true);
+
+  const ro=new ResizeObserver(()=>{if(alive&&stage.clientWidth){cancelAnimationFrame(raf);vb=fit(box);layout(vb);setVisible();paint()}});
+  ro.observe(stage);
+  // Pins drop in the first time the map is seen.
+  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();
+    if(!reduce)stage.querySelectorAll('.pmap-pin').forEach(b=>b.classList.add('pop'))}},{threshold:.35});
+  io.observe(stage);
+  go('mi',true);
+}
+function startAboutMap(){
+  const ready=mapData?Promise.resolve():fetch('a/mi-map.json').then(r=>r.json()).then(d=>{mapData=d});
+  ready.then(()=>{if(isOpen)runAboutMap()}).catch(()=>{const s=pin.querySelector('#pmapStage');if(s)s.innerHTML='<p style="padding:16px;font:13px var(--mono)">The map didn’t load. Try again in a moment.</p>'});
+}
+
 function startShow(p,origin){
   stopShow();
+  if(p.show==='about')startAboutMap();
   const projectVideo=[...pin.querySelectorAll('video')];
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
   if(p.show==='sw')runSidewaysCasePen();
@@ -3219,7 +3506,7 @@ backb.addEventListener('click',closeProject);
 // swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
 let sy=null, dy=0;
 proj.addEventListener('touchstart',e=>{
-  if(e.target.closest('.sb-case-deck,#cmp,.ask,.say-guide'))return;
+  if(e.target.closest('.sb-case-deck,#cmp,.ask,.say-guide,.pmap-stage'))return;
   if(proj.scrollTop<=0){
     sy=e.touches[0].clientY; dy=0;
     pin.style.transition='none';
