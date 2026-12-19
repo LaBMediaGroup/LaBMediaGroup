@@ -1018,6 +1018,27 @@ body:has(.cta.inproj) #lab-reload{visibility:hidden}
 .lr-plate i{width:72px;height:1px;background:#dcb84e;transform-origin:left;transform:scaleX(0)}
 .lr-scan{inset:50% 6vw auto;height:1px;background:#f0cd75;opacity:0}
 @media(prefers-reduced-motion:reduce){#lab-reload svg{transform:none}}
+
+/* ---- Five ideas from the crew (Sideband #507, Dec 18) ---- */
+/* Contact-sheet frame number + year, and a one-line "what it is", in the wide wall: on hover, keyboard focus or the selected tile. */
+.tgate{position:absolute;left:var(--cap-pad,20px);top:var(--cap-pad,20px);z-index:2;font:600 calc(var(--cap-fs,32px)*.74)/1 var(--mono);letter-spacing:.14em;color:#f4eedf;background:rgba(11,10,9,.66);padding:.42em .6em;border-radius:3px;opacity:0;transform:translateY(-3px);transition:opacity .25s ease,transform .25s ease;pointer-events:none;white-space:nowrap}
+.tgate::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--tc,#ffd23a);margin-right:.5em;vertical-align:.02em}
+.tcap small{display:none;font-weight:500;color:#cfc6b4}
+body.wide .layer.front .tile.active .tgate,body.wide .layer.front .tile.labelled .tgate{opacity:1;transform:none}
+body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.labelled .tcap small{display:inline;animation:tcapIn .25s ease}
+@keyframes tcapIn{from{opacity:0}to{opacity:1}}
+/* First-visit viewfinder reveal, contained in the frame. */
+.frame.vf-first i{animation:vfLock .72s cubic-bezier(.2,.9,.2,1) both}
+.frame.vf-first i:nth-child(1){transform-origin:0 0}.frame.vf-first i:nth-child(2){transform-origin:100% 0}
+.frame.vf-first i:nth-child(3){transform-origin:0 100%}.frame.vf-first i:nth-child(4){transform-origin:100% 100%}
+@keyframes vfLock{0%{opacity:0;transform:scale(2.2)}45%{opacity:1;border-color:#ffd23a}100%{opacity:1;transform:scale(1)}}
+.frame.vf-first::before{content:"";position:absolute;inset:0;border-radius:4px;background:#fff8e6;opacity:0;animation:vfExpose .55s .18s ease-out both}
+@keyframes vfExpose{0%{opacity:0}30%{opacity:.22}100%{opacity:0}}
+.frame.vf-first::after{content:"\25CF  FRAME 01 \00B7  LOCKED";position:absolute;left:10px;top:10px;font:600 10px/1 var(--mono);letter-spacing:.16em;color:#ffd23a;animation:vfTag .9s ease both}
+@keyframes vfTag{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+/* Between pages: a short cross-fade when going to another page of the site, only when motion is welcome. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+@media (prefers-reduced-motion:reduce){.tgate{transition:none}.tcap small{animation:none!important}.frame.vf-first i,.frame.vf-first::before,.frame.vf-first::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1135,7 +1156,7 @@ body:has(.cta.inproj) #lab-reload{visibility:hidden}
 // so the camera's meter realistically steps as you pan across brighter or darker work.
 const P=[
   {
-    k:'sb', n:'Sweet Babe', d:'Website', c:'#e6d64b',
+    k:'sb', n:'Sweet Babe', d:'Website', yr:'2026', c:'#e6d64b',
     img:'a/sb-record.webp',
     exp:{iso:1600,f:1.8,sh:50,lv:.22}, // dark stage/vinyl screen
     meta:['Website','Live acoustic music','Metro Detroit'],
@@ -1144,7 +1165,7 @@ const P=[
     facts:[],
   },
   {
-    k:'sw', n:'Sideways Studio', wn:'Sideways', d:'Website · redesign', c:'#2fb5e8',
+    k:'sw', n:'Sideways Studio', wn:'Sideways', d:'Website · redesign', yr:'2026', c:'#2fb5e8',
     cast:true,
     exp:{iso:320,f:3.2,sh:60,lv:.86}, // bright warm studio paper
     meta:['Website · redesign preview','Animation studio','Metro Detroit'],
@@ -1160,7 +1181,7 @@ const P=[
     link:['ssa.labmedia.work','https://ssa.labmedia.work/']
   },
   {
-    k:'moz', n:'MOZ Interiors', wn:'MOZ', d:'Film · 6:02', c:'#c9c3b8',
+    k:'moz', n:'MOZ Interiors', wn:'MOZ', d:'Film · 6:02', yr:'2024', c:'#c9c3b8',
     img:'a/moz.jpg', still:'a/moz-still.jpg', stills:['a/moz.jpg','a/moz-still.jpg'], dur:'6:02',
     exp:{iso:400,f:2.8,sh:50,lv:.72}, // bright architectural interior
     meta:['Brand film','2024','6:02'],
@@ -1176,7 +1197,7 @@ const P=[
     ]
   },
   {
-    k:'ab', n:'Anthony Brass', wn:'A. Brass', d:'Film · 10:01', c:'#2f9c7f',
+    k:'ab', n:'Anthony Brass', wn:'A. Brass', d:'Film · 10:01', yr:'2024', c:'#2f9c7f',
     img:'a/brass.jpg', still:'a/brass-still.jpg', stills:['a/brass.jpg','a/brass-still.jpg'], dur:'10:01',
     exp:{iso:1250,f:2.0,sh:50,lv:.32}, // moody painter studio
     meta:['Artist spotlight','2024','10:01'],
@@ -1201,7 +1222,7 @@ const P=[
     show:'about', facts:[]
   },
   {
-    k:'3d', n:'3D work', d:'Scenes built in Blender', c:'#9b8cff',
+    k:'3d', n:'3D work', d:'Scenes built in Blender', yr:'2026', c:'#9b8cff',
     img:'a/3d/news-anchor.webp',
     exp:{iso:1600,f:2.8,sh:50,lv:.36},
     meta:['Blender','Virtual sets, web scenes & props'],
@@ -1383,7 +1404,7 @@ document.addEventListener('pointerdown',e=>{
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
 });
 
-dots.innerHTML=ORDER.map((k,i)=>{const t=byK(k);return `<button type="button" data-i="${i}" aria-label="${t.title||t.n}"><i></i></button>`}).join('');
+dots.innerHTML=ORDER.map((k,i)=>{const t=byK(k);return `<button type="button" data-i="${i}" aria-label="${t.title||t.n}, ${t.d}${t.yr?', '+t.yr:''}"><i></i></button>`}).join('');
 const dotEls=[...dots.querySelectorAll('i')];
 dots.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||isOpen||zooming)return;
@@ -1808,7 +1829,7 @@ function build(){
       photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.img}" alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
-    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tcap">${label}</span></div>`;
+    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
   }).join('');
 
   wb.innerHTML=html(false);
@@ -1850,6 +1871,7 @@ function renderWall(x,y,s){
   wf.style.transform=tr;
 }
 
+document.addEventListener('focusin',e=>{const d=e.target.closest&&e.target.closest('#dots button[data-i]');frontTiles.forEach((el,j)=>el.classList.toggle('labelled',!!d&&j===+d.dataset.i))});
 function updateActiveTile(i){
   frontTiles.forEach((el,j)=>el.classList.toggle('active',j===i));
   dotEls.forEach((d,j)=>d.classList.toggle('on',j===i));
@@ -1865,14 +1887,14 @@ function setCurrent(i,force){
   clearTimeout(labelTimer);
   if(force){
     lname.textContent=t.n;
-    lline.textContent=t.d;
+    lline.textContent=t.d+(t.yr?' · '+t.yr:'');
     lower.classList.remove('chg');
     return;
   }
   lower.classList.add('chg');
   labelTimer=setTimeout(()=>{
     lname.textContent=t.n;
-    lline.textContent=t.d;
+    lline.textContent=t.d+(t.yr?' · '+t.yr:'');
     lower.classList.remove('chg');
   },130);
 }
@@ -2178,6 +2200,13 @@ view.addEventListener('pointerup',onPointerEnd);
 view.addEventListener('pointercancel',onPointerEnd);
 
 // desktop trackpad pinch support
+view.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!zoomedOut||isOpen)return;
+  let hit=-1;
+  frontTiles.forEach((el,j)=>{const r=el.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)hit=j});
+  frontTiles.forEach((el,j)=>el.classList.toggle('labelled',j===hit));
+});
+view.addEventListener('pointerleave',()=>frontTiles.forEach(el=>el.classList.remove('labelled')));
 view.addEventListener('wheel',e=>{
   if(isOpen||zooming||!e.ctrlKey)return;
   e.preventDefault();
@@ -3763,12 +3792,23 @@ function init(){
     setTimeout(()=>hint.classList.remove('show'),4700);
   };
   if(reduce){setTimeout(showHint,600);return}
+  // Repeat visits go straight to the wall: the opening move is a first-visit thing (Sideband #507).
+  if(introSeen()){setTimeout(showHint,400);return}
   document.fonts.ready.then(()=>setTimeout(()=>{
     // Don't start the opening move over someone already using the viewfinder.
-    if(!isOpen&&!zoomedOut&&!zooming&&!pointers.size&&cur===4)tour(showHint);
+    if(!isOpen&&!zoomedOut&&!zooming&&!pointers.size&&cur===4){markIntroSeen();tour(()=>{frameLock();showHint()})}
   },260));
 }
 
+function introSeen(){try{return localStorage.getItem('lab.introSeen')==='1'}catch(e){return false}}
+function markIntroSeen(){try{localStorage.setItem('lab.introSeen','1')}catch(e){}}
+// The first-visit reveal stays inside the frame: brackets lock onto the first frame, a quick exposure, done.
+// Pure transform/opacity on the frame overlay (pointer-events:none), so the wall underneath stays usable.
+function frameLock(){
+  if(reduce||!frame)return;
+  try{frame.classList.remove('vf-first');void frame.offsetWidth;frame.classList.add('vf-first');
+    setTimeout(()=>frame.classList.remove('vf-first'),950);}catch(e){}
+}
 // opening camera move: drift past A. Brass, Sideways and 3D work, then settle on hi.
 // One continuous curve, easing near each tile like an operator looking, never stopping dead.
 function tour(done){
@@ -3781,6 +3821,10 @@ function tour(done){
   const N=pts.length-1, D=3100, t0=performance.now();
   let px=ox,py=oy,blur=0;
   cancelAnimationFrame(panRaf);
+  // Usable before the flourish ends: a tap, key, scroll or pinch hands control back at once.
+  const stopTour=e=>{if(e&&e.isTrusted===false)return;cancelAnimationFrame(panRaf);off();setFocus(0)};
+  const off=()=>{view.removeEventListener('pointerdown',stopTour,true);removeEventListener('keydown',stopTour,true);removeEventListener('wheel',stopTour,true)};
+  view.addEventListener('pointerdown',stopTour,true);addEventListener('keydown',stopTour,true);addEventListener('wheel',stopTour,{capture:true,passive:true});
   const step=n=>{
     const t=Math.max(0,Math.min(1,(n-t0)/D));
     const g=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // ease in and out over the whole move
@@ -3790,7 +3834,7 @@ function tour(done){
     oy=cr(P[k].y,P[k+1].y,P[k+2].y,P[k+3].y,w);
     const sp=Math.hypot(ox-px,oy-py);px=ox;py=oy;
     blur+=(Math.min(2.4,sp*.16)-blur)*.25;setFocus(blur);
-    if(t>=1){const tg=targetFor(4);ox=tg.x;oy=tg.y;applyPan();setFocus(0);done&&done();return}
+    if(t>=1){off();const tg=targetFor(4);ox=tg.x;oy=tg.y;applyPan();setFocus(0);done&&done();return}
     applyPan();
     panRaf=requestAnimationFrame(step);
   };
