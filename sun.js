@@ -89,9 +89,14 @@
     const group=document.createElement('div'),term=document.createElement('dt'),description=document.createElement('dd');
     term.textContent=label;description.textContent=value;group.append(term,description);return group;
   }
+  let pinned=null, other=null, showingA=false;
   function draw(){
     if(!day)return;
     const value=Number(time.value),moment=momentAt(value);
+    if(pinned&&(pinned.date!==date.value||pinned.site!==site))pinned=other=null,showingA=false;
+    if(showingA&&pinned&&(value!==pinned.minute||heading!==pinned.heading))showingA=false;
+    updateShotLabel();
+
     const sun=LaBSun.position(moment,site.latitude,site.longitude),phase=LaBSun.phaseAt(moment,day);
     const row=windows.find(row=>row[1]===phase);
     const label=row?row[4]:phase==='night'?'Night':'Daylight';
@@ -133,6 +138,14 @@
     $('earlier').disabled=value===0;$('later').disabled=value===1439;
     time.setAttribute('aria-valuetext',$('skyTime').textContent+', '+label+', '+$('angle').textContent);
     for(const entry of windows)$(entry[0]).setAttribute('aria-pressed',String(entry===row));
+    const next = row || windows.find(entry => day[entry[2]] > moment);
+    $('windowTitle').textContent = row ? 'Current light window' : 'Next light window';
+    $('windowName').textContent = next ? next[4] : 'No more today';
+    $('windowTime').textContent = next ? windowTime(next) : 'Choose the next shoot date';
+    $('quickElev').textContent = sun.elevation.toFixed(1)+'°';
+    $('quickAzim').textContent = bearing;
+    $('quickRise').textContent = clock.format(day.sunrise);
+    $('quickSet').textContent = clock.format(day.sunset);
     const moon=LaBSun.moonPhase(moment);
     const kelvin=phase==='night'?null:phase.startsWith('blue')?9000+Math.abs(sun.elevation)*280:
       phase.startsWith('golden')?2850+Math.max(0,sun.elevation)*210:clamp(5000+sun.elevation*20,5200,5800);
@@ -172,13 +185,34 @@
   };
   function setMinute(value){time.value=clamp(value,0,1439);draw();save()}
   function setHeading(value,persist=true){const next=wrap(Math.round(value));if(next===heading)return;heading=next;draw();if(persist)save()}
+  const takeShot=()=>({minute:Number(time.value),heading,date:date.value,site});
+  function updateShotLabel(){
+    const toggle=$('shotToggle');
+    toggle.textContent=!pinned?'Pin shot A':showingA?'Back to shot B':'View shot A';
+    toggle.title=!pinned?'Pin this time and camera angle':showingA?'Restore the shot you were just editing':'Compare against your pinned time and camera angle';
+    toggle.setAttribute('aria-pressed',String(showingA));
+    $('shotForget').hidden=!pinned;
+    $('shotStatus').textContent=pinned?(showingA?'Viewing A':'A pinned')+' · '+clock.format(momentAt(pinned.minute))+' · '+pinned.heading+'°':'';
+  }
+  function restoreShot(shot){
+    heading=shot.heading;
+    time.value=shot.minute;
+    draw();save();
+  }
+  $('shotToggle').onclick=()=>{
+    if(!day)return;
+    if(!pinned){pinned=takeShot();updateShotLabel();return}
+    if(showingA&&other){showingA=false;restoreShot(other);return}
+    other=takeShot();showingA=true;restoreShot(pinned);
+  };
+  $('shotForget').onclick=()=>{pinned=other=null;showingA=false;updateShotLabel();$('shotToggle').focus()};
   $('timeNow').onclick=()=>{
     const now=new Date();
     date.value=calendar.format(now);
     planDay(minuteOf(now));
   };
-  $('earlier').onclick=()=>setMinute(Number(time.value)-5);
-  $('later').onclick=()=>setMinute(Number(time.value)+5);
+  $('earlier').onclick=()=>setMinute(Number(time.value)-15);
+  $('later').onclick=()=>setMinute(Number(time.value)+15);
   $('ccw').onclick=()=>setHeading(Math.round(heading/45)*45-45);
   $('cw').onclick=()=>setHeading(Math.round(heading/45)*45+45);
   function pointCamera(event){
@@ -218,7 +252,7 @@
   for(const row of windows)$(row[0]).onclick=()=>{
     if(!day)return;
     setMinute(midpoint(row));
-    if(matchMedia('(max-width:730px)').matches)$('sunStage').scrollIntoView({block:'start'});
+    // The window buttons are part of the same panel; keep focus and scroll in place.
   };
   $('copyPlan').onclick=async()=>{
     if(!day)return;

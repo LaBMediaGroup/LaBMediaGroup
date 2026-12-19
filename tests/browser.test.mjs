@@ -152,19 +152,31 @@ test('Golden Hour links a shoot window, camera angle and lighting study', async 
   await page.locator('#cw').click();
   assert.notEqual(new URL(page.url()).searchParams.get('camera'),heading);
   for(const id of ['dawnBlue','morningGold','eveningGold','duskBlue']){
+    await page.locator('.window-key').click();
     await page.locator('#'+id).click();
     assert.equal(await page.locator('#'+id).getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('.phase-card[aria-pressed=true]').count(),1);
   }
   assert.equal(await stage.getAttribute('data-frame'),'blue');
   assert.equal(await page.locator('[data-aim="front"]').isDisabled(),true);
+  await page.locator('#shotToggle').click();
+  const a=[await page.locator('#timeSlider').inputValue(),new URL(page.url()).searchParams.get('camera')];
+  await page.locator('#later').click();
+  await page.locator('#cw').click();
+  const b=[await page.locator('#timeSlider').inputValue(),new URL(page.url()).searchParams.get('camera')];
+  await page.locator('#shotToggle').click();
+  assert.deepEqual([await page.locator('#timeSlider').inputValue(),new URL(page.url()).searchParams.get('camera')],a);
+  await page.locator('#shotToggle').click();
+  assert.deepEqual([await page.locator('#timeSlider').inputValue(),new URL(page.url()).searchParams.get('camera')],b);
   const summer=await page.locator('#eveningGold strong').innerText();
+  await page.locator('.shoot-key').click();
   await page.locator('#sunDate').fill('2026-12-21');
+  await page.locator('#setup [data-close]').click();
   assert.notEqual(await page.locator('#eveningGold strong').innerText(),summer);
   const minute=Number(await page.locator('#timeSlider').inputValue());
   await page.locator('#earlier').click();
   await page.reload();
-  assert.equal(Number(await page.locator('#timeSlider').inputValue()),minute-5);
+  assert.equal(Number(await page.locator('#timeSlider').inputValue()),minute-15);
   // It is already Monday in Detroit while the browser in Los Angeles is still on Sunday.
   await page.clock.setFixedTime(new Date('2026-11-30T05:17:00Z'));
   const savedCamera=new URL(page.url()).searchParams.get('camera');
@@ -265,7 +277,7 @@ test('flight checklist stays hidden until requested, then persists and celebrate
 
   await checklist.locator('[data-fc="minimize"]').click();
   assert.equal(await checklist.getAttribute('data-mode'), 'minimized');
-  await page.goto(`${baseURL}/sun.html`, { waitUntil: 'domcontentloaded', timeout: 10_000 });
+  await page.goto(`${baseURL}/droneweather.html`, { waitUntil: 'domcontentloaded', timeout: 10_000 });
   assert.equal(await page.locator('#lab-flight-checklist').getAttribute('data-mode'), 'minimized');
   assert.equal(await page.locator('[data-fc-check="a1"]').isChecked(), true);
   await page.locator('[data-fc="minimize"]').click();

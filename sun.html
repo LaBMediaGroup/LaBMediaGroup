@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Golden Hour &amp; Sun Phase Planner | Filmmaking Tools | LaB Media</title>
-  <meta name="description" content="Date-aware Golden Hour, Blue Hour, sunrise, sunset, elevation and sun-direction planner for filmmakers. Compare camera angles and copy a shoot plan.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Golden Hour Viewfinder | LaB Media</title>
+<meta name="description" content="Date-aware Golden Hour, Blue Hour, sunrise, sunset, elevation and sun-direction planner for filmmakers. Compare camera angles and copy a shoot plan.">
   <link rel="canonical" href="https://labmedia.work/sun.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://labmedia.work/sun.html">
@@ -18,25 +14,13 @@
   <meta name="twitter:title" content="Golden Hour Planner | LaB Media">
   <meta name="twitter:description" content="A location-aware planner for golden hour, blue hour, sun position, and better-looking shoot days.">
   <meta name="twitter:image" content="https://labmedia.work/images/og/index.jpg">
-
-<link rel="stylesheet" href="sun.css?v=shoot-settings-1">
-<script defer src="sun-calc.js?v=detroit-1"></script>
-<script defer src="sun.js?v=shot-map-3"></script>
-</head>
-<body>
-<a class="skip" href="#shoot-planner">Skip to planner</a>
-<header><a class="brand" href="/"><img src="/images/WhiteBeakerLogo.png" width="24" height="24" alt="">LaB Media</a><nav aria-label="Working tools"><a href="/#tools">Working tools ↗</a></nav></header>
-<main id="shoot-planner">
-  <div class="mast"><h1>Golden Hour</h1><p>Shoot planner</p></div>
-  <div class="settings">
-    <label>Shoot date<input id="sunDate" type="date" required></label>
-    <label>Location<select id="place"><option value="detroit">Detroit, MI</option><option value="shelby">Shelby Township, MI</option><option value="local">My location</option></select></label>
-    <span id="zone"></span>
-  </div>
-  <p id="plannerStatus" role="status"></p>
-  <section class="sheet" id="sunStage" aria-label="Plan a shot">
-    <div class="reader">
-      <figure class="study">
+<link rel="stylesheet" href="viewfinder.css?v=shot-ab-1"><script defer src="sun-calc.js"></script><script defer src="sun.js?v=shot-ab-1"></script><script defer src="viewfinder.js?v=shot-ab-1"></script></head>
+<body><a class="skip" href="#sunStage">Skip to viewfinder</a><main class="rig" aria-label="Golden Hour planner">
+<header class="rail"><div class="mark"><a href="/" aria-label="LaB Media home"><img src="images/WhiteBeakerLogo.png" alt="" width="20" height="23"></a><h1>Golden Hour</h1></div><button class="shoot-key" type="button" data-dialog="setup" aria-haspopup="dialog"><strong id="shootPlace">Shelby Township</strong><span id="shootDate">Shoot settings</span><span class="chev" aria-hidden="true">⌄</span></button></header>
+<p id="plannerStatus" role="status"></p>
+<div id="sunStage" class="instrument">
+<section class="finder" aria-label="Lighting viewfinder">
+ <figure class="study">
         <div class="still-set" aria-hidden="true">
           <img src="/edition/light-study/front.webp" data-frame="front" alt="" width="768" height="512">
           <img src="/edition/light-study/side.webp" data-frame="side" alt="" width="768" height="512">
@@ -45,24 +29,10 @@
         </div>
         <figcaption><span>Lighting study</span><strong id="angle"></strong></figcaption>
       </figure>
-      <div class="film-controls">
-      <div class="aim" role="group" aria-label="Choose the lighting setup"><button data-aim="front">Front light</button><button data-aim="side">Side light</button><button data-aim="back">Backlight</button></div>
-      <div class="reading"><span class="eyeline" id="phaseVal"></span><h2 id="skyTime"></h2><p id="selectedMoment"></p></div>
-
-      <div class="ruler">
-        <div class="time-heading">
-          <label for="timeSlider">Shoot time</label>
-          <button type="button" id="timeNow" title="Return to today and the current time">Now</button>
-        </div>
-        <div class="slider-row"><button id="earlier" aria-label="Five minutes earlier">−5m</button><input type="range" id="timeSlider" min="0" max="1439" step="1"><button id="later" aria-label="Five minutes later">+5m</button></div>
-        <div class="scale" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span></div>
-      </div>
-      </div>
-    </div>
-    <div class="map-side">
-      <div class="map" id="sunSky">
-        <div class="map-head"><h2>Light direction</h2><span id="mapBearing"></span></div>
-        <svg id="plot" viewBox="-170 -130 340 260" role="img" aria-labelledby="plotTitle plotDesc">
+ <div class="finder-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+ <div class="meter"><div class="live-phase"><span id="phaseVal"></span></div><h2 id="skyTime"></h2><span id="selectedMoment"></span></div>
+ <div class="shot-ab" aria-label="Shot comparison"><button type="button" id="shotToggle" title="Pin the current time and camera angle">Pin shot A</button><button type="button" id="shotForget" hidden aria-label="Clear pinned shot">×</button><span id="shotStatus" role="status"></span></div><div class="finder-readings"><span id="quickAzim">—</span><span id="quickElev">—</span></div>
+ <div class="map" id="sunSky"><div class="map-head"><span id="mapBearing"></span><button id="mapZoom" type="button" aria-pressed="false" aria-label="Expand sun compass" title="Expand sun compass"><span aria-hidden="true">⤢</span></button></div><svg id="plot" viewBox="-170 -130 340 260" role="img" aria-labelledby="plotTitle plotDesc">
           <title id="plotTitle">Sun and camera positions around your subject</title>
           <desc id="plotDesc">North is up. Tap the dial or use the camera arrows to place the camera.</desc>
           <defs>
@@ -74,26 +44,25 @@
           <g id="sunBearing"><path d="M-5-96 0-88 5-96Z" fill="currentColor"/></g>
           <g id="camera"><path class="frustum" d="M-7-71 -14-48 14-48 7-71Z"/><rect x="-9" y="-86" width="18" height="12" rx="2"/><path d="M-5-74h10v4H-5Z"/></g>
           <circle class="subject" r="5"/>
-        </svg>
-        <div class="legend"><span><i class="sun-key"></i> Sun</span><span><i class="cam-key"></i> Camera</span><span><i class="sub-key"></i> Subject</span></div>
-      </div>
-      <p id="angleNote"></p>
-      <div class="camera-strip"><div><strong>Camera position</strong><small>Tap the dial. Your subject faces the camera.</small></div><div class="steps"><button id="ccw" aria-label="Move camera counterclockwise">‹</button><output id="cameraVal"></output><button id="cw" aria-label="Move camera clockwise">›</button></div></div>
-    </div>
-  </section>
-  <section class="schedule" id="schedule"><div class="section-head"><h2>Shoot windows</h2><button id="copyPlan">Copy day plan ↗</button></div>
-    <div class="windows" aria-label="Jump to the middle of a light window">
+        </svg><div class="legend"><span><i></i>Sun</span><span><i></i>Camera</span></div></div>
+</section>
+<section class="bay" aria-label="Viewfinder controls">
+<div class="aimbar"><div class="aim" role="group" aria-label="Choose the lighting setup"><button data-aim="front">Front light</button><button data-aim="side">Side light</button><button data-aim="back">Backlight</button></div><div class="camera-bank"><span>Camera</span><div class="steps"><button id="ccw" aria-label="Move camera counterclockwise">‹</button><output id="cameraVal"></output><button id="cw" aria-label="Move camera clockwise">›</button></div></div></div>
+<div class="timebar"><div class="time-heading"><label for="timeSlider">Day scrubber</label><button type="button" id="timeNow">Now</button></div><div class="slider-row"><button type="button" id="earlier" aria-label="Fifteen minutes earlier">−15</button><input id="timeSlider" type="range" min="0" max="1439" step="1"><button type="button" id="later" aria-label="Fifteen minutes later">+15</button></div><div class="scale" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
+<footer class="command"><nav aria-label="Tool actions"><button class="window-key" data-dialog="windowsPanel" type="button" aria-haspopup="dialog"><span class="snap" aria-hidden="true">◷</span><span><small id="windowTitle">Next light window</small><strong id="windowName">—</strong><span id="windowTime">—</span></span><span class="chev" aria-hidden="true">↗</span></button><button class="info-key" data-dialog="readingsPanel" type="button" aria-haspopup="dialog">Readout</button></nav></footer>
+</section></div>
+<noscript>Enable JavaScript to use the viewfinder.</noscript>
+</main>
+<dialog id="setup" aria-labelledby="setupTitle"><div class="dialog-head"><h2 id="setupTitle">Shoot settings</h2><button data-close type="button" aria-label="Close shoot settings">×</button></div><div class="settings">
+    <label>Shoot date<input id="sunDate" type="date" required></label>
+    <label>Location<select id="place"><option value="detroit">Detroit, MI</option><option value="shelby">Shelby Township, MI</option><option value="local">My location</option></select></label>
+    <span id="zone"></span>
+  </div><p class="hint">Use a preset location or choose My location. Sun positions are calculated here. Current weather uses Open-Meteo.</p></dialog>
+<dialog id="windowsPanel" aria-labelledby="windowsTitle"><div class="dialog-head"><h2 id="windowsTitle">Jump to a light window</h2><button data-close type="button" aria-label="Close light windows">×</button></div><div class="windows" aria-label="Jump to the middle of a light window">
       <button class="phase-card" id="dawnBlue"><span>Dawn blue</span><strong></strong><small></small></button>
       <button class="phase-card" id="morningGold"><span>Morning gold</span><strong></strong><small></small></button>
       <button class="phase-card" id="eveningGold"><span>Evening gold</span><strong></strong><small></small></button>
       <button class="phase-card" id="duskBlue"><span>Dusk blue</span><strong></strong><small></small></button>
-    </div>
-    <div id="manualPlan" hidden><label for="planText">Select and copy your day plan</label><textarea id="planText" readonly rows="8"></textarea></div>
-    <details><summary>Sun, moon &amp; weather readings</summary><dl id="readings"></dl><p id="weather"></p><p class="field-note">The portraits are illustrative lighting studies. The diagram uses the selected location and time. Shadow length assumes a 1 m subject on level ground.</p></details>
-  </section>
-  <p class="field-note"><a href="/room-light.html#outdoors">Lighting a face outside? Choose bounce, diffusion or black fabric ↗</a></p>
-  <noscript>Enable JavaScript to calculate the light for your shoot.</noscript>
-</main>
-<footer><a class="brand" href="/">LaB Media</a><a href="/room-light.html">Room Light ↗</a><a href="tools.html">All tools ↗</a></footer>
-<script defer src="flight-checklist.js"></script>
+    </div><div class="window-meta"><span>Sunrise <strong id="quickRise">—</strong></span><span>Sunset <strong id="quickSet">—</strong></span></div><button type="button" id="copyPlan">Copy day plan ↗</button><div id="manualPlan" hidden><label for="planText">Select and copy your day plan</label><textarea id="planText" readonly rows="8"></textarea></div></dialog>
+<dialog id="readingsPanel" aria-labelledby="readoutTitle"><div class="dialog-head"><h2 id="readoutTitle">Readout</h2><button data-close type="button" aria-label="Close readout">×</button></div><div id="schedule" aria-label="Export and field notes"><div class="section-head"><details><summary>About these readings</summary><p id="angleNote"></p><dl id="readings"></dl><p id="weather"></p><p class="field-note">Portraits are illustrative. Golden and blue windows are solar estimates, not a weather forecast. Shadows assume a 1 m subject on level ground.</p><p class="field-note"><a href="room-light.html">Room Light ↗</a> · <a href="droneweather.html">Drone weather ↗</a></p></details></div></div><a class="tools-link" href="tools.html">All LaB tools ↗</a></dialog>
 </body></html>
