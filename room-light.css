@@ -160,6 +160,3 @@ summary:focus-visible,select:focus-visible{outline:3px solid #2675b4;outline-off
   .library-head{align-items:center}
   #looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));overflow:visible}
 }
-
-/* Between pages: short cross-fade to and from the homepage and other pages (Sideband #507). */
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}

@@ -1036,8 +1036,6 @@ body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.lab
 @keyframes vfExpose{0%{opacity:0}30%{opacity:.22}100%{opacity:0}}
 .frame.vf-first::after{content:"\25CF  FRAME 01 \00B7  LOCKED";position:absolute;left:10px;top:10px;font:600 10px/1 var(--mono);letter-spacing:.16em;color:#ffd23a;animation:vfTag .9s ease both}
 @keyframes vfTag{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
-/* Between pages: a short cross-fade when going to another page of the site, only when motion is welcome. */
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
 @media (prefers-reduced-motion:reduce){.tgate{transition:none}.tcap small{animation:none!important}.frame.vf-first i,.frame.vf-first::before,.frame.vf-first::after{animation:none}}
 </style>
 </head>

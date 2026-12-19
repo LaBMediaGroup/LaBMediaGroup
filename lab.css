@@ -1172,6 +1172,3 @@ body:has(.lab-chat) .foot-bot>:last-child{margin-right:clamp(54px,6vw,72px)}
 @media print{
   .lab-chat,.lab-guide-cursor{display:none!important}
 }
-
-/* Between pages: short cross-fade to and from the homepage and other pages (Sideband #507). */
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}

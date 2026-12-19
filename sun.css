@@ -80,6 +80,3 @@ header,footer,main{width:min(1220px,92%);margin:auto}header,footer{display:flex;
   .settings input::-webkit-date-and-time-value { text-align: left; }
   .settings #zone { display: none; }
 }
-
-/* Between pages: short cross-fade to and from the homepage and other pages (Sideband #507). */
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
