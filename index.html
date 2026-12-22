@@ -109,7 +109,44 @@ body.wide #view{cursor:default}
   letter-spacing:.02em;
 }
 .t-say{background:#ff5b5b;color:#17150f;font-size:min(20vw,130px)}
-.t-photo{background:#292823;color:#eee9dc}
+.t-photo{background:#1d2425;color:#eee9dc}
+.pg-wall{display:grid;gap:clamp(5px,1.2vw,16px);justify-items:center;width:88%;line-height:1;text-align:center;pointer-events:none}
+.pg-letters{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.5vw,8px);perspective:500px}
+.pg-letters i{display:grid;place-items:center;width:clamp(24px,6vw,75px);aspect-ratio:.82;font:700 clamp(20px,5vw,60px)/1 var(--sans);font-style:normal;color:#151d1c;transition:transform .32s cubic-bezier(.18,.75,.24,1)}
+.pg-letters i:nth-child(1){background:#e6c581;transform:rotate(-9deg)}.pg-letters i:nth-child(2){background:#e47850;transform:translateY(8%) rotate(6deg)}
+.pg-letters i:nth-child(3){background:#e5e0d1;transform:translateY(-7%) rotate(-5deg)}.pg-letters i:nth-child(4){background:#9cbb9a;transform:rotate(9deg)}
+.t-photo:hover .pg-letters i,.t-photo:focus-visible .pg-letters i{transform:translateY(0) rotate(0)}
+.pg-wall strong{font:700 clamp(15px,3.5vw,42px)/1 var(--sans);letter-spacing:-.055em;color:#f4eee0}
+.pg-wall small{font:500 clamp(8px,1vw,12px)/1.1 var(--mono);color:#e3d8c3}
+.case-playground .in{max-width:820px}
+.pg{font-family:var(--sans);margin-top:22px;color:#171612}
+.pg-tabs,.pg-options{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.pg button{font:700 14px/1.2 var(--sans);min-height:44px;border:1px solid currentColor;padding:8px 14px;border-radius:3px;background:transparent;color:inherit;cursor:pointer}
+.pg button[aria-pressed=true]{background:#242422;color:#fff;border-color:#242422}
+.pg button:focus-visible{outline:3px solid #086ac0;outline-offset:2px}
+.pg-stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:330px;overflow:hidden}
+.pg-copy{padding:clamp(20px,4vw,45px);min-width:0}
+.pg .pg-name{font-family:var(--sans);font-size:clamp(42px,7vw,76px);font-weight:800;line-height:.91;letter-spacing:-.08em;margin:15px 0}
+.pg-edition{font:600 12px/1.3 var(--mono);max-width:30ch}
+.pg-description{font-size:16px;line-height:1.4;margin:0 0 20px;max-width:34ch}
+.pg-note{font-size:12px;line-height:1.4;margin:12px 0;color:#3b3933}
+.pg-visual{min-width:0;display:grid;place-items:center;padding:26px;min-height:250px}
+.pg-food{background:#e7d5ad;color:#243e32}.pg-food .pg-visual{background:#234137}
+.pg-food .pg-menu{padding:0;margin:10px 0;list-style:none}.pg-menu li{padding:7px 0;border-top:1px solid #243e3255;font:400 20px/1.25 var(--serif)}
+.pg-plate{display:grid;place-items:center;width:min(82%,270px);aspect-ratio:1;border-radius:50%;background:#e2e0c6;color:#314335;box-shadow:0 0 0 12px #b8a67e,0 15px 35px #0007;font:italic clamp(30px,6vw,48px)/1 var(--serif);border:10px double #c2bd9f}
+.pg-ink{background:#f3e6d1;color:#251b19}.pg-ink .pg-visual{background:#24211f}
+.pg-flash{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.pg .pg-flash button{display:grid;place-items:center;background:#f4e6d1;color:#211d19;width:84px;height:110px;padding:8px;border:2px solid #f4e6d1}
+.pg .pg-flash button[aria-pressed=true]{border:4px solid #d65f3c}.pg-flash svg{width:52px;height:58px;stroke:currentColor;stroke-width:3;fill:none}
+.pg-brand{background:#daddd2;color:#172422}.pg-brand .pg-visual{background:#244346}
+.pg-can{display:grid;place-items:center;position:relative;width:118px;height:230px;background:var(--can,#ef8159);color:#201d18;border-top:7px solid #bdbdb4;border-bottom:7px solid #a5a69c;border-radius:21px 21px 24px 24px;box-shadow:inset -18px 0 22px #0002,inset 12px 0 16px #fff5,0 18px 28px #0006;transform:rotate(-9deg);transition:background .24s,transform .28s}
+.pg-can strong{font:900 34px/.92 var(--sans);letter-spacing:-.09em;transform:rotate(-90deg);white-space:nowrap}
+.pg-can small{position:absolute;bottom:13px;font:700 12px/1 var(--mono)}
+.pg-stage.pg-change .pg-visual>*{animation:pg-in .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pg-in{from{opacity:.25;translate:0 14px;scale:.94}to{opacity:1;translate:0;scale:1}}
+@media(max-width:600px){.pg-stage{grid-template-columns:1fr}.pg-visual{min-height:230px}.pg-copy{padding:22px}.pg .pg-name{font-size:clamp(45px,13vw,65px)}.pg button{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.pg-letters i,.pg-can{transition:none}.pg-stage.pg-change .pg-visual>*{animation:none}}
+
 .photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
 .photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
 
@@ -1248,12 +1285,12 @@ const P=[
     ]
   },
   {
-    k:'photo', n:'Photography', d:'Coming soon', c:'#d9d4bf',
-    txt:'<span class="photo-reserve" aria-hidden="true"><span>Photography</span><small>Coming soon</small></span>', cls:'t-photo',
+    k:'photo', n:'Playground', d:'Interactive experiments', c:'#e8e3d8',
+    txt:'<span class="pg-wall" aria-hidden="true"><span class="pg-letters"><i>p</i><i>l</i><i>a</i><i>y</i></span><strong>Playground</strong><small>Three little worlds to explore</small></span>', cls:'t-photo',
     exp:{iso:200,f:4.5,sh:250,lv:.72},
-    meta:['Gallery in progress'],
-    line:'Photography coming soon.',
-    show:'photo', facts:[]
+    meta:['Speculative websites','Interactive design studies'],
+    line:'Made-up places. Real interactions. Try three little websites built around the character of each business.',
+    show:'playground', facts:[]
   },
   {
     k:'say', n:'Say hi', d:'Contact', c:'#ff5b5b',
@@ -2375,7 +2412,29 @@ function garageShot(file,alt,button){
   </div>`;
 }
 
+function playgroundHTML(){
+  return `<section class="showcase pg" aria-label="Playground design experiments"><div class="pg-tabs" aria-label="Choose an example"><button type="button" data-pg-demo="food" aria-pressed="true">Restaurant</button><button type="button" data-pg-demo="ink" aria-pressed="false">Tattoo studio</button><button type="button" data-pg-demo="brand" aria-pressed="false">Product brand</button></div><div id="pgStage">${playgroundDemo('food')}</div><p class="pg-note">Original fictional design studies. No real bookings, inquiries or purchases are made.</p></section>`;
+}
+function playgroundDemo(k){
+  if(k==='food')return `<div class="pg-stage pg-food"><div class="pg-copy"><p class="pg-edition">A fictional late-night restaurant</p><h3 class="pg-name">After<br>Hours.</h3><p class="pg-description">Late plates, good company. Explore the menu.</p><div class="pg-options" aria-label="Menu"><button type="button" data-pg-menu="dinner" aria-pressed="true">Dinner</button><button type="button" data-pg-menu="late" aria-pressed="false">Late night</button><button type="button" data-pg-menu="drinks" aria-pressed="false">Drinks</button></div><ul class="pg-menu" id="pgMenu"><li>Smoked tomato toast</li><li>Cast-iron potatoes</li><li>House greens</li></ul></div><div class="pg-visual"><div class="pg-plate" id="pgPlate" aria-hidden="true">dinner.</div></div></div>`;
+  if(k==='ink')return `<div class="pg-stage pg-ink"><div class="pg-copy"><p class="pg-edition">A fictional tattoo studio</p><h3 class="pg-name">Black<br>Index.</h3><p class="pg-description">Pick a geometric flash study. A real studio could attach an artist's selected drawing to an inquiry.</p><p id="pgPiece" role="status">Choose a sample shape.</p></div><div class="pg-visual"><div class="pg-flash" aria-label="Flash design samples"><button type="button" data-pg-piece="Compass" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6 48 32 74 40 48 48 40 74 32 48 6 40 32 32Z"/><circle cx="40" cy="40" r="13"/></svg>Compass</button><button type="button" data-pg-piece="Orbit" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="23"/><ellipse cx="40" cy="40" rx="36" ry="11" transform="rotate(-30 40 40)"/><circle cx="61" cy="18" r="5"/></svg>Orbit</button><button type="button" data-pg-piece="Bloom" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 40C4 3 75 3 40 40C77 4 77 76 40 40C76 77 5 77 40 40C3 76 3 4 40 40"/><circle cx="40" cy="40" r="8"/></svg>Bloom</button></div></div></div>`;
+  return `<div class="pg-stage pg-brand"><div class="pg-copy"><p class="pg-edition">A fictional drinks brand</p><h3 class="pg-name">Off<br>Duty.</h3><p class="pg-description">Choose a flavor. The packaging and label change together.</p><div class="pg-options" aria-label="Flavor"><button type="button" data-pg-flavor="Ginger" aria-pressed="true">Ginger</button><button type="button" data-pg-flavor="Cherry" aria-pressed="false">Cherry</button><button type="button" data-pg-flavor="Lime" aria-pressed="false">Lime</button></div><p id="pgFlavor" role="status">Ginger · bright and sharp</p></div><div class="pg-visual"><div class="pg-can" id="pgCan" aria-label="Off Duty can"><strong>OFF DUTY</strong><small id="pgLabel">Ginger</small></div></div></div>`;
+}
+function wirePlayground(){
+  const root=pin.querySelector('.pg');if(!root)return;
+  const stage=root.querySelector('#pgStage'), q=s=>root.querySelector(s);
+  function select(selector,b){root.querySelectorAll(selector).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+  function onClick(e){
+    const b=e.target.closest('button');if(!b||!root.contains(b))return;
+    if(b.dataset.pgDemo){const k=b.dataset.pgDemo;if(!['food','ink','brand'].includes(k))return;select('[data-pg-demo]',b);stage.innerHTML=playgroundDemo(k);q('.pg-stage').classList.add('pg-change');return}
+    if(b.dataset.pgMenu){const k=b.dataset.pgMenu,m={dinner:['Smoked tomato toast','Cast-iron potatoes','House greens'],late:['Grilled cheese','Crispy potatoes','Midnight pie'],drinks:['House soda','Ginger fizz','Coffee']}[k];if(!m)return;select('[data-pg-menu]',b);q('#pgMenu').innerHTML=m.map(x=>'<li>'+x+'</li>').join('');q('#pgPlate').textContent=k==='late'?'late.':k+'.';return}
+    if(b.dataset.pgPiece){const k=b.dataset.pgPiece;if(!['Compass','Orbit','Bloom'].includes(k))return;select('[data-pg-piece]',b);q('#pgPiece').textContent=k+' selected. Demo only.';return}
+    if(b.dataset.pgFlavor){const k=b.dataset.pgFlavor,c={Ginger:'#ef8159',Cherry:'#b93653',Lime:'#93a74e'},n={Ginger:'bright and sharp',Cherry:'tart and rich',Lime:'crisp and green'};if(!c[k])return;select('[data-pg-flavor]',b);q('#pgCan').style.setProperty('--can',c[k]);q('#pgLabel').textContent=k;q('#pgFlavor').textContent=k+' · '+n[k]}
+  }
+  root.addEventListener('click',onClick);cleanups.push(()=>root.removeEventListener('click',onClick));
+}
 function topShowcaseHTML(p){
+  if(p.show==='playground')return playgroundHTML();
   if(p.show==='sb'){
     return `<section class="showcase sb-case-showcase" aria-label="Sweet Babe record player">
       <div class="sb-case-deck">
@@ -3010,6 +3069,7 @@ function startShow(p,origin){
     r.addEventListener('input',()=>cmp.style.setProperty('--cut',r.value+'%'));
   }
 
+  if(p.show==='playground')wirePlayground();
   if(p.show==='form'){wireForm();wireSayGuide()}
 }
 
@@ -3200,6 +3260,7 @@ function paintProject(p){
   proj.classList.toggle('case-ab',p.k==='ab');
   proj.classList.toggle('case-moz',p.k==='moz');
   proj.classList.toggle('case-3d',p.show==='3d');
+  proj.classList.toggle('case-playground',p.show==='playground');
   const bg=p.show==='sb'?'#12110d':p.show==='sw'?'#fbf3e2':p.show==='3d'?'#13141a':p.c;
   const fg=p.show==='sb'?'#efe5bd':p.show==='3d'?'#f0edf9':'#14120e';
   proj.style.setProperty('--pbg',bg);
