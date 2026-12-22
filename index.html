@@ -243,7 +243,7 @@ body.wide .frame .cross{opacity:0;transform:scale(.5)}
 .lower.chg .sw{opacity:0;transform:translateY(4px)}
 body.wide .lower{opacity:0;transform:translateY(6px)}
 
-/* ---- top HUD: timecode + camera focal-length selector (24mm | 50mm) ---- */
+/* ---- top HUD: standby + viewfinder focal-length selector (24mm | 50mm) ---- */
 .hud{
   position:fixed;z-index:12;
   left:18px;right:18px;
@@ -253,9 +253,9 @@ body.wide .lower{opacity:0;transform:translateY(6px)}
   pointer-events:none;
 }
 .hud .l{display:flex;align-items:center;gap:7px;opacity:.88}
-.rec-dot{
-  display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:#ff4a3d;animation:blink 1s steps(2) infinite;
+.standby-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#e9dfb2;opacity:.85;
 }
 @keyframes blink{50%{opacity:.18}}
 
@@ -362,7 +362,7 @@ body.wide .hint{opacity:0}
 .proj.open.contact-arriving{pointer-events:none}
 .proj .in{
   max-width:600px;width:100%;margin:0 auto;
-  padding:calc(20px + var(--sat)) 22px calc(120px + var(--sab));
+  padding:calc(36px + var(--sat)) 22px calc(120px + var(--sab));
   transition:transform .38s var(--cam);
 }
 .proj .grab{
@@ -544,6 +544,7 @@ body.wide .hint{opacity:0}
 }
 .backb.visible{transform:translate(-50%,0);pointer-events:auto}
 .backb.press{transform:translate(-50%,0) scale(.95);transition-duration:.12s}
+.back-top{position:fixed;z-index:23;left:16px;top:calc(14px + var(--sat));min-height:44px;border:1px solid var(--pfg,#14120e);border-radius:99px;padding:0 14px;background:var(--pbg,#e8e3d8);color:var(--pfg,#14120e);font:600 14px/1 var(--sans);cursor:pointer;box-shadow:0 6px 18px -10px #0007}.back-top[hidden]{display:none}.back-top:focus-visible{outline:3px solid #ffd23a;outline-offset:3px}.back-top:active{transform:scale(.96)}
 
 .toast{
   position:fixed;z-index:30;left:50%;
@@ -775,12 +776,12 @@ body.wide .hint{opacity:0}
   background:#151413;color:#efe9de;font:600 11px/1 var(--mono);
 }
 @media(max-width:440px){.hud{left:12px;right:12px}.lens-sw button{padding-inline:7px;font-size:11px}.fx-toggle:not(.inproj){left:43%}}
-.fx-toggle.inproj{left:16px;z-index:23;transform:none}
+.fx-toggle.inproj{left:auto;right:100px;top:calc(14px + var(--sat));min-height:44px;z-index:23;transform:none}
 .fx-toggle:focus-visible{outline:2px solid #ffd23a;outline-offset:3px}
 .cta:focus-visible{outline:3px solid #efe9de;outline-offset:3px}
 .cta.inproj{
   z-index:23;bottom:auto;top:calc(14px + var(--sat));right:16px;
-  background:#14120e;color:var(--pbg,#e8e3d8);padding:10px 16px;font-size:14px;
+  background:#ffd23a;color:#14120e;padding:10px 16px;font-size:14px;min-height:44px;
 }
 .cta.away{opacity:0;pointer-events:none;transform:translateY(8px)}
 .cta.inproj.away{transform:translateY(-8px)}
@@ -1118,7 +1119,7 @@ body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.lab
 <p class="hint" id="hint">Drag to look around. Tap the frame to open.</p>
 
 <div class="hud">
-  <span class="l"><span class="rec-dot"></span><span id="tc">00:00:00:00</span></span>
+  <span class="l" aria-label="Viewfinder standby"><span class="standby-dot" aria-hidden="true"></span><span>STANDBY</span></span>
   <div class="lens-sw" id="lens-sw" role="group" aria-label="Viewfinder zoom">
     <button type="button" id="b-wide" aria-pressed="false">Zoom out</button>
     <button type="button" id="b-tight" aria-pressed="true" class="on">Zoom in</button>
@@ -1161,6 +1162,7 @@ body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.lab
   <div class="in" id="pin"></div>
 </article>
 <div class="pscrim" id="pscrim" aria-hidden="true"></div>
+<button class="back-top" id="backTop" type="button" aria-label="Back to viewfinder" hidden>← Back</button>
 <button class="backb" id="backb" type="button">Back to viewfinder</button>
 
 <div class="fp" id="fp" role="dialog" aria-modal="true" aria-labelledby="fpTitle" hidden>
@@ -1335,7 +1337,7 @@ const $=s=>document.querySelector(s);
 
 const view=$('#view'), backLayer=$('#backLayer'), wb=$('#wb'), wf=$('#wf'), front=$('#front'),
       frame=$('#frame'), lower=$('#lower'), lname=$('#lname'), lline=$('#lline'),
-      proj=$('#proj'), pin=$('#pin'), backb=$('#backb'),
+      proj=$('#proj'), pin=$('#pin'), backb=$('#backb'), backTop=$('#backTop'),
       bWide=$('#b-wide'), bTight=$('#b-tight'), zring=$('#zring'), zneedle=$('#zneedle'),
       mMm=$('#m-mm'), mF=$('#m-f'), mSh=$('#m-sh'), mIso=$('#m-iso'), mEv=$('#m-ev'),
       dots=$('#dots'), hint=$('#hint'), toast=$('#toast'),
@@ -2268,7 +2270,7 @@ view.addEventListener('wheel',e=>{
 function trapTab(e,root,extra){
   const ex=[].concat(extra||[]);
   const els=[...root.querySelectorAll('a[href],button:not([disabled]),input:not([tabindex="-1"]),textarea,[tabindex="0"]')]
-    .filter(el=>el.offsetParent!==null).concat(ex.filter(el=>!el.classList.contains('away')));
+    .filter(el=>el.offsetParent!==null).concat(ex.filter(el=>!el.hidden&&!el.classList.contains('away')&&(el!==backb||el.classList.contains('visible'))));
   if(!els.length)return;
   const i=els.indexOf(document.activeElement);
   if(e.shiftKey&&(i<=0)){e.preventDefault();els[els.length-1].focus()}
@@ -2280,7 +2282,7 @@ addEventListener('keydown',e=>{
   if(fpOpen){fpKey(e);return}
   if(isOpen){
     if(e.key==='Escape')closeProject();
-    else if(e.key==='Tab')trapTab(e,proj,[cta,backb,fxToggle]);
+    else if(e.key==='Tab')trapTab(e,proj,[backTop,fxToggle,cta,backb]);
     return;
   }
   // Enter on a focused control belongs to that control, not to "open the frame"
@@ -3271,6 +3273,7 @@ function paintProject(p){
   proj.style.setProperty('--pfg',fg);
   backb.style.setProperty('--pbg',bg);
   backb.style.setProperty('--pfg',fg);
+  backTop.style.setProperty('--pbg',bg);backTop.style.setProperty('--pfg',fg);
   pscrim.style.setProperty('--pbg',bg);
   themeMeta.setAttribute('content',bg);
 
@@ -3496,6 +3499,7 @@ function openProject(idx,src){
   frontTiles.forEach(t=>{const v=t.querySelector('video');v&&v.pause()});
 
   backb.textContent=src==='wide'?'Back to all work':'Back to viewfinder';
+  backTop.setAttribute('aria-label',backb.textContent);
   cta.classList.add('inproj');
   fxToggle.classList.add('inproj');
   paintProject(p);
@@ -3509,6 +3513,7 @@ function openProject(idx,src){
       contactInputTimer=setTimeout(()=>proj.classList.remove('contact-arriving'),140);
     }
     proj.classList.add('open');
+    backTop.hidden=false;
     syncCast();
     startShow(p,recordOrigin);
     $('#ptitle').focus({preventScroll:true});
@@ -3570,7 +3575,7 @@ function closeProject(){
   proj.classList.remove('contact-arriving');
   buzz();
   saveDraft();
-  backb.classList.remove('visible');pscrim.classList.remove('visible');
+  backb.classList.remove('visible');backTop.hidden=true;pscrim.classList.remove('visible');
   cta.classList.remove('inproj','away');
   fxToggle.classList.remove('inproj');
   stopShow();
@@ -3599,6 +3604,7 @@ function closeProject(){
 }
 
 backb.addEventListener('click',closeProject);
+backTop.addEventListener('click',closeProject);
 
 // swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
 let sy=null, dy=0;
@@ -3767,16 +3773,6 @@ function fpKey(e){
   else if(k==='m')fpv.muted=!fpv.muted;
   else if(k==='f'&&!fpFs.hidden)fpFs.click();
 }
-
-// ---- 24fps viewfinder timecode
-let tcFrame=0;
-const tcEl=$('#tc');
-setInterval(()=>{
-  tcFrame++;
-  const s=Math.floor(tcFrame/24), pad=n=>String(n).padStart(2,'0');
-  tcEl.textContent=`00:${pad(Math.floor(s/60))}:${pad(s%60)}:${pad(tcFrame%24)}`;
-},1000/24);
-
 
 const labReset=$('#lab-reload'), lrScene=$('#lab-reload-scene');
 const navWasReload=performance.getEntriesByType('navigation')[0]?.type==='reload'&&!location.hash;
