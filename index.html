@@ -118,44 +118,85 @@ body.wide #view{cursor:default}
 .t-photo:hover .pg-letters i,.t-photo:focus-visible .pg-letters i{transform:translateY(0) rotate(0)}
 .pg-wall strong{font:700 clamp(15px,3.5vw,42px)/1 var(--sans);letter-spacing:-.055em;color:#f4eee0}
 .pg-wall small{font:500 clamp(8px,1vw,12px)/1.1 var(--mono);color:#e3d8c3}
-.case-playground .in{max-width:820px}
-.pg{font-family:var(--sans);margin-top:22px;color:#171612}
-.pg-labcoon{margin-top:28px}
-.pg-world{display:block;position:relative;overflow:hidden;border-radius:3px;background:#101d1e;color:#fff;isolation:isolate;text-decoration:none}
-.pg-world img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.pg-world:hover img,.pg-world:focus-visible img{transform:scale(1.025)}
-.pg-world-go{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;background:#e4b35a;padding:12px 18px;color:#171b17;font:700 18px/1.2 var(--sans)}
-.pg-world:focus-visible{outline:3px solid #086ac0;outline-offset:3px}
-.pg-world-copy{padding:24px 0;color:#171612;font-family:var(--sans)}
-.pg-world-label{font:500 12px/1.35 var(--mono);color:#4d5249}
-.pg-world-copy h3{font:700 clamp(34px,7vw,58px)/.98 var(--sans);letter-spacing:-.07em;margin:12px 0}
-.pg-world-copy p{font:400 17px/1.45 var(--sans);max-width:52ch;margin:10px 0}
-.pg-world-copy .pg-world-mode{font:500 13px/1.45 var(--sans);border-left:3px solid #846938;padding:5px 12px;margin:20px 0}
-.pg-world-copy details{border-top:1px solid #756c5e;padding:8px 0}
-.pg-world-copy summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
-.pg-experiments{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-family:var(--sans)}
-.pg-experiments>h3{grid-column:1/-1;font:700 clamp(30px,6vw,48px)/1 var(--sans);letter-spacing:-.06em;margin:0 0 4px}
-.pg-lab-card{min-width:0;background:#222b25;color:#f6eedc;padding:18px;border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
-.pg-lab-card:nth-of-type(2){background:#cfc0a3;color:#1a2823}
-.pg-lab-card.pg-split{background:#29231c;grid-column:1/-1}
-.pg-card-top{display:flex;justify-content:space-between;gap:10px;font:500 11px/1.2 var(--mono);margin-bottom:12px}
-.pg-lab-card h4{font:700 clamp(24px,4vw,40px)/1 var(--sans);letter-spacing:-.06em;margin:12px 0 6px}
-.pg-lab-card p{font:400 15px/1.45 var(--sans);margin:0 0 16px;max-width:44ch}
-.pg-card-link{display:flex;align-items:center;min-height:44px;font-weight:700;color:inherit;text-decoration:none;border-top:1px solid currentColor;margin-top:auto}
-.pg-card-link:focus-visible{outline:3px solid #e8bc54;outline-offset:3px}
-.pg-real-preview{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:3px}.pg-lab-card video{display:block;width:100%;max-height:420px;background:#171310;aspect-ratio:16/9;object-fit:contain;border-radius:3px}
-.pg-light-art,.pg-loft-art{height:165px;background:#151e1b;position:relative;overflow:hidden;border-radius:3px}
-.pg-light-floor{position:absolute;bottom:-22%;left:8%;width:83%;height:63%;background:#3c483f;transform:perspective(450px) rotateX(49deg);border-top:1px solid #7b7c6b}
-.pg-light-beam{position:absolute;top:22%;left:5%;width:91%;height:76%;background:linear-gradient(125deg,#ead18d85,#ead18d00 67%);clip-path:polygon(0 0,22% 0,89% 100%,32% 100%);filter:blur(3px)}
-.pg-light-subject{position:absolute;left:48%;top:35%;width:33px;height:47px;border-radius:50%;background:linear-gradient(95deg,#d9c5a3,#555b51 72%);box-shadow:0 25px 0 -4px #454c43}
-.pg-loft-art{background:#9c8b6b;border:6px solid #383f35}
-.pg-loft-art i{position:absolute;inset:8% 38% 14% 8%;border:5px solid #2a322b;background:linear-gradient(#90b1cc 0%,#efc482 58%,#8e916f 59%);box-shadow:inset 0 0 0 2px #42483c}
-.pg-loft-art i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#303930 48%,#303930 51%,transparent 52%),linear-gradient(transparent 48%,#303930 49%,#303930 52%,transparent 53%)}
-.pg-loft-art b{position:absolute;bottom:0;left:0;width:90%;height:45%;background:linear-gradient(120deg,#e3bd7b8a,#e5bd7b00 80%);clip-path:polygon(17% 0,47% 0,100% 100%,0 100%)}
-@media(max-width:600px){.pg-experiments{grid-template-columns:1fr}.pg-lab-card.pg-split{grid-column:auto}}
-
-@media(prefers-reduced-motion:reduce){.pg-letters i,.pg-world img{transition:none}.pg-world:hover img,.pg-world:focus-visible img{transform:none}}
-
+.case-playground .in{max-width:960px}
+.pg{font-family:var(--sans);margin-top:24px;color:#171d19;display:grid;gap:22px}
+.pg p,.pg h3,.pg h4{margin:0}
+.pg-intro{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pg-intro h3{font:700 clamp(27px,5vw,44px)/1 var(--sans);letter-spacing:-.055em}
+.pg-intro p{font:500 13px/1.4 var(--sans);color:#4b5047}
+.pg-stage-note{font:500 12px/1.4 var(--sans);color:#605740;border-left:2px solid #9e7841;padding:4px 10px}
+.pg-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-tool{min-width:0;text-align:left;color:#17241f;text-decoration:none;background:#f3eee2;border:1px solid #b7b2a3;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:background .18s,border-color .18s;isolation:isolate}
+.pg-tool:hover,.pg-tool:focus-visible{background:#fffaf0;border-color:#806d4c}
+.pg-tool:focus-visible,.pg-resident-button:focus-visible,.pg-prop:focus-visible,.pg-pop-close:focus-visible,.pg-replay:focus-visible{outline:3px solid #006bb3;outline-offset:3px}
+.pg-tool img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pg-tool-visual{overflow:hidden}
+.pg-tool:hover img,.pg-tool:focus-visible img{transform:scale(1.025)}
+.pg-tool.pg-golden{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);background:#23322a;border-color:#23322a;color:#f9f3e5}
+.pg-golden .pg-tool-visual{min-height:220px;height:100%}.pg-golden img{height:100%;aspect-ratio:16/10;object-fit:cover}
+.pg-tool-copy{display:flex;flex:1;flex-direction:column;justify-content:center;gap:10px;padding:18px}
+.pg-tool h4{font:750 clamp(24px,4.1vw,38px)/1.02 var(--sans);letter-spacing:-.055em}
+.pg-tool p{font:400 15px/1.45 var(--sans);max-width:33ch}
+.pg-tool-kicker{font:650 12px/1.2 var(--sans);color:#655d45}
+.pg-golden .pg-tool-kicker{color:#eecf9d}
+.pg-tool-open{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;border-top:1px solid currentColor;margin-top:auto;font:750 15px/1.3 var(--sans)}
+.pg-golden .pg-tool-open{color:#e9c88d}
+.pg-examples{display:grid;gap:9px;border-top:1px solid #b8b1a4;padding-top:19px}
+.pg-examples h3{font:700 19px/1.1 var(--sans);letter-spacing:-.025em}
+.pg-split-example{display:grid;grid-template-columns:minmax(134px, .77fr) minmax(0,1.23fr);gap:15px;align-items:center;margin:0}
+.pg-split-example video{width:100%;height:auto;max-height:168px;aspect-ratio:16/9;background:#24271e;object-fit:contain;border-radius:4px;display:block}
+.pg-split-example h4{font:700 17px/1.25 var(--sans);color:#25312a;margin:0 0 5px}
+.pg-split-example p{font:400 13px/1.4 var(--sans);max-width:44ch;color:#3d493f}
+.pg-resident{justify-self:end;display:grid;gap:5px;max-width:360px;width:100%;padding:12px 0 0 5px;position:relative;border-top:1px dashed #b3ad9f;margin-top:8px}
+.pg-resident-label{font:600 12px/1.2 var(--sans);color:#4d5e50;letter-spacing:.01em}
+.pg-resident-button{font:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:5px;min-height:70px;width:100%;background:transparent;text-align:left;color:#2d4234;border:0;padding:3px 3px 0;border-radius:6px;cursor:pointer}
+.pg-resident-button svg{display:block;width:min(100%,245px);height:auto;overflow:visible}
+.pg-coon-cta{font:750 13px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px;align-self:end;margin-bottom:8px;white-space:nowrap}
+.pg-props{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.pg-prop{min-height:44px;padding:6px 9px;border:1px solid #b4b2a4;border-radius:5px;background:#eae5d9;color:#26352b;font:650 12px/1.3 var(--sans);cursor:pointer}
+.pg-prop:hover{background:#f6f1e7}.pg-prop[aria-pressed=true]{background:#d6e4cb;border-color:#5e8063}
+.pg-resident-cue{font:500 12px/1.4 var(--sans);color:#4c5447;min-height:34px;max-width:36ch;text-align:right;justify-self:end}
+.pg-coon-tail,.pg-coon-head,.pg-coon-ear,.pg-coon-paw,.pg-coon-spine,.pg-coon-eye{transform-box:view-box;transition:transform .35s cubic-bezier(.2,.62,.24,1)}
+.pg-coon-tail{transform-origin:65px 49px}
+.pg-coon-head{transform-origin:128px 47px}
+.pg-coon-ear{transform-origin:130px 38px}
+.pg-coon-eye{transform-origin:151px 36px}
+.pg-coon-paw{transform-origin:127px 58px}
+.pg-coon-spine{transform-origin:102px 63px}
+.pg-resident.pg-in-view:not([data-pose]) .pg-coon-tail{animation:pg-tail-idle 8.4s ease-in-out infinite}
+.pg-resident.pg-in-view:not([data-pose]) .pg-coon-eye{animation:pg-blink 6.3s ease-in-out infinite}
+.pg-resident:not([data-pose]) .pg-resident-button:focus-visible .pg-coon-head,.pg-resident[data-pose=hello] .pg-coon-head{transform:translateY(-2px) rotate(-9deg)}
+.pg-resident:not([data-pose]) .pg-resident-button:focus-visible .pg-coon-ear,.pg-resident[data-pose=hello] .pg-coon-ear{transform:rotate(-8deg)}
+.pg-resident[data-pose=hello] .pg-coon-tail{animation:pg-tail-greet .8s ease-out}
+.pg-resident[data-pose=cap] .pg-coon-head{animation:pg-cap-head 1.5s cubic-bezier(.22,.6,.25,1) both}
+.pg-resident[data-pose=cap] .pg-coon-paw{animation:pg-cap-paw 1.5s cubic-bezier(.22,.6,.25,1) both}
+.pg-resident[data-pose=cap] .pg-cap-spark{animation:pg-cap-glint 1.5s ease-in-out both}
+.pg-resident[data-pose=mail] .pg-coon-head{animation:pg-mail-head 1.6s cubic-bezier(.22,.6,.25,1) both}
+.pg-resident[data-pose=mail] .pg-coon-ear{animation:pg-mail-ear 1.6s ease-out both}
+.pg-resident[data-pose=mail] .pg-mail-flag{animation:pg-mail-flag 1.6s ease-out both;transform-box:view-box;transform-origin:216px 28px}
+.pg-resident[data-pose=cap] .pg-coon-tail,.pg-resident[data-pose=mail] .pg-coon-tail{animation:pg-tail-greet 1.2s ease-out}
+@keyframes pg-tail-idle{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(4deg)}91%{transform:rotate(-3deg)}95%{transform:rotate(1deg)}}
+@keyframes pg-blink{0%,89%,94%,100%{transform:scaleY(1)}91%{transform:scaleY(.1)}}
+@keyframes pg-tail-greet{0%,100%{transform:rotate(0)}28%{transform:rotate(6deg)}59%{transform:rotate(-3deg)}}
+@keyframes pg-cap-head{0%,100%{transform:none}22%{transform:translate(1px,2px) rotate(9deg)}52%,72%{transform:translate(7px,5px) rotate(16deg)}}
+@keyframes pg-cap-paw{0%,22%,100%{transform:none}40%,69%{transform:translate(7px,-2px) rotate(-18deg)}}
+@keyframes pg-cap-glint{0%,34%,100%{opacity:0}44%,56%{opacity:1}66%{opacity:0}}
+@keyframes pg-mail-head{0%,100%{transform:none}25%{transform:rotate(-13deg) translateY(-2px)}42%,75%{transform:rotate(-17deg) translateY(-3px)}}
+@keyframes pg-mail-ear{0%,100%{transform:none}25%,65%{transform:rotate(-12deg)}}
+@keyframes pg-mail-flag{0%,25%,100%{transform:none}42%,65%{transform:rotate(-22deg)}}
+@media(hover:hover){.pg-resident:not([data-pose]) .pg-resident-button:hover .pg-coon-head{transform:translateY(-2px) rotate(-9deg)}.pg-resident:not([data-pose]) .pg-resident-button:hover .pg-coon-ear{transform:rotate(-8deg)}}
+.pg-resident-dialog{box-sizing:border-box;width:min(calc(100% - 24px),488px);max-height:calc(100% - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;border:0;padding:0;margin:auto;border-radius:11px;background:#f5f0e5;color:#17241e;box-shadow:0 14px 50px #0005}
+.pg-resident-dialog::backdrop{background:#0a1814b8}
+.pg-pop{padding:20px;display:grid;gap:13px}
+.pg-pop-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pg-pop-top h3{font:800 30px/1 var(--sans);letter-spacing:-.05em;margin:0}
+.pg-pop-close{min-width:44px;min-height:44px;border-radius:6px;background:#e0d9c4;border:1px solid #b8b19e;color:#17241e;font:650 21px/1 var(--sans);cursor:pointer}
+.pg-pop img{width:100%;max-height:240px;object-fit:contain;display:block;border-radius:5px;background:#a9a9a9}
+.pg-pop p{font:400 15px/1.45 var(--sans);margin:0;overflow-wrap:anywhere}
+.pg-replay-mode{font:600 13px/1.42 var(--sans)!important;padding:9px 11px;background:#e3dbc8;border-left:3px solid #7d7254;color:#26392e}
+.pg-replay{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 14px;background:#263c30;color:#fff8e8!important;border-radius:5px;text-decoration:none;font:750 15px/1.3 var(--sans)}
+@media(max-width:600px){.pg{gap:18px}.pg-tools{grid-template-columns:1fr;gap:10px}.pg-tool.pg-golden{grid-column:auto;display:flex}.pg-golden .pg-tool-visual{min-height:0;height:auto}.pg-golden img{height:auto;aspect-ratio:16/10}.pg-tool-copy{padding:15px;gap:8px}.pg-tool h4{font-size:29px}.pg-tool p{font-size:14px}.pg-split-example{grid-template-columns:minmax(100px,.85fr) minmax(0,1.15fr);gap:11px}.pg-split-example h4{font-size:15px}.pg-split-example p{font-size:12px}.pg-resident{max-width:324px}.pg-pop{padding:15px}}
+@media(prefers-reduced-motion:reduce){.pg-letters i,.pg-tool,.pg-tool img,.pg-coon-tail,.pg-coon-head,.pg-coon-ear,.pg-coon-paw,.pg-coon-spine,.pg-coon-eye,.pg-resident *{animation:none!important;transition:none!important}.pg-tool:hover img,.pg-tool:focus-visible img{transform:none}.pg-resident[data-pose] .pg-coon-head{transform:none!important}}
 
 .photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
 .photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
@@ -1301,7 +1342,7 @@ const P=[
     txt:'<span class="pg-wall" aria-hidden="true"><span class="pg-letters"><i>p</i><i>l</i><i>a</i><i>y</i></span><strong>ground</strong><small>Things I built to explore</small></span>', cls:'t-photo',
     exp:{iso:200,f:4.5,sh:250,lv:.72},
     meta:['Playable experiments','Built at LaB Media'],
-    line:'A place for my real experiments: a little world, tools to try, and a few studies in how a website can feel.',
+    line:'Tools to make things with, an original 3D study, and one little resident.',
     show:'playground', facts:[]
   },
   {
@@ -2424,21 +2465,75 @@ function garageShot(file,alt,button){
   </div>`;
 }
 
+function playgroundCharacterSVG(){
+  // Hand-drawn cartoon from the original LaBcoon V07 look: low quadruped,
+  // taper-ring tail, pale mask stripe, amber eye and long wedge muzzle.
+  return `<svg viewBox="0 0 244 99" width="244" height="99" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="pg-tail-crop"><path d="M67 40C56 44 49 51 38 58C24 66 13 70 4 65C5 75 17 81 34 77C49 73 66 63 77 53Z"/></clipPath></defs>
+  <path d="M3 85Q45 89 91 87T175 87T241 86" fill="none" stroke="#a79c86" stroke-width="1.1" stroke-linecap="round"/>
+  <ellipse cx="105" cy="85" rx="72" ry="4" fill="#5c6153" opacity=".12"/>
+  <!-- Pond details from the recorded world's props: authored visitor demonstration only. -->
+  <g class="pg-mailbox"><path d="M211 31v55" stroke="#6e6f5b" stroke-width="5" stroke-linecap="round"/><path d="M190 20Q190 12 202 12h16q10 0 10 10v17h-38Z" fill="#a5a89a" stroke="#586b5b" stroke-width="1.6"/><path d="M191 23q7-2 12 1v14h-12Z" fill="#6a7668"/><path d="M206 20h20M206 35h21" fill="none" stroke="#c8cbba" stroke-width="1.5"/><g class="pg-mail-flag"><path d="M216 28V12h10v6h-7" fill="#c7854e" stroke="#88523a" stroke-width="1.1" stroke-linejoin="round"/></g></g>
+  <g class="pg-cap"><ellipse cx="172" cy="82" rx="9" ry="2.6" fill="#85786b" opacity=".25"/><path d="M163 79l2-4 9-1 6 3-1 4-9 2-7-2Z" fill="#d3b672" stroke="#8c815f" stroke-width="1"/><ellipse cx="171" cy="76.8" rx="6" ry="2" fill="#f1dfaa"/><path class="pg-cap-spark" d="M174 71l2-5 2 5 5 2-5 2-2 5-2-5-5-2Z" fill="#f7e6a0" opacity="0"/></g>
+  <!-- rear feet, then foreground limbs: each planted foot keeps its floor contact -->
+  <path d="M77 55q-5 12-5 17l-2 7 13 0q5 2 6 5H64q-6-1-3-6l3-9 2-15Z" fill="#626761" stroke="#39443d" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M120 57l7 16-1 8 10 0 6 3h-18q-6 0-6-5l-6-20Z" fill="#656861" stroke="#39443d" stroke-width="1.4" stroke-linejoin="round"/>
+  <g class="pg-coon-tail"><path d="M67 40C56 44 49 51 38 58C24 66 13 70 4 65C5 75 17 81 34 77C49 73 66 63 77 53Z" fill="#a5a298" stroke="#3f4944" stroke-width="1.8" stroke-linejoin="round"/><g clip-path="url(#pg-tail-crop)" fill="#4b514a"><path d="M4 65l11-2 7 20-12 4Z"/><path d="M24 59l10-4 9 21-12 8Z"/><path d="M45 49l11-8 11 22-12 10Z"/><path d="M65 36l10-2 7 23-10 10Z"/></g></g>
+  <!-- hunched, muscular grey torso; preserve narrow forelegs and real quadruped silhouette -->
+  <g class="pg-coon-spine"><path d="M57 54Q53 42 64 28Q76 10 97 13Q117 15 129 33L138 47Q135 61 126 68L104 69Q88 68 77 64Q67 63 57 54Z" fill="#888e82" stroke="#39463d" stroke-width="2" stroke-linejoin="round"/><path d="M66 29Q75 18 93 18q16 0 28 15q-14-11-27-10-17-1-28 6Z" fill="#a6a99d"/><path d="M67 49q8 12 19 15 15 5 30 0-12 8-30 7L73 65Z" fill="#6c7569"/><path d="M76 29l4-3m4 9 4-4m13-8 4 2m-6 7 5 2m10 2 4 4" stroke="#c0c0b3" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></g>
+  <path d="M76 54q8 5 4 12l-8 11v4l11 1 5 3H68q-6 0-5-6l3-13q-4-6 0-15Z" fill="#747c70" stroke="#38443b" stroke-width="1.6" stroke-linejoin="round"/><path d="M73 81l2 3m5-2 2 2" stroke="#445046" stroke-width=".9" stroke-linecap="round"/>
+  <g class="pg-coon-paw"><path d="M130 55q8 1 8 8l-3 14 1 5 11 1 5 3h-21q-6-1-5-6l1-17-4-6Z" fill="#757c6f" stroke="#38443b" stroke-width="1.7" stroke-linejoin="round"/><path d="M137 82l2 3m6-2 2 2" stroke="#465047" stroke-width=".8" stroke-linecap="round"/></g>
+  <g class="pg-coon-head"><path d="M119 36Q119 26 125 22L135 32l12-1 10-10q4 4 2 16 2 6 1 11l10 5q3 2 0 6l-13 3q-9-2-15-4-11-1-17-8-9-4-6-14Z" fill="#a9ab9f" stroke="#36443b" stroke-width="1.8" stroke-linejoin="round"/>
+  <g class="pg-coon-ear"><path d="M122 34q-5-12-1-17 6-3 12 14Z" fill="#aeb0a3" stroke="#465145" stroke-width="1.4" stroke-linejoin="round"/><path d="M124 28q-2-7 0-8l5 10Z" fill="#6d7166"/><path d="M150 31q3-14 9-15 3 3-2 17Z" fill="#b5b4a8" stroke="#465145" stroke-width="1.4"/><path d="M154 25l3-5-1 9Z" fill="#6d7166"/></g>
+  <path d="M127 38q5-7 16-5l6 9-7 4q-13 4-20-2Z" fill="#3b453e"/><path d="M154 34q7-2 9 5l-3 5-8-4Z" fill="#424b42"/>
+  <path d="M143 31q4 0 8 6l0 5q-7 4-1 10l14 0 5 3q1 5-10 6l-14-4q-3-5-2-11l4-6Z" fill="#e2e0cf"/>
+  <path d="M129 47q8-2 14 0l5 6-13 0-9-4Z" fill="#dadbcb"/>
+  <g class="pg-coon-eye"><ellipse cx="143" cy="39.7" rx="3.9" ry="2.6" fill="#b98951"/><ellipse cx="144.1" cy="39.6" rx="1.9" ry="2.2" fill="#17261e"/><circle cx="144.6" cy="38.9" r=".7" fill="#fff2cd"/><ellipse cx="157.5" cy="39.4" rx="2.4" ry="1.7" fill="#b98951"/><ellipse cx="158" cy="39.4" rx="1" ry="1.4" fill="#17261e"/></g>
+  <path d="M165 52q7-2 8 2t-4 5l-4-2Z" fill="#232d26"/><path d="M160 61q4 1 7-2" fill="none" stroke="#526052" stroke-width="1" stroke-linecap="round"/>
+  <path d="M159 55l-12-1m12 3-14 2" fill="none" stroke="#f1efe1" stroke-width=".7" stroke-linecap="round" opacity=".8"/>
+  </g>
+  </svg>`;
+}
 function playgroundHTML(){
-  return `<section class="showcase pg pg-labcoon" aria-label="LaBcoon interactive world">
-    <a class="pg-world" href="explore.html?live=" aria-label="Explore LaBcoon's world, replay mode">
-      <img src="pond/labcoon/share.jpg" alt="LaBcoon the raccoon walking beside the pond at night" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="pg-world-go">Enter the world <span aria-hidden="true">↗</span></span>
-    </a>
-    <div class="pg-world-copy"><p class="pg-world-label">LaBcoon / interactive 3D experiment</p><h3>He lives at the pond.</h3><p>I wanted to see what happens when a little raccoon has his own needs, moods, a place to live, and things to discover. Walk the field, find him, explore his little world and see a night of his simulated life.</p><p class="pg-world-mode">Replay mode: this is an actual recorded simulation, not a live conversation or a new model request.</p>
-    <details><summary>How it was built</summary><p>Blender character, custom rig and locomotion; a browser 3D world with real places, weather, a clock and a needs-driven brain. This showcase plays back its existing event stream. The separate live brain is not connected from this link.</p></details>
+  return `<section class="showcase pg pg-workshop" aria-label="Creative playground">
+    <div class="pg-intro"><h3>Try the tools.</h3><p>Three workspaces, built at LaB.</p></div>
+
+    <div class="pg-tools">
+      <a class="pg-tool pg-golden" href="/golden-hour-loft/" data-pg-tool="golden-hour"><div class="pg-tool-visual"><img src="/a/playground/golden-hour.jpg" alt="Actual Golden Hour Loft candidate, looking out the modeled studio window" width="780" height="510" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Light &amp; time</span><h4>Golden Hour</h4><p>Explore the loft. Change the time of day, weather and viewpoint to see how light shapes a real room.</p><span class="pg-tool-open">Open Golden Hour <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-light" href="/room-light-stage-v2.html" data-pg-tool="room-light"><div class="pg-tool-visual"><img src="/a/playground/room-light.jpg" alt="Actual Room Light Stage candidate camera view showing the modeled portrait and lighting controls" width="580" height="360" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Lighting desk</span><h4>Room Light</h4><p>Move lights on a 3D stage and compare the camera, stage and overhead views.</p><span class="pg-tool-open">Open Room Light <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-story" href="/story-generator/" data-pg-tool="story-generator"><div class="pg-tool-visual"><img src="/a/playground/story-generator.jpg" alt="Actual Story Generator candidate with a rolled concept and pin controls" width="580" height="360" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Writing desk</span><h4>Story Generator</h4><p>Roll the curated prompts, pin the pieces that work, and write a draft you can keep and export.</p><span class="pg-tool-open">Open Story Generator <span aria-hidden="true">↗</span></span></div></a>
     </div>
-    <div class="pg-experiments"><h3>More to explore.</h3>
-      <article class="pg-lab-card pg-light"><div class="pg-card-top"><span>Room Light / Stage V1</span><span>Interactive</span></div><img class="pg-real-preview" src="a/room-light-stage-preview.jpg" alt="Actual 3D Room Light Stage with two lights and their shadows" width="850" height="514" loading="lazy"><h4>Light the room.</h4><p>Move real-time 3D key and fill fixtures, check shadows from three views, and compare A/B. The original guide stays in Tools.</p><a href="room-light-stage.html" class="pg-card-link">Open Room Light Stage ↗</a></article>
-      <article class="pg-lab-card pg-loft"><div class="pg-card-top"><span>Golden Hour / Studio experiment</span><span>Interactive</span></div><img class="pg-real-preview" src="a/loft-preview.jpg" alt="Actual interactive loft, with late afternoon light through the large window" width="850" height="531" loading="lazy"><h4>Follow the light.</h4><p>Step into the existing 3D Late Light Loft, scrub the date and time, see sun through the modeled window and move between stations.</p><a href="studio/#window" class="pg-card-link">Open Golden Hour Studio ↗</a></article>
-      <article class="pg-lab-card pg-split"><div class="pg-card-top"><span>Splitbone Studios / unsolicited concept</span><span>3D study</span></div><video controls playsinline preload="none" poster="a/3d/splitbone-room.webp" aria-label="Original Splitbone studio virtual camera study"><source src="a/3d/splitbone-room.mp4" type="video/mp4"></video><h4>A recording studio, rebuilt.</h4><p>An original 3D scene and camera study for an independent speculative website redesign. Not commissioned or pitched. Full private site mockups aren't included here.</p></article>
-    </div>
+    <section class="pg-examples" aria-label="Additional 3D study"><h3>A little more to explore.</h3>
+      <figure class="pg-split-example"><video controls playsinline preload="none" poster="a/3d/splitbone-room.webp" aria-label="Original Splitbone studio virtual camera study"><source src="a/3d/splitbone-room.mp4" type="video/mp4"></video><figcaption><h4>Splitbone Studios</h4><p>A 3D camera study for an independent, speculative recording-studio redesign. Not a commissioned project.</p></figcaption></figure>
+    </section>
+    <section class="pg-resident" aria-label="LaBcoon visitor animation">
+      <span class="pg-resident-label">Little resident of the LaB.</span>
+      <button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog">${playgroundCharacterSVG()}<span class="pg-coon-cta">Meet LaBcoon <span aria-hidden="true">↗</span></span></button>
+      <div class="pg-props" aria-label="Try a little authored interaction"><button type="button" class="pg-prop" data-pg-cue="cap" aria-pressed="false">Bottle cap</button><button type="button" class="pg-prop" data-pg-cue="mail" aria-pressed="false">Mailbox</button></div>
+      <p class="pg-resident-cue" role="status" aria-live="polite">A little authored vignette, not live activity.</p>
+      <dialog class="pg-resident-dialog" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop"><div class="pg-pop-top"><h3 id="pg-resident-title">LaBcoon</h3><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div><img src="/a/playground/labcoon-model.jpg" alt="Original LaBcoon Blender model: gray raccoon with dark eye mask and ringed tail" width="780" height="510" loading="lazy"><p>LaBcoon lives by a modeled pond with needs, moods and places to discover. I built his Blender character, custom rig and locomotion, then a browser 3D field with weather, a clock and a needs-driven brain.</p><p>The mailbox by the lane is part of that field. The little bottle-cap and mailbox gestures here are hand-authored visitor animations, not new brain events.</p><p class="pg-replay-mode">Replay mode only: explore an existing recorded simulation. This does not contact the live brain or start a conversation.</p><a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a></div></dialog>
+    </section>
   </section>`;
+}
+function startPlayground(){
+  const resident=pin.querySelector('.pg-resident');if(!resident)return;
+  const coon=resident.querySelector('.pg-resident-button'),dialog=resident.querySelector('dialog'),close=dialog.querySelector('.pg-pop-close'),status=resident.querySelector('.pg-resident-cue'),props=[...resident.querySelectorAll('[data-pg-cue]')];
+  const idle='A little authored vignette, not live activity.';let settle=0,closing=false;
+  const reset=()=>{clearTimeout(settle);delete resident.dataset.pose;props.forEach(p=>p.setAttribute('aria-pressed','false'));status.textContent=idle};
+  const pose=(name)=>{clearTimeout(settle);resident.removeAttribute('data-pose');void resident.offsetWidth;resident.dataset.pose=name;props.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.pgCue===name)));
+    status.textContent=name==='cap'?'He sniffs the little shiny cap. Authored animation.':name==='mail'?'He notices the mailbox by the lane. Authored animation.':idle;
+    settle=setTimeout(reset,name==='mail'?1650:name==='cap'?1550:800);
+  };
+  let io=null;if('IntersectionObserver' in window){io=new IntersectionObserver(([e])=>{resident.classList.toggle('pg-in-view',e.isIntersecting&&e.intersectionRatio>=.12);if(!e.isIntersecting)reset()},{root:proj,threshold:[0,.12]});io.observe(resident)}
+  props.forEach(p=>p.addEventListener('click',()=>pose(p.dataset.pgCue)));
+  coon.addEventListener('pointerdown',()=>pose('hello'));
+  coon.addEventListener('click',()=>{if(dialog.open)return;reset();if(typeof dialog.showModal==='function'){dialog.showModal();close.focus({preventScroll:true})}else{dialog.setAttribute('open','');close.focus({preventScroll:true})}});
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close()});
+  dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dialog.close();return}if(e.key==='Tab'){const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];if(!controls.length)return;const i=controls.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===controls.length-1)){e.preventDefault();controls[0].focus()}}});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>{if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
+  cleanups.push(()=>{closing=true;reset();io?.disconnect();resident.classList.remove('pg-in-view');if(dialog.open)dialog.close()});
 }
 function topShowcaseHTML(p){
   if(p.show==='playground')return playgroundHTML();
@@ -2975,6 +3070,7 @@ function startAboutMap(){
 function startShow(p,origin){
   stopShow();
   if(p.show==='about')startAboutMap();
+  if(p.show==='playground')startPlayground();
   const projectVideo=[...pin.querySelectorAll('video')];
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
   if(p.show==='sw')runSidewaysCasePen();
@@ -3609,7 +3705,7 @@ backTop.addEventListener('click',closeProject);
 // swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
 let sy=null, dy=0;
 proj.addEventListener('touchstart',e=>{
-  if(e.target.closest('.sb-case-deck,#cmp,.ask,.say-guide,.pmap-stage'))return;
+  if(e.target.closest('.sb-case-deck,#cmp,.ask,.say-guide,.pmap-stage,.pg-resident-dialog'))return;
   if(proj.scrollTop<=0){
     sy=e.touches[0].clientY; dy=0;
     pin.style.transition='none';

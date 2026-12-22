@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172030">
+<title>Story Generator — LaB Media</title><link rel="stylesheet" href="style.css">
+<script defer src="ideas-data.js"></script><script defer src="story.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to the workbench</a>
+<header class="mast">
+  <div class="mast-inner"><a class="wordmark" href="/" aria-label="Back to LaB Viewfinder"><span aria-hidden="true">←</span><span>Back to LaB</span></a><span class="mast-note">Creative tools <span aria-hidden="true">/</span> Story generator</span></div>
+</header>
+<main id="main" class="shell">
+  <div class="title-row"><div><h1>Story Generator<span class="mark">.</span></h1><p>Find a spark. Make it yours.</p></div><span class="library-count" id="count" aria-live="polite">Loading the prompt library…</span></div>
+  <nav class="tabs" role="tablist" aria-label="Story Generator workspace"><button type="button" id="tab-work" role="tab" aria-controls="work" aria-selected="true">Workbench</button><button type="button" id="tab-draft" role="tab" aria-controls="draft" aria-selected="false" tabindex="-1">Draft<span class="tab-dot" id="draft-dot" hidden></span></button><button type="button" id="tab-saves" role="tab" aria-controls="saves" aria-selected="false" tabindex="-1">Saved <span id="save-count" class="counter">0</span></button></nav>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <section id="work" role="tabpanel" aria-labelledby="tab-work">
+    <div class="roll-bar"><div class="filters">
+      <label for="tone">Tone<select id="tone"><option value="">Any tone</option><option value="drama">Drama</option><option value="comedy">Comedy</option><option value="dark">Dark</option><option value="thriller">Thriller</option><option value="mystery">Mystery</option><option value="horror">Horror</option><option value="tender">Tender</option><option value="experimental">Experimental</option><option value="scifi">Sci-fi</option><option value="action">Action</option><option value="satire">Satire</option><option value="docu">Documentary</option><option value="noir">Neo-noir</option></select></label>
+      <label class="switch"><input id="local" type="checkbox"><span>Local shoot<small>2 actors / micro-budget</small></span></label>
+      <label class="switch"><input id="light" type="checkbox"><span>Lighter prompts<small>Lower intensity</small></span></label>
+    </div><button type="button" id="roll" class="primary roll"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 3v8h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg> Roll idea</button></div>
+    <p class="note filter-note">Filters prefer matches; if needed, the original library widens the pool.</p>
+    <section class="hero" aria-labelledby="concept-title">
+      <div class="piece-head"><span class="overline" id="concept-title">The concept</span><div class="piece-actions"><button type="button" id="pin-concept" class="pin" aria-pressed="false" aria-label="Pin the concept"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 3 6 6-4 2-2 5-2 2-2-4-7 7m0-9 2-2 5-2 2-4 2-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pin</span></button><button type="button" class="piece-roll" id="roll-concept" aria-label="Roll concept again">↻</button></div></div>
+      <p class="concept-text" id="piece-concept"></p><div class="hero-footer"><span id="pin-total">Nothing pinned yet.</span><span>Pin what you love, roll the rest.</span></div>
+    </section>
+    <div class="parts-heading"><h2>Build the brief</h2><p>One piece at a time, or keep rolling.</p></div>
+    <div class="pieces" id="pieces"></div>
+    <p id="setting-note" class="setting-note" hidden></p>
+    <div class="bottom-actions"><div><button id="save-brief" class="secondary" type="button">Save idea</button><button id="export-brief" class="secondary" type="button">Export brief</button></div><button id="start-draft" class="primary" type="button">Open draft <span aria-hidden="true">↗</span></button></div>
+  </section>
+  <section id="draft" role="tabpanel" aria-labelledby="tab-draft" hidden>
+    <div class="draft-layout"><div class="draft-sheet">
+      <div class="section-title"><div><h2>Write the story</h2><p>The brief is your raw material. The script is yours.</p></div><span class="draft-indicator" id="draft-indicator">Private draft</span></div>
+      <label for="title">Working title</label><input id="title" autocomplete="off" maxlength="160" placeholder="Untitled story">
+      <label for="logline">Logline</label><textarea id="logline" rows="3" placeholder="One sentence. Who, what, why now?"></textarea>
+      <h3>Story beats</h3>
+      <div class="beat"><label for="opening"><span>1</span> Opening</label><textarea id="opening" rows="4" placeholder="What do we see first?"></textarea></div>
+      <div class="beat"><label for="turn"><span>2</span> Turning point</label><textarea id="turn" rows="4" placeholder="What changes the stakes?"></textarea></div>
+      <div class="beat"><label for="ending"><span>3</span> Ending</label><textarea id="ending" rows="4" placeholder="What image or choice ends it?"></textarea></div>
+      <label for="notes">Scenes, dialogue or shot notes</label><textarea id="notes" rows="5" placeholder="Write freely."></textarea>
+      <div class="bottom-actions draft-actions"><button id="save-draft" class="primary" type="button">Save snapshot</button><button id="export-draft" class="secondary" type="button">Export Markdown</button><button id="export-json" class="secondary" type="button">Export editable JSON</button></div>
+    </div><aside class="reference"><div class="reference-head"><h3>Brief reference</h3><button type="button" id="use-current" class="text-btn">Use current pieces</button><button type="button" id="new-draft" class="text-btn">New draft from brief</button></div><p class="note" id="reference-note">This snapshot stays stable while you roll new prompts.</p><dl id="reference"></dl><p class="note">Drafts and saved snapshots stay in this browser. Download a file to keep them elsewhere.</p></aside></div>
+  </section>
+  <section id="saves" role="tabpanel" aria-labelledby="tab-saves" hidden>
+    <div class="section-title library-title"><div><h2>Your ideas</h2><p>Return to a spark or continue a draft.</p></div><label for="import-file" class="secondary import-label">Import JSON<input id="import-file" type="file" accept=".json,application/json"></label></div>
+    <div id="saved-list" class="saved-list"></div>
+    <section id="legacy-panel" class="legacy" hidden><h3>From the older generator</h3><p>Read-only legacy concepts. Open one as a new working copy; this tool never rewrites the older saves.</p><div id="legacy-list" class="saved-list"></div></section>
+  </section>
+  <footer class="foot"><span>Built for making things, not just collecting ideas.</span><span>Curated LaB prompt library · No AI calls · Browser-local saves</span></footer>
+</main></body></html>

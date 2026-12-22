@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#161716"><title>Golden Hour Loft · LaB Media</title>
+<link rel="icon" href="assets/mark.png" type="image/png">
+<link rel="stylesheet" href="loft.css">
+<script src="sun-calc.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="loft.js"></script>
+</head>
+<body>
+<a href="#controls" class="skip">Skip to lighting controls</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Back to LaB Viewfinder"><span aria-hidden="true">←</span><span>Back to LaB</span><span class="divider"></span><span class="edition">Lighting study</span></a>
+  <a class="old" href="https://labmedia.work/sun.html">Full light planner ↗</a>
+</header>
+<main>
+  <section id="stage" class="stage" aria-label="Interactive three-dimensional loft">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="stage-top">
+      <div class="title"><h1>Golden Hour Loft</h1><p>Southwest-facing studio · Shelby Township, MI</p></div>
+      <div class="view-info"><span class="view-dot"></span><span id="viewLabel">At the window</span></div>
+    </div>
+    <div id="loader" class="loading" role="status">Opening the loft…</div>
+    <div id="fallback" class="fallback" hidden role="status"><strong>3D image unavailable.</strong><p>The sun calculations and time controls still work. Open a WebGL-enabled browser to move around the room.</p></div>
+    <p class="drag-label"><span class="drag-icon">↔</span> Drag to turn · or use the arrows</p>
+    <div class="turn" role="group" aria-label="Turn the view"><button id="turnLeft" aria-label="Turn left 45 degrees">‹</button><button id="turnRight" aria-label="Turn right 45 degrees">›</button></div>
+  </section>
+  <section id="controls" class="controls" aria-label="Golden Hour lighting controls">
+    <div class="control-intro">
+      <div><p class="label">Michigan local time</p><output id="clock" for="scrub">4:30 PM</output></div>
+      <div class="sun-readout"><span id="phase">Evening golden hour</span><span id="sunData">Solar angle</span></div>
+    </div>
+    <div class="time-box">
+      <label class="sr" for="scrub">Time of day</label>
+      <input id="scrub" type="range" min="300" max="1200" value="990" step="1">
+      <div class="ticks"><span id="firstTick">Dawn</span><span id="lastTick">Dusk</span></div>
+      <div class="presets" role="group" aria-label="Choose time of day">
+        <button data-light="dawn">Dawn</button><button data-light="noon">Noon</button><button data-light="gold">Gold</button><button data-light="blue">Blue</button>
+      </div>
+    </div>
+    <div class="date-row"><label for="date">Date</label><input id="date" type="date" min="2000-01-01" max="2099-12-31"></div>
+    <div class="settings">
+      <div class="setting"><span class="setting-label">Outside</span><div class="seg" role="group" aria-label="Outdoor condition"><button id="clear" aria-pressed="true">Clear</button><button id="snow" aria-pressed="false">Snow</button></div></div>
+      <div class="setting"><span class="setting-label">Room lamps</span><div class="seg" role="group" aria-label="Room lamps"><button data-lamps="auto" aria-pressed="true">Auto</button><button data-lamps="off" aria-pressed="false">Off</button><button data-lamps="on" aria-pressed="false">On</button></div></div>
+      <div class="setting"><span class="setting-label">Studio softbox</span><button id="softbox" class="switch" aria-pressed="false"><span class="switch-dot"></span><span id="softboxLabel">Off</span></button></div>
+    </div>
+    <div class="view-control"><p class="label">Look around</p><div class="stations" role="group" aria-label="Choose a room view"><button data-view="window" aria-pressed="true">Window</button><button data-view="lounge" aria-pressed="false">Lounge</button><button data-view="set" aria-pressed="false">Light set</button><button data-view="desk" aria-pressed="false">Desk</button></div></div>
+    <details class="notes"><summary>Light details</summary><p id="facts"></p><p>Sun position is calculated for the selected date in Shelby Township. Snow is a visual scenario, not a weather forecast. Lamp and softbox controls are illustrative, not a photometric meter.</p></details>
+  </section>
+</main>
+<noscript><p class="nojs">JavaScript is needed for the interactive loft. <a href="https://labmedia.work/sun.html">Open the existing light planner.</a></p></noscript>
+</body>
+</html>
