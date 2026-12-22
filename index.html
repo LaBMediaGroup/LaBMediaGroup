@@ -133,6 +133,27 @@ body.wide #view{cursor:default}
 .pg-world-copy .pg-world-mode{font:500 13px/1.45 var(--sans);border-left:3px solid #846938;padding:5px 12px;margin:20px 0}
 .pg-world-copy details{border-top:1px solid #756c5e;padding:8px 0}
 .pg-world-copy summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.pg-experiments{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-family:var(--sans)}
+.pg-experiments>h3{grid-column:1/-1;font:700 clamp(30px,6vw,48px)/1 var(--sans);letter-spacing:-.06em;margin:0 0 4px}
+.pg-lab-card{min-width:0;background:#222b25;color:#f6eedc;padding:18px;border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.pg-lab-card:nth-of-type(2){background:#cfc0a3;color:#1a2823}
+.pg-lab-card.pg-split{background:#29231c;grid-column:1/-1}
+.pg-card-top{display:flex;justify-content:space-between;gap:10px;font:500 11px/1.2 var(--mono);margin-bottom:12px}
+.pg-lab-card h4{font:700 clamp(24px,4vw,40px)/1 var(--sans);letter-spacing:-.06em;margin:12px 0 6px}
+.pg-lab-card p{font:400 15px/1.45 var(--sans);margin:0 0 16px;max-width:44ch}
+.pg-card-link{display:flex;align-items:center;min-height:44px;font-weight:700;color:inherit;text-decoration:none;border-top:1px solid currentColor;margin-top:auto}
+.pg-card-link:focus-visible{outline:3px solid #e8bc54;outline-offset:3px}
+.pg-real-preview{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:3px}.pg-lab-card video{display:block;width:100%;max-height:420px;background:#171310;aspect-ratio:16/9;object-fit:contain;border-radius:3px}
+.pg-light-art,.pg-loft-art{height:165px;background:#151e1b;position:relative;overflow:hidden;border-radius:3px}
+.pg-light-floor{position:absolute;bottom:-22%;left:8%;width:83%;height:63%;background:#3c483f;transform:perspective(450px) rotateX(49deg);border-top:1px solid #7b7c6b}
+.pg-light-beam{position:absolute;top:22%;left:5%;width:91%;height:76%;background:linear-gradient(125deg,#ead18d85,#ead18d00 67%);clip-path:polygon(0 0,22% 0,89% 100%,32% 100%);filter:blur(3px)}
+.pg-light-subject{position:absolute;left:48%;top:35%;width:33px;height:47px;border-radius:50%;background:linear-gradient(95deg,#d9c5a3,#555b51 72%);box-shadow:0 25px 0 -4px #454c43}
+.pg-loft-art{background:#9c8b6b;border:6px solid #383f35}
+.pg-loft-art i{position:absolute;inset:8% 38% 14% 8%;border:5px solid #2a322b;background:linear-gradient(#90b1cc 0%,#efc482 58%,#8e916f 59%);box-shadow:inset 0 0 0 2px #42483c}
+.pg-loft-art i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#303930 48%,#303930 51%,transparent 52%),linear-gradient(transparent 48%,#303930 49%,#303930 52%,transparent 53%)}
+.pg-loft-art b{position:absolute;bottom:0;left:0;width:90%;height:45%;background:linear-gradient(120deg,#e3bd7b8a,#e5bd7b00 80%);clip-path:polygon(17% 0,47% 0,100% 100%,0 100%)}
+@media(max-width:600px){.pg-experiments{grid-template-columns:1fr}.pg-lab-card.pg-split{grid-column:auto}}
+
 @media(prefers-reduced-motion:reduce){.pg-letters i,.pg-world img{transition:none}.pg-world:hover img,.pg-world:focus-visible img{transform:none}}
 
 
@@ -1278,7 +1299,7 @@ const P=[
     txt:'<span class="pg-wall" aria-hidden="true"><span class="pg-letters"><i>p</i><i>l</i><i>a</i><i>y</i></span><strong>ground</strong><small>Things I built to explore</small></span>', cls:'t-photo',
     exp:{iso:200,f:4.5,sh:250,lv:.72},
     meta:['Playable experiments','Built at LaB Media'],
-    line:'A place for the things I make just to see if they can exist. First up: a little world with a mind of its own.',
+    line:'A place for my real experiments: a little world, tools to try, and a few studies in how a website can feel.',
     show:'playground', facts:[]
   },
   {
@@ -2409,6 +2430,11 @@ function playgroundHTML(){
     </a>
     <div class="pg-world-copy"><p class="pg-world-label">LaBcoon / interactive 3D experiment</p><h3>He lives at the pond.</h3><p>I wanted to see what happens when a little raccoon has his own needs, moods, a place to live, and things to discover. Walk the field, find him, explore his little world and see a night of his simulated life.</p><p class="pg-world-mode">Replay mode: this is an actual recorded simulation, not a live conversation or a new model request.</p>
     <details><summary>How it was built</summary><p>Blender character, custom rig and locomotion; a browser 3D world with real places, weather, a clock and a needs-driven brain. This showcase plays back its existing event stream. The separate live brain is not connected from this link.</p></details>
+    </div>
+    <div class="pg-experiments"><h3>More to explore.</h3>
+      <article class="pg-lab-card pg-light"><div class="pg-card-top"><span>Room Light / Stage V1</span><span>Interactive</span></div><img class="pg-real-preview" src="a/room-light-stage-preview.jpg" alt="Actual 3D Room Light Stage with two lights and their shadows" width="850" height="514" loading="lazy"><h4>Light the room.</h4><p>Move real-time 3D key and fill fixtures, check shadows from three views, and compare A/B. The original guide stays in Tools.</p><a href="room-light-stage.html" class="pg-card-link">Open Room Light Stage ↗</a></article>
+      <article class="pg-lab-card pg-loft"><div class="pg-card-top"><span>Golden Hour / Studio experiment</span><span>Interactive</span></div><img class="pg-real-preview" src="a/loft-preview.jpg" alt="Actual interactive loft, with late afternoon light through the large window" width="850" height="531" loading="lazy"><h4>Follow the light.</h4><p>Step into the existing 3D Late Light Loft, scrub the date and time, see sun through the modeled window and move between stations.</p><a href="studio/#window" class="pg-card-link">Open Golden Hour Studio ↗</a></article>
+      <article class="pg-lab-card pg-split"><div class="pg-card-top"><span>Splitbone Studios / unsolicited concept</span><span>3D study</span></div><video controls playsinline preload="none" poster="a/3d/splitbone-room.webp" aria-label="Original Splitbone studio virtual camera study"><source src="a/3d/splitbone-room.mp4" type="video/mp4"></video><h4>A recording studio, rebuilt.</h4><p>An original 3D scene and camera study for an independent speculative website redesign. Not commissioned or pitched. Full private site mockups aren't included here.</p></article>
     </div>
   </section>`;
 }
