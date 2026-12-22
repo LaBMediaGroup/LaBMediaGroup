@@ -897,9 +897,12 @@ body.wide .hint{opacity:0}
 @media(max-width:360px){.end-credit{padding-inline:11px;font-size:10px}.end-credit a,.shelby-credit{gap:4px}}
 .bp-cut{
   position:fixed;inset:0;z-index:35;pointer-events:none;
-  display:grid;place-items:center;
-  background:#151714;color:#f5edda;
+  background:transparent;color:#171714;
 }
+.bp-cut .bp-edge,.bp-cut .bp-trail,.bp-cut .bp-cover{position:absolute;inset:0;will-change:clip-path;clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+.bp-cut .bp-edge{background:#d4ed4a}
+.bp-cut .bp-trail{background:#a7b946}
+.bp-cut .bp-cover{background:#eee9df;display:grid;place-items:center}
 .bp-cut b{font:700 clamp(52px,13vw,114px)/1 var(--sans);letter-spacing:-.12em;padding-right:.12em}
 .bp-cut i{font-style:normal;color:#d4ed4a}
 
@@ -1130,8 +1133,49 @@ body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.lab
 @keyframes vfTag{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.tgate{transition:none}.tcap small{animation:none!important}.frame.vf-first i,.frame.vf-first::before,.frame.vf-first::after{animation:none}}
 </style>
+<!-- First-entry LaB macro-logo intro. Former directory art is unchanged. -->
+<style>
+#lab-brand-entry{display:none}
+html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-index:2147483000;background:#101311;overflow:hidden;touch-action:manipulation;overscroll-behavior:none;isolation:isolate}
+#lab-brand-entry canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lab-brand-entry button{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-width:70px;min-height:44px;padding:0 12px;border:1px solid #777b70;border-radius:3px;background:#101311;color:#f1f3eb;font:12px/1 ui-monospace,monospace;letter-spacing:.06em}
+#lab-brand-entry button:focus-visible{outline:2px solid #ffd23a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html.lab-brand-running #lab-brand-entry{display:none}}
+</style>
+<script>
+(() => {
+  const root=document.documentElement;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const nav=performance.getEntriesByType('navigation')[0]?.type;
+  let seen=false;
+  try { seen=sessionStorage.getItem('lab.homeMacroIntro.v1')==='1'; sessionStorage.setItem('lab.homeMacroIntro.v1','1'); } catch {}
+  if(seen||location.hash||nav==='back_forward'||nav==='reload'||reduced.matches) return;
+  let timer;
+  const listener=new AbortController();
+  const gate=window.labBrandEntry={active:true,finish(){
+    if(!gate.active)return;
+    gate.active=false;
+    clearTimeout(timer);
+    listener.abort();
+    root.classList.remove('lab-brand-running');
+    document.querySelector('#lab-brand-entry')?.setAttribute('hidden','');
+    document.dispatchEvent(new Event('lab-brand-finish'));
+  }};
+  root.classList.add('lab-brand-running');
+  // Immediate skip on user input, never leave a broken splash in front of working controls.
+  const options={capture:true,signal:listener.signal};
+  addEventListener('keydown',e=>{gate.finish();e.stopImmediatePropagation();if(e.key!=='Tab')e.preventDefault();},options);
+  addEventListener('pointerdown',e=>{if(!e.target.closest?.('#lab-brand-entry'))return;e.stopImmediatePropagation();},options);
+  addEventListener('click',e=>{if(e.target.closest?.('#lab-brand-entry')){gate.finish();e.stopImmediatePropagation();e.preventDefault();}},options);
+  addEventListener('pagehide',gate.finish,options);
+  reduced.addEventListener('change',gate.finish,options);
+  timer=setTimeout(gate.finish,2450);
+})();
+</script>
+<script type="module" src="/home-logo-entry.js?v=1"></script>
 </head>
 <body>
+<div id="lab-brand-entry" role="region" aria-label="LaB Media introduction"><canvas aria-hidden="true"></canvas><button type="button" aria-label="Skip introduction">Skip ↵</button></div>
 <noscript>
   <style>body{overflow:auto}.end-credit,#view,.hud,.cta,.fx-toggle{display:none!important}</style>
   <main style="max-width:38rem;padding:2rem;margin:auto;color:#f7eddb">
@@ -3451,17 +3495,20 @@ ballcapLink.addEventListener('click',e=>{
   if(bpCut)return;
   const panel=document.createElement('div');
   panel.className='bp-cut';panel.setAttribute('aria-hidden','true');
-  panel.innerHTML='<b>B<i>/</i>P</b>';
+  panel.innerHTML='<div class="bp-edge"></div><div class="bp-trail"></div><div class="bp-cover"><b>B<i>/</i>P</b></div>';
   document.body.append(panel);bpCut=panel;
   let leaving=false;
   const go=()=>{if(leaving||bpCut!==panel)return;leaving=true;clearTimeout(bpFallback);location.assign(ballcapLink.href)};
-  const wipe=panel.animate([
-    {clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)'},
-    {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',offset:.78},
-    {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}
-  ],{duration:410,easing:'cubic-bezier(.38,0,.24,1)',fill:'both'});
+  const w=innerWidth, h=innerHeight;
+  const lean=Math.min(w*.48,h*.36), blade=Math.max(22,Math.min(64,w*.065));
+  const cut=x=>`polygon(0 0,${x+lean}px 0,${x}px 100%,0 100%)`;
+  const start=-lean-blade-2, finish=w+2;
+  const timing={duration:490,easing:'cubic-bezier(.38,0,.24,1)',fill:'both'};
+  panel.querySelector('.bp-edge').animate([{clipPath:cut(start+blade)},{clipPath:cut(finish+blade),offset:.86},{clipPath:cut(finish+blade)}],timing);
+  panel.querySelector('.bp-trail').animate([{clipPath:cut(start+blade*.3)},{clipPath:cut(finish+blade*.3),offset:.86},{clipPath:cut(finish+blade*.3)}],timing);
+  const wipe=panel.querySelector('.bp-cover').animate([{clipPath:cut(start)},{clipPath:cut(finish),offset:.86},{clipPath:cut(finish)}],timing);
   wipe.finished.then(go,go);
-  bpFallback=setTimeout(go,550);
+  bpFallback=setTimeout(go,650);
 });
 addEventListener('pageshow',clearBallcapCut);
 function liftHearts(){
@@ -3952,12 +3999,9 @@ function init(){
     setTimeout(()=>hint.classList.remove('show'),4700);
   };
   if(reduce){setTimeout(showHint,600);return}
-  // Repeat visits go straight to the wall: the opening move is a first-visit thing (Sideband #507).
-  if(introSeen()){setTimeout(showHint,400);return}
-  document.fonts.ready.then(()=>setTimeout(()=>{
-    // Don't start the opening move over someone already using the viewfinder.
-    if(!isOpen&&!zoomedOut&&!zooming&&!pointers.size&&cur===4){markIntroSeen();tour(()=>{frameLock();showHint()})}
-  },260));
+  // The macro-logo overlay owns first-entry motion. Do not start the previous camera tour underneath it.
+  if(window.labBrandEntry?.active) document.addEventListener('lab-brand-finish',()=>setTimeout(showHint,250),{once:true});
+  else setTimeout(showHint,400);
 }
 
 function introSeen(){try{return localStorage.getItem('lab.introSeen')==='1'}catch(e){return false}}
