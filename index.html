@@ -1518,7 +1518,9 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-room{position:absolute;inset:0;overflow:hidden;isolation:isolate;opacity:0;pointer-events:none}.moz-room.here{opacity:1;pointer-events:auto}
 .moz-room:before{content:"";position:absolute;z-index:1;inset:0;background:#0d0c08;opacity:var(--dim,0);pointer-events:none}
 .moz-light{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;visibility:hidden}.moz-light path:nth-child(1){stroke:#ffb45a;stroke-opacity:.16;stroke-width:34}.moz-light path:nth-child(2){stroke:#ffc477;stroke-opacity:.34;stroke-width:13}.moz-light path:nth-child(3){stroke:#fff0d2;stroke-width:3.5}
-.moz-room video{transform-origin:0 0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px) 50%}
+.moz-pic{position:absolute;inset:0;transform-origin:0 0}.moz-pic :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px) 50%;background-size:cover;background-position:var(--px) 50%}
+.moz-pic video,.moz-page video,.moz-last{opacity:0}.moz-pic video.live,.moz-page video.live{opacity:1}.moz-last{transition:opacity .9s ease}.moz-last.on{opacity:1}
+.moz-shot img,.moz-pane img{background-size:cover;background-position:50%}
 .moz-room:after{content:"";position:absolute;inset:auto 0 0;height:64%;background:linear-gradient(#14150f00,#14150f8a 45%,#14150fd9);opacity:var(--copy,1);pointer-events:none}
 .moz-pin{position:absolute;z-index:3;width:max-content;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;color:#292a23;text-decoration:none;transform:translate(-4px,-50%);visibility:hidden;opacity:var(--copy,1);transition:visibility 0s .6s}
 .moz-pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 4px),-50%)}
@@ -1534,7 +1536,7 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-page::backdrop{background:#14150fb8}.moz-page[open]::backdrop{animation:moz-dim .6s ease-out}.moz-page.going::backdrop{opacity:0;transition:opacity .4s}@keyframes moz-dim{from{opacity:0}}
 .moz-page.moving{overflow:hidden}.moz-page.moving .moz-page-x{opacity:0}
 .moz-page-in{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
-.moz-page figure{margin:0;min-height:min(60vh,760px);position:relative}.moz-page video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.moz-page [src*=pin-painting]{object-position:12% 50%}
+.moz-page figure{margin:0;min-height:min(60vh,760px);position:relative}.moz-page figure :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:50%}.moz-page [src*=pin-painting]{object-position:12% 50%}
 .moz-page-words{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(84px,7vw,140px) clamp(26px,3vw,68px) clamp(28px,3vw,64px)}
 .moz-page h3{margin:0;font:400 clamp(36px,3.5vw,78px)/1 var(--bodoni);letter-spacing:-.035em;text-wrap:balance}
 .moz-page p{margin:clamp(18px,1.6vw,34px) 0 0;font:400 clamp(17px,1.2vw,27px)/1.5 var(--serif);text-wrap:pretty}
@@ -1577,7 +1579,7 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 @media(max-width:849px){.moz-lights{flex-wrap:wrap;gap:34px 22px}.moz-lights button{flex:0 1 auto;width:calc(var(--r)*41vw)}.moz-lights [data-shape=lounge]{width:100%}.moz-lights [data-shape=stair]{width:46vw}.moz-lights [data-shape=painting]{width:25.3vw}.moz-end-go{flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.moz-light{display:none}.moz-pane,.moz-pane img{transition:none!important}.moz-lights button:hover .moz-pane{transform:none}}
 .moz-end{grid-column:1/-1;left:0;margin-left:0}
-@media(max-width:849px){.moz-walk{height:calc(100svh + 570svh)}.moz-room video{object-position:var(--pm) 50%}
+@media(max-width:849px){.moz-walk{height:calc(100svh + 570svh)}.moz-pic :is(img,video){object-position:var(--pm) 50%;background-position:var(--pm) 50%}
  .case-moz .case-moz-title{font-size:23vw;line-height:.84;white-space:normal;padding-top:calc(78px + var(--sat))}.case-moz .moz-opening .moz-cover{object-position:22% 50%}
  .moz-deck{bottom:calc(96px + var(--sab))}.case-moz .moz-opening .player .pl{left:var(--edge);right:auto;bottom:calc(26px + var(--sab));padding:14px 22px}
  .moz-story{grid-template-columns:minmax(0,1fr);row-gap:46px;padding:0 0 96px}.moz-story-words{padding-inline:var(--edge)}
@@ -3491,10 +3493,13 @@ const MOZ_ROOMS=[
   {k:'stair',t:'“It definitely steals the show.”',p:'The client’s dog didn’t like the little metal staircase that was here before. This one is walnut, and a father and daughter did the plaster by hand.',pin:{h:'“It is so smooth and perfect, I was so blown away.”',b:'Lyzz, on the father and daughter who did the plaster. Under it is a custom walnut staircase, finished in lime wash.',c:'First place, Stair and Railing. 2025 Detroit Design Awards, MOZ Interiors with Nightingale Co.',s:'See the award at Detroit Design',d:[.7,.22],m:[.6,.24],side:'r',t:'First place, Stair and Railing',p:'2025 Detroit Design Awards',u:'https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/#:~:text=custom%20walnut%20staircase'},at:260,x:.5,m:.6,alt:'Looking down the walnut spiral stairs'},
   {k:'painting',t:'Painted for this space',p:'Lyzz hung work by local artists all through the loft. This one is by Anthony Brass. We made a film about him, too.',goto:['ab','Meet Anthony'],pin:{h:'Signed in the corner',b:'Several paintings in the loft were made for it by local artists. Anthony’s hangs by the front door. We made a film about him, too.',c:'Painted by Anthony Brass',go:['ab','Meet Anthony'],s:'See his paintings on his site',d:[.383,.55],m:[.24,.3],side:'r',t:'Anthony Brass',p:'See his paintings',u:'https://www.anthonybrass.com/'},at:4,x:.5,m:.17,alt:'Tall botanical painting by Anthony Brass beside the lit bar'}
 ];
+// A few pixels of each picture, so a slow phone sees the room's colors before the picture arrives.
+const MOZ_TINY={'wall':'UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASogABIAP/3+/3+/ure/qAqr8D+JZQAAfkfd1KUF5O7uX8AA+bNVY0PYMGbw+whVxIiYZ9VlYETDmtx37NkN4oHiwMCAAA==','nook':'UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASogABIAP/3+/3+/vDcyMAgD8D+JQAAHmmYiejCDnZUalYAA+chDF91WKUxToT9scQjTrKiSqHaQcS34o0PFoGVUQGnAAAAA','bar':'UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASogABIAP/3+/3+/uba7sBgIA/A/iWIAyNQoDpluaxq2qADEuhZyr0fDZ8h7tYktqWZtwALJoFjOnrVrbYgAAAAA','lounge':'UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASogABIAP/3+/3+/vTY/sBgIA/A/iWMAAAHS+WRUFAD9G/MXydeM7o3VEVWTmQpDCwwnwt3isFF0j6pVuzfAAAAA','stair':'UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASogABIAP/3+/3+/vLcyMAgD8D+JZADNwBgCYBEw78apwOwIAAD9EqOGZKOVjf348QpXuGXEv/eStWPK+5Zrj0hgAAA=','painting':'UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASogABIAP/3+/3+/ubayMBgIA/A/iWMAAHR0W6k5KkwfbQFAAPcT15yxovinyKTJUwiIBQ5mbJizBcgpoqxPCEAA','pin-nook':'UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASogABIAP/3+/3+/uzu7sAwD8D+JYwAAJU0tVSQsYAD7ZhmDccZXQsoyTHfAozhIz5fQVm0AAAA=','pin-bar':'UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASogABIAP/3+/3+/urc7qAqr8D+JQBjegiOzSJ4K4uTsr2C0gADzClS87OC81cKfeg3wD9LX5lROJ0ewXtfFeNfKAAA=','pin-lounge':'UklGRkgAAABXRUJQVlA4IDwAAADwAgCdASogABIAP/3+/3+/u7ayMAgD8D+JZQAAbXe+gAD+v3m37lNurw8l7SS2lnAVgVBwTiucxbA4AAA=','pin-stair':'UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASogABIAP/3+/3+/vD+yMBgMA/A/iWMAAHs+iST4rujkDBAA/Q+tWoLGOFOMtwz9QRSWPRC0bb7UUYpPPcqYEAAA','pin-painting':'UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASogABIAP/3+/3+/vDcyMAgD8D+JYwDPZAEaIFkNYwAA9VBJsxSNt/NOCKwvOvRjq7WRvAAAAAA=','lyzz':'UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoUABoAP/3+/3+/uziyKAqr8D+JQAAC8VhzsE5X8AAAxO8RCquau7Icnhzfk7ylKAziOAAA','mirror':'UklGRjoAAABXRUJQVlA4IC4AAADwAgCdASoUAA4AP/3+/3+/urayMAgD8D+JZQAAHYwVAAD5mQ3SEqG9IsyAgAAA','partition':'UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoUABoAP/3+/3+/ujWyKAgD8D+JQAAHRZKh2bxQAAD+suutFErCZvo0Xpdaggq4eiS9Z+4AAAA=','onyx':'UklGRj4AAABXRUJQVlA4IDIAAAAwAwCdASoUABIAP/3+/3+/u7a7t/VYA/A/iWUAzUgYL34IAP0Kl0ja//yyB18CQf4AAA=='};
+const mozTiny=k=>`background-image:url(data:image/webp;base64,${MOZ_TINY[k]})`;
 // The end card: the facts in a few sentences, then the five rooms, lit one by one, each a way back into the film.
 function mozEndingHTML(p){const R=[['nook','The cove',.8,17],['bar','The wet bar',.8,42],['lounge','The lounge',1.5,50],['stair','The staircase',1,19],['painting','By Anthony Brass',.55,12]];return `<section class="moz-end" aria-label="About the film">
   <p class="moz-end-words">Designed by Lyzz of MOZ Interiors and built by Nightingale. Filmed in Royal Oak in one day, July 1, 2024. I shot A-cam and edited, and Larry ran B-cam.</p>
-  <div class="moz-lights">${R.map(([k,t,r,x],n)=>{const at=MOZ_ROOMS.find(m=>m.k===k).at,c=Math.floor(at/60)+':'+String(at%60).padStart(2,'0');return`<button type="button" class="moz-watch" data-at="${at}" data-shape="${k}" style="--r:${r};--x:${x}%;--n:${n}" aria-label="${t}: watch the film from ${c}"><span class="moz-pane"><img src="a/moz-walk/${k==='bar'?k:k+'-end'}.webp" alt="" decoding="async"></span><span class="moz-pane-name">${t}</span><span class="moz-pane-time">${c}</span></button>`}).join('')}</div>
+  <div class="moz-lights">${R.map(([k,t,r,x],n)=>{const at=MOZ_ROOMS.find(m=>m.k===k).at,c=Math.floor(at/60)+':'+String(at%60).padStart(2,'0');return`<button type="button" class="moz-watch" data-at="${at}" data-shape="${k}" style="--r:${r};--x:${x}%;--n:${n}" aria-label="${t}: watch the film from ${c}"><span class="moz-pane"><img data-src="a/moz-walk/${k==='bar'?k:k+'-end'}.webp" alt="" decoding="async" style="${mozTiny(k)}"></span><span class="moz-pane-name">${t}</span><span class="moz-pane-time">${c}</span></button>`}).join('')}</div>
   <div class="moz-end-go"><a class="moz-end-visit" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a><button type="button" class="endcta" data-goto="say">Say hi →</button></div>
   <button type="button" class="moz-inline-back">← Back to Viewfinder</button>
   <p class="moz-end-note">The staircase and the fireplace each won first place at the <a href="https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/" target="_blank" rel="noopener">2025 Detroit Design Awards</a>, for MOZ Interiors with Nightingale Co. The finished loft, photographed by Shelby Dubin, is on <a href="https://www.mozinteriors.com/italiamod" target="_blank" rel="noopener">Lyzz’s site as Italia Mod</a>.</p>
@@ -3511,13 +3516,13 @@ function mozEditorialHTML(p,f){
       <figcaption class="moz-deck">1970s Italy,<br>by way of Royal Oak.</figcaption>
     </figure>
     <section class="moz-story" aria-label="About the loft">
-      <figure class="moz-shot"><img src="a/moz-walk/lyzz.webp" alt="Lyzz in a rust jumpsuit, leaning on the green velvet sofa in front of the hanging fireplace" width="864" height="1080" loading="lazy"><figcaption>Lyzz, the designer behind MOZ Interiors.</figcaption></figure>
+      <figure class="moz-shot"><img src="a/moz-walk/lyzz.webp" alt="Lyzz in a rust jumpsuit, leaning on the green velvet sofa in front of the hanging fireplace" width="864" height="1080" style="${mozTiny('lyzz')}"><figcaption>Lyzz, the designer behind MOZ Interiors.</figcaption></figure>
       <div class="moz-story-words"><blockquote>“I thought of Italy, so this is what I consider 1970s Italy.”</blockquote>
       <p>The original loft was simple: metal and cement floors. Lyzz wanted an industrial building with a fresh face and its old bones left in, so the pieces that went in look like they’ve lived there for hundreds of years. Almost all of it is custom. She tells the story of each room herself, in the film.</p></div>
     </section>
     <section class="moz-walk" aria-label="A walk through the loft"><div class="moz-walk-stage">
       ${MOZ_ROOMS.map((r,n)=>`<article class="moz-room" data-room="${r.k}" style="--px:${r.x*100}%;--pm:${r.m*100}%">
-        <video muted playsinline preload="none" poster="a/moz-walk/${r.k}.webp?2" src="a/moz-walk/${r.k}.mp4?2" aria-label="${r.alt}"></video>
+        <div class="moz-pic"><img class="moz-still" fetchpriority="${n?'auto':'high'}" src="a/moz-walk/${mozTall()?'m-':''}${r.k}.webp?2" alt="${r.alt}" style="${mozTiny(r.k)}"><video muted playsinline preload="none" aria-hidden="true"></video></div>
         <button type="button" class="moz-pin ${r.pin.side}" data-pin="${r.k}" aria-haspopup="dialog"><i aria-hidden="true"></i><span><strong>${r.pin.t}</strong><span>${r.pin.p}</span></span></button>
         <div class="moz-room-copy"><h3>${r.t}</h3><div class="moz-room-side"><p>${r.p}</p><div class="moz-room-go">${r.goto?`<button type="button" data-goto="${r.goto[0]}">${r.goto[1]}</button>`:''}<button type="button" class="moz-watch" data-at="${r.at}">Watch from ${Math.floor(r.at/60)}:${String(r.at%60).padStart(2,'0')}</button></div></div></div>
       </article>`).join('')}
@@ -3526,9 +3531,9 @@ function mozEditorialHTML(p,f){
     </div></section>
     <dialog class="moz-page" aria-labelledby="mozPageTitle"><div class="moz-page-in"></div><button type="button" class="moz-page-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 16 16M16 2 2 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></dialog>
     <section class="moz-finds" aria-label="Three things to look for">
-      <figure class="moz-shot moz-find-mirror"><img src="a/moz-walk/mirror.webp" alt="Lyzz sliding a tall floor mirror aside to show a lit closet behind it" width="1540" height="1080" loading="lazy"><figcaption><strong>“The child in me really wanted this secret room.”</strong><span>The floor mirror is on a glider. The closet is behind it.</span><button type="button" class="moz-watch" data-at="289">Watch from 4:49</button></figcaption></figure>
-      <figure class="moz-shot moz-find-partition"><img src="a/moz-walk/partition.webp" alt="Tall wooden partition of interlocking squares beside a vintage record player" width="810" height="1080" loading="lazy"><figcaption><strong>Flown in from Italy</strong><span>A 1960s partition. They found it there and had it flown over.</span><a class="moz-press" href="https://www.detroitnews.com/story/life/home-garden/2026/12/18/how-to-mix-vintage-and-modern-decor-in-your-home/93228723007/" target="_blank" rel="noopener">In The Detroit News, December 18, 2026 ↗</a><button type="button" class="moz-watch" data-at="128">Watch from 2:08</button></figcaption></figure>
-      <figure class="moz-shot moz-find-onyx"><img src="a/moz-walk/onyx.webp" alt="Two round honey onyx stools beside a dark green marble fireplace" width="860" height="780" loading="lazy"><figcaption><strong>Honey onyx, on casters</strong><span>Custom stools from a French company. They arrived the morning of the shoot. The marble fireplace beside them is French, too, from the 1800s.</span><button type="button" class="moz-watch" data-at="172">Watch from 2:52</button></figcaption></figure>
+      <figure class="moz-shot moz-find-mirror"><img src="a/moz-walk/mirror.webp" alt="Lyzz sliding a tall floor mirror aside to show a lit closet behind it" width="1540" height="1080" fetchpriority="low" style="${mozTiny('mirror')}"><figcaption><strong>“The child in me really wanted this secret room.”</strong><span>The floor mirror is on a glider. The closet is behind it.</span><button type="button" class="moz-watch" data-at="289">Watch from 4:49</button></figcaption></figure>
+      <figure class="moz-shot moz-find-partition"><img src="a/moz-walk/partition.webp" alt="Tall wooden partition of interlocking squares beside a vintage record player" width="810" height="1080" fetchpriority="low" style="${mozTiny('partition')}"><figcaption><strong>Flown in from Italy</strong><span>A 1960s partition. They found it there and had it flown over.</span><a class="moz-press" href="https://www.detroitnews.com/story/life/home-garden/2026/12/18/how-to-mix-vintage-and-modern-decor-in-your-home/93228723007/" target="_blank" rel="noopener">In The Detroit News, December 18, 2026 ↗</a><button type="button" class="moz-watch" data-at="128">Watch from 2:08</button></figcaption></figure>
+      <figure class="moz-shot moz-find-onyx"><img src="a/moz-walk/onyx.webp" alt="Two round honey onyx stools beside a dark green marble fireplace" width="860" height="780" fetchpriority="low" style="${mozTiny('onyx')}"><figcaption><strong>Honey onyx, on casters</strong><span>Custom stools from a French company. They arrived the morning of the shoot. The marble fireplace beside them is French, too, from the 1800s.</span><button type="button" class="moz-watch" data-at="172">Watch from 2:52</button></figcaption></figure>
     </section>
   </div>`;
 }
@@ -3539,12 +3544,12 @@ function runMozPages(){
   const fold=()=>{const a=from.lastElementChild.getBoundingClientRect(),b=page.getBoundingClientRect();return`translate(${(a.left-b.left).toFixed(1)}px,${(a.top-b.top).toFixed(1)}px) scale(${(a.width/b.width).toFixed(4)},${(a.height/b.height).toFixed(4)})`};
   const open=(k,push=true)=>{const room=MOZ_ROOMS.find(m=>m.k===k),q=room?.pin;if(!q||page.open)return;from=pin.querySelector(`[data-pin="${k}"]`);leaving=false;move?.cancel();
     if(push&&history.state?.labProject){try{history.pushState({...history.state,mozPin:k},'')}catch(_){}}
-    const calm=still();inside.innerHTML=`<figure><video muted playsinline preload="auto" poster="a/moz-walk/pin-${k}${calm?'-end':''}.webp" src="a/moz-walk/pin-${k}.mp4" aria-hidden="true"></video></figure><div class="moz-page-words"><h3 id="mozPageTitle">${q.h}</h3><p>${q.b}</p><p class="moz-page-credit">${q.c}</p><div class="moz-page-go">${q.go?`<button type="button" data-goto="${q.go[0]}">${q.go[1]}</button>`:''}<a href="${q.u}" target="_blank" rel="noopener">${q.s} ↗</a></div></div>`;
+    const calm=still();inside.innerHTML=`<figure><img src="a/moz-walk/pin-${k}${calm?'-end':''}.webp" alt="" style="${mozTiny('pin-'+k)}">${calm?'':`<video muted playsinline preload="auto" src="a/moz-walk/pin-${k}.mp4" aria-hidden="true"></video>`}</figure><div class="moz-page-words"><h3 id="mozPageTitle">${q.h}</h3><p>${q.b}</p><p class="moz-page-credit">${q.c}</p><div class="moz-page-go">${q.go?`<button type="button" data-goto="${q.go[0]}">${q.go[1]}</button>`:''}<a href="${q.u}" target="_blank" rel="noopener">${q.s} ↗</a></div></div>`;
     const walk=pin.querySelector('.moz-walk');walk.dataset.hold='1';from.focus({preventScroll:true}); // the shot stays where it is while the page opens and closes
     page.showModal();page.scrollTop=0;shut.focus({preventScroll:true});const v=inside.querySelector('video');
-    if(calm)return;
+    if(calm)return;mozLive(v);
     from.classList.add('out');page.classList.add('moving');const box=fold();move=page.animate([{transform:box},{transform:'none'}],{duration:680,easing:'cubic-bezier(.3,.75,.15,1)'});
-    inside.animate([{opacity:0},{opacity:0,offset:.28},{opacity:1}],{duration:900});move.finished.then(()=>{page.classList.remove('moving');v.play().catch(()=>{})}).catch(()=>{})};
+    inside.animate([{opacity:0},{opacity:0,offset:.28},{opacity:1}],{duration:900});move.finished.then(()=>{page.classList.remove('moving');v.play().catch(e=>{if(e.name!=='AbortError'&&v.isConnected)v.previousElementSibling.src=`a/moz-walk/pin-${k}-end.webp`})}).catch(()=>{})};
   const fade=()=>{if(!page.open)return;const end=()=>{page.classList.remove('moving','going');move=null;page.close()};if(still()||!from?.isConnected){end();return}
     move?.cancel();page.classList.add('moving','going');inside.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});move=page.animate([{transform:'none'},{transform:fold()}],{duration:420,delay:90,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});const mine=move;move.finished.then(()=>{if(!page.open)return;end();mine.cancel()}).catch(()=>{})};
   const dismiss=()=>{if(!page.open||leaving)return;leaving=true;if(history.state?.mozPin){try{history.back();return}catch(_){}}fade()};
@@ -3559,27 +3564,46 @@ function runMozPages(){
   if(history.state?.mozPin)try{const{mozPin,...rest}=history.state;history.replaceState(rest,'')}catch(_){}
   cleanups.push(()=>{gone=true;pin.removeEventListener('click',pick);move?.cancel();if(page.open)page.close()});
 }
+// An upright phone only shows a slice of each wide shot, so it gets files cut to that slice (m-*).
+const mozTall=el=>{const w=el?.clientWidth||innerWidth,h=el?.clientHeight||innerHeight;return w<850&&w/h<.727};
+// Safari drops a clip's poster as soon as it is told to play. So the picture sits behind the clip, and the clip shows once it has drawn a frame.
+function mozLive(v,then){const on=()=>{if(v.classList.contains('live')||!v.src)return;v.classList.add('live');then?.()};v.addEventListener('timeupdate',()=>{if(v.currentTime>.05)on()});v.addEventListener('ended',on);v.addEventListener('playing',()=>v.requestVideoFrameCallback?.(()=>on()))}
 function runMozEditorial(){
   runMozEnding();runMozPages();
   // the tile's picture lands first, then the film cuts to the wide shot
-  const card=pin.querySelector('.moz-opening .player'),cover=new Image();cover.className='moz-cover';cover.alt='';cover.decoding='async';cover.src='a/moz-walk/cover.webp';
+  const card=pin.querySelector('.moz-opening .player'),cover=new Image();cover.className='moz-cover';cover.alt='';cover.decoding='async';cover.fetchPriority='high';cover.src=`a/moz-walk/${mozTall(pin.querySelector('.moz-opening'))?'m-':''}cover.webp`;
+  const first=card?.querySelector('img');if(first)first.style.cssText+=mozTiny('wall')+';background-size:cover;background-position:50%';
+  card?.querySelector('video')?.remove(); // the cover replaces the card's looping clip, so don't download it
+  const mark=setTimeout(()=>pin.querySelector('.moz-logo')?.classList.add('on'),3200);cleanups.push(()=>clearTimeout(mark));
   let cut=0,gone=false;cover.decode().then(()=>{if(gone||!card)return;card.querySelector('img').after(cover);cut=setTimeout(()=>{const l=pin.querySelector('.moz-logo i'),c=card.getBoundingClientRect(),d=l?.getBoundingClientRect();if(d?.width){const at=(m,size)=>(size/2+(m-size/2)/1.09).toFixed(1)+'px';card.style.setProperty('--sun',at(d.left+d.width/2-c.left,c.width)+' '+at(d.top+d.height/2-c.top,c.height))}cover.getBoundingClientRect();cover.classList.add('on');pin.querySelector('.moz-logo')?.classList.add('on')},reduce?0:1150)}).catch(()=>pin.querySelector('.moz-logo')?.classList.add('on'));cleanups.push(()=>{gone=true;clearTimeout(cut)});
   const shots=[...pin.querySelectorAll('.moz-shot')];if(reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)shots.forEach(e=>e.classList.add('seen'));else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{root:proj,rootMargin:'0px 0px -16% 0px'});shots.forEach(e=>io.observe(e));cleanups.push(()=>io.disconnect())}
   pin.querySelector('.moz-inline-back')?.addEventListener('click',()=>closeProject());
   const walk=pin.querySelector('.moz-walk');if(!walk)return;
-  const stage=walk.firstElementChild,rooms=[...walk.querySelectorAll('.moz-room')],screen=walk.querySelector('.moz-screen'),clips=rooms.map(r=>r.querySelector('video')),N=rooms.length,motion=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=.4,DRAW=.22,light=walk.querySelector('.moz-light'),lines=[...light.children];
+  const stage=walk.firstElementChild,rooms=[...walk.querySelectorAll('.moz-room')],screen=walk.querySelector('.moz-screen'),clips=rooms.map(r=>r.querySelector('video')),pics=rooms.map(r=>r.querySelector('.moz-pic')),stills=rooms.map(r=>r.querySelector('.moz-still')),N=rooms.length,motion=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=.4,DRAW=.22,light=walk.querySelector('.moz-light'),lines=[...light.children];
   pin.querySelectorAll('.moz-watch').forEach(b=>b.addEventListener('click',()=>openFilm('moz',b,+b.dataset.at)));
   const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),mix=(a,b,t)=>a+(b-a)*t,still=()=>reduce||motion.matches;
   // where a point of the film frame lands on this screen
   const at=(n,fx,fy)=>{const W=stage.clientWidth,H=stage.clientHeight,w=Math.max(W,H*16/9),h=w*9/16,px=W<850?MOZ_ROOMS[n].m:MOZ_ROOMS[n].x;return[(W-w)*px+fx*w,(H-h)*.5+fy*h,w,h]};
+  // Pictures first, then the clips one at a time. A clip that is still loading when you walk on is let go, so the next one gets the line.
+  const state=rooms.map(()=>'');let tall=mozTall(stage),pictures=false,wait=0,here=-1;
+  const file=(n,end)=>`a/moz-walk/${tall?'m-':''}${rooms[n].dataset.room}${end?'-end':''}.webp?2`;
+  const fetchClip=n=>{const v=clips[n];if(!v||state[n]||!pictures)return;state[n]='loading';v.preload='auto';v.src=`a/moz-walk/${tall?'m-':''}${rooms[n].dataset.room}.mp4?2`};
+  const drop=n=>{const v=clips[n];state[n]='';v.classList.remove('live');if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}};
+  // a clip that can't play (Low Power Mode, a very weak signal) settles as its last picture, label and all
+  const calm=n=>{if(state[n]==='calm'||state[n]==='live')return;drop(n);state[n]='calm';const e=new Image();e.className='moz-still moz-last';e.alt='';e.src=file(n,true);e.decode().then(()=>{if(state[n]!=='calm'||!walk.isConnected)return;pics[n].append(e);e.getBoundingClientRect();e.classList.add('on');rest(n)}).catch(()=>rest(n))};
+  const frames=()=>rooms.forEach((_,n)=>{const u=file(n,still());if(stills[n].getAttribute('src')!==u)stills[n].src=u});frames();
+  Promise.allSettled([...stills,...pin.querySelectorAll('.moz-shot img')].map(i=>i.decode())).then(()=>{pictures=true;if(!walk.isConnected)return;pin.querySelectorAll('.moz-pane img').forEach(i=>{i.src=i.dataset.src});tick()});
+  clips.forEach((v,n)=>{mozLive(v,()=>{state[n]='live'});v.addEventListener('ended',()=>{const e=new Image();e.src=file(n,true);e.decode().then(()=>{if(v.ended)stills[n].src=e.src}).catch(()=>{})});v.addEventListener('error',()=>{if(v.hasAttribute('src'))calm(n)})});
+  const reshape=()=>{if(mozTall(stage)===tall)return;tall=!tall;rooms.forEach((el,n)=>{drop(n);el.classList.remove('rest');pics[n].querySelector('.moz-last')?.remove()});here=-1;frames()};window.addEventListener('resize',reshape,{passive:true});
+  cleanups.push(()=>{clearTimeout(wait);window.removeEventListener('resize',reshape);clips.forEach((_,n)=>drop(n))});
   const poly=pts=>'polygon('+pts.map(q=>q.map(v=>v.toFixed(1)+'px').join(' ')).join(',')+')';
   // keep point c of a room's picture under (x,y) while its opening travels, and keep the opening [left, top, right, bottom] filled
-  const hold=(n,c,x,y,z,box)=>{const W=stage.clientWidth,H=stage.clientHeight;z=Math.max(z,(x-Math.max(0,box[0]))/c[0],(Math.min(W,box[2])-x)/(W-c[0]),(y-Math.max(0,box[1]))/c[1],(Math.min(H,box[3])-y)/(H-c[1]));clips[n].style.transform=`translate(${(x-c[0]*z).toFixed(1)}px,${(y-c[1]*z).toFixed(1)}px) scale(${z.toFixed(4)})`};
+  const hold=(n,c,x,y,z,box)=>{const W=stage.clientWidth,H=stage.clientHeight;z=Math.max(z,(x-Math.max(0,box[0]))/c[0],(Math.min(W,box[2])-x)/(W-c[0]),(y-Math.max(0,box[1]))/c[1],(Math.min(H,box[3])-y)/(H-c[1]));pics[n].style.transform=`translate(${(x-c[0]*z).toFixed(1)}px,${(y-c[1]*z).toFixed(1)}px) scale(${z.toFixed(4)})`};
   // where things sit in each clip as its camera moves, every half second: the bar's arch [x, y, radius], the fireplace [x, y, radius], the painting [left, right]
   const SPOTS={0:[[.705,.391,.056],[.722,.382,.062],[.738,.372,.067],[.748,.367,.07],[.752,.364,.071],[.754,.362,.072],[.755,.362,.072]],2:[[.466,.419,.033],[.465,.414,.037],[.465,.422,.041],[.465,.433,.048],[.465,.445,.056],[.467,.46,.065],[.469,.475,.076],[.473,.481,.086],[.475,.469,.094],[.477,.467,.1],[.478,.468,.101]],4:[[.157,.44],[.147,.429],[.136,.419],[.125,.407],[.115,.398],[.108,.391],[.103,.386],[.099,.382],[.098,.381],[.098,.381]]};
-  const spot=n=>{const a=SPOTS[n],q=Math.min(a.length-1.001,(clips[n].currentTime||0)*2),i=Math.floor(q);return a[i].map((v,k)=>mix(v,a[i+1][k],q-i))};
+  const spot=n=>{const a=SPOTS[n],q=Math.min(a.length-1.001,(state[n]==='calm'?99:clips[n].currentTime||0)*2),i=Math.floor(q);return a[i].map((v,k)=>mix(v,a[i+1][k],q-i))};
   // walk toward a point of the room we are leaving
-  const push=(n,x,y,t)=>{const z=1+.16*t;clips[n].style.transform=`translate(${(x*(1-z)).toFixed(1)}px,${(y*(1-z)).toFixed(1)}px) scale(${z.toFixed(4)})`};
+  const push=(n,x,y,t)=>{const z=1+.16*t;pics[n].style.transform=`translate(${(x*(1-z)).toFixed(1)}px,${(y*(1-z)).toFixed(1)}px) scale(${z.toFixed(4)})`};
   const grow=(from,to,t)=>from*Math.exp(Math.log(to/from)*t);
   // Each room opens in the shape of something in the loft. A line of light, like the strip in the bar, draws the shape first; then it opens.
   // A door gives back [the opening, the line].
@@ -3602,22 +3626,23 @@ function runMozEditorial(){
   const slide=t=>{const W=stage.clientWidth,b=screen.offsetWidth,x=mix(W,-b,(t+ease(t))/2);screen.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;return`inset(0 0 0 ${Math.max(0,Math.min(W,x+b*.5)).toFixed(1)}px)`};
   let raf=0,shown=null,last=0;
   // Each clip slows to a stop on its own. As it settles, the label finds its place on the thing it names.
-  const pins=rooms.map(r=>r.querySelector('.moz-pin')),rest=n=>rooms[n].classList.add('rest');
+  const pins=rooms.map(r=>r.querySelector('.moz-pin')),rest=n=>{if(rooms[n].classList.contains('rest'))return;rooms[n].classList.add('rest');new Image().src=`a/moz-walk/pin-${rooms[n].dataset.room}.webp`};
   const label=n=>{const el=rooms[n],W=el.clientWidth,H=el.clientHeight,tall=W<850,o=MOZ_ROOMS[n].pin[tall?'m':'d'],w=Math.max(W,H*16/9),h=w*9/16,px=tall?MOZ_ROOMS[n].m:MOZ_ROOMS[n].x,x=(W-w)*px+o[0]*w,y=(H-h)*.5+o[1]*h,p=pins[n],b=p.lastElementChild.offsetWidth,over=x+p.firstElementChild.offsetWidth+b-(W-16);p.style.left=x.toFixed(1)+'px';p.style.top=y.toFixed(1)+'px';p.style.setProperty('--slide',(tall?Math.max(16-(x-b/2),0)-Math.max(x+b/2-(W-16),0):MOZ_ROOMS[n].pin.side==='r'?-Math.max(over,0):0).toFixed(1)+'px')};
   const place=()=>rooms.forEach((_,n)=>label(n)),settle=e=>{const v=e.target;if(v.ended||v.duration-v.currentTime<1.5)rest(clips.indexOf(v))};
   clips.forEach(v=>{v.addEventListener('timeupdate',settle);v.addEventListener('ended',settle)});place();document.fonts?.ready.then(()=>{if(walk.isConnected)place()});window.addEventListener('resize',place,{passive:true});cleanups.push(()=>window.removeEventListener('resize',place));
-  const play=(on,...live)=>clips.forEach((v,n)=>{if(on&&live.includes(n)){if(v.paused&&!v.ended){v.muted=true;v.play().catch(e=>{if(e.name!=='AbortError')rest(n)})}}else if(!v.paused)v.pause()});
+  const play=(on,...live)=>clips.forEach((v,n)=>{if(on&&live.includes(n)){if(v.paused&&!v.ended&&v.hasAttribute('src')){v.muted=true;v.play().catch(e=>{if(e.name!=='AbortError')calm(n)})}}else if(!v.paused)v.pause()});
   const draw=now=>{raf=0;const v=proj.getBoundingClientRect(),r=walk.getBoundingClientRect(),seen=r.top<v.bottom&&r.bottom>v.top&&!document.hidden&&fp.hidden;
-    if(still()){rooms.forEach((el,k)=>{clips[k].style.transform='';el.style.clipPath='';el.style.opacity='';el.style.removeProperty('--copy');el.style.removeProperty('--dim')});rooms.forEach((el,k)=>{rest(k);const v=clips[k],e=`a/moz-walk/${el.dataset.room}-end.webp`;if(v.getAttribute('poster')!==e){v.poster=e;if(v.currentTime)v.currentTime=v.duration}});play(false);return}
+    if(still()){rooms.forEach((el,k)=>{pics[k].style.transform='';el.style.clipPath='';el.style.opacity='';el.style.removeProperty('--copy');el.style.removeProperty('--dim')});rooms.forEach((el,k)=>{rest(k);if(state[k]!=='calm'){drop(k);state[k]='calm';stills[k].src=file(k,true)}});return}
     const target=clamp((v.top-r.top)/Math.max(1,walk.offsetHeight-stage.offsetHeight))*(N-1+HOLD);
     // the camera eases after the scroll, and a hard flick can't rush a doorway
     if(shown===null||r.top>=v.bottom||r.bottom<=v.top)shown=target;else{const dt=last?Math.min(.05,(now-last)/1000):.016,d=target-shown,step=d*(1-Math.exp(-dt/.18)),most=Math.max(.45,Math.abs(d)*.9)*dt;shown=Math.abs(d)<.0008?target:shown+Math.max(-most,Math.min(most,step))}
     last=shown===target?0:now;if(last)tick();
     const f=shown,n=Math.min(N-1,Math.floor(f)),l=f-n,t=n<N-1?clamp((l-HOLD)/(1-HOLD)):0;
-    if(r.top<v.bottom+stage.offsetHeight)[n,n+1].forEach(k=>{if(clips[k]&&clips[k].preload==='none')clips[k].preload='auto'});
+    if(r.top<v.bottom+stage.offsetHeight&&r.bottom>v.top){rooms.forEach((_,k)=>{if((k<n||k>n+1)&&state[k]==='loading'&&clips[k].readyState<4)drop(k)});fetchClip(n);if(l>HOLD-.15||clips[n].readyState===4||state[n]==='calm')fetchClip(n+1)}
+    if(here!==(seen?n:-1)){here=seen?n:-1;clearTimeout(wait);if(seen)wait=setTimeout(()=>calm(n),7000)}
     const wood=n===1,u=wood?t:clamp((t-DRAW)/(1-DRAW)),going=t>0&&t<.995;
     screen.style.visibility=wood&&t>0?'visible':'hidden';
-    rooms.forEach((el,k)=>{const next=k===n+1&&t>0;el.classList.toggle('here',k===n||next);if(!next||!going)clips[k].style.transform='';el.style.clipPath=next&&going?'inset(100% 0 0)':'none';el.style.opacity='';el.style.setProperty('--dim',(k===n&&t>0?ease(clamp(t/.6))*.62:0).toFixed(3));el.style.setProperty('--copy',(k===n?1-clamp(t*5):0).toFixed(3))});
+    rooms.forEach((el,k)=>{const next=k===n+1&&t>0;el.classList.toggle('here',k===n||next);if(!next||!going)pics[k].style.transform='';el.style.clipPath=next&&going?'inset(100% 0 0)':'none';el.style.opacity='';el.style.setProperty('--dim',(k===n&&t>0?ease(clamp(t/.6))*.62:0).toFixed(3));el.style.setProperty('--copy',(k===n?1-clamp(t*5):0).toFixed(3))});
     let line='';
     if(going){const el=rooms[n+1];if(wood)el.style.clipPath=slide(t);else{const[open,d]=doors[n+1](u);line=d;if(u>0){el.style.clipPath=open;el.style.opacity=clamp(u/.1).toFixed(3)}}}
     light.style.visibility=line?'visible':'hidden';
