@@ -38,10 +38,10 @@ function skyAt(el,az,overcast,snow){
   const land=E.clone().multiplyScalar(1/Math.PI).add(sun.clone().multiplyScalar(.10+.18*Math.max(0,-Math.cos(az*D)))).add(hor.clone().multiplyScalar(.25));
   return {up,hor,glow,sun,win,ground,land,night:clamp((-el-7)/6,0,1)*(overcast?0:1)};
 }
-export function solar(date,min,location='shelby'){ // date 'YYYY-MM-DD', minutes after local midnight in Michigan
+export function solar(date,min,location='shelby',facing=PLACE.faces){ // date 'YYYY-MM-DD', minutes after local midnight in Michigan
   const [y,m,d]=date.split('-').map(Number), guess=Date.UTC(y,m-1,d,0,min);
   const off=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:PLACE.tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(t)).map(q=>[q.type,+q.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(t/6e4)*6e4};
-  let t=guess-off(guess); t=guess-off(t); const loc=PLACES[location]||PLACES.shelby,p=LaBSun.position(new Date(t),loc.lat,loc.lon); return {t,el:p.elevation,az:((p.azimuth-PLACE.faces+540)%360)-180,compass:p.azimuth};
+  let t=guess-off(guess); t=guess-off(t); const loc=PLACES[location]||PLACES.shelby,p=LaBSun.position(new Date(t),loc.lat,loc.lon); return {t,el:p.elevation,az:((p.azimuth-facing+540)%360)-180,compass:p.azimuth};
 }
 export function localMin(date){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:PLACE.tz,hourCycle:'h23',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(date).map(q=>[q.type,+q.value]));return p.hour*60+p.minute+p.second/60}
 
@@ -140,8 +140,8 @@ export class Engine{
 
   /* ---------- state to scene ---------- */
   apply(S){
-    this.S=S; const G=this.G, sol=solar(S.date,S.min,S.place), sk=skyAt(sol.el,sol.az,S.sky==='overcast',S.view==='snow'), winOn=S.window.on; this.sol=sol;this.sk=sk;
-    const a=sol.az*D,e=sol.el*D,sd=this.sd=V(-Math.cos(a)*Math.cos(e),Math.sin(e),-Math.sin(a)*Math.cos(e)); const sunIn=winOn&&sol.el>-.6&&Math.cos(a)>.02&&S.sky!=='overcast'; this.sunC=sunIn?sk.sun.clone():V();
+    this.S=S; const G=this.G, sol=solar(S.date,S.min,S.place,S.window.facing), sk=skyAt(sol.el,sol.az,S.sky==='overcast',S.view==='snow'), winOn=S.window.on; this.sol=sol;this.sk=sk;
+    const a=sol.az*D,e=sol.el*D,sd=this.sd=V(-Math.cos(a)*Math.cos(e),Math.sin(e),-Math.sin(a)*Math.cos(e)); const sunIn=winOn&&sol.el>-.6&&Math.cos(a)>.02&&S.sky!=='overcast'; this.sunIn=sunIn;this.sunC=sunIn?sk.sun.clone():V();
     const zero=V(); this.winUp=winOn?sk.win:zero;this.winDn=winOn?sk.ground.clone().add(sk.land.clone().multiplyScalar(.06)):zero;
     const u=this.sky.material.uniforms;u.up.value=sk.up;u.hor.value=sk.hor;u.glow.value=sk.glow;u.sunC.value=S.sky==='overcast'?zero:sk.sun;u.sun.value=sd;u.land.value=sk.land;u.haze.value=S.sky==='overcast'?.9:.45;u.night.value=sk.night;
     if(this.viewKey!==S.view){const key=this.viewKey=S.view;this.texView(key).then(t=>{if(this.viewKey!==key)return;u.view.value=t;this.touch()})}

@@ -2,8 +2,8 @@ import {Engine,solar,localMin,PLACE,PLACES,SPOT} from './engine.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
 const NAMES={window:'Window',soft:'Softbox',spot:'Spot',board:'Bounce',lamps:'Room lamps',cam:'Camera',subject:'Subject'};
 const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:PLACE.tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(q=>[q.type,q.value]));return p.year+'-'+p.month+'-'+p.day},YR=today().slice(0,4);
-const DATES=[['Today',today()],['Mar 20',YR+'-03-20'],['Jun 21',YR+'-06-21'],['Oct 18',YR+'-10-18'],['Dec 21',YR+'-12-21']];
-const base=()=>({date:YR+'-10-18',place:'shelby',outside:'auto',min:1052,sky:'clear',view:'fall',subject:'portrait',turn:-25,window:{on:true},soft:{on:false,x:-1.45,z:1.15,h:1.95,p:.7,k:5600,size:1},spot:{on:false,x:.75,z:-1.25,h:2.1,p:.55,k:3600,beam:24},board:{on:false,x:.45,z:.35,h:1.5,side:'white'},lamps:{on:false},cam:{x:-.62,z:1.75,h:1.5,lens:85,f:2.8,ev:0,wb:5600,tall:false}});
+const DATES=[['Mar 20',YR+'-03-20'],['Jun 21',YR+'-06-21'],['Oct 18',YR+'-10-18'],['Dec 21',YR+'-12-21']];
+const base=()=>({date:YR+'-10-18',place:'shelby',outside:'auto',min:1052,sky:'clear',view:'fall',subject:'portrait',turn:-25,window:{on:true,facing:PLACE.faces},soft:{on:false,x:-1.45,z:1.15,h:1.95,p:.7,k:5600,size:1},spot:{on:false,x:.75,z:-1.25,h:2.1,p:.55,k:3600,beam:24},board:{on:false,x:.45,z:.35,h:1.5,side:'white'},lamps:{on:false},cam:{x:-.62,z:1.75,h:1.5,lens:85,f:2.8,ev:0,wb:5600,tall:false}});
 // each setup only names what it changes; everything else goes back to rest
 const LOOKS={
  'Golden hour':{min:1052,turn:-34,board:{on:true,x:.42,z:-.42,h:1.4},cam:{x:-.78,z:1.72,ev:.45,wb:5000}},
@@ -19,10 +19,10 @@ const copy=o=>JSON.parse(JSON.stringify(o));
 const phone=()=>innerWidth<=820||(innerHeight<=480&&innerWidth<=950&&innerWidth>innerHeight);
 
 /* ---------- share links ---------- */
-const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)), +s.cam.tall,s.date,s.place,s.outside])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)), +s.cam.tall,s.date,s.place,s.outside,s.window.facing])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
 function dec(h){try{const a=JSON.parse(atob(h.replace(/-/g,'+').replace(/_/g,'/'))),s=base(),n=(v,lo,hi,d)=>Number.isFinite(+v)?clamp(+v,lo,hi):d;if(/^\d\d-\d\d$/.test(a[0]))s.date=YR+'-'+a[0];s.min=n(a[1],0,1439,s.min);s.sky=a[2]==='o'?'overcast':'clear';s.subject={p:'portrait',m:'marble'}[a[3]]||'portrait';if(a[3]==='P')s.subject='product';s.turn=n(a[4],-180,180,0);s.window.on=!!a[5];s.lamps.on=!!a[6];
   ['soft','spot','board'].forEach((k,i)=>{const q=a[7+i],o=s[k];o.on=!!q[0];o.x=n(q[1],-2.9,3.2,o.x);o.z=n(q[2],-2.7,2.7,o.z);o.h=n(q[3],.9,2.6,o.h);if(k!=='board'){o.p=n(q[4],0,1,o.p);o.k=n(q[5],2500,8000,o.k)}if(k==='soft')o.size=n(q[6],.5,1.4,1);if(k==='spot')o.beam=n(q[7],10,45,24)});
-  s.board.side=a[10]==='b'?'black':'white';[['x',-2.9,3.2],['z',-2.7,2.7],['h',.5,2.4],['lens',24,135],['f',1.4,16],['ev',-3,3],['wb',2800,8000]].forEach(([k,l,h],i)=>s.cam[k]=n(a[11+i],l,h,s.cam[k]));s.cam.tall=!!a[18];if(validDate(a[19]))s.date=a[19];s.place=a[20]==='detroit'?'detroit':'shelby';s.outside=['fall','snow'].includes(a[21])?a[21]:'auto';s.view=outsideView(s);return s}catch{return null}}
+  s.board.side=a[10]==='b'?'black':'white';[['x',-2.9,3.2],['z',-2.7,2.7],['h',.5,2.4],['lens',24,135],['f',1.4,16],['ev',-3,3],['wb',2800,8000]].forEach(([k,l,h],i)=>s.cam[k]=n(a[11+i],l,h,s.cam[k]));s.cam.tall=!!a[18];if(validDate(a[19]))s.date=a[19];s.place=a[20]==='detroit'?'detroit':'shelby';s.outside=['fall','snow'].includes(a[21])?a[21]:'auto';s.window.facing=Number.isInteger(a[22])&&a[22]>=0&&a[22]<360?a[22]:PLACE.faces;s.view=outsideView(s);return s}catch{return null}}
 const snow=d=>/-(12|01|02)-/.test(d)?'snow':'fall';
 const outsideView=s=>s.outside==='snow'?'snow':s.outside==='fall'?'fall':snow(s.date);
 function validDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||v<'2000-01-01'||v>'2099-12-31')return false;const t=new Date(v+'T12:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===v}
@@ -43,13 +43,24 @@ function phaseRange(d,p){return d&&d[p.start]&&d[p.end]?solarFmt.format(d[p.star
 function phaseMid(d,p){return d&&d[p.start]&&d[p.end]?Math.round(localMin(new Date((d[p.start].getTime()+d[p.end].getTime())/2))):null}
 function paintDayPlan(){
  const d=realDay(),loc=PLACES[S.place]||PLACES.shelby;
- $('#plan-date').value=S.date;$('#plan-location').value=S.place;$('#plan-outside').value=S.outside;
+ $('#plan-date').value=S.date;$('#plan-time').value=exactTime(S.min);$('#plan-location').value=S.place;$('#plan-outside').value=S.outside;
  $('#plan-rises').textContent=d?loc.name+' · Sunrise '+solarFmt.format(d.sunrise)+' · Sunset '+solarFmt.format(d.sunset):'Sunrise and sunset unavailable for this date.';
  $('#plan-windows').innerHTML=phases.map((p,i)=>`<button type="button" data-phase="${i}" ${d&&d[p.start]&&d[p.end]?'':'disabled'}><span>${p.name}</span><strong>${phaseRange(d,p)}</strong><small>${d&&d[p.start]&&d[p.end]?Math.round((d[p.end]-d[p.start])/60000)+' min · jump to midpoint':'Unavailable'}</small></button>`).join('');
 }
+const exactTime=m=>{m=Math.round(m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const direction=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(a/45)%8];
+const labelFacing=a=>a+'° '+direction(a);
+function setFacing(a){if(!Number.isInteger(a)||a<0||a>359)return;halt();stop();S.window.facing=a;sky();go()}
+$('#face-main').onclick=e=>{const b=e.target.closest('[data-face]');if(b)setFacing(+b.dataset.face)};
+$('#face-detail').onclick=()=>{readCompass();$('#face-dialog').showModal()};
+$('#face-close').onclick=$('#face-done').onclick=()=>$('#face-dialog').close();
+$('#face-azimuth').oninput=e=>setFacing(+e.target.value);
+$('#face-default').onclick=()=>setFacing(PLACE.faces);
+$('#day-now').onclick=()=>{halt();stop();const now=new Date();S.date=today();S.min=Math.floor(localMin(now));S.view=outsideView(S);sky();go()};
 $('#day-plan').onclick=()=>{paintDayPlan();$('#day-planner').showModal()};
 $('#day-plan-close').onclick=()=>$('#day-planner').close();
 $('#plan-date').onchange=e=>{if(!validDate(e.target.value)){e.target.value=S.date;return}halt();stop();S.date=e.target.value;S.view=outsideView(S);sky();go();paintDayPlan()};
+$('#plan-time').onchange=e=>{if(!/^\d{2}:\d{2}$/.test(e.target.value)){e.target.value=exactTime(S.min);return}halt();stop();const [h,m]=e.target.value.split(':').map(Number);S.min=h*60+m;go()};
 $('#plan-location').onchange=e=>{if(!PLACES[e.target.value])return;halt();stop();S.place=e.target.value;sky();go();paintDayPlan()};
 $('#plan-outside').onchange=e=>{if(!['auto','fall','snow'].includes(e.target.value))return;halt();stop();S.outside=e.target.value;S.view=outsideView(S);sky();go();paintDayPlan()};
 $('#plan-windows').onclick=e=>{const b=e.target.closest('[data-phase]');if(!b||b.disabled)return;const p=phases[+b.dataset.phase],m=p&&phaseMid(realDay(),p);if(!Number.isFinite(m))return;halt();stop();S.min=m;sky();go();$('#day-planner').close()};
@@ -57,7 +68,7 @@ const link=s=>location.origin+location.pathname+'#'+enc(s)+(s.subject==='product
 
 /* ---------- words ---------- */
 const hhmm=m=>{m=Math.round(m)%1440;const h=m/60|0;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-function say(){const e=E.sol.el;if(!S.window.on)return'The blind is down';if(e<-12)return'Night';if(e<-6)return'Last blue in the sky';if(e<-.8)return'Blue hour';if(S.sky==='overcast')return'Even and soft, no hard shadows';if(E.lit)return e<9?'Low gold sun on your subject':'Direct sun on your subject';const c=Math.cos(E.sol.az*Math.PI/180);if(c>.05)return e<9?'Low gold sun in the room':'Sun near the window';return'Open sky, sun behind the house'}
+function say(){const e=E.sol.el;if(!S.window.on)return'The blind is down';if(e<-12)return'Night';if(e<-6)return'Last blue in the sky';if(e<-.8)return'Blue hour';if(S.sky==='overcast')return'Even and soft, no hard shadows';if(E.sunIn&&E.lit)return e<9?'Low gold sun on your subject':'Direct sun on your subject';if(E.sunIn)return e<9?'Low gold sun enters window':'Direct sun enters window';return'Diffuse light · sun behind window'}
 
 /* ---------- card ---------- */
 const F={p:['Power',0,1,.01,v=>Math.round(v*100)+'%'],k:['Temperature',2700,7500,50,v=>v+' K'],h:['Height',.95,2.55,.01,v=>v.toFixed(1)+' m'],size:['Size',.5,1.35,.01,v=>Math.round(v*83)+' cm'],beam:['Beam',10,42,.5,v=>Math.round(v*2)+'°'],lens:['Lens',24,135,1,v=>v+' mm'],f:['Blur',0,1,.01,null],ev:['Brightness',-2.5,2.5,.1,v=>(v>0?'+':'')+(+v).toFixed(1)],wb:['White balance',2800,7500,50,v=>v+' K'],turn:['Turn',-180,180,1,v=>Math.round(v)+'°']};
@@ -89,8 +100,25 @@ function lightReadout(){
   if(out.textContent!==label)out.textContent=label;
   out.hidden=!label;
 }
+let compassKey='';function readCompass(){
+ if(!E?.sol)return;
+ const a=S.window.facing,az=E.sol.compass,lab=labelFacing(a),key=[a,az,E.sol.el,S.window.on,S.sky].join('|');if(key===compassKey)return;compassKey=key;
+ $('#face-bearing').textContent=lab;
+ $('#face-detail').setAttribute('aria-label','Adjust window bearing, currently '+lab);
+ $('#face-needle-small').setAttribute('transform','rotate('+a+' 14 14)');
+ $$('#face-main button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.face===a)));
+ $('#face-window-arrow').setAttribute('transform','rotate('+a+' 90 90)');
+ $('#face-sun-arrow').setAttribute('transform','rotate('+az+' 90 90)');
+ $('#face-sun-arrow').style.opacity=E.sol.el<-.6?'.32':'1';
+ $('#face-visual-label').textContent=lab;$('#face-value').textContent=a+'°';
+ const r=$('#face-azimuth');if(+r.value!==a)r.value=a;r.setAttribute('aria-valuetext',lab);
+ $('#face-sun-label').textContent='Sun '+Math.round(az)%360+'° '+direction(az)+' · '+Math.abs(Math.round(E.sol.el))+'° '+(E.sol.el<0?'below':'above')+' horizon';
+ const t=!S.window.on?'Blinds closed':E.sol.el<=-.6?'Sun below horizon':S.sky==='overcast'?'Overcast scenario · diffuse light':E.sunIn?'Direct sun can enter the window':'Sun behind window · diffuse sky light';
+ const out=$('#window-light-status');if(out.textContent!==t)out.textContent=t;out.classList.toggle('direct',E.sunIn);
+}
 function sunReadout(){
   if(!E?.sol)return;
+  readCompass();
   const deg=Math.round((E.sol.compass+360)%360),dir=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8],alt=Math.round(E.sol.el);
   const label=(PLACES[S.place]||PLACES.shelby).name+' sun · '+Math.abs(alt)+'° '+(alt<0?'below':'above')+' horizon · '+deg+'° '+dir;
   const d=realDay(),current=d?LaBSun.phaseAt(new Date(E.sol.t),d):'',p=phases.find(q=>q.key===current);
@@ -114,7 +142,7 @@ $('#blackout').onclick=()=>{
 };
 $('#restore-lights').onclick=()=>{
   if(!E?.S||!savedLights)return;halt();stop();
-  lightKeys.forEach(k=>Object.assign(S[k],savedLights[k]));savedLights=null;chips();card();go();
+  const facing=S.window.facing;lightKeys.forEach(k=>Object.assign(S[k],savedLights[k]));S.window.facing=facing;savedLights=null;sky();chips();card();go();
 };
 $('#card').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;stop();const w=$('#card').dataset.k,o=w==='subject'?S:S[w],v=+e.target.value;if('on'in o&&!o.on&&w!=='subject'){o.on=true;chips();const s=$('#card .sw');s&&s.setAttribute('aria-checked',true)}o[k]=k==='f'?Tf(v):v;const [,a,b,,f]=F[k];e.target.style.setProperty('--v',(v-a)/(b-a)*100+'%');e.target.parentNode.querySelector('output').textContent=k==='f'?'f/'+(o.f<10?o.f.toFixed(1):Math.round(o.f)):f(v);go()});
 $('#card').addEventListener('click',e=>{const w=$('#card').dataset.k;if(e.target.matches('.sw'))return toggle(w);const b=e.target.closest('[data-s]');if(!b)return;const {s,v}=b.dataset;if(s==='side')S.board.side=v;if(s==='tall'){S.cam.tall=v==='true';layout()}if(s==='fc'){E.fc=+v;if(+v&&mode!=='shot')view('shot')}if(s==='subject')S.subject=v;card();go()});
@@ -130,17 +158,17 @@ function chips(){
 $('#chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!lightKeys.includes(k))return;hush();const prev=lightKeys.includes(sel)?sel:lastStudio;if(!S[k].on&&prev!==k)S[k].on=true;sel=lastStudio=k;chips();card();go();$('#chips [data-l='+k+']')?.focus({preventScroll:true})});
 $('#camera-chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.cameraControl;if(!['cam','subject'].includes(k))return;sel=lastCamera=k;chips();card();over();$('#camera-chips [data-camera-control='+k+']')?.focus({preventScroll:true})});
 $('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('');
-$('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.date=S.date;t.place=S.place;t.outside=S.outside;t.view=outsideView(t);const d=realDay();if(k==='Golden hour'&&d)t.min=phaseMid(d,phases[2])??t.min;if(k==='Blue hour'&&d)t.min=phaseMid(d,phases[3])??t.min;if(k==='Window light'&&d&&d.solarNoon)t.min=Math.round(localMin(d.solarNoon));t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
+$('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.date=S.date;t.place=S.place;t.outside=S.outside;t.window.facing=S.window.facing;t.view=outsideView(t);const d=realDay();if(k==='Golden hour'&&d)t.min=phaseMid(d,phases[2])??t.min;if(k==='Blue hour'&&d)t.min=phaseMid(d,phases[3])??t.min;if(k==='Window light'&&d&&d.solarNoon)t.min=Math.round(localMin(d.solarNoon));t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
 $('#dates').innerHTML=DATES.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join('');$('#skies').innerHTML='<button data-c="clear">Clear</button><button data-c="overcast">Overcast</button>';
-$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=outsideView(S);if(e.target.textContent==='Today')S.min=Math.round(localMin(new Date()));sky();go()});
+$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=outsideView(S);halt();stop();sky();go()});
 $('#skies').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){S.sky=c;sky();go()}});
 $('#min').addEventListener('input',e=>{halt();stop();S.min=+e.target.value;hush();go()});
-$('#play').addEventListener('click',()=>{if(playing)return halt();hush();stop();playing=performance.now();$('#play').setAttribute('aria-pressed',true);let a=0,b=1439;for(let m=0;m<1440;m+=4)if(solar(S.date,m).el>-7){a=m;break}for(let m=1439;m>0;m-=4)if(solar(S.date,m).el>-9){b=m;break}playA=a;playB=b;if(S.min<a||S.min>b-15)S.min=a;run()});
+$('#play').addEventListener('click',()=>{if(playing)return halt();hush();stop();playing=performance.now();$('#play').setAttribute('aria-pressed',true);let a=0,b=1439;for(let m=0;m<1440;m+=4)if(solar(S.date,m,S.place,S.window.facing).el>-7){a=m;break}for(let m=1439;m>0;m-=4)if(solar(S.date,m,S.place,S.window.facing).el>-9){b=m;break}playA=a;playB=b;if(S.min<a||S.min>b-15)S.min=a;run()});
 let playA=0,playB=1439;const halt=()=>{if(playing){playing=0;$('#play').setAttribute('aria-pressed',false)}};
 function sky(){const c=$('#sky'),r=Math.min(devicePixelRatio,2),w=c.width=c.clientWidth*r|0,h=c.height=c.clientHeight*r|0,x=c.getContext('2d');if(!w)return;const g=x.createLinearGradient(0,0,w,0),pts=[];
-  for(let i=0;i<=96;i++){const q=solar(S.date,i*15-(i===96),S.place);pts.push(q);const e=q.el,o=S.sky==='overcast',k=[[-18,[10,12,20]],[-8,[24,32,62]],[-3,[84,82,120]],[1,[226,132,78]],[7,[236,186,120]],[16,[150,182,206]],[60,[108,158,204]]];let j=0;while(j<k.length-2&&k[j+1][0]<e)j++;const t=clamp((e-k[j][0])/(k[j+1][0]-k[j][0]),0,1);let C=k[j][1].map((v,n)=>v+(k[j+1][1][n]-v)*t);if(o){const l=C[0]*.3+C[1]*.6+C[2]*.1;C=C.map(v=>(v*.12+l*.88)*.86)}g.addColorStop(i/96,`rgb(${C.map(Math.round)})`)}
+  for(let i=0;i<=96;i++){const q=solar(S.date,i*15-(i===96),S.place,S.window.facing);pts.push(q);const e=q.el,o=S.sky==='overcast',k=[[-18,[10,12,20]],[-8,[24,32,62]],[-3,[84,82,120]],[1,[226,132,78]],[7,[236,186,120]],[16,[150,182,206]],[60,[108,158,204]]];let j=0;while(j<k.length-2&&k[j+1][0]<e)j++;const t=clamp((e-k[j][0])/(k[j+1][0]-k[j][0]),0,1);let C=k[j][1].map((v,n)=>v+(k[j+1][1][n]-v)*t);if(o){const l=C[0]*.3+C[1]*.6+C[2]*.1;C=C.map(v=>(v*.12+l*.88)*.86)}g.addColorStop(i/96,`rgb(${C.map(Math.round)})`)}
   x.fillStyle=g;x.fillRect(0,0,w,h);const Y=e=>h*(.80-.66*Math.max(0,e)/75);x.beginPath();let up=0;pts.forEach((p,i)=>{if(p.el>0){up++?x.lineTo(i/96*w,Y(p.el)):x.moveTo(i/96*w,Y(p.el))}});x.strokeStyle='#fff9';x.lineWidth=1.5*r;x.setLineDash([2*r,5*r]);x.stroke();x.setLineDash([]);
-  if(S.sky!=='overcast'){x.fillStyle='#f0a64a';for(let i=0;i<w;i+=2*r){const q=solar(S.date,i/w*1440,S.place);if(q.el>0&&Math.cos(q.az*Math.PI/180)>.12)x.fillRect(i,h-5*r,2*r+1,5*r)}}
+  if(S.sky!=='overcast'&&S.window.on){x.fillStyle='#f0a64a';for(let i=0;i<w;i+=2*r){const q=solar(S.date,i/w*1440,S.place,S.window.facing);if(q.el>-.6&&Math.cos(q.az*Math.PI/180)>.02)x.fillRect(i,h-5*r,2*r+1,5*r)}}
   $$('#dates button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.date));$$('#skies button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.sky))}
 
 /* ---------- moving between states ---------- */
@@ -148,7 +176,7 @@ const stop=()=>{tween=null;$$('#looks .sel').forEach(b=>b.classList.remove('sel'
 function glide(t,ms=1100){halt();const from=copy(S);if(calm){Object.assign(S,t);after();return}
   // lights that arrive start dark, lights that leave fade out
   for(const k of ['soft','spot']){if(t[k].on&&!S[k].on){Object.assign(S[k],t[k],{p:0,on:true});from[k]=copy(S[k])}}if(t.board.on&&!S.board.on){Object.assign(S.board,t.board)}
-  Object.assign(S,{subject:t.subject,sky:t.sky,date:t.date,place:t.place,outside:t.outside,view:t.view});S.window.on=t.window.on;S.lamps.on=t.lamps.on;S.cam.tall=t.cam.tall;S.board.side=t.board.side;sky();chips();card();layout();
+  Object.assign(S,{subject:t.subject,sky:t.sky,date:t.date,place:t.place,outside:t.outside,view:t.view});S.window.on=t.window.on;S.window.facing=t.window.facing;S.lamps.on=t.lamps.on;S.cam.tall=t.cam.tall;S.board.side=t.board.side;sky();chips();card();layout();
   if(t[sel]?.on===false){sel=null;chips();card()}const t0=performance.now();tween=now=>{let a=clamp((now-t0)/ms,0,1);const e=a<.5?4*a**3:1-(-2*a+2)**3/2;for(const k of ['min','turn'])S[k]=from[k]+(t[k]-from[k])*e;for(const k of ['soft','spot','board','cam'])for(const q in t[k])if(typeof t[k][q]==='number'){const goal=q==='p'&&!t[k].on?0:t[k][q];S[k][q]=from[k][q]+(goal-from[k][q])*e}if(a===1){tween=null;Object.assign(S,copy(t));after()}}
   run()}
 function after(){if(body.dataset.tab==='lights'&&!lightKeys.includes(sel))sel=lastStudio;sky();chips();card();layout();go()}
@@ -159,7 +187,7 @@ const run=()=>{raf||=requestAnimationFrame(loop)};let last=0;
 function loop(now){raf=0;const dt=Math.min(60,now-last);last=now;let more=false;if(tween){tween(now);go();more=true}if(playing){S.min+=dt*(playB-playA)/22000;if(S.min>=playB){S.min=playB;halt()}go();more=true}
   if(document.hidden)return;if(E.strain>2&&Q>.4){Q*=.75;E.strain=0;layout()}if(E.frame(now)||more)run()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E)run()});
-function go(){E.apply(S);const m=Math.round(S.min);$('#min').value=m;$('#min').setAttribute('aria-valuetext',hhmm(m));$('#time').textContent=hhmm(m);$('#say').textContent=say();sunReadout();lightReadout();over();run()}
+let skyKey='';function go(){E.apply(S);const key=[S.date,S.place,S.sky,S.window.facing,S.window.on].join('|');if(skyKey!==key){skyKey=key;sky();}const m=Math.round(S.min);$('#min').value=m;$('#min').setAttribute('aria-valuetext',hhmm(m));$('#time').textContent=hhmm(m);$('#say').textContent=say();sunReadout();lightReadout();over();run()}
 function layout(){if(!E)return;const st=$('#stage').getBoundingClientRect(),W=st.width,H=st.height,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt((E.phone?1.1e6:2.3e6)*Q/(W*H))),ph=phone(),as=S.cam.tall?.8:1.5;
   if(ph)document.documentElement.style.removeProperty('--dock');else document.documentElement.style.setProperty('--dock',Math.max(100,innerHeight-$('#tray').getBoundingClientRect().top-14)+'px');
   const top=ph?66:82,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
