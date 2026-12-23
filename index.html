@@ -1246,7 +1246,8 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
 .proj:not(.open) .sw-one{visibility:hidden!important;pointer-events:none!important}
 .sw-one:after{content:"";position:absolute;inset:-10px}
 .sw-one img{display:block;width:100%;height:auto;-webkit-user-drag:none}
-.sw-one[data-who=floater]{z-index:1}.sw-one[data-who=walker],.sw-one[data-who=chicks]{z-index:3}.sw-one[data-who=rider]{z-index:4}
+.sw-walker-art{display:block;position:relative;aspect-ratio:360/660}.sw-walker-art canvas{display:block;width:100%;height:100%;position:relative;opacity:0}.sw-walker-art .sw-walker-source{position:absolute;left:19%;bottom:0;width:62%;height:auto}.sw-walker-art.is-rigged canvas{opacity:1}.sw-walker-art.is-rigged .sw-walker-source{visibility:hidden}.sw-one[data-who=walker].is-riding{z-index:12}
+.sw-one[data-who=floater]{z-index:1}.sw-one[data-who=chicks]{z-index:3}.sw-one[data-who=rider]{z-index:4}.sw-one[data-who=walker]{z-index:5}
 .sw-one:focus-visible{outline:3px solid #1689b2;outline-offset:6px;border-radius:8px}
 .sw-one>span{display:block;transform-origin:50% 100%}
 .sw-chicks{display:flex!important;align-items:flex-end}
@@ -2563,7 +2564,7 @@ const SW_CAST=[
   ['bee','scan',0,'<img src="a/sideways/bee.webp" alt="" width="320" height="263">'],
   ['ghost','ghost',0,'<img src="a/sideways/ghost.webp" alt="" width="222" height="340">'],
   ['rocket','rocket',0,'<span class="sw-rocket"><svg  viewBox="0 0 120 210" aria-hidden="true"><g class="flg"><path class="fl" d="M46 130 C44 158 54 176 60 200 C66 176 76 158 74 130 Z" fill="#f6b73c"/><path class="fl in" d="M52 130 C51 148 56 160 60 174 C64 160 69 148 68 130 Z" fill="#fff5e4"/></g><path d="M34 92 L8 146 L38 130 Z" fill="#8f1a17"/><path d="M86 92 L112 146 L82 130 Z" fill="#8f1a17"/><path d="M60 8 C84 34 90 72 86 124 L34 124 C30 72 36 34 60 8 Z" fill="#b3231d"/><path d="M60 8 C72 21 79 36 83 54 L37 54 C41 36 48 21 60 8 Z" fill="#8f1a17"/><g fill="#ece8e1"><path d="M37 62 L50 62 L50 118 L35 118 C34 98 35 80 37 62 Z"/><rect x="53" y="62" width="14" height="56"/><path d="M70 62 L83 62 C85 80 86 98 85 118 L70 118 Z"/></g><g stroke="#9c958b" stroke-width="1.2"><path d="M40 66 V114 M44 66 V114 M48 66 V114 M56 66 V114 M60 66 V114 M64 66 V114 M72 66 V114 M76 66 V114 M80 66 V114"/></g><path d="M60 96 L50 138 L70 138 Z" fill="#c9382d"/><rect x="45" y="124" width="30" height="8" rx="2" fill="#17181c"/></svg></span>'],
-  ['walker','pleneri',0,'<img src="a/sideways/pleneri-woman.webp" alt="" width="224" height="646">'],
+  ['walker','pleneri',0,'<span class="sw-walker-art"><img class="sw-walker-source" src="a/sideways/pleneri-woman.webp" alt="" width="224" height="646"><canvas width="360" height="660" aria-hidden="true"></canvas></span>'],
   ['chicks','pals',0,'<span class="sw-chicks"><img src="a/sideways/chick-a.webp" alt="" width="360" height="308"><img src="a/sideways/chick-b.webp" alt="" width="360" height="280"></span>'],
   ['rider','gci',0,'<img src="a/sideways/cyclist.webp" alt="" width="480" height="398">'],
   ['floater','gci',1,'<img src="a/sideways/float-ring.webp" alt="" width="368" height="346">']
@@ -2627,6 +2628,7 @@ function wireSidewaysInk(s){
   const box=pin.querySelector('.case-sw .in')||pin,show=pin.querySelector('.sw-show');
   const A={};work.querySelectorAll('.sw-one').forEach(el=>A[el.dataset.who]={el,img:el.firstElementChild,go:1,held:false,t:0,on:false});
   let W=0,H=0,g=0,shore=0,k=1,raf=0,last=0,clock=0,drawn=reduce?1:0,draw=null,seen=true,over=null,tall=false,stopped=false;
+  let duoTime=0,duo=null;
   const land=x=>g+Math.sin(x*.011)*2.6+Math.sin(x*.029+1)*1.3;
   const water=(x,t)=>g+5*k+Math.sin(x*.034/k+t*1.7)*4.2*k+Math.sin(x*.013/k-t*.9)*2.4*k;
   const trace=(f,a,b)=>{let d='';const n=Math.max(2,Math.ceil((b-a)/9));for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+x.toFixed(1)+' '+f(x).toFixed(1)}return d};
@@ -2637,7 +2639,7 @@ function wireSidewaysInk(s){
     if(stopped)return;
     W=work.clientWidth;H=work.clientHeight;const b=work.getBoundingClientRect(),l=lane.getBoundingClientRect();tall=W<1000;
     k=Math.min(1.4,Math.max(.62,W/1440));g=l.bottom-b.top-30*k;shore=W*.64;
-    const size={rider:150,chicks:128,walker:52,floater:98,bee:82,plane:116,ghost:62,rocket:56};
+    const size={rider:150,chicks:128,walker:83,floater:98,bee:82,plane:116,ghost:62,rocket:56};
     for(const n in A)A[n].el.style.width=A[n].w=size[n]*k,A[n].el.style.width=A[n].w+'px';
     for(const n in A)A[n].h=A[n].el.offsetHeight;
     ink();if(!raf)place(0);
@@ -2646,6 +2648,67 @@ function wireSidewaysInk(s){
   const put=(a,x,y,px,py,turn=0,flip=1,sx=1,sy=1)=>{a.x=x;a.y=y-a.h*py;a.el.style.transformOrigin=`${px*100}% ${py*100}%`;a.el.style.transform=`translate(${(x-a.w*px).toFixed(1)}px,${(y-a.h*py).toFixed(1)}px) rotate(${turn.toFixed(2)}deg) scale(${(flip*sx).toFixed(3)},${sy.toFixed(3)})`};
   const sm=easeCast,seg=(t,a,b)=>unitCast((t-a)/(b-a));
   const reach=x=>drawn>=1||x<(W+20)*drawn-70*k;
+  // Pleneri's original art, articulated at hips, knees and ankles. No new character design.
+  const rigImg=A.walker.img.querySelector('img'),rigCanvas=A.walker.img.querySelector('canvas'),rigCtx=rigCanvas.getContext('2d');
+  const legArt=[
+    {hip:[85,311],knee:[72,452],ankle:[69,579],thigh:[[48,303],[115,303],[119,345],[94,467],[52,470],[45,392]],calf:[[52,435],[95,435],[91,584],[57,590],[51,527]],shoe:[[57,563],[92,572],[99,615],[86,631],[9,631],[8,614],[38,593]]},
+    {hip:[143,311],knee:[150,454],ankle:[149,583],thigh:[[116,305],[177,305],[181,387],[171,469],[128,470],[117,389]],calf:[[127,435],[171,435],[165,596],[133,600],[135,527]],shoe:[[132,572],[165,572],[177,612],[190,632],[182,646],[136,646],[129,616]]}
+  ];
+  const poly=(pts)=>{rigCtx.beginPath();pts.forEach(([x,y],i)=>i?rigCtx.lineTo(x,y):rigCtx.moveTo(x,y));rigCtx.closePath();rigCtx.clip()};
+  function art(pts){rigCtx.save();poly(pts);rigCtx.drawImage(rigImg,0,0);rigCtx.restore()}
+  function bone(pts,from,to,a,b){
+    const l0=Math.hypot(to[0]-from[0],to[1]-from[1]),l1=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    rigCtx.save();rigCtx.translate(...a);rigCtx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));rigCtx.scale(l1/l0,1);rigCtx.rotate(-Math.atan2(to[1]-from[1],to[0]-from[0]));rigCtx.translate(-from[0],-from[1]);art(pts);rigCtx.restore();
+  }
+  function kneeFor(hip,ankle,l1,l2){const dx=ankle[0]-hip[0],dy=ankle[1]-hip[1],d=Math.max(1,Math.min(Math.hypot(dx,dy),l1+l2-.5)),x=(d*d+l1*l1-l2*l2)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-x*x)),ang=Math.atan2(dy,dx);return [hip[0]+Math.cos(ang)*x-Math.sin(ang)*h,hip[1]+Math.sin(ang)*x+Math.cos(ang)*h]}
+  let rigLast='';
+  function drawWalker(pose,phase=0,intensity=0){
+    if(!rigImg.complete||!rigImg.naturalWidth)return;
+    const key=pose+':'+Math.floor(phase*24)+':'+Math.floor(intensity*24);if(key===rigLast)return;rigLast=key;
+    const C=rigCtx;C.clearRect(0,0,360,660);C.save();C.translate(68,3);
+    const walk=pose==='walk',ride=pose==='ride',trip=pose==='trip',recover=pose==='recover';
+    const bob=walk?3.4*Math.cos(phase*Math.PI*4):ride?2*Math.sin(phase*9):recover?5*Math.sin(intensity*Math.PI):0;
+    const lean=trip?-.55*intensity:ride?-.20:walk?-.025+.022*Math.sin(phase*2*Math.PI):recover?.10*Math.sin(intensity*Math.PI):0;
+    // Far leg first, near leg on top. A fixed floor and planted support period prevent toe sliding.
+    for(const i of [1,0]){
+      const L=legArt[i],hp=[L.hip[0],L.hip[1]+bob],u=(phase+i*.5)%1;let ankle=[L.ankle[0],L.ankle[1]],pitch=0;
+      if(walk){const stance=u<.60;const q=stance?u/.60:(u-.60)/.40;const step=stance?-45+90*q:45-90*(q*q*(3-2*q));const lift=stance?0:39*Math.sin(Math.PI*q);ankle=[hp[0]+step,579-lift];pitch=stance?0:.23*Math.sin(q*2*Math.PI)}
+      else if(trip){ankle=[hp[0]+(i?24+40*intensity:-10-32*intensity),579-(i?92:12)*intensity];pitch=i?-.42*intensity:.14*intensity}
+      else if(ride){ankle=[hp[0]+(i?51:-35),469+9*Math.sin(phase*5+i)];pitch=i?-.24:.34}
+      else if(recover){ankle=[hp[0]+(i?36:-25)*(1-intensity),579-120*(1-intensity)-15*Math.sin(intensity*Math.PI)*(i?.65:1)]}
+      const knee=(walk||ride||trip||recover)?kneeFor(hp,ankle,Math.hypot(L.knee[0]-L.hip[0],L.knee[1]-L.hip[1]),Math.hypot(L.ankle[0]-L.knee[0],L.ankle[1]-L.knee[1])):L.knee;
+      C.fillStyle='#46534e';C.beginPath();C.ellipse(knee[0],knee[1],17,19,0,0,Math.PI*2);C.fill();
+      bone(L.thigh,L.hip,L.knee,hp,knee);bone(L.calf,L.knee,L.ankle,knee,ankle);
+      C.strokeStyle='#47524e';C.lineWidth=12;C.lineCap='round';C.beginPath();C.moveTo(ankle[0],ankle[1]-8);C.lineTo(ankle[0],ankle[1]+7);C.stroke();
+      C.save();C.translate(...ankle);C.rotate(pitch);C.translate(-L.ankle[0],-L.ankle[1]);art(L.shoe);C.restore();
+    }
+    C.save();C.translate(112,311+bob);C.rotate(lean);C.translate(-112,-311);
+    // The head, hair, jacket and phone are the original pixels. Free arm is a separate layer.
+    // Reconstruct the narrow trouser edge hidden by her original hand before masking it out.
+    C.fillStyle='#3d4a46';C.beginPath();C.moveTo(140,250);C.lineTo(167,250);C.quadraticCurveTo(178,271,177,304);C.lineTo(174,326);C.lineTo(140,326);C.closePath();C.fill();
+    art([[0,0],[224,0],[224,197],[194,214],[174,225],[148,249],[143,303],[170,320],[50,327],[45,276],[0,275]]);
+    const arm=[[211,188],[224,210],[220,236],[208,270],[187,302],[154,307],[143,288],[169,263],[183,234],[188,209]];
+    let armAngle=walk?.16*Math.sin(phase*2*Math.PI+1):trip?.75*intensity:ride?1.36+.05*Math.sin(phase*8):recover?-.27*Math.sin(intensity*Math.PI):0;
+    C.save();C.translate(194,207);C.rotate(armAngle);C.translate(-194,-207);art(arm);C.restore();
+    // She keeps the phone tucked in her other hand; the original free hand reaches the rocket.
+    C.restore();C.restore();A.walker.img.classList.add('is-rigged');
+  }
+  rigImg.addEventListener('load',()=>drawWalker('idle'),{once:true});
+  // One miniature silent story: approach, stumble, grip, lift, settle, dismount, walk away.
+  const duoPlan=()=>{
+    const rx=Math.max(67*k,W*(tall?.12:.105)),start=Math.max(rx+104*k,W*(tall?.34:.28)),near=rx+36*k,travel=Math.max(1.5,(start-near)/(46*k)),wait=1.7,trip=.62,flight=3.65,stepOff=.8,rest=3.6,total=wait+travel+trip+flight+stepOff+travel+rest;
+    const t=duoTime%total,base=land(rx),rise=Math.max(0,Math.min(223*k,base-160*k));let y=base,x=start,dir=1,pose='idle',phase=0,amount=0,up=0,burn=0,tilt=0,ride=false;
+    if(t<wait){}
+    else if(t<wait+travel){const q=(t-wait)/travel;x=start+(near-start)*q;pose='walk';phase=(travel*q/.76)%1}
+    else if(t<wait+travel+trip){const q=(t-wait-travel)/trip;x=near-24*k*sm(q);pose='trip';amount=sm(q);y=land(x)-13*k*Math.sin(q*Math.PI)}
+    else if(t<wait+travel+trip+flight){const q=t-wait-travel-trip;ride=true;pose='ride';phase=q;const asc=seg(q,.55,1.68),des=seg(q,1.95,3.45);up=rise*(q<1.95?sm(asc):1-sm(des));burn=q<.55?.65*sm(q/.55):q<3.45?.95:.25*(1-seg(q,3.45,3.65));tilt= Math.sin(q*11)*Math.min(1,up/(rise||1))*2;x=rx+12*k;y=base-up}
+    else if(t<wait+travel+trip+flight+stepOff){const q=(t-wait-travel-trip-flight)/stepOff;x=rx+12*k+24*k*sm(q);y=land(x)+(A.walker.h*.488-A.rocket.h*.43)*(1-q)-7*k*Math.sin(q*Math.PI);pose='recover';amount=q}
+    else if(t<wait+travel+trip+flight+stepOff+travel){const q=(t-wait-travel-trip-flight-stepOff)/travel;x=near+(start-near)*q;dir=-1;pose='walk';phase=(q*travel/.76)%1}
+    else{x=start;dir=-1}
+    if(!ride&&pose!=='trip'&&pose!=='recover')y=land(x);
+    if(reduce){pose='idle';x=start;y=land(x);ride=false;up=0;burn=0;tilt=0}
+    return {rx,base,x,y,pose,phase,amount,dir,ride,up,burn,tilt};
+  };
   const move={
     // out to the water, one good wheelie on the way, brakes, has a look, rides home
     rider(a){
@@ -2666,11 +2729,12 @@ function wireSidewaysInk(s){
       [...a.img.children].forEach((c,i)=>{const z=i?(f+.5)%1:f,u=n<hops||i&&z>.5?seg(z,.22,.86):0,sq=n<hops?(z<.22?Math.sin(z/.22*Math.PI):0):Math.max(0,Math.sin(a.t*3+i))*.3;
         const up=4*u*(1-u)*(near?52:20)*k;c.style.transform=`translateY(${(-up).toFixed(1)}px) scale(${(1+sq*.09).toFixed(3)},${(1-sq*.13).toFixed(3)})`});
     },
-    // a paper-puppet walk: weight on one shoe, swing the other, stop to read the phone
+    // Registered split-limb character, sharing the rocket’s exact motion.
     walker(a){
-      const steps=11,beat=.5,rest=3,leg=steps*beat+rest,t=a.t%(leg*2),back=t<leg,q=t%leg,n=Math.min(steps,Math.floor(q/beat)),f=n<steps?(q%beat)/beat:0,p=(n+sm(f))/steps;
-      const x=W*(tall?.17:.13)+(back?1-p:p)*W*(tall?.12:.13),walk=n<steps;
-      put(a,x,land(x)+2-(walk?Math.sin(f*Math.PI)*4*k:0),.5,.99,walk?(n%2?1:-1)*Math.sin(f*Math.PI)*5.5:Math.sin(a.t*1.3)*.7,back?1:-1);
+      const d=duo||duoPlan();drawWalker(d.pose,d.phase,d.amount);a.el.classList.toggle('is-riding',d.ride);
+      if(d.ride){const rocket=A.rocket;put(a,d.x,d.y-rocket.h*.43,.5,.48,d.tilt,1)}
+      else put(a,d.x,d.y,.5,.968,d.pose==='trip'?-9*d.amount:0,d.dir);
+      a.el.dataset.pose=d.pose;
     },
     // afloat in the ring he came with
     floater(a){
@@ -2694,19 +2758,11 @@ function wireSidewaysInk(s){
       const T=(W+400*k)/(150*k)+7,t=(a.t+T*.86)%T,x=W+180*k-t*150*k,y0=tall?lane.offsetTop+6*k:H*.13,at=x=>y0+Math.sin(x/W*5.2)*(tall?12:26)*k,y=at(x),turn=Math.atan2(at(x+8)-y,8)*57.3;
       put(a,x,y,.5,.5,turn+Math.sin(a.t*1.4)*2);
     },
-    // sits, shivers, goes, and comes back down on its own flame
-    rocket(a){
-      const T=15,t=a.t%T,x=W*(tall?.06:.055),base=land(x),far=base+a.h+60;let up=0,turn=0,burn=0,sq=1;
-      if(t<6.6){if(t<.4)sq=1-Math.sin(t/.4*Math.PI)*.12}
-      else if(t<7.6){burn=.55;turn=Math.sin(t*70)*1.5;sq=1-.07*seg(t,6.6,7.5)}
-      else if(t<9.5){const f=(t-7.6)/1.9;up=far*f*f;burn=1.15;turn=Math.sin(t*50)*.8}
-      else if(t<11.6)up=far*1.3;
-      else{const f=(t-11.6)/3.4;up=far*Math.pow(1-f,2);burn=.45+.5*f;turn=Math.sin(t*3)*2.5*(1-f)}
-      put(a,x,base-up,.5,.66,turn,1,1/sq,sq);a.el.style.setProperty('--burn',burn.toFixed(2));
-    }
+    // The rocket lifts only once she has grabbed it, then lands before she steps away.
+    rocket(a){const d=duo||duoPlan();put(a,d.rx,d.base-d.up,.5,.66,d.tilt,1);a.el.style.setProperty('--burn',d.burn.toFixed(2));a.el.dataset.ride=d.ride?'1':'0'}
   };
   const ground={rider:1,chicks:1,walker:1,floater:1,rocket:1};
-  function place(dt){for(const n in A){const a=A[n];if(!a.on&&ground[n]){const x={rider:60*k,chicks:W*.36,walker:W*.28,floater:shore+150*k,rocket:W*.055}[n];if(n==='rider'?!(draw?draw.t>0:drawn>=1):!reach(x))continue;a.on=true;a.el.classList.add('is-on');if(!reduce&&(n==='chicks'||n==='walker'||n==='floater'||n==='rocket'))a.el.firstElementChild.animate([{translate:`0 ${18*k}px`,scale:'1 .2',opacity:0},{translate:`0 ${-10*k}px`,scale:'1 1.1',opacity:1,offset:.6},{translate:'0 0',scale:'1 1'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'})}
+  function place(dt){if(A.walker.on&&A.rocket.on&&!A.walker.held&&!A.rocket.held&&!reduce)duoTime+=dt;duo=duoPlan();for(const n in A){const a=A[n];if(!a.on&&ground[n]){const x={rider:60*k,chicks:W*.36,walker:W*.28,floater:shore+150*k,rocket:W*.055}[n];if(n==='rider'?!(draw?draw.t>0:drawn>=1):!reach(x))continue;a.on=true;a.el.classList.add('is-on');if(!reduce&&(n==='chicks'||n==='walker'||n==='floater'||n==='rocket'))a.el.firstElementChild.animate([{translate:`0 ${18*k}px`,scale:'1 .2',opacity:0},{translate:`0 ${-10*k}px`,scale:'1 1.1',opacity:1,offset:.6},{translate:'0 0',scale:'1 1'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'})}
     a.go+=((a.held?0:1)-a.go)*Math.min(1,dt*9);a.t+=dt*a.go;move[n](a)}
     if(over){tag.style.transform=`translate(${Math.max(8,Math.min(W-tag.offsetWidth-8,over.x-tag.offsetWidth/2)).toFixed(1)}px,${Math.max(4,over.y-tag.offsetHeight-12).toFixed(1)}px)`}}
   const frame=now=>{
@@ -2730,7 +2786,7 @@ function wireSidewaysInk(s){
     a.el.addEventListener('focus',()=>{if(a.el.matches(':focus-visible'))hold(true)});a.el.addEventListener('blur',()=>hold(false));
   }
   // where everyone starts, so nobody bunches up
-  Object.assign(A.chicks,{t:.2});A.walker.t=5.6;A.floater.t=3;A.ghost.t=2;A.rocket.t=1;
+  Object.assign(A.chicks,{t:.2});A.walker.t=0;A.floater.t=3;A.ghost.t=2;A.rocket.t=0;
   if(reduce){A.rider.t=3.2;A.plane.t=tall?9:4.4;A.floater.t=8}
   fit();for(const n of ['bee','ghost','plane']){A[n].on=true;A[n].el.classList.add('is-on')}
   if(reduce)place(0);
@@ -2738,7 +2794,7 @@ function wireSidewaysInk(s){
   const eye=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)wake()},{root:proj});eye.observe(work);
   const back=()=>wake();document.addEventListener('visibilitychange',back);show?.addEventListener('close',back);wake();
   s.ink=()=>{if(reduce)return;draw={t:-.6,river:0};wake()};
-  s.unink=()=>{draw=null;drawn=0;for(const n in ground){A[n].on=false;A[n].el.classList.remove('is-on')}A.rider.t=0;ink()};
+  s.unink=()=>{draw=null;drawn=0;duoTime=0;duo=null;for(const n in ground){A[n].on=false;A[n].el.classList.remove('is-on')}A.rider.t=0;ink()};
   s.stopInk=()=>{stopped=true;cancelAnimationFrame(raf);raf=0;sizer.disconnect();eye.disconnect();document.removeEventListener('visibilitychange',back);show?.removeEventListener('close',back)};
 }
 function wireSidewaysReel(s){
