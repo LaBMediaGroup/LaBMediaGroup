@@ -336,6 +336,16 @@ body.wide #view{cursor:default}
 .handoff-layer{position:fixed;inset:0;z-index:29;pointer-events:none}
 .handoff-layer>:first-child{display:block;position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 .wall-handoff-hidden{visibility:hidden!important}
+/* Actual exported Ballcap mesh alongside its original Blender render. */
+.three-tile .vf-three-mesh{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 69% 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
+.three-tile .vf-three-mesh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.16) contrast(1.04)}
+.three-tile .vf-three-mesh::after{content:"";position:absolute;inset:0;left:30%;width:1.5px;background:#e6c466a8}
+body.wide .three-tile:is(.hover-react,.key-react) .vf-three-mesh{clip-path:inset(0)}
+.vf-three-mark{position:absolute;left:5%;top:42%;z-index:2;color:#f6efda;pointer-events:none;display:grid;text-shadow:0 2px 15px #000}
+.vf-three-mark strong{font:900 75px/.8 var(--disp);letter-spacing:-.04em}.vf-three-mark small{font:600 16px/1.2 var(--mono);letter-spacing:.05em;margin-top:8px}
+.three-launch{position:fixed;inset:0;z-index:58;overflow:hidden;background:#17191a;pointer-events:auto}.three-launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%}
+@media(max-width:680px){.vf-three-mark small{display:none}}
+@media(prefers-reduced-motion:reduce){.three-tile .vf-three-mesh{transition:none}}
 .player.arriving{background:transparent}.player.arriving video{opacity:0!important;transition:none}
 /* A page closes back into its own tile, so the art it came from is what you see land. */
 .tile-morph{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
@@ -2028,11 +2038,11 @@ const P=[
     show:'about', facts:[]
   },
   {
-    k:'3d', n:'3D work', d:'Scenes built in Blender', yr:'2026', c:'#9b8cff',
+    k:'3d', n:'3D work', d:'Live camera · Blender', yr:'2026', c:'#d7b65a',
     img:'a/3d/news-anchor.webp',
     exp:{iso:1600,f:2.8,sh:50,lv:.36},
     meta:['Blender','Virtual sets, web scenes & props'],
-    line:'A fictional newsroom you can shoot in. A real recording studio you can step into on the web. Two different reasons to build a whole room in Blender.',
+    line:'Original virtual sets, camera studies, lighting and props built in Blender. Scroll through the actual Ballcap News model or explore the rendered environments.',
     show:'3d',
     facts:[]
   },
@@ -2908,14 +2918,14 @@ function build(){
     tilePos[i]={x,y,w:tileW,h:th};
     centers[i]={x:x+tileW/2,y:y+th/2};
     const label=t.wn||(t.k==='hi'?'About me':t.n);
-    const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}`;
+    const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}${t.k==='3d'?' three-tile':''}`;
     const photo=['3d','moz','ab'].includes(t.k);
     const bg=t.img&&t.k!=='sb'&&!photo?`background-image:url(${t.img});`:'';
     const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:
       photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.wall||t.img}" width="${PHOTO_WH[t.k][0]}" height="${PHOTO_WH[t.k][1]}" decoding="async"${front&&t.k==='ab'?' fetchpriority="high"':''} alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
-    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tileW}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
+    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tileW}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${t.k==='3d'?'<div class="vf-three-mesh" aria-hidden="true"><img src="/a/3d/news-wire.webp" width="960" height="640" alt="" decoding="async" draggable="false"></div><div class="vf-three-mark" aria-hidden="true"><strong>3D</strong><small>Mesh / Render</small></div>':''}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
   }).join('');
 
   wb.innerHTML=html(false);
@@ -5018,12 +5028,23 @@ function tileMorph(idx,src,opening,opts){
 }
 function beatDelay(p){return Math.round(WALL_BEATS[p.k].ms*.68)}
 
+let threeLaunching=false,threeLaunchLayer=null;
+function finishThreeLaunch(){threeLaunchLayer?.remove();threeLaunchLayer=null;threeLaunching=false}
+addEventListener('pageshow',finishThreeLaunch);
+function openThreeWorlds(idx,src){
+ if(threeLaunching)return;threeLaunching=true;shutterSound();
+ const go=()=>{location.assign('/3d/');setTimeout(finishThreeLaunch,2000)};
+ if(reduce||typeof Element.prototype.animate!=='function'||src==='cta'){go();return}
+ const layer=threeLaunchLayer=document.createElement('div'),img=document.createElement('img');layer.className='three-launch';layer.setAttribute('aria-hidden','true');img.src='/a/3d/news-anchor.webp';img.alt='';layer.append(img);document.body.append(layer);
+ const from=clipForSource(src,idx),to='inset(0px 0px 0px 0px round 0px)',opts={duration:360,easing:RACK_EASE,fill:'forwards'};let left=false;
+ const leave=()=>{if(left)return;left=true;go()};layer.animate([{clipPath:from},{clipPath:to}],opts).finished.then(leave,leave);img.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],opts);setTimeout(leave,480);
+}
 function openProject(idx,src,restore=null){
   if(isOpen||closingProject)return;
   clearWideReactions();
   const tileData=byK(ORDER[idx]);
   const p=restore?.key&&byK(restore.key)|| (tileData.same?byK(tileData.same):tileData);
-  if(p.k==='3d'&&!restore){location.assign('/newsroom/');return}
+  if(p.k==='3d'&&!restore){openThreeWorlds(idx,src);return}
   const generation=++projectGeneration;
   if(!restore){try{history.pushState({...history.state,labProject:{idx,key:p.k,src}},'',p.k==='3d'?'':projectAddress(p.k))}catch(_){}}
   const recordOrigin=p.show==='sb'?recordTileOrigin(idx,src):null;
@@ -5449,7 +5470,8 @@ function init(){
   if(remembered&&Number.isInteger(remembered.idx)&&ORDER[remembered.idx]&&byK(remembered.key)){
     goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
   }
-  if(location.hash==='#3d-gallery'){const i=ORDER.indexOf('3d');try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){};goto(i,()=>openProject(i,'cta',{key:'3d',gallery:true}));return}
+  if(location.hash==='#3d-gallery'){location.replace('/3d/');return}
+  if(location.hash==='#3d-archive'){const i=ORDER.indexOf('3d');try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){};goto(i,()=>openProject(i,'cta',{key:'3d',gallery:true}));return}
   const addressed=Object.keys(ADDRESS).find(k=>'#'+ADDRESS[k]===location.hash);
   if(addressed){
     const i=ORDER.indexOf(addressed);
