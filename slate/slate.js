@@ -38,12 +38,14 @@ let holdTc='';
 const tick=()=>{if(!document.hidden)$('b-tc').textContent=holdTc||tcAt(new Date());requestAnimationFrame(tick)};
 
 /* ---- the clap: sticks, crack, tone and flash all land on the same moment ---- */
-let ac=null;
+let ac=null,clapping=false;
+const audio=()=>{const AC=window.AudioContext||window.webkitAudioContext;return ac=ac||(AC?new AC():null)};
+setTimeout(()=>{try{audio()}catch(_){}},400); // waking the audio is slow, so do it before the first clap needs it
 function sound(delay){
   if(s.mos)return;
   try{
-    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    ac=ac||new AC();if(ac.state!=='running')ac.resume();
+    if(!audio())return;
+    if(ac.state!=='running')ac.resume();
     const t=ac.currentTime+delay,n=Math.floor(ac.sampleRate*.07),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
     for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.011));
     const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=1500;f.Q.value=1.6;g.gain.value=1.6;
@@ -52,14 +54,13 @@ function sound(delay){
   }catch(e){console.warn('slate: no sound',e)}
 }
 function clap(){
-  const now=performance.now();
-  if(now-lastClap<1200)return; // a second tap on the same clap
-  lastClap=now;setupNote='';
+  if(clapping||performance.now()-lastClap<1100)return; // a second tap on the same clap
+  clapping=true;setupNote='';
   const wait=calm()?0:110,stick=$('stick');
+  sound(wait/1000); // first: if it holds the page up, the sticks and flash wait with it
   if(wait)stick.animate([{transform:'rotate(var(--open))',easing:'cubic-bezier(.6,0,1,.7)'},{transform:'rotate(0deg)',offset:.14},{transform:'rotate(0deg)',offset:.62,easing:'cubic-bezier(.3,.7,.3,1)'},{transform:'rotate(var(--open))'}],{duration:786});
-  sound(wait/1000);
   setTimeout(()=>{
-    const d=new Date();
+    const d=new Date();clapping=false;lastClap=performance.now();
     $('flash').animate([{opacity:.9},{opacity:0}],{duration:260,easing:'ease-out'});
     last={id:d.getTime().toString(36)+Math.random().toString(36).slice(2,6),scene:s.scene,shot:s.shot,take:s.take,roll:s.roll,tc:tcAt(d),at:d.toISOString(),fps:s.fps,mos:s.mos,mark:'',note:''};
     s.takes.push(last);shown=last;holdTc=last.tc;s.take+=1;store();
