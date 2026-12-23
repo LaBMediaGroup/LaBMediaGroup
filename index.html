@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="/a/brass-wall.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <style>
 :root{
   --tint:#0b0a09;
@@ -1441,35 +1441,52 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 
 /* MOZ — an architectural film-led editorial, scoped to this one project. */
 .proj.case-moz{--pbg:#ebe7df!important;--pfg:#292a23!important;background:#ebe7df}
-.proj.case-moz .in{max-width:1800px;padding:calc(55px + var(--sat)) clamp(22px,5vw,80px) calc(60px + var(--sab));overflow:visible}
-.case-moz .case-moz-title{font:400 clamp(64px,10.5vw,154px)/.84 var(--serif);letter-spacing:-.07em;max-width:none}
-.case-moz .meta{margin-top:28px;letter-spacing:.06em}
-.case-moz .line{font-size:clamp(20px,1.9vw,29px);line-height:1.38;max-width:49ch}
-.case-moz .moz-editorial{margin-top:clamp(28px,5vw,65px);margin-bottom:0;display:flex;flex-direction:column;gap:clamp(46px,8vw,100px);opacity:1;transform:none}
-.case-moz .moz-opening{margin:0;position:relative}
-.case-moz .moz-opening .player{width:100%;border-radius:0;aspect-ratio:16/9;box-shadow:none}
+.proj.case-moz .in{max-width:none;padding:0 0 calc(60px + var(--sab));overflow:visible;display:grid;grid-template-columns:minmax(0,1fr)}
+.case-moz{--bodoni:"Bodoni Moda","Bodoni 72",Didot,"Newsreader",serif;--edge:clamp(22px,4vw,88px)}
+.case-moz .grab{display:none}.case-moz .meta,.case-moz .line{display:none}
+.case-moz .case-moz-title{grid-area:1/1;z-index:3;align-self:start;margin:0;padding:calc(clamp(64px,8vh,92px) + var(--sat)) var(--edge) 0;font:400 13.6vw/.86 var(--bodoni);letter-spacing:-.045em;max-width:none;color:#fbf7ee;white-space:nowrap;pointer-events:none;outline-offset:-6px}
+.case-moz .moz-editorial{grid-area:1/1;margin:0;display:block;opacity:1;transform:none}
+.case-moz .moz-opening{margin:0;position:relative;height:100svh;min-height:560px;overflow:hidden;background:#292a23}
+.case-moz .moz-opening .player{display:block;width:100%;height:100%;border-radius:0;aspect-ratio:auto;box-shadow:none}
 .case-moz .moz-opening .player img{width:100%;height:100%;object-fit:cover}
-.case-moz .moz-opening .player .pl{position:absolute;top:18px;bottom:auto;left:18px;right:auto;background:#ede8df;color:#292a23;border-radius:0;padding:13px 22px;letter-spacing:.01em}
+.case-moz .moz-opening .player video{display:none}
+.case-moz .moz-opening .moz-cover{position:absolute;z-index:1;inset:0;object-position:32% 50%;opacity:0;transform:scale(1.09);transition:opacity 1.3s ease,transform 9s cubic-bezier(.16,.6,.3,1)}
+.case-moz .moz-opening .moz-cover.on{opacity:1;transform:none}
+.case-moz .moz-opening .player:after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#12110cb8,#12110c33 38%,#12110c00 55%,#12110cb0);pointer-events:none}
+.case-moz .moz-opening .player .pl{position:absolute;z-index:2;top:auto;bottom:calc(clamp(26px,5vh,54px) + var(--sab));left:auto;right:var(--edge);background:#fbf7ee;color:#292a23;border-radius:0;padding:16px 26px;letter-spacing:.01em}
 .case-moz .moz-opening .player .pl i{border-left-color:#292a23}
-.moz-caption{display:flex;justify-content:space-between;gap:20px;font:12px/1.5 var(--mono);color:#51544b;padding-top:12px;border-top:1px solid #a89f90;margin-top:14px}
+.moz-deck{position:absolute;z-index:2;left:var(--edge);bottom:calc(clamp(24px,5vh,50px) + var(--sab));color:#fbf7ee;font:italic 400 clamp(29px,3.3vw,66px)/1.08 var(--bodoni);letter-spacing:-.02em;pointer-events:none}
+.moz-shot{margin:0}.moz-shot img{display:block;width:100%;height:auto;clip-path:inset(100% 0 0);transform:scale(1.07);transition:clip-path 1.7s cubic-bezier(.7,0,.15,1),transform 2.6s cubic-bezier(.2,.6,.2,1)}
+.moz-shot.seen img{clip-path:inset(0);transform:none}
+.moz-shot figcaption{font:400 clamp(16px,1.05vw,24px)/1.5 var(--sans);color:#4c4d43}
+.moz-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;column-gap:clamp(40px,8vw,190px);padding:clamp(80px,13vw,260px) var(--edge) clamp(80px,13vw,260px) 0;color:#292a23}
+.moz-story .moz-shot figcaption{margin:16px 0 0 var(--edge)}
+.moz-story blockquote{margin:0;font:400 clamp(42px,6vw,138px)/1 var(--bodoni);letter-spacing:-.04em;text-wrap:balance}
+.moz-story p{margin:clamp(34px,4.4vw,88px) 0 0;max-width:36em;font:400 clamp(18px,1.3vw,25px)/1.55 var(--serif)}
+.moz-story p:first-letter{float:left;font:400 5.1em/.74 var(--bodoni);padding:.07em .09em 0 0}
+.moz-finds{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,56px);row-gap:clamp(80px,10vw,200px);padding:clamp(80px,12vw,240px) var(--edge) clamp(90px,13vw,260px);color:#292a23}
+.moz-finds figcaption{display:grid;justify-items:start;gap:10px;margin-top:22px;max-width:34em}
+.moz-finds strong{font:400 clamp(31px,3vw,62px)/1.05 var(--bodoni);letter-spacing:-.03em;color:#292a23;text-wrap:balance}
+.moz-find-mirror{grid-column:3/-1;margin-right:calc(-1*var(--edge))}.moz-find-mirror figcaption{max-width:none}.moz-find-mirror strong{font-size:clamp(36px,4.6vw,100px);max-width:13em}
+.moz-find-partition{grid-column:1/6}.moz-find-onyx{grid-column:8/-1;margin-top:clamp(60px,12vw,240px)}
+.moz-finds .moz-watch{color:#292a23}
 .moz-walk{position:relative;left:50%;width:100vw;margin-left:-50vw;height:calc(100svh + 690svh)}
 .moz-walk-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#292a23;isolation:isolate}
 .moz-room{position:absolute;inset:0;overflow:hidden;isolation:isolate;opacity:0;pointer-events:none}.moz-room.here{opacity:1;pointer-events:auto}
 .moz-room:before{content:"";position:absolute;z-index:1;inset:0;background:#0d0c08;opacity:var(--dim,0);pointer-events:none}
 .moz-light{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;visibility:hidden}.moz-light path:nth-child(1){stroke:#ffb45a;stroke-opacity:.16;stroke-width:34}.moz-light path:nth-child(2){stroke:#ffc477;stroke-opacity:.34;stroke-width:13}.moz-light path:nth-child(3){stroke:#fff0d2;stroke-width:3.5}
 .moz-room video{transform-origin:0 0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px) 50%}
-.moz-room:after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(#14150f00,#14150fc4);opacity:var(--copy,1);pointer-events:none}
-.moz-room-copy{position:absolute;z-index:2;left:clamp(20px,5vw,80px);right:20px;bottom:calc(clamp(26px,5vh,54px) + var(--sab));color:#fbf6ea;opacity:var(--copy,1);transform:translate3d(0,calc((1 - var(--copy,1))*14px),0)}
-.moz-room-copy h3{font:400 clamp(44px,7vw,112px)/.92 var(--serif);letter-spacing:-.05em;margin:0;max-width:10ch}
-.moz-room-copy p{font:400 clamp(17px,1.4vw,21px)/1.45 var(--sans);margin:14px 0 0;max-width:32ch}
-.moz-room-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.moz-room-go button{min-height:46px;padding:11px 20px;border:1px solid #fbf6ea;border-radius:0;background:#fbf6ea;color:#292a23;font:600 15px/1.3 var(--sans);cursor:pointer}
-.moz-room-go button+button{background:#14150f80;color:#fbf6ea}
-.moz-room-go button:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
-.moz-room[data-room=painting] .moz-room-copy{left:auto;right:clamp(20px,5vw,80px);width:min(40vw,560px)}
+.moz-room:after{content:"";position:absolute;inset:auto 0 0;height:64%;background:linear-gradient(#14150f00,#14150f8a 45%,#14150fd9);opacity:var(--copy,1);pointer-events:none}
+.moz-room-copy{position:absolute;z-index:2;left:var(--edge);right:var(--edge);bottom:calc(clamp(28px,5.5vh,64px) + var(--sab));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,25vw,520px));align-items:end;gap:clamp(30px,6vw,140px);color:#fbf7ee;opacity:var(--copy,1);transform:translate3d(0,calc((1 - var(--copy,1))*14px),0)}
+.moz-room-copy h3{font:400 clamp(46px,7.6vw,176px)/.94 var(--bodoni);letter-spacing:-.045em;margin:0;max-width:9em;text-wrap:balance}
+.moz-room-copy p{font:400 clamp(17px,1.25vw,30px)/1.48 var(--serif);margin:0}
+.moz-room-go{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px}
+.moz-room-go button,.moz-finds .moz-watch{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 clamp(15px,.85vw,19px)/1.3 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);cursor:pointer}
+.moz-room-go button:hover,.moz-finds .moz-watch:hover{text-decoration-color:currentColor}
+.moz-room-go button:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}.moz-finds .moz-watch:focus-visible{outline:3px solid #793e27;outline-offset:3px}
 .moz-screen{position:absolute;z-index:3;top:0;left:0;height:100%;aspect-ratio:390/720;background:url(a/moz-lattice.jpg) center/100% 100%;box-shadow:0 0 60px #0009;visibility:hidden;will-change:transform}
 .moz-end{position:relative;left:50%;width:100vw;margin:0 0 calc(-60px - var(--sab)) -50vw;padding:clamp(84px,15vh,170px) max(22px,calc((100vw - 1560px)/2)) calc(clamp(34px,6vh,64px) + var(--sab));background:linear-gradient(#292a23,#1b1b15);color:#f4ecdc;display:flex;flex-direction:column;align-items:center;text-align:center}
-.moz-end-words{margin:0;max-width:33em;font:400 clamp(23px,2vw,38px)/1.4 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.moz-end-words{margin:0;max-width:25em;font:400 clamp(27px,2.7vw,56px)/1.24 var(--bodoni);letter-spacing:-.025em;text-wrap:balance}
 .moz-lights{display:flex;align-items:flex-start;justify-content:center;gap:clamp(24px,3.4vw,64px);width:100%;max-width:1320px;margin-top:clamp(56px,10vh,112px)}
 .moz-lights button{flex:var(--r) 1 0;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}
 .moz-pane{display:block;aspect-ratio:var(--r);overflow:hidden;box-shadow:0 0 0 1px #ffd9a000;transition:box-shadow .8s calc(var(--n)*260ms + .15s),transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -1486,10 +1503,17 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-end .endcta{width:auto;margin:0;padding:16px 30px;background:#f4ecdc;color:#292a23}
 .moz-inline-back{margin-top:16px;min-height:48px;padding:0 16px;border:0;background:none;color:#d8cfbb;font:500 15px/1.3 var(--sans);cursor:pointer}
 .moz-inline-back:hover{color:#fff}
+.moz-end-note{margin:clamp(28px,5vh,52px) 0 0;max-width:52em;font:400 13px/1.6 var(--sans);color:#c9bfa9;text-wrap:balance}.moz-end-note a{color:inherit;text-underline-offset:3px}
 @media(max-width:849px){.moz-lights{flex-wrap:wrap;gap:34px 22px}.moz-lights button{flex:0 1 auto;width:calc(var(--r)*41vw)}.moz-lights [data-shape=lounge]{width:100%}.moz-lights [data-shape=stair]{width:46vw}.moz-lights [data-shape=painting]{width:25.3vw}.moz-end-go{flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.moz-light{display:none}.moz-pane,.moz-pane img{transition:none!important}.moz-lights button:hover .moz-pane{transform:none}}
-@media(min-width:850px){.case-moz .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start;column-gap:35px}.case-moz .grab,.case-moz .case-moz-title,.case-moz .moz-editorial,.moz-end{grid-column:1/-1}.case-moz .line{margin:22px 0 0}.case-moz .meta{margin-top:25px}}
-@media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-caption{display:grid;gap:5px}.moz-walk{height:calc(100svh + 570svh)}.moz-room video{object-position:var(--pm) 50%}.moz-room[data-room=painting] .moz-room-copy{left:20px;right:20px;width:auto}}
+.moz-end{grid-column:1/-1;left:0;margin-left:0}
+@media(max-width:849px){.moz-walk{height:calc(100svh + 570svh)}.moz-room video{object-position:var(--pm) 50%}
+ .case-moz .case-moz-title{font-size:23vw;line-height:.84;white-space:normal;padding-top:calc(78px + var(--sat))}.case-moz .moz-opening .moz-cover{object-position:22% 50%}
+ .moz-deck{bottom:calc(96px + var(--sab))}.case-moz .moz-opening .player .pl{left:var(--edge);right:auto;bottom:calc(26px + var(--sab));padding:14px 22px}
+ .moz-story{grid-template-columns:minmax(0,1fr);row-gap:46px;padding:0 0 96px}.moz-story-words{padding-inline:var(--edge)}
+ .moz-room:after{height:78%}.moz-room-copy{grid-template-columns:minmax(0,1fr);gap:14px}.moz-room-copy h3{font-size:clamp(42px,12.4vw,60px)}
+ .moz-finds{display:block;padding-block:90px}.moz-find-mirror{margin:0 calc(-1*var(--edge))}.moz-find-mirror figcaption{padding-inline:var(--edge)}.moz-find-partition,.moz-find-onyx{margin:80px 0 0;width:78%}.moz-find-onyx{margin-left:22%}}
+@media(prefers-reduced-motion:reduce){.moz-shot img,.case-moz .moz-opening .moz-cover{clip-path:none;transform:none;transition:none}}
 @media(prefers-reduced-motion:reduce){.moz-walk,.moz-walk-stage{height:auto;position:relative}.moz-walk-stage{overflow:visible}.moz-room{position:relative;height:78svh;min-height:460px;opacity:1;pointer-events:auto}.moz-screen{display:none}}
 
 
@@ -1774,7 +1798,7 @@ const P=[
     img:'a/moz.jpg', wall:'a/moz-wall.jpg', still:'a/moz-still.jpg', stills:['a/moz.jpg','a/moz-still.jpg'], dur:'6:02',
     exp:{iso:400,f:2.8,sh:50,lv:.72}, // bright architectural interior
     meta:['Brand film','2024','6:02'],
-    line:'A film for MOZ Interiors, moving through the textures, light and character of a Detroit-designed space.',
+    line:'1970s Italy, by way of Detroit. A film for MOZ Interiors.',
     show:'film', film:'moz',
     filmCaption:['Inside the finished spaces','Material, light and proportion'],
     link:['MOZ Interiors','https://www.mozinteriors.com/'],
@@ -3154,18 +3178,19 @@ function runBrassArt(){
 
 // The rooms, in walking order. x and m: which part of the frame to keep on wide and tall screens. at: seconds into the film.
 const MOZ_ROOMS=[
-  {k:'nook',t:'The dining nook',at:9,x:.5,m:.34,alt:'Arched plaster nook with a curved bench and round table'},
-  {k:'bar',t:'The wet bar',at:22,x:.5,m:.4,alt:'Lit arch over black marble and green cabinets'},
-  {k:'lounge',t:'The lounge',at:84,x:.5,m:.4,alt:'Green channeled sofa around a hanging fireplace'},
-  {k:'stair',t:'The staircase',at:267,x:.5,m:.42,alt:'Looking down the wooden spiral stairs'},
-  {k:'painting',t:'By Anthony Brass',p:'His painting hangs beside the bar. We made a film about him, too.',goto:['ab','Meet Anthony'],at:11,x:.5,m:.17,alt:'Tall botanical painting by Anthony Brass beside the lit bar'}
+  {k:'nook',t:'The cove',p:'A flex room used to fill this corner. Lyzz knocked the walls down and made a banquette, a wet bar and a wine room.',at:9,x:.5,m:.34,alt:'Arched plaster nook with a curved bench and round table'},
+  {k:'bar',t:'Petrified wood',p:'That’s the stone behind the bottles. The solid brass door to the wine room, with its reeded glass, was made by a metalworker in Detroit.',at:22,x:.5,m:.4,alt:'Lit arch over black stone and green cabinets'},
+  {k:'lounge',t:'100 hours of metal',p:'The same metalworker spent more than 100 hours on the saucer fireplace. It took first place at the 2025 Detroit Design Awards.',at:84,x:.5,m:.4,alt:'Green channeled sofa around a hanging fireplace'},
+  {k:'stair',t:'“It definitely steals the show.”',p:'The client’s dog didn’t like the little metal staircase that was here before. This one is walnut, and a father and daughter did the plaster by hand. First place, 2025 Detroit Design Awards.',at:260,x:.5,m:.42,alt:'Looking down the walnut spiral stairs'},
+  {k:'painting',t:'Painted for this space',p:'Lyzz hung work by local artists all through the loft. This one is by Anthony Brass. We made a film about him, too.',goto:['ab','Meet Anthony'],at:4,x:.5,m:.17,alt:'Tall botanical painting by Anthony Brass beside the lit bar'}
 ];
 // The end card: the facts in a few sentences, then the five rooms, lit one by one, each a way back into the film.
-function mozEndingHTML(p){const R=[['nook','The dining nook',.8,17],['bar','The wet bar',.8,42],['lounge','The lounge',1.5,50],['stair','The stairs',1,19],['painting','By Anthony Brass',.55,20]];return `<section class="moz-end" aria-label="About the film">
-  <p class="moz-end-words">A brand film, shot in one day in the finished spaces on July 1, 2024. Camera and edit by me on A-cam and Larry on B-cam. It runs 6:02.</p>
+function mozEndingHTML(p){const R=[['nook','The cove',.8,17],['bar','The wet bar',.8,42],['lounge','The lounge',1.5,50],['stair','The staircase',1,19],['painting','By Anthony Brass',.55,20]];return `<section class="moz-end" aria-label="About the film">
+  <p class="moz-end-words">Designed by Lyzz of MOZ Interiors and built by Nightingale. Filmed in one day, July 1, 2024. I shot A-cam and edited, and Larry ran B-cam.</p>
   <div class="moz-lights">${R.map(([k,t,r,x],n)=>{const at=MOZ_ROOMS.find(m=>m.k===k).at,c=Math.floor(at/60)+':'+String(at%60).padStart(2,'0');return`<button type="button" class="moz-watch" data-at="${at}" data-shape="${k}" style="--r:${r};--x:${x}%;--n:${n}" aria-label="${t}: watch the film from ${c}"><span class="moz-pane"><img src="a/moz-walk/${k}.webp" alt="" decoding="async"></span><span class="moz-pane-name">${t}</span><span class="moz-pane-time">${c}</span></button>`}).join('')}</div>
   <div class="moz-end-go"><a class="moz-end-visit" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a><button type="button" class="endcta" data-goto="say">Say hi →</button></div>
   <button type="button" class="moz-inline-back">← Back to Viewfinder</button>
+  <p class="moz-end-note">The staircase and the fireplace each won first place at the <a href="https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/" target="_blank" rel="noopener">2025 Detroit Design Awards</a>, for MOZ Interiors with Nightingale Co.</p>
 </section>`}
 function runMozEnding(){
   const end=pin.querySelector('.moz-end');if(!end)return;const panes=[...end.querySelectorAll('.moz-watch')];
@@ -3176,20 +3201,34 @@ function mozEditorialHTML(p,f){
   return `<div class="showcase moz-editorial" aria-label="MOZ Interiors film showcase">
     <figure class="moz-opening">
       ${filmCard(p.film,p.wall||p.img,`Watch the film · ${f.dur}`)}
-      <figcaption class="moz-caption"><span>MOZ Interiors · Film by LaB Media</span><span>July 2024 · 6:02</span></figcaption>
+      <figcaption class="moz-deck">1970s Italy,<br>by way of Detroit.</figcaption>
     </figure>
+    <section class="moz-story" aria-label="About the loft">
+      <figure class="moz-shot"><img src="a/moz-walk/lyzz.webp" alt="Lyzz in a rust jumpsuit, leaning on the green velvet sofa in front of the hanging fireplace" width="864" height="1080" loading="lazy"><figcaption>Lyzz, the designer behind MOZ Interiors.</figcaption></figure>
+      <div class="moz-story-words"><blockquote>“I thought of Italy, so this is what I consider 1970s Italy.”</blockquote>
+      <p>The original loft was simple: metal and cement floors. Lyzz wanted an industrial building with a fresh face and its old bones left in, so the pieces that went in look like they’ve lived there for hundreds of years. Almost all of it is custom. She tells the story of each room herself, in the film.</p></div>
+    </section>
     <section class="moz-walk" aria-label="A walk through the loft"><div class="moz-walk-stage">
       ${MOZ_ROOMS.map((r,n)=>`<article class="moz-room" data-room="${r.k}" style="--px:${r.x*100}%;--pm:${r.m*100}%">
         <video muted loop playsinline preload="none" poster="a/moz-walk/${r.k}.webp" src="a/moz-walk/${r.k}.mp4" aria-label="${r.alt}"></video>
-        <div class="moz-room-copy"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}<div class="moz-room-go">${r.goto?`<button type="button" data-goto="${r.goto[0]}">${r.goto[1]}</button>`:''}<button type="button" class="moz-watch" data-at="${r.at}">Watch from ${Math.floor(r.at/60)}:${String(r.at%60).padStart(2,'0')}</button></div></div>
+        <div class="moz-room-copy"><h3>${r.t}</h3><div class="moz-room-side"><p>${r.p}</p><div class="moz-room-go">${r.goto?`<button type="button" data-goto="${r.goto[0]}">${r.goto[1]}</button>`:''}<button type="button" class="moz-watch" data-at="${r.at}">Watch from ${Math.floor(r.at/60)}:${String(r.at%60).padStart(2,'0')}</button></div></div></div>
       </article>`).join('')}
       <span class="moz-screen" aria-hidden="true"></span>
       <svg class="moz-light" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
     </div></section>
+    <section class="moz-finds" aria-label="Three things to look for">
+      <figure class="moz-shot moz-find-mirror"><img src="a/moz-walk/mirror.webp" alt="Lyzz sliding a tall floor mirror aside to show a lit closet behind it" width="1540" height="1080" loading="lazy"><figcaption><strong>“The child in me really wanted this secret room.”</strong><span>The floor mirror is on a glider. The closet is behind it.</span><button type="button" class="moz-watch" data-at="289">Watch from 4:49</button></figcaption></figure>
+      <figure class="moz-shot moz-find-partition"><img src="a/moz-walk/partition.webp" alt="Tall wooden partition of interlocking squares beside a vintage record player" width="810" height="1080" loading="lazy"><figcaption><strong>Flown in from Italy</strong><span>A 1960s partition. They found it there and had it flown over.</span><button type="button" class="moz-watch" data-at="128">Watch from 2:08</button></figcaption></figure>
+      <figure class="moz-shot moz-find-onyx"><img src="a/moz-walk/onyx.webp" alt="Two round honey onyx stools beside a dark green marble fireplace" width="860" height="780" loading="lazy"><figcaption><strong>Honey onyx, on casters</strong><span>Custom stools from a French company. They arrived the morning of the shoot.</span><button type="button" class="moz-watch" data-at="172">Watch from 2:52</button></figcaption></figure>
+    </section>
   </div>`;
 }
 function runMozEditorial(){
   runMozEnding();
+  // the tile's picture lands first, then the film cuts to the wide shot
+  const card=pin.querySelector('.moz-opening .player'),cover=new Image();cover.className='moz-cover';cover.alt='';cover.decoding='async';cover.src='a/moz-walk/cover.webp';
+  let cut=0,gone=false;cover.decode().then(()=>{if(gone||!card)return;card.querySelector('img').after(cover);cut=setTimeout(()=>cover.classList.add('on'),reduce?0:900)}).catch(()=>{});cleanups.push(()=>{gone=true;clearTimeout(cut)});
+  const shots=[...pin.querySelectorAll('.moz-shot')];if(reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)shots.forEach(e=>e.classList.add('seen'));else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{root:proj,rootMargin:'0px 0px -16% 0px'});shots.forEach(e=>io.observe(e));cleanups.push(()=>io.disconnect())}
   pin.querySelector('.moz-inline-back')?.addEventListener('click',()=>closeProject());
   const walk=pin.querySelector('.moz-walk');if(!walk)return;
   const stage=walk.firstElementChild,rooms=[...walk.querySelectorAll('.moz-room')],screen=walk.querySelector('.moz-screen'),clips=rooms.map(r=>r.querySelector('video')),N=rooms.length,motion=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=.4,DRAW=.22,light=walk.querySelector('.moz-light'),lines=[...light.children];
