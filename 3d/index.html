@@ -1,80 +1,47 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>3D Work | LaB Media</title><meta name="description" content="Walk through Bobby Baldwin’s original Blender environments, virtual sets, cinematic camera studies, lighting and props.">
-<meta name="theme-color" content="#17191a"><link rel="canonical" href="https://labmedia.work/3d/">
-<meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="Step inside the scenes. Original Blender environments, live camera track and lighting studies."><meta property="og:image" content="https://labmedia.work/a/3d/news-anchor.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/edition/beaker-arrival.svg"><link rel="preload" as="image" href="/a/3d/news-anchor.webp">
-<link rel="stylesheet" href="style.css?v=2"><script defer src="story.js?v=2"></script>
-<noscript><style>.track,.track-anchor{height:auto}.sticky-screen{position:relative;height:85vh;min-height:500px}.track-controls,.garage-controls,.clip-control{display:none}.model-host{display:none}</style></noscript></head>
+<title>3D Work | LaB Media</title><meta name="description" content="Stand inside a newsroom built in Blender by Bobby Baldwin, look around, and tune the video wall to the garage, the cabin and more 3D work.">
+<meta name="theme-color" content="#101213"><link rel="canonical" href="https://labmedia.work/3d/">
+<meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="Stand inside a newsroom built in Blender, then tune the video wall to more 3D work."><meta property="og:image" content="https://labmedia.work/a/3d/news-floor.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/edition/beaker-arrival.svg"><link rel="preload" as="image" href="/a/3d/news-floor.webp">
+<link rel="stylesheet" href="style.css?v=4">
+<script type="importmap">{"imports":{"three":"/studio/vendor/three/three.module.js","three/addons/":"/studio/vendor/three/addons/"}}</script>
+<script type="module" src="room.js?v=4"></script><script defer src="page.js?v=4"></script>
+<noscript><style>.hud,.look,.garage-play,.play,#scene,.skip{display:none!important}.garage{height:auto}.garage-stick{position:relative}</style></noscript></head>
 <body>
-<a class="skip" href="#ballcap-copy">Skip the camera moves</a>
-<header class="bar"><a class="back" href="/" aria-label="Back to viewfinder"><span aria-hidden="true">←</span> Viewfinder</a><a class="mark" href="#top" aria-label="3D Work top">LaB<span>/</span>3D</a><a class="hello" href="/#say-hi">Say hi <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></header>
-<nav class="shot-index" aria-label="Scenes"><a href="#top" data-chapter="top" aria-current="location"><b>01</b><span>Ballcap News</span></a><a href="#garage" data-chapter="garage"><b>02</b><span>The Garage</span></a><a href="#cabin" data-chapter="cabin"><b>03</b><span>The Cabin</span></a><a href="#splitbone" data-chapter="splitbone"><b>04</b><span>Splitbone</span></a><a href="#lighting" data-chapter="lighting"><b>05</b><span>Light studies</span></a><a href="#prop" data-chapter="prop"><b>06</b><span>LaB C60</span></a></nav>
-<main>
-<section class="track track-anchor" id="top" aria-label="Ballcap virtual production camera track">
- <div class="sticky-screen anchor-screen" id="anchor-screen">
-  <img class="anchor-poster" src="/a/3d/news-anchor.webp" width="1440" height="810" alt="Original Ballcap News anchor studio rendered in Blender" fetchpriority="high">
-  <video class="anchor-film" id="anchor-film" data-src="/edition/site-tour/bp-studio-flight.mp4" muted playsinline preload="none" aria-hidden="true"></video>
-  <div id="model-host" class="model-host" aria-hidden="true"></div>
-  <div class="control-cut" aria-hidden="true"><img src="/a/3d/news-control.webp" width="1920" height="1080" alt="" decoding="async"></div>
-  <div class="optical-matte"></div><div class="frame-line" aria-hidden="true"></div>
-  <div class="screen-top"><span class="cam-label"><i></i><span id="camera-caption">Original Blender render</span></span><span class="timecode" id="camera-time">00:00:00</span></div>
-  <div class="hero-copy"><p class="section-label">LaB Media · Blender environments</p><h1>3D WORK.</h1><p>Modeled, lit and filmed in Blender.</p></div>
-  <div class="anchor-guide"><p id="track-description">Scroll to move through the set.</p><a href="#ballcap-copy" class="text-jump">Skip the camera move <span aria-hidden="true">↓</span></a></div>
-  <div class="track-controls"><button id="track-toggle" type="button" aria-pressed="false">Explore live 3D</button><button id="mesh-toggle" type="button" aria-pressed="false" disabled>Mesh view</button></div>
-  <div class="bottom-track" aria-hidden="true"><span>WIDE</span><i><em id="anchor-progress"></em></i><span>DESK / SCREEN</span></div>
+<a class="skip" href="#channels">Skip to the channels</a>
+<header class="bar"><a href="/" aria-label="Back to the viewfinder"><svg viewBox="0 0 14 12" width="15" height="13" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Viewfinder</a><a class="mark" href="#top">LaB<span>/</span>3D</a><a href="/#say-hi">Say hi</a></header>
+<main id="top">
+<section class="set" id="set" aria-label="Ballcap News newsroom, a 3D set you can look around">
+ <img class="poster" id="poster" src="/a/3d/news-floor.webp" width="1320" height="743" alt="The Ballcap News newsroom, rendered in Blender: rows of desks with live monitors, ring lights overhead and a six-screen video wall" fetchpriority="high">
+ <canvas id="scene" tabindex="0" aria-label="3D newsroom. Drag or use the arrow keys to look around. Choose a channel below to go to a screen."></canvas>
+ <div class="shade" aria-hidden="true"></div>
+ <div class="intro" id="intro"><h1>3D Work.</h1><p>This newsroom was modeled and lit in Blender. Look around, then pick a channel.</p></div>
+ <p class="load" id="load" role="status"></p>
+ <div class="hud" id="hud">
+  <div class="card" id="card" hidden><div><h2 id="card-name"></h2><p id="card-copy"></p></div><div class="card-acts" id="card-acts"></div></div>
+  <div class="look" role="group" aria-label="Places to stand" id="spots"></div>
+  <div class="channels" id="channels" role="group" aria-label="Video wall channels" tabindex="-1"></div>
  </div>
 </section>
-<section class="ballcap-section chapter-copy" id="ballcap-copy">
- <div><p class="section-label">01 / Virtual production</p><h2>Ballcap News.</h2></div>
- <div><p class="lead">Three modeled sets: anchor studio, control room and newsroom.</p><a class="action" href="/newsroom/?force3d=1">Enter the interactive set <span aria-hidden="true">→</span></a></div>
- <figure class="news-shot"><video class="motion-clip" data-src="/edition/site-tour/bp-newsroom.mp4" poster="/a/3d/news-control.webp" muted playsinline preload="none" width="1920" height="1080" aria-label="Real camera move through the Ballcap News control room"></video><button class="clip-control" type="button" aria-label="Play control room camera move">Play shot <span aria-hidden="true">▶</span></button><figcaption>Control room · original render</figcaption></figure>
- <figure class="floor-shot"><video class="motion-clip" data-src="/a/3d/news-floor-dolly.mp4" poster="/a/3d/news-floor.webp" muted playsinline preload="none" width="1320" height="743" aria-label="Actual rendered camera slide through the modeled news floor"></video><button class="clip-control" type="button" aria-label="Play news floor camera slide">Play floor slide <span aria-hidden="true">▶</span></button><figcaption>News floor · original camera study</figcaption></figure>
-</section>
 
-<section class="track track-garage" id="garage" aria-labelledby="garage-title">
- <div class="sticky-screen garage-screen">
-  <div class="shot-visual" id="garage-visual"><video class="scrub-video" data-src="/a/3d/lm3-garage-rackfocus-clean.mp4" poster="/a/3d/lm3-garage-rackfocus-clean.webp" muted playsinline preload="none" width="1280" height="720" aria-label="Original Blender rack focus through the garage"></video><img class="scrub-poster" src="/a/3d/lm3-garage-rackfocus-clean.webp" width="1280" height="720" alt="Garage workbench, motorcycles and cars rendered in Blender" loading="lazy"></div>
-  <div class="optical-matte"></div><div class="frame-line" aria-hidden="true"></div>
-  <div class="screen-top"><span class="cam-label"><i></i> Scene 02 · Camera study</span><span class="timecode" id="garage-time">00:00:00</span></div>
-  <div class="shot-title"><p class="section-label">Rendered camera travel</p><h2 id="garage-title">The Garage.</h2><p>Scroll to pull focus.</p></div>
-  <div class="garage-controls" aria-label="Select a rendered camera shot"><button type="button" data-shot="focus" aria-pressed="true">Rack focus</button><button type="button" data-shot="floor" aria-pressed="false">Low dolly</button><button type="button" id="garage-play">Play shot <span aria-hidden="true">▶</span></button></div>
-  <div class="bottom-track" aria-hidden="true"><span>START</span><i><em id="garage-progress"></em></i><span>END</span></div>
+<section class="garage" id="garage" aria-labelledby="garage-title">
+ <div class="garage-stick">
+  <video id="garage-film" data-src="/a/3d/lm3-garage-rackfocus-clean.mp4" poster="/a/3d/lm3-garage-rackfocus-clean.webp" muted playsinline preload="none" width="1280" height="720" aria-label="One continuous camera move through the garage, past a motorcycle and a hatchback to a sunset window"></video>
+  <div class="garage-shade" aria-hidden="true"></div>
+  <div class="garage-words"><h2 id="garage-title">The Garage.</h2><p id="garage-hint">One take. Your scroll moves the camera.</p></div>
+  <button class="garage-play" id="garage-play" type="button">Play the shot</button>
+  <div class="garage-bar" aria-hidden="true"><i id="garage-bar"></i></div>
  </div>
 </section>
-<div class="material-strip" aria-label="Garage material details">
- <figure><img src="/a/3d/garage-bench.webp" alt="Workbench and modeled tools" width="1280" height="720" loading="lazy"><figcaption>Garage / props</figcaption></figure>
- <figure><img src="/a/3d/garage-bay.webp" alt="Brick garage with a motorcycle, car and warm window light" width="1280" height="720" loading="lazy"><figcaption>Garage / atmosphere</figcaption></figure>
-</div>
-<div class="interior-pair">
-<section class="cabin-section chapter" id="cabin">
- <div class="cabin-entrance"><p class="section-label">03 / Environment lighting</p><h2>The Cabin.</h2></div>
- <figure class="cabin-main"><video class="motion-clip" data-src="/a/3d/cabin-dolly.mp4" poster="/a/3d/cabin-room.webp" muted playsinline preload="none" aria-label="Actual rendered push into the cabin"></video><button class="clip-control" type="button" aria-label="Play cabin dolly">Play camera push <span aria-hidden="true">▶</span></button></figure>
- <div class="detail-pair"><figure class="lantern"><video class="motion-clip" data-src="/a/3d/cabin-lantern-slide.mp4" poster="/a/3d/cabin-lantern.webp" muted playsinline preload="none" aria-label="Actual rendered lantern camera slide"></video><button class="clip-control" type="button" aria-label="Play lantern slide">Play <span aria-hidden="true">▶</span></button></figure><figure class="hearth"><img src="/a/3d/cabin-hearth.webp" width="800" height="450" alt="Blender-rendered firelight and hearth detail" loading="lazy"></figure></div>
-</section>
-<section class="splitbone-section chapter" id="splitbone">
- <div class="interior-label"><p class="section-label">04 / Speculative recording studio</p><h2>Splitbone.</h2></div>
- <div class="splitbone-cover"><video class="motion-clip" data-src="/a/3d/splitbone-room.mp4" poster="/a/3d/splitbone-room.webp" muted playsinline preload="none" aria-label="Original camera pass through modeled Splitbone recording studio"></video><button class="clip-control" type="button" aria-label="Play studio camera pass">Play room pass <span aria-hidden="true">▶</span></button></div>
- <div class="detail-pair"><figure><img src="/edition/site-tour/splitbone-mixing-view.webp" width="960" height="640" alt="Rendered mixing station in the Splitbone studio model" loading="lazy"></figure><figure><img src="/edition/site-tour/splitbone-kit-close.webp" width="960" height="640" alt="Close view of the drum kit in the modeled Splitbone studio" loading="lazy"></figure></div>
-</section>
-</div>
 
-<div class="finish-pair"><section class="light-section chapter" id="lighting">
- <div class="light-head"><div><p class="section-label">05 / Lighting studies</p><h2>Day / Night.</h2></div><p>Drag across the two original renders.</p></div>
- <div class="compare-stage" id="compare-stage">
-  <img class="night-render" src="/a/3d/house-night.webp" alt="Exterior lighting study at night" width="1200" height="675" loading="lazy">
-  <div class="day-crop"><img src="/a/3d/house-day.webp" alt="Same exterior model in daylight" width="1200" height="675" loading="lazy"></div>
-  <label class="compare-handle" for="light-slider"><span aria-hidden="true">↔</span></label><input type="range" id="light-slider" min="0" max="100" value="52" aria-label="Reveal daylight compared with night" aria-valuetext="52 percent daylight">
-  <span class="light-label day">DAY</span><span class="light-label night">NIGHT</span>
- </div>
- <div class="loft-link"><div><p class="section-label">Interactive lighting tool</p><h3>Light Loft</h3><a class="action" href="/light-loft/">Open Light Loft <span aria-hidden="true">→</span></a></div></div>
+<section class="small" id="more" aria-label="More 3D work">
+ <figure id="cabin"><div class="pic"><video data-src="/a/3d/cabin-dolly.mp4" poster="/a/3d/cabin-room.webp" muted playsinline preload="none" width="768" height="432" aria-label="Slow push into a firelit log cabin"></video><button class="play" type="button" aria-label="Play the cabin shot"></button></div><figcaption><b>The Cabin</b> Lit by a lantern and a fire.</figcaption></figure>
+ <figure id="splitbone"><div class="pic"><video data-src="/a/3d/splitbone-room.mp4" poster="/a/3d/splitbone-room.webp" muted playsinline preload="none" width="960" height="640" aria-label="Camera pass through a wood-lined recording studio"></video><button class="play" type="button" aria-label="Play the Splitbone shot"></button></div><figcaption><b>Splitbone</b> A recording studio, for a site concept.</figcaption></figure>
+ <figure id="lighting"><div class="pic compare" id="compare"><img src="/a/3d/house-night.webp" alt="A 1980s ranch house at night" width="1200" height="675" loading="lazy"><img class="day" src="/a/3d/house-day.webp" alt="The same house in daylight" width="1200" height="675" loading="lazy"><input type="range" id="sun" min="0" max="100" value="50" aria-label="Slide from night to day"></div><figcaption><b>Day and night</b> Same house. Drag the sun.</figcaption></figure>
+ <figure id="prop"><div class="pic"><img src="/a/3d/cassette.webp" alt="Close view of the LaB C60 cassette, showing its reels and screws" width="960" height="720" loading="lazy"></div><figcaption><b>LaB C60</b> A tape, down to the screws.</figcaption></figure>
 </section>
-
-<section id="prop" class="prop chapter">
- <img src="/a/3d/cassette.webp" alt="Original Blender render of an individually modeled LaB C60 cassette prop" width="960" height="720" loading="lazy">
- <div><p class="section-label">06 / Prop modeling</p><h2>LaB C60.</h2></div>
-</section></div>
-<footer class="end"><p>Original Blender models &amp; rendered studies by Bobby Baldwin · LaB Media.</p><a class="action" href="/">Back to viewfinder <span aria-hidden="true">←</span></a><a class="quiet" href="/#say-hi">Tell me about your project</a></footer>
+<footer class="end"><p>Modeled, lit and filmed in Blender by Bobby Baldwin. Some textures and plants are CC0 from ambientCG and Poly Haven.</p><nav aria-label="Keep going"><a href="#top">Back to the newsroom</a><a href="/3d/?view=stills">Use stills</a><a href="/light-loft/">Open Light Loft</a><a href="/#say-hi">Tell me about your project</a></nav></footer>
 </main>
 </body></html>
