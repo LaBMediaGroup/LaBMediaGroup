@@ -16,7 +16,7 @@ const LOOKS={
 function apply(a,b){for(const k in b)b[k]&&typeof b[k]==='object'?apply(a[k],b[k]):a[k]=b[k]}
 const S=base();apply(S,LOOKS['Golden hour']);let sel=null,E,raf=0,tween=null,playing=0,shots=[],mode='room',lastStudio='board',lastCamera='cam';
 const copy=o=>JSON.parse(JSON.stringify(o));
-const phone=()=>innerWidth<=820||(innerHeight<=480&&innerWidth<=950&&innerWidth>innerHeight);
+const phone=()=>innerWidth<=820||(innerHeight<=480&&innerWidth<=1000&&innerWidth>innerHeight);
 
 /* ---------- share links ---------- */
 const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)), +s.cam.tall,s.date,s.place,s.outside,s.window.facing])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
@@ -45,6 +45,7 @@ function paintDayPlan(){
  const d=realDay(),loc=PLACES[S.place]||PLACES.shelby;
  $('#plan-date').value=S.date;$('#plan-time').value=exactTime(S.min);$('#plan-location').value=S.place;$('#plan-outside').value=S.outside;
  $('#plan-rises').textContent=d?loc.name+' · Sunrise '+solarFmt.format(d.sunrise)+' · Sunset '+solarFmt.format(d.sunset):'Sunrise and sunset unavailable for this date.';
+ $('#plan-sun').textContent=$('#sun-position').textContent;
  $('#plan-windows').innerHTML=phases.map((p,i)=>`<button type="button" data-phase="${i}" ${d&&d[p.start]&&d[p.end]?'':'disabled'}><span>${p.name}</span><strong>${phaseRange(d,p)}</strong><small>${d&&d[p.start]&&d[p.end]?Math.round((d[p.end]-d[p.start])/60000)+' min · jump to midpoint':'Unavailable'}</small></button>`).join('');
 }
 const exactTime=m=>{m=Math.round(m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
@@ -70,7 +71,7 @@ const link=s=>location.origin+location.pathname+'#'+enc(s)+(s.subject==='product
 
 /* ---------- words ---------- */
 const hhmm=m=>{m=Math.round(m)%1440;const h=m/60|0;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-function say(){const e=E.sol.el;if(!S.window.on)return'The blind is down';if(e<-12)return'Night';if(e<-6)return'Last blue in the sky';if(e<-.8)return'Blue hour';if(S.sky==='overcast')return'Even and soft, no hard shadows';if(E.sunIn&&E.lit)return e<9?'Low gold sun on your subject':'Direct sun on your subject';if(E.sunIn)return e<9?'Low gold sun enters window':'Direct sun enters window';return'Diffuse light · sun behind window'}
+function say(){const e=E.sol.el;if(!S.window.on)return'The blind is down';if(e<-12)return'Night';if(e<-6)return'Last blue in the sky';if(e<-.8)return'Blue hour';if(S.sky==='overcast')return'Even and soft, no hard shadows';if(E.sunIn&&E.lit)return e<9?'Low gold sun on your subject':'Direct sun on your subject';if(E.sunIn)return e<9?'Low gold sun enters window':'Direct sun enters window';return phone()?'Soft light, the sun is behind the wall':'Diffuse light · sun behind window'}
 
 /* ---------- card ---------- */
 const F={p:['Power',0,1,.01,v=>Math.round(v*100)+'%'],k:['Temperature',2700,7500,50,v=>v+' K'],h:['Height',.95,2.55,.01,v=>v.toFixed(1)+' m'],size:['Size',.5,1.35,.01,v=>Math.round(v*83)+' cm'],beam:['Beam',10,42,.5,v=>Math.round(v*2)+'°'],lens:['Lens',24,135,1,v=>v+' mm'],f:['Blur',0,1,.01,null],ev:['Brightness',-2.5,2.5,.1,v=>(v>0?'+':'')+(+v).toFixed(1)],wb:['White balance',2800,7500,50,v=>v+' K'],turn:['Turn',-180,180,1,v=>Math.round(v)+'°']};
@@ -118,9 +119,17 @@ let compassKey='';function readCompass(){
  const t=!S.window.on?'Blinds closed':E.sol.el<=-.6?'Sun below horizon':S.sky==='overcast'?'Overcast scenario · diffuse light':E.sunIn?'Direct sun can enter the window':'Sun behind window · diffuse sky light';
  const out=$('#window-light-status');if(out.textContent!==t)out.textContent=t;out.classList.toggle('direct',E.sunIn);
 }
+// phone: four tiles under the sun slider say what each thing is now, and change it
+const COMPASS=['North','Northeast','East','Southeast','South','Southwest','West','Northwest'];
+function dayTiles(){
+  if(!phone())return;const d=realDay(),t=(q,n,v,on)=>{const b=$('#day-tiles [data-q='+q+']'),h='<small>'+n+'</small><b>'+v+'</b>';if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}if(on!==undefined){b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}};
+  t('blinds','Blinds',S.window.on?'Open':'Closed',S.window.on);t('sky','Sky',S.sky==='overcast'?'Cloudy':'Clear');t('window','Window faces',COMPASS[Math.round(S.window.facing/45)%8]);t('date','Date',new Date(S.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}));
+  const e=$$('#day-ends span');e[0].textContent=d?'Sunrise '+solarFmt.format(d.sunrise):'';e[1].textContent=d?'Sunset '+solarFmt.format(d.sunset):'';
+}
+$('#day-tiles').onclick=e=>{const q=e.target.closest('button')?.dataset.q;if(!q||!E?.S)return;hush();if(q==='blinds')toggle('window');if(q==='sky'){S.sky=S.sky==='overcast'?'clear':'overcast';stop();sky();go()}if(q==='window')$('#face-detail').click();if(q==='date')$('#day-plan').click()};
 function sunReadout(){
   if(!E?.sol)return;
-  readCompass();
+  readCompass();dayTiles();
   const deg=Math.round((E.sol.compass+360)%360),dir=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8],alt=Math.round(E.sol.el);
   const label=(PLACES[S.place]||PLACES.shelby).name+' sun · '+Math.abs(alt)+'° '+(alt<0?'below':'above')+' horizon · '+deg+'° '+dir;
   const d=realDay(),current=d?LaBSun.phaseAt(new Date(E.sol.t),d):'',p=phases.find(q=>q.key===current);
@@ -154,15 +163,16 @@ function pick(k){if(!k){sel=null;chips();card();over();return}sel=k;if(k==='cam'
 /* ---------- chips, setups, dates ---------- */
 function chips(){
  const selected=body.dataset.tab==='lights'?(lightKeys.includes(sel)?sel:lastStudio):null;
- $('#chips').innerHTML=lightKeys.map(k=>'<button data-l="'+k+'" class="'+(S[k].on?'on':'')+' '+(selected===k?'sel':'')+'" aria-pressed="'+(selected===k)+'" aria-label="'+NAMES[k]+', '+(S[k].on?'on, select controls':selected===k?'off, controls selected':'off, turn on and select controls')+'"><i aria-hidden="true"></i><span>'+NAMES[k]+'</span><small>'+(S[k].on?'On':'Off')+'</small></button>').join('');
+ $('#chips').innerHTML=lightKeys.map(k=>'<button data-l="'+k+'" class="'+(S[k].on?'on':'')+' '+(selected===k?'sel':'')+'" aria-pressed="'+(selected===k)+'" aria-label="'+NAMES[k]+', '+(S[k].on?'on, select controls':selected===k?'off, controls selected':'off, turn on and select controls')+'"><i aria-hidden="true"></i><span>'+NAMES[k]+'</span><small>'+(S[k].on?'On':'Off')+'</small></button>').join('')+(phone()?(()=>{const dark=lightKeys.every(k=>!S[k].on),back=dark&&savedLights;return'<button data-all="'+(back?'back':'off')+'" class="all" '+(dark&&!back?'disabled':'')+'><i aria-hidden="true"></i><span>'+(back?'Bring back':'All off')+'</span></button>'})():'');
  $('#camera-chips').innerHTML=['cam','subject'].map(k=>'<button data-camera-control="'+k+'" class="'+(lastCamera===k?'sel':'')+'" aria-pressed="'+(lastCamera===k)+'">'+NAMES[k]+'</button>').join('');
 }
-$('#chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!lightKeys.includes(k))return;hush();const prev=lightKeys.includes(sel)?sel:lastStudio;if(!S[k].on&&prev!==k)S[k].on=true;sel=lastStudio=k;chips();card();go();$('#chips [data-l='+k+']')?.focus({preventScroll:true})});
+$('#chips').addEventListener('click',e=>{const all=e.target.closest('button')?.dataset.all;if(all){$(all==='back'?'#restore-lights':'#blackout').click();$('#chips .all')?.focus({preventScroll:true});return}const k=e.target.closest('button')?.dataset.l;if(!lightKeys.includes(k))return;hush();const prev=lightKeys.includes(sel)?sel:lastStudio;if(!S[k].on&&prev!==k)S[k].on=true;sel=lastStudio=k;chips();card();go();$('#chips [data-l='+k+']')?.focus({preventScroll:true})});
 $('#camera-chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.cameraControl;if(!['cam','subject'].includes(k))return;sel=lastCamera=k;chips();card();over();$('#camera-chips [data-camera-control='+k+']')?.focus({preventScroll:true})});
-$('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('');
-$('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.date=S.date;t.place=S.place;t.outside=S.outside;t.window.facing=S.window.facing;t.view=outsideView(t);const d=realDay();if(k==='Golden hour'&&d)t.min=phaseMid(d,phases[2])??t.min;if(k==='Blue hour'&&d)t.min=phaseMid(d,phases[3])??t.min;if(k==='Window light'&&d&&d.solarNoon)t.min=Math.round(localMin(d.solarNoon));t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
+const LOOKNOTE={'Golden hour':'Low warm sun','Window light':'Soft and natural','Soft interview':'Flattering, for talking','Half and half':'One side bright, one dark','Rim':'Glow around the edge','Blue hour':'Just after sunset'};
+$('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}"><span>${k}</span><small class="ph">${LOOKNOTE[k]||''}</small></button>`).join('');
+$('#looks').addEventListener('click',e=>{const pick=e.target.closest('[data-look]'),k=pick?.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.date=S.date;t.place=S.place;t.outside=S.outside;t.window.facing=S.window.facing;t.view=outsideView(t);const d=realDay();if(k==='Golden hour'&&d)t.min=phaseMid(d,phases[2])??t.min;if(k==='Blue hour'&&d)t.min=phaseMid(d,phases[3])??t.min;if(k==='Window light'&&d&&d.solarNoon)t.min=Math.round(localMin(d.solarNoon));t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===pick))});
 $('#dates').innerHTML=DATES.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join('');$('#skies').innerHTML='<button data-c="clear">Clear</button><button data-c="overcast">Overcast</button>';
-$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=outsideView(S);halt();stop();sky();go()});
+$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=outsideView(S);halt();stop();sky();go();if($('#day-planner').open)paintDayPlan()});
 $('#skies').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){S.sky=c;sky();go()}});
 $('#min').addEventListener('input',e=>{halt();stop();S.min=+e.target.value;hush();go()});
 $('#play').addEventListener('click',()=>{if(playing)return halt();hush();stop();playing=performance.now();$('#play').setAttribute('aria-pressed',true);let a=0,b=1439;for(let m=0;m<1440;m+=4)if(solar(S.date,m,S.place,S.window.facing).el>-7){a=m;break}for(let m=1439;m>0;m-=4)if(solar(S.date,m,S.place,S.window.facing).el>-9){b=m;break}playA=a;playB=b;if(S.min<a||S.min>b-15)S.min=a;run()});
@@ -192,8 +202,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E)run()})
 let skyKey='';function go(){E.apply(S);const key=[S.date,S.place,S.sky,S.window.facing,S.window.on].join('|');if(skyKey!==key){skyKey=key;sky();}const m=Math.round(S.min);$('#min').value=m;$('#min').setAttribute('aria-valuetext',hhmm(m));$('#time').textContent=hhmm(m);$('#say').textContent=say();sunReadout();lightReadout();over();run()}
 function layout(){if(!E)return;const st=$('#stage').getBoundingClientRect(),W=st.width,H=st.height,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt((E.phone?1.1e6:2.3e6)*Q/(W*H))),ph=phone(),as=S.cam.tall?.8:1.5;
   if(ph)document.documentElement.style.removeProperty('--dock');else document.documentElement.style.setProperty('--dock',Math.max(100,innerHeight-$('#tray').getBoundingClientRect().top-14)+'px');
-  const top=ph?66:82,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
-  E.shift=ph?[0,.06]:[0,.13];const mw=(ph?W*.30:264)*(S.cam.tall?.66:1),mh=mw/as,mx=W-mw-(ph?10:20),my=ph?66:84;const m=$('#mon');Object.assign(m.style,{left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px'});const tight=H-bot<my+mh+42+320;if(!ph)Object.assign($('#card').style,{top:(mode==='shot'||tight?84:my+mh+42)+'px',right:(tight?(mode==='shot'?124:mw+36):20)+'px'});
+  const hd=$('header').getBoundingClientRect().height+6,top=ph?hd:82,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
+  E.shift=ph?[0,.06]:[0,.13];const mw=(ph?W*.30:264)*(S.cam.tall?.66:1),mh=mw/as,mx=W-mw-(ph?10:20),my=ph?hd:84;const m=$('#mon');Object.assign(m.style,{left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px'});const tight=H-bot<my+mh+42+320;if(!ph)Object.assign($('#card').style,{top:(mode==='shot'||tight?84:my+mh+42)+'px',right:(tight?(mode==='shot'?124:mw+36):20)+'px'});
   E.layout(W,H,dpr,[x0/W,1-(y0+fh)/H,fw/W,fh/H],[mx,my,mw,mh]);over();run()}
 function view(v){const from={...E.orbit};E.mode=v==='shot'?'shot':'room';mode=v;body.dataset.mode=v;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
   if(v==='shot'&&!phone()&&!sel){sel='cam';chips()}if(v==='shot'&&phone())tab('shot',true);card();layout();
@@ -213,14 +223,15 @@ function tab(t,quiet=false){
  chips();card();if(t==='sun')sky();
  if(E?.S)layout();over();
 }
-$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$('.tabs button').forEach(b=>b.onclick=()=>{if(phone())hush();tab(b.dataset.t)});
 const hush=()=>$('#hint').classList.add('off');
 
 /* ---------- handles drawn over the picture ---------- */
 const V3=(x,y,z)=>SPOT.clone().set(x,y,z);
 function over(){if(!E?.S)return;const k=sel,q=k==='cam'?S.cam:k==='subject'?{x:SPOT.x,z:SPOT.z,h:E.tgt.y+.22}:S[k],show=mode!=='shot'&&q&&'x'in q&&(q.on!==false);$('#ov').style.display=show?'':'none';$('#tag').hidden=!show;$('#lift').hidden=!show||k==='subject';if(!show)return;
   const R=k==='subject'?.34:.5,p=[];for(let i=0;i<40;i++){const a=i/40*6.283,s=E.screen(V3(q.x+Math.cos(a)*R,.01,q.z+Math.sin(a)*R));p.push(s.x.toFixed(1)+','+s.y.toFixed(1))}$('#ring').setAttribute('points',p.join(' '));$('#ring2').setAttribute('points',p.join(' '));
-  const b=E.screen(V3(q.x,.01,q.z)),t=E.screen(V3(q.x,q.h+(k==='subject'?.1:k==='cam'?.2:.42),q.z)),l=$('#stem');l.setAttribute('x1',t.x);l.setAttribute('x2',b.x);l.setAttribute('y1',t.y);l.setAttribute('y2',b.y);const H=E.H,W=E.W,ty=clamp(t.y,92,H-60),tx=clamp(t.x,30,W-30);
+  const b=E.screen(V3(q.x,.01,q.z)),t=E.screen(V3(q.x,q.h+(k==='subject'?.1:k==='cam'?.2:.42),q.z)),l=$('#stem');l.setAttribute('x1',t.x);l.setAttribute('x2',b.x);l.setAttribute('y1',t.y);l.setAttribute('y2',b.y);const H=E.H,W=E.W,tx=clamp(t.x,30,W-30),pip=phone()&&E.pipCss;let ty=clamp(t.y,phone()?$('header').offsetHeight+28:92,H-60);if(pip&&tx+24>pip[0]&&tx-24<pip[0]+pip[2]&&ty-24<pip[1]+pip[3])ty=pip[1]+pip[3]+28; // keep the height handle off the small camera picture
+
   // the shutter button always wins its corner: a label or handle that would land under it slides to its left
   const s0=$('#stage').getBoundingClientRect(),s1=$('#shoot').getBoundingClientRect(),clear=(x,y,w,h)=>{const l=s1.left-s0.left-8,r=s1.right-s0.left+8,u=s1.top-s0.top-8,d=s1.bottom-s0.top+8;return x+w>l&&x<r&&y+h>u&&y<d?l-w:x};
   $('#lift').style.transform=`translate(${clear(tx-22,ty-22,44,44)+22}px,${ty}px)`;const g=$('#tag');g.textContent=NAMES[k];const gw=g.offsetWidth,gy=clamp(b.y+14,70,H-(phone()?40:200));g.style.transform=`translate(${clear(clamp(b.x-gw/2,8,W-gw-8),gy,gw,g.offsetHeight)}px,${gy}px)`}
@@ -277,7 +288,9 @@ function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').inne
   E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec,tab};
   try{await E.init()}catch(x){console.error(x);return fail()}
   E.wake=run;C.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#load').classList.remove('off');$('#lmsg').innerHTML='The room fell asleep. <a href="">Open it again</a>'});
-  const ro=()=>{phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};
+  const home=()=>{const ph=phone();$('#hint').textContent=ph?'Slide the sun to change the light. Drag the room to look around.':'Drag to look around. Choose Daylight or Studio below to light the same room.';
+    if(ph){$('.face-visual').after($('#face-main'));$('.day-plan-fields').after($('#dates'));$('#setups-panel').append($('#cred'))}else{$('.window-strip').insertBefore($('#face-main'),$('#face-detail'));$('.when').prepend($('#dates'));body.insertBefore($('#cred'),$('#load'))}};
+  const ro=()=>{home();phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};
   tab('sun');E.apply(S);view(s?'shot':'room');Object.assign(E.orbit,phone()?{x:-.9,dist:6.6}:{});ro();go();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(ro,80)}).observe($('#stage'));addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(ro,80)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('#load').classList.add('off')));window.LOFT.ready=1;
 })();
