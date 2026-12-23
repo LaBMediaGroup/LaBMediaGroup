@@ -1266,7 +1266,7 @@ body:has(.proj.case-sw.open) #pscrim{display:none!important}
 }
 /* Anthony Brass: woodland foreground, actual painted leaves from LaB Media's
    film still. No separate artwork selector, controls or invented illustrations. */
-.proj.case-ab{background:radial-gradient(ellipse at 70% 180px,#317b69 0%,#245f52 36%,#193d35 83%);color:#f6eedc}
+.proj.case-ab{background:var(--ab,#3e7d66);color:#fbf5e6}
 .case-ab .case-ab-title{font-family:var(--serif);font-size:clamp(57px,9.2vw,135px);line-height:.89;letter-spacing:-.055em;font-weight:500;color:#f6eedc}
 .case-ab .in{position:relative;max-width:1440px;padding-inline:clamp(22px,5vw,72px)}
 .case-ab .meta{color:#f0e1bf;opacity:1}
@@ -1537,9 +1537,32 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .brass-inline-back{margin-top:16px;min-height:48px;padding:0 16px;border:0;background:none;color:#e8ddc0;font:500 15px/1.3 var(--sans);cursor:pointer}
 .brass-inline-back:hover{color:#fff}
 .brass-art-credits{margin:clamp(30px,5vh,54px) 0 0;font:400 12px/1.6 var(--sans);color:#d5d3bb;text-wrap:balance}
+/* Anthony's cover: the name across the page, his own words beside the film, one of his birds on the frame */
+.case-ab .in{max-width:none;padding-inline:clamp(22px,4vw,96px)}
+.case-ab .in>.case-ab-title{grid-column:1/-1;margin:0;padding-top:calc(clamp(58px,7.4vh,84px) + var(--sat));font-size:min(13.6vw,33vh);line-height:.86;letter-spacing:-.06em;white-space:nowrap;text-shadow:none;margin-left:-.045em}
+.case-ab .grab{display:none}
+.case-ab .in>.showcase{margin-top:clamp(18px,3vh,40px)}
+.brass-hero{display:grid;grid-template-columns:minmax(0,1fr) min(61vw,calc((100svh - 24vh - min(11.7vw,28.4vh))*1.7778));gap:clamp(28px,4.4vw,110px);align-items:stretch}
+.brass-says{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-bottom:33px}
+.brass-says blockquote{margin:0;font:500 clamp(28px,2.95vw,68px)/1.08 var(--serif);letter-spacing:-.032em;text-wrap:balance}
+.brass-says cite{display:block;margin-top:1.4em;font:500 clamp(13px,.8vw,17px)/1.4 var(--sans);letter-spacing:0}
+.brass-says p{margin:0;max-width:26ch;font:500 clamp(16px,1.12vw,24px)/1.42 var(--sans);text-wrap:balance}
+.case-ab .brass-film-opening{position:relative}.case-ab .brass-film-opening .brass-film-credit{font-size:13px;opacity:1;color:#fbf5e6;letter-spacing:0}
+.brass-perch{position:absolute;z-index:4;right:2.2%;bottom:calc(100% - clamp(120px,13.6vw,350px));width:clamp(74px,8.2vw,206px);height:auto;pointer-events:none;transform-origin:42% 48%;filter:drop-shadow(3px 9px 7px #0d2b2066);animation:brass-land 1.5s .35s cubic-bezier(.2,.75,.25,1) both}
+@keyframes brass-land{0%{opacity:0;transform:translate3d(16vw,-30vh,0) rotate(24deg)}18%{opacity:1}72%{transform:translate3d(0,5px,0) rotate(-6deg)}100%{transform:none}}
+.art-entry-dragonfly{width:clamp(96px,10vw,230px)!important;right:4%;top:6%;transform:translate3d(calc(10vw - 24vw*var(--art-entry)),calc(20vh - 17vh*var(--art-entry)),0) rotate(calc(9deg - 16deg*var(--art-entry)))}
+.brass-art-credits{margin-top:clamp(26px,3.4vh,40px)}.brass-end-go{margin-top:clamp(30px,5vh,58px)}.brass-inline-back{margin-top:0}
+.brass-last{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.4vw,110px);width:calc(100vw - 2*clamp(22px,4vw,96px));margin:clamp(96px,17vh,210px) 0 0;text-align:left}
+.brass-last-shot{position:relative;overflow:hidden;aspect-ratio:16/9}.brass-last-shot img,.brass-last-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.brass-last-shot video{opacity:0}.brass-last-shot video.on{opacity:1}
+.brass-last blockquote{margin:0;font-family:var(--serif);letter-spacing:-.02em}.brass-last blockquote p{margin:0;max-width:22ch;font-size:clamp(20px,1.8vw,42px);line-height:1.3;text-wrap:balance}
+.brass-last blockquote .big{margin-top:.42em;max-width:none;font-size:clamp(42px,4.9vw,116px);font-weight:500;line-height:1;letter-spacing:-.045em}
+.brass-last cite{display:block;margin-top:clamp(22px,3vh,38px);font:500 clamp(13px,.8vw,17px)/1.4 var(--sans);letter-spacing:0}
+.brass-last.waits blockquote>*{opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1.3s cubic-bezier(.2,.7,.2,1)}.brass-last.waits.here blockquote>*{opacity:1;transform:none;transition-delay:.5s}.brass-last.waits.here .big{transition-delay:2.7s}.brass-last.waits.here cite{transition-delay:3.3s}
+@media(max-width:849px){.case-ab .in>.case-ab-title{white-space:normal;width:min-content;font-size:25.6vw;line-height:.8;padding-top:calc(76px + var(--sat))}.case-ab .in>.showcase{margin-top:22px}.brass-hero{display:flex;flex-direction:column-reverse;gap:30px}.brass-says{padding:0;gap:22px}.brass-says blockquote{font-size:clamp(31px,8.6vw,46px)}.brass-perch{width:17.5vw;bottom:calc(100% - 30vw);right:4%}.case-ab .brass-film-opening{margin-inline:-22px}.case-ab .brass-film-opening .brass-film-credit{margin-inline:22px}.brass-last{grid-template-columns:minmax(0,1fr);width:100vw;margin-top:84px;gap:28px}.brass-last blockquote{padding-inline:22px}.brass-last blockquote .big{font-size:13.6vw}.art-entry-dragonfly{width:27vw!important;right:2%}}
+@media(prefers-reduced-motion:reduce){.brass-perch{animation:none}.brass-last video{display:none}}
 @media(max-width:849px){.brass-end{--w:calc(100vw - 44px)}.brass-hang{flex-direction:column;gap:30px}.brass-hang-row{display:flex;gap:22px;width:100%}.brass-hang a{transition-delay:0s}.brass-hang span{margin-top:9px;font-size:12px}.brass-end-go{flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.brass-end-fly,.brass-hang a{opacity:1!important;transform:rotate(0)!important;transition:none!important}.brass-hang img{transition:none!important;transform:none!important}}
-.case-ab .art-gate-leaf{position:absolute;z-index:7;pointer-events:none;width:clamp(180px,36vw,620px);height:auto;max-width:none;left:0;top:7%;opacity:var(--gate-on,0);transform:translate3d(calc(-60vw + 165vw * var(--gate,0)),calc(4vh * var(--gate,0)),0) rotate(calc(-12deg + 23deg * var(--gate,0)))}
+.case-ab .art-gate-leaf{position:absolute;z-index:7;pointer-events:none;width:clamp(130px,16vw,360px);height:auto;max-width:none;left:0;top:9%;opacity:var(--gate-on,0);transform:translate3d(calc(104vw - 126vw * var(--gate,0)),calc(-7vh * var(--gate,0)),0) rotate(calc(4deg - 14deg * var(--gate,0)))}
 .case-ab .art-scene{transform:translate3d(var(--scene-x,0%),var(--scene-y,100%),0)}
 .case-ab .art-tree{transform-origin:var(--hollow,50% 50%);transform:scale(var(--zoom,1));will-change:transform}
 .case-ab .art-tree .art-source-label{opacity:calc(1 - (var(--zoom,1) - 1)*3)}
@@ -1562,7 +1585,7 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .case-ab .art-falls .art-process-panel figcaption{left:auto;right:clamp(20px,5vw,90px);text-align:right;max-width:11ch}
 .case-ab .art-falls .art-falls-leaf.west{z-index:2;left:auto;right:calc(64vw - 17vh);height:78%;bottom:-22%;transform:translate3d(calc(-3vw * var(--movement)),calc(9vh * (1 - var(--movement))),0);filter:brightness(.82)}
 .case-ab .art-falls .art-falls-leaf.east{display:none}
-.case-ab .art-water{background:#193f39;background-image:none}
+.case-ab .art-water{background:#1b423a;background-image:none}
 .case-ab .art-water .art-water-quote{z-index:2;top:35%;left:43%;max-width:17ch;font-size:clamp(42px,4.7vw,78px);text-shadow:none;color:#f6eedc;clip-path:inset(0 0 0 calc(100%*(1 - var(--quote,0))));transform:translate3d(0,calc(13px*(1 - var(--quote,0))),0);opacity:var(--quote,0)}
 .case-ab .art-water .art-water-quote cite{text-shadow:none;color:#e8ddc0}
 .case-ab .art-water .art-fish-distant{z-index:1;top:5%;left:65%;width:clamp(220px,36vw,660px);transform:translate3d(calc(-35vw * var(--movement)),calc(-2vh * var(--movement)),0) scale(.93);filter:none}
@@ -1578,7 +1601,7 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
  .case-ab .art-process-panel figcaption,.case-ab .art-falls .art-process-panel figcaption{left:18px;right:auto;top:16px;text-align:left;max-width:14ch;font-size:30px}
  .case-ab .art-birds .art-source-label{left:12px;right:auto}
  .case-ab .art-birds .art-bird-near{transform:translate3d(calc(48vw * var(--movement) + 100vw * var(--chapter,0)),0,0);z-index:3}
- .case-ab .art-falls .art-falls-world{left:0;width:100%;max-width:none;height:auto;transform:translate3d(0,calc((54svh - 100vw*3.829)*var(--movement)),0)}.case-ab .art-gate-leaf{width:55vw;top:12%}
+ .case-ab .art-falls .art-falls-world{left:0;width:100%;max-width:none;height:auto;transform:translate3d(0,calc((54svh - 100vw*3.829)*var(--movement)),0)}.case-ab .art-gate-leaf{width:30vw;top:11%}
  .case-ab .art-falls .art-falls-leaf.west{display:none}
  .case-ab .art-water .art-water-quote{left:8%;top:29%;max-width:15ch;font-size:clamp(30px,8.9vw,48px)}
  .case-ab .art-water .art-fish-distant{top:9%;left:47%;width:73vw;transform:translate3d(calc(-45vw * var(--movement)),0,0)}
@@ -3114,21 +3137,21 @@ const brassFoliage=(name,view,id,source,key,shape)=>`<svg class="${name}" aria-h
 const brassGreen=(name,id)=>brassFoliage(name,'126 24 121 303',id,'a/brass-art-highlights.jpg','-.7 2.7 -1.8 0 -.07','M204 305 Q196 298 190 292 Q182 308 178 323 L173 322 Q175 300 190 293 L184 286 Q157 278 143 259 Q135 241 134 216 Q147 237 161 242 Q146 221 141 198 Q132 166 133 139 L132 43 Q144 60 148 84 L149 109 Q153 70 164 52 Q164 90 155 123 Q166 108 169 104 Q165 138 153 162 Q164 157 168 153 Q166 178 158 204 Q170 194 177 190 Q174 221 192 247 Q190 203 190 166 Q194 135 198 93 L198 55 Q208 46 211 38 Q208 70 207 78 Q216 50 240 34 Q228 68 219 99 Q225 92 235 96 Q222 126 212 145 Q226 131 230 126 Q229 157 211 181 Q207 191 205 201 Q219 183 229 170 L234 181 Q219 202 207 231 Q223 218 232 215 L237 218 Q222 248 209 261 Q213 281 216 294 Z');
 const brassCrimson=(name,id)=>brassFoliage(name,'205 20 563 412',id,'a/brass-painted-foliage.webp','2.9 -4.9 0 0 .73','M293 432 Q289 394 283 351 C273 319 257 288 239 267 Q225 249 208 240 Q219 239 237 250 C255 263 275 290 287 311 Q281 252 265 222 C253 195 239 176 235 153 Q223 116 238 88 L252 76 Q268 105 273 137 Q271 170 267 183 Q284 232 293 276 Q299 225 326 183 C351 145 355 92 385 58 Q421 21 458 29 Q490 32 511 50 Q483 42 462 56 C440 84 419 131 391 171 C360 215 328 263 307 329 Q340 275 374 234 C419 188 483 158 542 134 Q603 108 674 129 Q633 138 597 158 Q558 186 514 202 C417 239 353 296 311 377 Q330 339 369 315 C416 290 464 300 501 328 Q528 348 551 371 Q526 333 513 296 C497 261 506 231 536 204 Q548 194 560 184 Q565 210 598 231 Q636 258 641 315 Q640 354 622 374 Q657 322 684 309 Q723 285 768 314 L768 432 Z');
 function brassArrivalHTML(){return `<div class="brass-arrival" aria-hidden="true">${brassGreen('brass-arrival-west','arrivalWestKey')}${brassCrimson('brass-arrival-east','arrivalEastKey')}</div>`}
-function brassForestFilm(p,f){return `<figure class="brass-film-opening"><div class="brass-film-stage">${filmCard(p.film,p.wall||p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}</div><figcaption class="brass-film-credit">Artwork and story by Anthony Brass. Film by LaB Media.</figcaption></figure>`}
+function brassForestFilm(p,f){return `<figure class="brass-film-opening"><img class="brass-perch" src="a/brass-art/hotpink-bird.webp" alt="" aria-hidden="true" width="280" height="806"><div class="brass-film-stage">${filmCard(p.film,p.wall||p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}</div><figcaption class="brass-film-credit">Artwork and story by Anthony Brass. Film by LaB Media, 2024.</figcaption></figure>`}
 function brassEditorialHTML(p,f){return `<div class="showcase brass-editorial">
-  ${brassForestFilm(p,f)}
+  <div class="brass-hero"><div class="brass-says"><blockquote>“Ever since I can remember, I’ve always been drawn to create.”<cite>Anthony Brass, 1:24 in the film</cite></blockquote><p>Ten minutes in his home studio in Ferndale, with his plants and his cats.</p></div>${brassForestFilm(p,f)}</div>
   <section class="brass-journey" aria-label="A journey through Anthony Brass’s artwork">
     <div class="brass-journey-stage">
       <nav class="art-phase-nav" aria-label="Artwork scenes"><button type="button" class="art-prev" aria-label="Previous artwork scene" disabled>←</button><output class="art-phase-count" aria-live="polite" aria-atomic="true">1 / 6</output><button type="button" class="art-next" aria-label="Next artwork scene">→</button></nav>
-      <img class="art-gate-leaf" src="a/brass-art/birdhaus-red-leaf.webp" alt="" aria-hidden="true">
+      <img class="art-gate-leaf" src="a/brass-art/source-dragonfly.webp" alt="" aria-hidden="true">
       <section class="art-scene art-tree" aria-label="InsideOutside" data-art-scene><img class="art-world" src="a/brass-art/insideoutside.webp" alt="InsideOutside, a scarlet tree among brilliant autumn foliage"><figure class="brass-process brass-ambient art-process-panel"><video muted loop playsinline preload="none" poster="a/brass-art/clip-pencil.webp" aria-label="Silent footage of Anthony Brass sketching"><source src="a/brass-art/clip-pencil.mp4" type="video/mp4"></video><figcaption>It starts in pencil.</figcaption></figure><span class="art-source-label">InsideOutside · Anthony Brass</span></section>
-      <section class="art-scene art-forest" aria-label="The Source" data-art-scene><img class="art-world" src="a/brass-art/source.webp" alt="The Source, moss-covered tree arches, insects and tiny human explorer"><img class="art-butterfly" src="a/brass-art/source-butterfly.webp" alt="" aria-hidden="true"><img class="art-red-sweep" src="a/brass-art/birdhaus-red-leaf.webp" alt="" aria-hidden="true"><blockquote class="art-quote">“Getting closer to nature and bringing it into your home.”<cite>Anthony Brass · interview, 3:03</cite></blockquote><span class="art-source-label">The Source · Anthony Brass</span></section>
+      <section class="art-scene art-forest" aria-label="The Source" data-art-scene><img class="art-world" src="a/brass-art/source.webp" alt="The Source, moss-covered tree arches, insects and tiny human explorer"><img class="art-butterfly" src="a/brass-art/source-butterfly.webp" alt="" aria-hidden="true"><blockquote class="art-quote">“Getting closer to nature and bringing it into your home.”<cite>Anthony Brass · interview, 3:03</cite></blockquote><span class="art-source-label">The Source · Anthony Brass</span></section>
       <section class="art-scene art-birds" aria-label="Bird Haus" data-art-scene><img class="art-bird-world" src="a/brass-art/birdhaus.webp" alt="Bird Haus, red birds and intricate foliage"><img class="art-bird-near" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><figure class="brass-process brass-ambient art-process-panel"><video muted loop playsinline preload="none" poster="a/brass-art/clip-parrots.webp" aria-label="Silent footage of Anthony Brass painting parrots"><source src="a/brass-art/clip-parrots.mp4" type="video/mp4"></video><figcaption>Then a very small brush.</figcaption></figure><span class="art-source-label">Bird Haus · Anthony Brass</span></section>
       <section class="art-scene art-falls" aria-label="The Falls" data-art-scene><img class="art-falls-world" src="a/brass-art/falls.webp" alt="The Falls, a lush forest waterfall flowing down into a pool"><img class="art-falls-leaf west" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><img class="art-falls-leaf east" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><figure class="brass-process brass-ambient art-process-panel"><video muted loop playsinline preload="none" poster="a/brass-art/clip-plants.webp" aria-label="Silent footage of the plants on Anthony Brass’s windowsill"><source src="a/brass-art/clip-plants.mp4" type="video/mp4"></video><figcaption>The plants on his windowsill, Ferndale.</figcaption></figure><span class="art-source-label">The Falls · Anthony Brass</span></section>
       <section class="art-scene art-water" aria-label="Little Fish and Pink Pike" data-art-scene><img class="art-fish art-fish-distant" src="a/brass-art/littlefish-cut.webp" alt="Little Fish, a finely painted pink and silver fish"><img class="art-fish art-fish-near" src="a/brass-art/pinkpike-cut.webp" alt="Pink Pike, a long coral and black fish"><blockquote class="art-quote art-water-quote">“My aim with my artwork is to share the beauty I see in the world.”<cite>Anthony Brass · interview, 7:56</cite></blockquote><span class="art-source-label">Little Fish / Pink Pike · Anthony Brass</span></section>
       <section class="art-scene art-colors" aria-label="HOT PINK, OLIVE and MINT, 2025" data-art-scene><div class="art-chromatic pink"><img src="a/brass-art/hotpink.webp" alt="HOT PINK, 2025, a vertical composition of brilliantly colored birds"></div><div class="art-chromatic olive"><img src="a/brass-art/olive.webp" alt="OLIVE, 2025, tropical birds among deep green leaves"></div><div class="art-chromatic mint"><img src="a/brass-art/mint.webp" alt="MINT, 2025, vertical painted wildlife and foliage"></div><span class="art-source-label">HOT PINK / OLIVE / MINT · 2025 · Anthony Brass</span></section>
     </div>
-    <div class="art-entry-decor" aria-hidden="true"><img class="art-entry-butterfly" src="a/brass-art/source-butterfly.webp" alt=""><img class="art-entry-leaf" src="a/brass-art/birdhaus-red-leaf.webp" alt=""></div>
+    <div class="art-entry-decor" aria-hidden="true"><img class="art-entry-butterfly" src="a/brass-art/source-butterfly.webp" alt=""><img class="art-entry-dragonfly" src="a/brass-art/source-dragonfly.webp" alt=""></div>
   </section>
 </div>`}
 // The end card: the facts as one sentence, then the nine paintings from the walk, hung at one height. r: width / height.
@@ -3137,15 +3160,31 @@ function brassEndingHTML(p){let n=0;return `<section class="brass-end" aria-labe
   <img class="brass-end-fly" src="a/brass-art/source-butterfly.webp" alt="" aria-hidden="true">
   <p class="brass-end-words">Anthony has worked full-time as an artist since 2019. He wrote and narrated this film, shot in Ferndale on March 4, 2024 in natural light, with Bobby Baldwin and Larry Asmar behind the camera.</p>
   <div class="brass-hang">${BRASS_HANG.map(row=>`<div class="brass-hang-row">${row.map(([t,f,u,r])=>`<a href="https://www.anthonybrass.com/product-page/${u}" target="_blank" rel="noopener" style="--r:${r};--n:${n++}"><img src="a/brass-art/${f}.webp" alt="" decoding="async"><span>${t}</span></a>`).join('')}</div>`).join('')}</div>
-  <div class="brass-end-go"><a class="brass-end-visit" href="${p.link[1]}" target="_blank" rel="noopener">Visit Anthony’s artwork ↗</a><button type="button" class="endcta" data-goto="say">Say hi →</button></div>
-  <button type="button" class="brass-inline-back">← Back to all work</button>
-  <p class="brass-art-credits">Artwork © Anthony Brass · reproduced with permission. Motion composition by LaB Media.</p>
+  <p class="brass-art-credits">Artwork © Anthony Brass, reproduced with permission. Motion composition by LaB Media.</p>
+  <div class="brass-end-go"><a class="brass-end-visit" href="${p.link[1]}" target="_blank" rel="noopener">Visit Anthony’s artwork ↗</a><button type="button" class="endcta" data-goto="say">Say hi →</button><button type="button" class="brass-inline-back">← Back to all work</button></div>
+  <figure class="brass-last"><div class="brass-last-shot"><img src="a/brass-art/clip-ape.webp" alt="Anthony Brass laughing, holding up an ape he painted" width="1280" height="720" loading="lazy"><video muted playsinline preload="none" src="a/brass-art/clip-ape.mp4" aria-hidden="true"></video></div>
+  <blockquote><p>“If you show kindness to them, you might change their day.”</p><p class="big">“I think the world needs more of that.”</p><cite>Anthony Brass, 9:16 in the film</cite></blockquote></figure>
 </section>`}
 function runBrassEnding(){
   const end=pin.querySelector('.brass-end');if(!end)return;
+  // The last shot plays once: he lowers the painting, laughs, and it stays on the laugh.
+  const last=end.querySelector('.brass-last'),shot=last.querySelector('video');
+  if(!reduce&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver){last.classList.add('waits');const seen=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;seen.disconnect();last.classList.add('here');shot.play().then(()=>shot.classList.add('on')).catch(()=>{})},{root:proj,threshold:.45});seen.observe(last);cleanups.push(()=>{seen.disconnect();shot.pause()})}
   if(reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver){end.classList.add('here');return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('here');io.unobserve(e.target)}}),{root:proj,rootMargin:'0px 0px -12% 0px'});
   [end,...end.querySelectorAll('.brass-hang-row a')].forEach(el=>io.observe(el));cleanups.push(()=>io.disconnect());
+}
+// The page takes its green from the film, frame by frame, then settles into the dark water the walk ends in.
+function runBrassColor(){
+  const v=pin.querySelector('.brass-film-opening video'),START=[62,125,102],DEEP=[27,66,58],end=pin.querySelector('.brass-end');let film=START.slice(),aim=START.slice(),raf=0,last=0,read=0,ctx=null;
+  const paint=()=>{const y=proj.scrollTop,h=proj.clientHeight,t=Math.max(0,Math.min(1,(y-h*.55)/(h*3))),k=t*t*(3-2*t);proj.style.setProperty('--ab',`rgb(${film.map((c,i)=>Math.round(c+(DEEP[i]-c)*k)).join(' ')})`);return k};
+  if(!v||reduce||matchMedia('(prefers-reduced-motion:reduce)').matches){const f=()=>paint();f();proj.addEventListener('scroll',f,{passive:true});cleanups.push(()=>{proj.removeEventListener('scroll',f);proj.style.removeProperty('--ab')});return}
+  const c=document.createElement('canvas');c.width=32;c.height=18;try{ctx=c.getContext('2d',{willReadFrequently:true})}catch(_){}
+  // only the painted ground counts: the green down the left edge and along the bottom
+  const look=()=>{try{ctx.drawImage(v,0,0,32,18);const d=ctx.getImageData(0,0,32,18).data,m=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){const x=i/4%32,y=i/128|0;if((x<2||y>15)&&x<18&&d[i+1]>d[i]*1.25&&d[i+1]>d[i+2]){m[0]+=d[i];m[1]+=d[i+1];m[2]+=d[i+2];n++}}if(n>6)aim=m.map(q=>q/n)}catch(_){ctx=null}};
+  const tick=now=>{raf=requestAnimationFrame(tick);if(document.hidden||now-last<48)return;const dt=Math.min(.2,(now-last)/1000);last=now;if(proj.scrollTop>proj.clientHeight*4){if(proj.dataset.abDeep)return;proj.dataset.abDeep='1';paint();return}delete proj.dataset.abDeep;
+    if(ctx&&v.classList.contains('on')&&!v.paused&&now-read>140){read=now;look()}film=film.map((q,i)=>q+(aim[i]-q)*(1-Math.exp(-dt/.45)));paint()};
+  paint();raf=requestAnimationFrame(tick);cleanups.push(()=>{cancelAnimationFrame(raf);delete proj.dataset.abDeep;proj.style.removeProperty('--ab')});
 }
 function runBrassArt(){
  const journey=pin.querySelector('.brass-journey');if(!journey)return;const motion=matchMedia('(prefers-reduced-motion: reduce)'),stage=journey.firstElementChild,scenes=[...stage.querySelectorAll('[data-art-scene]')],videos=[...pin.querySelectorAll('.brass-ambient video')],prev=stage.querySelector('.art-prev'),next=stage.querySelector('.art-next'),count=stage.querySelector('.art-phase-count'),nav=stage.querySelector('.art-phase-nav');let raf=0,active=true,current=0,wanted=null,wantedTimer=0,shown=null,last=0;
@@ -3161,7 +3200,7 @@ function runBrassArt(){
  const syncClips=(index,frac,activeView)=>{for(const el of videos){const at=scenes.indexOf(el.closest('[data-art-scene]')),relevant=activeView&&(at===index&&frac<.99||at===index+1&&frac>TURN-.03)&&!document.hidden&&!motion.matches&&!reduce;
    if(relevant){if(el.paused){el.muted=true;el.play().catch(()=>{})}}else if(!el.paused)el.pause();}};
  const render=now=>{raf=0;if(!active||document.hidden)return;const v=proj.getBoundingClientRect(),h=journey.getBoundingClientRect();if(motion.matches||reduce){let ix=0,best=Infinity;for(let i=0;i<scenes.length;i++){const r=scenes[i].getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-(v.top+v.height*.5));if(d<best){best=d;ix=i}}setPhase(ix);pauseClips();return}
- const canopy=pin.querySelector('.brass-canopy');if(canopy)canopy.style.setProperty('--brass-drift',clamp(proj.scrollTop/(v.height*.7)).toFixed(4));const entry=clamp((v.bottom-h.top)/v.height),opening=ease(entry*entry);journey.style.setProperty('--art-entry',entry.toFixed(4));stage.dataset.entry=entry.toFixed(4);const span=Math.max(1,journey.offsetHeight-stage.offsetHeight),progress=clamp((v.top-h.top)/span),target=progress*SPAN;
+ const entry=clamp((v.bottom-h.top)/v.height),opening=ease(entry*entry);journey.style.setProperty('--art-entry',entry.toFixed(4));stage.dataset.entry=entry.toFixed(4);const span=Math.max(1,journey.offsetHeight-stage.offsetHeight),progress=clamp((v.top-h.top)/span),target=progress*SPAN;
  // The pictures glide after the scroll instead of jumping with each wheel notch, and a hard flick can't rush a turn.
  if(shown===null||h.bottom<=v.top||h.top>=v.bottom)shown=target;else{const dt=last?Math.min(.05,(now-last)/1000):.016,d=target-shown,step=d*(1-Math.exp(-dt/.16)),most=Math.max(.5,Math.abs(d)*.9)*dt;shown=Math.abs(d)<.0008?target:shown+Math.max(-most,Math.min(most,step))}
  last=shown===target?0:now;if(last)queue();
@@ -3856,7 +3895,7 @@ function startShow(p,origin){
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
   if(p.show==='sw')runSidewaysCasePen();
   if(p.show==='sw')runSidewaysCaseInk();
-  if(p.k==='ab'){runBrassArt();runBrassEnding();pin.querySelector('.brass-inline-back')?.addEventListener('click',()=>closeProject())}
+  if(p.k==='ab'){runBrassColor();runBrassArt();runBrassEnding();pin.querySelector('.brass-inline-back')?.addEventListener('click',()=>closeProject())}
   if(p.k==='moz')runMozEditorial();
   if(p.show==='film'){
     const img=pin.querySelector('.edit-frame-img'),label=pin.querySelector('.edit-frame-number'),buttons=[...pin.querySelectorAll('[data-edit-frame]')];
@@ -4154,10 +4193,10 @@ function paintProject(p){
   const headline=p.show==='sw'?sidewaysCaseMark(heading):p.k==='hi'?'<span class="about-hi-glyph" aria-hidden="true">hi.</span>'+heading:p.k==='say'?'<span class="say-hi-glyph">say hi</span>':heading;
   const fact=f=>f[2]?`<a href="${f[2]}" target="_blank" rel="noopener"><b>${f[0]}</b></a><span>${f[1]}</span>`:`<b>${f[0]}</b><span>${f[1]}</span>`;
   pin.innerHTML=
-    (p.k==='ab'?'<div class="brass-canopy" aria-hidden="true"></div>':'')+`<span class="grab" aria-hidden="true"></span>`+
+    `<span class="grab" aria-hidden="true"></span>`+
     `<h2 id="ptitle" class="case-${p.k}-title" tabindex="-1">${headline}</h2>`+
-    `<p class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</p>`+
-    `<p class="line">${p.line}</p>`+
+    (p.k==='ab'?'':`<p class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</p>`+
+    `<p class="line">${p.line}</p>`)+
     `${topShowcaseHTML(p)}`+
     `${p.show==='sb'?sweetBabeStoryHTML():''}`+
     `${p.k==='ab'?brassEndingHTML(p):p.k==='moz'?mozEndingHTML(p):p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
