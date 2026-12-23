@@ -578,8 +578,8 @@ body.wide .hint{opacity:0}
   transform:translate(-50%,170%);
   border:0;border-radius:99px;padding:14px 22px;
   background:var(--pfg,#14120e);color:var(--pbg,#e8e3d8);
-  font-weight:600;font-size:15px;
-  box-shadow:0 12px 30px -12px rgba(0,0,0,.45);
+  font-weight:750;font-size:15px;min-height:48px;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.45),0 0 0 2px var(--pfg,#14120e),0 0 0 4px var(--pbg,#e8e3d8);
   transition:transform .48s var(--cam);
   pointer-events:none;
 }
@@ -776,13 +776,13 @@ body.wide .hint{opacity:0}
 @keyframes cta-wave-page{0%,13%,100%{transform:none}2.5%{transform:translateY(-2px) rotate(-14deg)}5%{transform:translateY(-2px) rotate(11deg)}7.5%{transform:translateY(-1px) rotate(-9deg)}10%{transform:rotate(5deg)}}
 @keyframes cta-wave-now{0%,100%{transform:none}20%{transform:translateY(-2px) rotate(-14deg)}42%{transform:translateY(-2px) rotate(11deg)}64%{transform:translateY(-1px) rotate(-9deg)}82%{transform:rotate(5deg)}}
 .fx-toggle{
-  position:fixed;z-index:13;top:calc(9px + var(--sat));left:50%;
-  transform:translateX(-50%);min-height:40px;padding:0 10px;
+  position:fixed;z-index:13;top:auto;left:auto;right:106px;bottom:calc(67px + var(--sab));
+  transform:none;min-height:40px;padding:0 10px;
   border:1px solid rgba(239,233,222,.3);border-radius:99px;
   background:#151413;color:#efe9de;font:600 11px/1 var(--mono);
 }
-@media(max-width:440px){.hud{left:12px;right:12px}.lens-sw button{padding-inline:7px;font-size:11px}.fx-toggle:not(.inproj){left:43%}}
-.fx-toggle.inproj{left:auto;right:100px;top:calc(14px + var(--sat));min-height:44px;z-index:23;transform:none}
+@media(max-width:440px){.hud{left:12px;right:12px}.lens-sw button{padding-inline:7px;font-size:11px}.fx-toggle:not(.inproj){left:auto}}
+.fx-toggle.inproj{left:auto;right:100px;top:calc(14px + var(--sat));bottom:auto;min-height:44px;z-index:23;transform:none}
 .fx-toggle:focus-visible{outline:2px solid #ffd23a;outline-offset:3px}
 .cta:focus-visible{outline:3px solid #efe9de;outline-offset:3px}
 .cta.inproj{
@@ -1213,7 +1213,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 </article>
 <div class="pscrim" id="pscrim" aria-hidden="true"></div>
 <button class="back-top" id="backTop" type="button" aria-label="Back to viewfinder" hidden>← Back</button>
-<button class="backb" id="backb" type="button">Back to viewfinder</button>
+<button class="backb" id="backb" type="button">← Back to viewfinder</button>
 
 <div class="fp" id="fp" role="dialog" aria-modal="true" aria-labelledby="fpTitle" hidden>
   <div class="fp-top">
@@ -1526,6 +1526,7 @@ let ox=0, oy=0, camX=0, camY=0, camS=1;
 let vx=0, vy=0, cur=4;
 let panRaf=0, followRaf=0, zoomRaf=0, zringT=0;
 let zoomedOut=false, zooming=false, isOpen=false, openedFrom='wall', openIdx=4;
+let closingProject=false, projectGeneration=0, pendingProject=null, projectHistoryBack=false;
 
 // ---- optical filter & live auto-exposure meter state
 let focusBlur=0;
@@ -2444,7 +2445,7 @@ function playgroundCharacterSVG(){
 }
 function playgroundHTML(){
   return `<section class="showcase pg pg-workshop" aria-label="Creative playground">
-    <div class="pg-intro"><h3>Try the tools.</h3><p>Three workspaces, built at LaB.</p></div>
+    <div class="pg-intro"><h3>Try the tools.</h3><p>Four workspaces, built at LaB.</p></div>
 
     <div class="pg-tools">
       <a class="pg-tool pg-golden" href="/light-loft/" data-pg-tool="light-loft"><div class="pg-tool-visual"><img src="/a/playground/light-loft.jpg" alt="The Light Loft, a 3D studio with a big window, a camera and a portrait on a stand" width="780" height="510" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">New: light a room</span><h4>The Light Loft</h4><p>Slide the sun through the day, move the lights around, then take the picture.</p><span class="pg-tool-open">Open the Light Loft <span aria-hidden="true">↗</span></span></div></a>
@@ -3356,10 +3357,12 @@ function playContactCue(){
     {opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}
   ],{duration:420,delay:110,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
 }
-function swapTo(k){
-  const p=byK(k);
+function swapTo(k,restore=false){
+  const p=byK(k);if(!p||closingProject)return;
+  if(!restore&&history.state?.labProject){try{history.replaceState({...history.state,labProject:{...history.state.labProject,key:k}},'')}catch(_){}}
   saveDraft();stopShow();
-  const swap=()=>{paintProject(p);startShow(p);$('#ptitle').focus({preventScroll:true})};
+  const generation=projectGeneration;
+  const swap=()=>{if(!isOpen||closingProject||generation!==projectGeneration)return;paintProject(p);startShow(p);$('#ptitle').focus({preventScroll:true})};
   if(k==='say'){swap();playContactCue();return}
   if(reduce){swap();return}
   const fade=pin.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'});
@@ -3513,10 +3516,12 @@ function playWallBeat(p,origins){
 }
 function beatDelay(p){return Math.round(WALL_BEATS[p.k].ms*.68)}
 
-function openProject(idx,src){
-  if(isOpen)return;
+function openProject(idx,src,restore=null){
+  if(isOpen||closingProject)return;
   const tileData=byK(ORDER[idx]);
-  const p=tileData.same?byK(tileData.same):tileData;
+  const p=restore?.key&&byK(restore.key)|| (tileData.same?byK(tileData.same):tileData);
+  const generation=++projectGeneration;
+  if(!restore){try{history.pushState({...history.state,labProject:{idx,key:p.k,src}},'')}catch(_){}}
   const recordOrigin=p.show==='sb'?recordTileOrigin(idx,src):null;
   const wallOrigins=wallBeatSource(idx,p,src);
   isOpen=true; openedFrom=src; openIdx=idx;
@@ -3528,14 +3533,15 @@ function openProject(idx,src){
   if(src!=='cta')shutterSound();
   frontTiles.forEach(t=>{const v=t.querySelector('video');v&&v.pause()});
 
-  backb.textContent=src==='wide'?'Back to all work':'Back to viewfinder';
-  backTop.setAttribute('aria-label',backb.textContent);
+  backb.textContent=src==='wide'?'← Back to all work':'← Back to viewfinder';
+  backTop.setAttribute('aria-label',backb.textContent.slice(2));
   cta.classList.add('inproj');
   fxToggle.classList.add('inproj');
   paintProject(p);
   proj.setAttribute('aria-hidden','false');
 
   const revealSheet=()=>{
+    if(!isOpen||closingProject||generation!==projectGeneration)return;
     if((p.k==='say'||reduce||wallOrigins.length)&&(src==='wall'||src==='wide')){
       // The opening tap must not reach a newly visible form or media control.
       proj.classList.add('contact-arriving');
@@ -3596,8 +3602,14 @@ function openProject(idx,src){
   }
 }
 
-function closeProject(){
-  if(!isOpen)return;
+function closeProject(fromHistory=false){
+  if(!isOpen||closingProject)return;
+  if(fromHistory!==true&&history.state?.labProject){
+    if(projectHistoryBack)return;projectHistoryBack=true;
+    try{history.back();return}catch(_){projectHistoryBack=false}
+  }
+  projectHistoryBack=false;closingProject=true;++projectGeneration;
+  if(fpOpen)closeFilm();
   if(castExit){cancelAnimationFrame(castExit);castExit=0}
   dropCast(projectCast);projectCast=null;
   clearContactCue();
@@ -3617,11 +3629,12 @@ function closeProject(){
     proj.getAnimations().forEach(a=>a.cancel());
     proj.style.clipPath='';
     pin.style.transform='';
-    isOpen=false;
+    isOpen=false;closingProject=false;
     syncCast();
     endCredit.inert=false;
     frontTiles.forEach(t=>{const v=t.querySelector('video');v&&v.play().catch(()=>{})});
     if(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+    if(pendingProject){const q=pendingProject;pendingProject=null;openProject(q.idx,q.src,q)}
   };
 
   if(reduce||!proj.classList.contains('open')){done();return}
@@ -3635,6 +3648,15 @@ function closeProject(){
 
 backb.addEventListener('click',closeProject);
 backTop.addEventListener('click',closeProject);
+addEventListener('popstate',e=>{
+  projectHistoryBack=false;
+  const q=e.state?.labProject;
+  if(q&&Number.isInteger(q.idx)&&ORDER[q.idx]&&byK(q.key)){
+    if(closingProject){pendingProject=q;return}
+    if(isOpen){swapTo(q.key,true);return}
+    openProject(q.idx,q.src||'cta',q);
+  }else{pendingProject=null;if(isOpen)closeProject(true);}
+});
 
 // swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
 let sy=null, dy=0;
@@ -3875,8 +3897,13 @@ function init(){
   if(location.hash==='#directory'){location.replace('/directory/');return}
   if(location.hash==='#films'){location.replace('/portfolio.html');return}
   if(location.hash==='#site-index'||location.hash==='#sites'){setZoom(true);return}
-  if(location.hash==='#tools'){
-    const i=ORDER.indexOf('tl');
+  const remembered=history.state?.labProject;
+  if(remembered&&Number.isInteger(remembered.idx)&&ORDER[remembered.idx]&&byK(remembered.key)){
+    goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
+  }
+  if(location.hash==='#tools'||location.hash==='#playground'){
+    const i=ORDER.indexOf(location.hash==='#tools'?'tl':'photo');
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
     goto(i,()=>openProject(i,'cta'));
     return;
   }
