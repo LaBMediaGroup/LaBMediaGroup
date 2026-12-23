@@ -1117,6 +1117,25 @@ body.wide .hint{opacity:0}
 .brass-art-actions button:focus-visible{outline:3px solid #ffd23a;outline-offset:3px}
 .brass-art-status{color:#c9d6b0;font:500 12px/1.4 var(--sans);margin:4px 0 0}
 @media(prefers-reduced-motion:reduce){.brass-art-frame.brush-running .brass-art-original{visibility:visible}.brass-art-frame.brush-running .brass-ink-pass{visibility:hidden;animation:none}.branch-running .brass-branch{animation:none}}
+/* Cutout scene: source pixels are masked, registered at their actual frame coordinates.
+   The full filmed painting is visible at rest and under reduced motion. */
+.brass-wildlife{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:none;pointer-events:none}
+.brass-art-frame[data-art="0"].wildlife-running .brass-wildlife-peacock,.brass-art-frame[data-art="1"].wildlife-running .brass-wildlife-opossum{display:block;animation:brass-stage 3s ease both}
+.brass-wildlife g{transform-box:view-box}
+.brass-wildlife .brass-sprig{transform-origin:208px 310px;animation:brass-sprig 2.75s cubic-bezier(.2,.65,.25,1) both}
+.brass-wildlife .brass-canopy{transform-origin:700px 0px;animation:brass-canopy 2.85s cubic-bezier(.2,.65,.25,1) both}
+.brass-wildlife .brass-trunk{transform-origin:440px 432px;animation:brass-trunk 2.5s ease both}
+.brass-wildlife .brass-bird{transform-origin:270px 432px;animation:brass-bird 2.7s cubic-bezier(.25,.7,.25,1) both}
+.brass-wildlife .brass-opossum{transform-origin:900px 330px;animation:brass-opossum 2.7s cubic-bezier(.2,.7,.3,1) both}
+.brass-wildlife .brass-ivory{transform-origin:0 0;animation:brass-ivory 2.45s ease both}
+@keyframes brass-stage{0%{opacity:0}9%,80%{opacity:1}100%{opacity:0}}
+@keyframes brass-sprig{0%{transform:translate(140px,-18px) rotate(34deg) scale(1.4)}30%{transform:translate(-28px,0) rotate(-13deg) scale(1.1)}55%{transform:translate(-20px,0) rotate(-5deg) scale(1.06)}100%{transform:none}}
+@keyframes brass-canopy{0%{transform:translate(-80px,83px) rotate(-17deg) scale(1.5)}31%{transform:translate(14px,-8px) rotate(8deg) scale(1.12)}58%{transform:translate(8px,-4px) rotate(3deg) scale(1.03)}100%{transform:none}}
+@keyframes brass-trunk{0%{transform:translate(90px,10px)}36%{transform:translate(60px,0)}100%{transform:none}}
+@keyframes brass-bird{0%,12%{transform:translate(46px,180px) rotate(7deg);opacity:0}28%{opacity:1}40%{transform:translate(85px,0) rotate(-4deg)}63%{transform:translate(85px,0) rotate(1.3deg)}82%{transform:translate(36px,0) rotate(-1deg)}100%{transform:none;opacity:1}}
+@keyframes brass-opossum{0%,8%{transform:translate(340px,0) rotate(6deg)}42%{transform:translate(-30px,-8px) rotate(-3deg)}62%{transform:translate(-18px,0) rotate(1deg)}100%{transform:none}}
+@keyframes brass-ivory{0%{transform:rotate(11deg) translate(0,20px)}40%{transform:rotate(-8deg) translate(0,-4px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.brass-art-frame .brass-wildlife{display:none!important}}
 .brass-highlight{margin:24px 0 0}
 .brass-highlight video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1b2621}
 .brass-highlight figcaption{margin:8px 0 0;font:600 13px/1.45 var(--sans)}
@@ -2596,32 +2615,53 @@ function startPlayground(){
   import('/a/playground/labcoon-v24/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
+function brassWildlifeSVG(){
+  const peacock='a/brass-art-highlights.jpg',opossum='a/brass.jpg';
+  return `<svg class="brass-wildlife brass-wildlife-peacock" aria-hidden="true" focusable="false" viewBox="0 0 768 432" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <clipPath id="brassBird"><path d="M216 432 L213 371 211 321 214 284 218 252 225 225 234 209 249 200 268 190 270 180 271 163 274 143 276 125 270 108 266 99 259 110 260 97 270 84 273 72 281 64 290 64 306 60 317 56 322 65 314 81 302 89 302 102 310 122 326 134 332 148 334 177 327 202 319 221 323 244 319 264 315 284 313 317 308 344 308 385 304 432 Z"/></clipPath>
+      <clipPath id="brassSprig"><path d="M218 304 L201 294 181 324 174 322 177 309 191 296 184 291 164 276 148 268 139 247 133 215 148 232 161 243 148 218 141 197 133 170 133 115 132 94 132 42 141 56 148 80 148 111 154 64 164 52 159 99 155 122 169 104 165 137 153 162 168 152 166 178 158 205 177 190 174 221 192 247 191 213 190 166 195 134 197 93 198 54 211 38 207 78 218 45 240 34 227 66 219 100 225 90 235 96 217 122 212 145 230 126 229 160 211 181 205 201 229 170 234 181 214 207 207 231 232 215 237 218 221 246 209 261 213 279 224 292 Z"/></clipPath>
+      <clipPath id="brassCanopy"><path d="M399 0H768V88 L746 119 753 94 725 114 735 93 707 109 704 130 692 143 691 103 676 115 659 132 666 104 641 119 625 146 611 153 615 125 594 130 576 151 564 146 572 115 556 137 546 120 551 101 529 118 519 95 503 111 492 89 473 101 465 76 455 95 441 71 434 56 417 64 407 42 Z"/></clipPath>
+      <clipPath id="brassTrunk"><path d="M273 0L298 0 322 10 347 5 371 19 395 49 410 89 426 123 430 160 443 194 441 245 437 289 432 335 420 432H377L388 380 399 337 403 291 407 242 400 195 389 160 381 125 371 94 352 62 336 46 307 30Z M477 0 L508 0 514 52 508 119 516 185 512 241 512 301 520 365 516 432 477 432 480 372 476 324 479 255 470 196 472 120 465 67Z"/></clipPath>
+    </defs>
+    <rect width="768" height="432" fill="#392580"/>
+    <g class="brass-trunk"><image href="${peacock}" width="768" height="432" clip-path="url(#brassTrunk)"/></g>
+    <g class="brass-bird"><image href="${peacock}" width="768" height="432" clip-path="url(#brassBird)"/></g>
+    <g class="brass-sprig"><image href="${peacock}" width="768" height="432" clip-path="url(#brassSprig)"/></g>
+    <g class="brass-canopy"><image href="${peacock}" width="768" height="432" clip-path="url(#brassCanopy)"/></g>
+  </svg><svg class="brass-wildlife brass-wildlife-opossum" aria-hidden="true" focusable="false" viewBox="0 0 900 504" preserveAspectRatio="xMidYMid meet">
+    <defs><clipPath id="brassPossum"><path d="M398 0H760 L776 21 793 42 802 66 826 85 846 111 853 142 882 166 900 189 V504 H566 L582 472 581 447 600 412 588 374 597 348 596 328 573 315 583 285 561 267 559 238 550 216 528 195 522 170 498 149 475 135 460 107 434 97 413 76 402 61 398 42 Z"/></clipPath><clipPath id="brassIvory"><path d="M0 0H226L215 19 193 31 173 40 150 56 122 70 96 91 71 105 51 106 28 102 2 85 0 67Z"/></clipPath></defs>
+    <rect width="900" height="504" fill="#4a8e73"/>
+    <g class="brass-opossum"><image href="${opossum}" width="900" height="504" clip-path="url(#brassPossum)"/></g>
+    <g class="brass-ivory"><image href="${opossum}" width="900" height="504" clip-path="url(#brassIvory)"/></g>
+  </svg>`;
+}
 function brassArtHTML(){
   const first="a/brass-art-highlights.jpg";
   return `<section class="brass-art-study" aria-labelledby="brassArtTitle">
-    <div class="brass-art-heading"><div><p>THE ART IN THE FILM</p><h3 id="brassArtTitle">Look a little closer.</h3></div>
+    <div class="brass-art-heading"><div><p>THE ART IN THE FILM</p><h3 id="brassArtTitle">Into the painting.</h3></div>
       <svg aria-hidden="true" class="brass-branch" viewBox="0 0 96 66"><path d="M6 62Q43 57 86 5M31 52L22 25M49 38L69 46M65 23L62 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="19" cy="24" rx="4" ry="12" transform="rotate(-27 19 24)"/><ellipse cx="69" cy="46" rx="12" ry="4" transform="rotate(-12 69 46)"/><ellipse cx="62" cy="10" rx="4" ry="10" transform="rotate(8 62 10)"/></g></svg>
     </div>
     <figure class="brass-art-figure">
-      <div class="brass-art-frame"><img class="brass-art-original" src="${first}" width="768" height="432" alt="Detail of Anthony Brass’s painting: a peacock among green leaves and tree trunks" loading="lazy">${Array.from({length:5},(_,i)=>`<img class="brass-ink-pass" src="${first}" alt="" aria-hidden="true" loading="lazy" style="--stroke:${i};--y0:${i*20-2}%;--y1:${i*20+23}%">`).join('')}</div>
-      <figcaption><span class="brass-art-caption">A peacock among trees, filmed in Anthony’s studio.</span><span class="brass-art-credit">Artwork by Anthony Brass · film imagery and website reveal by LaB Media.</span></figcaption>
+      <div class="brass-art-frame" data-art="0"><img class="brass-art-original" src="${first}" width="768" height="432" alt="Detail of Anthony Brass’s painting: a peacock among green leaves and tree trunks" loading="lazy">${brassWildlifeSVG()}</div>
+      <figcaption><span class="brass-art-caption">A peacock among trees, filmed in Anthony’s studio.</span><span class="brass-art-credit">Artwork by Anthony Brass · film imagery, cutout animation &amp; website by LaB Media.</span></figcaption>
     </figure>
-    <div class="brass-art-actions"><div class="brass-art-picks" role="group" aria-label="Choose an existing artwork detail"><button type="button" data-brass-art="0" aria-pressed="true">Peacock</button><button type="button" data-brass-art="1" aria-pressed="false">Opossum</button></div><button type="button" data-brass-replay><span aria-hidden="true">↻</span> Brush reveal</button></div>
-    <p class="brass-art-status" role="status" aria-live="polite">The painting is unchanged; the reveal is a website effect.</p>
+    <div class="brass-art-actions"><div class="brass-art-picks" role="group" aria-label="Choose an existing artwork detail"><button type="button" data-brass-art="0" aria-pressed="true">Peacock</button><button type="button" data-brass-art="1" aria-pressed="false">Opossum</button></div><button type="button" data-brass-replay><span aria-hidden="true">↻</span> Replay animation</button></div>
+    <p class="brass-art-status" role="status" aria-live="polite">The original artwork is preserved; animated cutouts use the filmed painting.</p>
   </section>`;
 }
 function runBrassArt(){
   const section=pin.querySelector('.brass-art-study');if(!section)return;
-  const frame=section.querySelector('.brass-art-frame'),original=frame.querySelector('.brass-art-original'),passes=[...frame.querySelectorAll('.brass-ink-pass')],buttons=[...section.querySelectorAll('[data-brass-art]')],replay=section.querySelector('[data-brass-replay]'),caption=section.querySelector('.brass-art-caption'),status=section.querySelector('.brass-art-status');
+  const frame=section.querySelector('.brass-art-frame'),original=frame.querySelector('.brass-art-original'),buttons=[...section.querySelectorAll('[data-brass-art]')],replay=section.querySelector('[data-brass-replay]'),caption=section.querySelector('.brass-art-caption'),status=section.querySelector('.brass-art-status');
   const art=[['a/brass-art-highlights.jpg','Detail of Anthony Brass’s painting: a peacock among green leaves and tree trunks','A peacock among trees, filmed in Anthony’s studio.'],['a/brass.jpg','Detail of Anthony Brass’s painting: an opossum on a turquoise ground','An opossum detail from the artist’s film.']];
   let visible=false,first=true,active=true,timer=0,epoch=0,io=null;
-  const settle=()=>{clearTimeout(timer);frame.classList.remove('brush-running');section.classList.remove('branch-running');status.textContent='The painting is unchanged; the reveal is a website effect.'};
+  const settle=()=>{clearTimeout(timer);frame.classList.remove('wildlife-running');section.classList.remove('branch-running');status.textContent='The original artwork is preserved; animated cutouts use the filmed painting.'};
   const reveal=()=>{
     const token=++epoch;settle();if(reduce||!visible||document.hidden)return;
-    const start=()=>{if(!active||token!==epoch||!visible||document.hidden)return;void frame.offsetWidth;frame.classList.add('brush-running');section.classList.add('branch-running');timer=setTimeout(settle,1530)};
+    const start=()=>{if(!active||token!==epoch||!visible||document.hidden)return;void frame.offsetWidth;frame.classList.add('wildlife-running');section.classList.add('branch-running');timer=setTimeout(settle,3000)};
     if(original.complete&&original.naturalWidth)start();else if(original.decode)original.decode().then(start,()=>{});
   };
-  const pick=i=>{const a=art[i];++epoch;settle();original.src=a[0];original.alt=a[1];passes.forEach(img=>img.src=a[0]);caption.textContent=a[2];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));reveal()};
+  const pick=i=>{const a=art[i];++epoch;settle();original.src=a[0];original.alt=a[1];frame.dataset.art=String(i);caption.textContent=a[2];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));reveal()};
   buttons.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));replay.addEventListener('click',reveal);if(reduce)replay.hidden=true;
   if('IntersectionObserver'in window){io=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.3;if(!visible){++epoch;settle();return}if(first){first=false;reveal()}},{root:proj,threshold:[0,.3]});io.observe(frame)}else{visible=true;first=false}
   const hidden=()=>{if(document.hidden){++epoch;settle()}};
@@ -2676,8 +2716,8 @@ function topShowcaseHTML(p){
     const f=FILMS[p.film];
     const brass=p.k==='ab'?`<figure class="brass-highlight"><video controls playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Anthony Brass painting and artwork highlights"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>On Anthony’s easel: brushwork, pigments, and living color. A silent cut from the film.</figcaption></figure>`:'';
     return `<div class="showcase">
-      ${filmCard(p.film,p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
       ${p.k==='ab'?brassArtHTML():''}
+      ${filmCard(p.film,p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
       ${brass}
       <figure class="edit-strip" aria-label="Choose a still from the film">
         <figcaption><span>FRAME STUDY</span><output class="edit-frame-number" aria-live="polite">01 / 02</output></figcaption>
