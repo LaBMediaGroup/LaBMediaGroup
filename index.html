@@ -538,9 +538,10 @@ body.wide .hint{opacity:0}
   background:var(--pbg,#e8e3d8);
   color:var(--pfg,#14120e);
   visibility:hidden;
+  opacity:0; /* A child may explicitly set visibility:visible during a scene transition. */
   pointer-events:none;
 }
-.proj.open{visibility:visible;pointer-events:auto}
+.proj.open{visibility:visible;pointer-events:auto;opacity:1}
 .proj.open.contact-arriving{pointer-events:none}
 .proj .in{
   max-width:600px;width:100%;margin:0 auto;
@@ -5152,13 +5153,17 @@ function closeProject(fromHistory=false){
   stopShow();
   themeMeta.setAttribute('content','#0b0a09');
 
+  let exitFinished=false;
   const done=()=>{
+    if(exitFinished)return;exitFinished=true;
     proj.classList.remove('open');
     proj.setAttribute('aria-hidden','true');
     proj.getAnimations().forEach(a=>a.cancel());
     proj.style.clipPath='';
     pin.style.transform='';
-    if(proj.classList.contains('case-sw')){pin.replaceChildren();proj.classList.remove('case-sw')}
+    // Dispose every closed case, not only Sideways. Child visibility can otherwise escape the hidden sheet.
+    pin.replaceChildren();
+    proj.classList.remove('case-sw','case-sb','case-ab','case-hi','case-moz','case-3d','case-playground');
     isOpen=false;closingProject=false;
     syncCast();
     endCredit.inert=false;
@@ -5171,10 +5176,13 @@ function closeProject(fromHistory=false){
   const to=clipForSource(openedFrom,openIdx);
   proj.getAnimations().forEach(a=>a.cancel());
   const morph=tileMorph(openIdx,openedFrom,false,{duration:480,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
-  proj.animate(
+  const closeMotion=proj.animate(
     [{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:to}],
     {duration:480,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}
-  ).onfinish=()=>{done();morph?.remove()};
+  );
+  const finishClose=()=>{clearTimeout(closeTimer);done();morph?.remove()};
+  const closeTimer=setTimeout(finishClose,700);
+  closeMotion.onfinish=finishClose;closeMotion.oncancel=finishClose;
 }
 
 backb.addEventListener('click',closeProject);
