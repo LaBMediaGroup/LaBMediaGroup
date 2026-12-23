@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(){var K="lab-theme-v2",O="lab-theme",M={stone:"sepia",sepia:"timber"};try{var t=localStorage.getItem(K);if(t===null){var l=localStorage.getItem(O);if(l){t=M[l]||l;localStorage.setItem(K,t);}}if(t&&t!=="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#274a6b">
 <title>The Notebook : 126 Things Worth Keeping | LaB Media</title>
 <meta name="description" content="Channels that teach, software and assets worth opening, where to buy and rent gear, and the people to work with. 126 entries, vetted, searchable, honest about cost.">
 <link rel="canonical" href="https://labmedia.work/resources.html">
@@ -13,510 +13,86 @@
 <meta property="og:site_name" content="LaB Media">
 <meta property="og:title" content="The Notebook">
 <meta property="og:description" content="Everything I point people at : what to watch, what to open, where to buy, and who to work with.">
-<meta property="og:image" content="https://labmedia.work/images/og/resources.jpg">
+<meta property="og:image" content="https://labmedia.work/images/og/resources.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Notebook">
 <meta name="twitter:description" content="Everything I point people at : what to watch, what to open, where to buy, and who to work with.">
-<meta name="twitter:image" content="https://labmedia.work/images/og/resources.jpg">
+<meta name="twitter:image" content="https://labmedia.work/images/og/resources.jpg?v=2">
 
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lab.css?v=20261004a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="resources.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notebook</a>
+<div class="desk-top">
+  <header class="top">
+    <a class="pill back" href="/" aria-label="Back to the LaB Media home page"><svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H1.4M5.4 1.8 1.2 6l4.2 4.2"/></svg> Back</a>
+    <h1>The Notebook</h1>
+    <a class="pill say" href="/#say-hi">Say hi</a>
+  </header>
+  <form class="find" id="find" role="search" action="resources.html">
+    <label class="vh" for="q">Search the notebook</label>
+    <svg class="glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.8"/><path d="m13 13 5 5"/></svg>
+    <input type="search" id="q" name="q" placeholder="Search everything" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <button class="clear" id="clear" type="button" aria-label="Clear the search" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+    <button class="free" id="freeOnly" type="button" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 12 12"><path d="m2 6.4 2.8 3L10 2.8"/></svg></i>Free only</button>
+  </form>
+</div>
 
-
-<style>
-.pg-hero{padding-block:clamp(44px,6vw,var(--s-8)) clamp(36px,5vw,var(--s-7));border-bottom:1px solid var(--line)}
-.pg-hero h1{font-family:var(--f-display);font-size:var(--t-3xl);font-weight:400;line-height:.95;letter-spacing:-.025em;margin-top:var(--s-6);max-width:12ch}
-.pg-hero h1 em{font-style:italic;color:var(--accent)}
-.pg-hero .lede{color:var(--dim);font-size:var(--t-lg);line-height:1.75;max-width:56ch;margin-top:var(--s-5)}
-
-/* The ONE control on this page */
-.find{margin-top:var(--s-6);max-width:520px;position:relative}
-.find input{
-  width:100%;background:var(--paper-2);border:1px solid var(--line);
-  padding:15px 46px 15px 17px;font-size:16px;font-weight:300;
-  transition:border-color var(--fast) var(--ease);
-}
-.find input:focus{outline:none;border-color:var(--accent)}
-.find input::placeholder{color:var(--faint)}
-.slash{position:absolute;right:44px;top:50%;transform:translateY(-50%);
-  font-family:var(--f-mono);font-size:10px;line-height:1;color:var(--faint);
-  border:1px solid var(--line);padding:3px 6px;pointer-events:none;
-  transition:opacity var(--fast) var(--ease)}
-.find input:focus ~ .slash{opacity:0}
-/* a touch keyboard has no slash key worth advertising */
-@media (hover:none){ .slash{display:none} }
-.find svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:1.6;pointer-events:none}
-.find-count{margin-top:11px;font-family:var(--f-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
-
-/* Section jump rail */
-.jump{position:sticky;top:58px;z-index:400;background:var(--paper);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.jump-in{max-width:var(--maxw);margin-inline:auto;padding:var(--s-3) var(--gutter);display:flex;gap:var(--s-2);overflow-x:auto;scrollbar-width:none}
-.jump-in::-webkit-scrollbar{display:none}
-.jump a{
-  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--faint);white-space:nowrap;padding:8px 13px;border:1px solid transparent;
-  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease);
-}
-.jump a:hover{color:var(--ink);border-color:var(--line)}
-
-.find-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:11px;max-width:520px}
-.toggle-all{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent);border-bottom:1px solid var(--accent-dim);padding-bottom:2px;
-  transition:border-color var(--fast) var(--ease)}
-.toggle-all:hover{border-bottom-color:var(--accent)}
-.freebtn{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--faint);border:1px solid var(--line);padding:7px 12px;white-space:nowrap;
-  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease),background var(--fast) var(--ease)}
-.freebtn:hover{color:var(--ink);border-color:var(--line-2)}
-.freebtn[aria-pressed="true"]{color:var(--good);border-color:var(--good-dim);background:var(--good-bg)}
-
-/* Group : a closed menu row that opens in place */
-.grp{padding:0;border-bottom:1px solid var(--line)}
-.grp-d summary{
-  display:grid;grid-template-columns:auto 1fr auto auto;gap:var(--s-5);align-items:center;
-  padding:var(--s-6) 0;cursor:pointer;list-style:none;
-  transition:padding-left var(--mid) var(--ease);
-}
-.grp-d summary::-webkit-details-marker{display:none}
-.grp-d summary:hover{padding-left:var(--s-3)}
-.g-n{font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;color:var(--faint);min-width:26px}
-.g-main{display:flex;flex-direction:column;gap:7px;min-width:0}
-.g-title{margin:0;font-weight:400;font-family:var(--f-display);font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em;line-height:1.05;color:var(--ink);transition:color var(--fast) var(--ease)}
-.g-title em{font-style:italic;color:var(--accent)}
-.grp-d summary:hover .g-title{color:var(--accent)}
-.g-blurb{font-size:var(--t-sm);color:var(--dim);line-height:1.6;max-width:62ch}
-.g-peek{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;color:var(--faint);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60ch}
-.grp-d[open] .g-peek{display:none}
-.grp-d[open] .g-blurb{margin-bottom:var(--s-3)}
-.g-count{font-family:var(--f-mono);font-size:var(--t-xs);letter-spacing:.1em;color:var(--faint)}
-.g-ico{position:relative;width:15px;height:15px;flex:none}
-.g-ico::before,.g-ico::after{content:'';position:absolute;background:var(--dim);transition:transform var(--mid) var(--ease),background var(--fast) var(--ease)}
-.g-ico::before{left:0;right:0;top:7px;height:1px}
-.g-ico::after{top:0;bottom:0;left:7px;width:1px}
-.grp-d[open] .g-ico::after{transform:scaleY(0)}
-.grp-d summary:hover .g-ico::before,.grp-d summary:hover .g-ico::after{background:var(--accent)}
-.grp-d .items{padding-bottom:var(--s-7)}
-
-/* Item */
-.items{border-top:1px solid var(--line)}
-.item{border-bottom:1px solid var(--line);padding:var(--s-5) 0;display:grid;grid-template-columns:auto 1fr auto;gap:var(--s-5);align-items:start}
-.item-idx{font-family:var(--f-mono);font-size:10px;letter-spacing:.13em;color:var(--faint);padding-top:6px;min-width:26px}
-.item-main h3{font-family:var(--f-display);font-size:22px;font-weight:400;letter-spacing:-.01em;margin-bottom:6px}
-.item-main h3 a{transition:color var(--fast) var(--ease)}
-.item-main h3 a:hover{color:var(--accent)}
-.item-main > p{font-size:var(--t-sm);color:var(--dim);line-height:1.65;max-width:64ch}
-.item-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;align-items:center}
-.tag{font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);padding:4px 9px;border-radius:100px}
-.tag.free{color:var(--good);border-color:var(--good-dim)}
-.tag.paid{color:var(--faint)}
-.tag.pick{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-bg)}
-
-/* ---------- In the LaB ----------
-   A recommendation costs nothing to give. This section is the short list of
-   things money actually went on, which is the only endorsement with a price
-   attached. Kept deliberately small : a long one would not be believable. */
-.lab-sec{border-bottom:1px solid var(--line)}
-.lab-sec .g-n.lab-mark img{height:22px;width:auto;display:block;opacity:.88}
-:root[data-theme="light"] .lab-sec .g-n.lab-mark img,
-:root[data-theme="sepia"] .lab-sec .g-n.lab-mark img{filter:brightness(0) opacity(.72)}
-.lab-sec .g-title{font-size:1em}
-.lab-sec .g-blurb{color:var(--faint);font-size:var(--t-xs)}
-.lab-sec .grp-d{padding:var(--s-3) 0}
-.lab-sec .g-n{color:var(--sky)}
-.lab-sec .g-title em{color:var(--sky)}
-.lab-sec .grp-d summary:hover .g-title{color:var(--sky)}
-.lab-sec .g-ico::before,.lab-sec .g-ico::after{background:var(--sky)}
-.tag.inlab{color:var(--sky);border-color:var(--line-2);border-color:color-mix(in srgb,var(--sky) 38%,transparent);
-  background:var(--paper-2);background:color-mix(in srgb,var(--sky) 9%,transparent)}
-.d-inlab{border-left:2px solid var(--sky);border-left-color:color-mix(in srgb,var(--sky) 40%,transparent);
-  padding:var(--s-2) 0 var(--s-2) var(--s-4);margin-bottom:var(--s-4);
-  color:var(--dim);font-size:var(--t-sm);line-height:1.7;max-width:64ch}
-.d-inlab b{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--sky);font-weight:400;margin-bottom:7px}
-body.searching .lab-sec{display:none}
-.tag.fresh{color:var(--paper);background:var(--accent);border-color:var(--accent);font-weight:700}
-/* where a thing physically is : the first question anyone asks of a festival */
-.tag.loc{color:var(--sky);border-color:var(--line-2);border-color:color-mix(in srgb,var(--sky) 34%,transparent)}
-.tag.loc::before{content:'⌖ ';opacity:.7}
-.item-go{font-family:var(--f-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);white-space:nowrap;padding-top:8px}
-.item details{margin-top:11px}
-.item summary{
-  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--faint);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;
-  padding:5px 0;transition:color var(--fast) var(--ease);
-}
-.item summary::-webkit-details-marker{display:none}
-.item summary:hover{color:var(--ink)}
-.item summary::after{content:'+';font-size:13px;line-height:1}
-.item details[open] summary::after{content:'–'}
-.item summary i{font-style:normal;color:var(--accent);margin-left:8px}
-
-/* Expanded detail panel : everything the old modal held, inline */
-.d-panel{border-left:2px solid var(--accent-dim);padding:var(--s-4) 0 var(--s-4) var(--s-5);margin-top:10px;display:flex;flex-direction:column;gap:var(--s-5)}
-.d-body{font-size:var(--t-sm);color:var(--dim);line-height:1.75;max-width:66ch}
-.d-lbl{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:11px}
-
-/* video facades */
-.d-vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s-3);max-width:760px}
-.rv{position:relative;aspect-ratio:16/9;background:var(--paper-3);border:1px solid var(--line);overflow:hidden}
-.rv-btn{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;display:block}
-.rv-btn img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter var(--mid) var(--ease)}
-.rv-btn:hover img,.rv-btn:focus-visible img{filter:grayscale(0)}
-.rv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(244,241,236,.5);background:rgba(11,11,12,.55);display:grid;place-items:center;
-  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease)}
-.rv-play svg{width:12px;height:12px;fill:var(--ink);margin-left:2px;transition:fill var(--fast) var(--ease)}
-.rv-btn:hover .rv-play,.rv-btn:focus-visible .rv-play{background:var(--accent);border-color:var(--accent)}
-.rv-btn:hover .rv-play svg,.rv-btn:focus-visible .rv-play svg{fill:var(--paper)}
-.rv iframe{width:100%;height:100%;border:0;display:block}
-
-/* key info */
-.d-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:760px}
-.d-info > div{background:var(--paper);padding:var(--s-4)}
-.d-info dt{font-family:var(--f-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
-.d-info dd{font-size:var(--t-sm);color:var(--ink);line-height:1.55}
-
-/* pricing */
-.d-price table{border-collapse:collapse;max-width:420px;width:100%}
-.d-price tr{border-bottom:1px solid var(--line)}
-.d-price tr:last-child{border-bottom:0}
-.d-price th{text-align:left;font-weight:400;font-size:var(--t-sm);color:var(--dim);padding:9px 0}
-.d-price td{text-align:right;font-family:var(--f-mono);font-size:var(--t-xs);color:var(--ink);padding:9px 0}
-
-/* sub-links */
-.d-links{display:flex;flex-direction:column;gap:2px;max-width:640px}
-.d-links a{display:block;padding:12px var(--s-4);background:var(--paper-2);transition:background var(--fast) var(--ease)}
-.d-links a:hover{background:var(--paper-3)}
-.d-links strong{display:block;font-weight:400;font-size:var(--t-sm);color:var(--ink)}
-.d-links a:hover strong{color:var(--accent)}
-.d-links span{display:block;font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.55}
-
-.d-feat{display:flex;gap:6px;flex-wrap:wrap}
-
-@media (max-width:620px){
-  .d-panel{padding-left:var(--s-4)}
-  .d-vids{grid-template-columns:1fr}
-}
-.item .socials{display:flex;gap:12px;margin-top:14px}
-.item .socials a{font-family:var(--f-mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:2px}
-.item .socials a:hover{color:var(--accent);border-color:var(--accent-dim)}
-
-.empty{padding:var(--s-9) 0;text-align:center;color:var(--faint);font-family:var(--f-mono);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase}
-
-.callout{background:var(--accent-bg);border:1px solid var(--accent-dim);padding:var(--s-5);margin-top:var(--s-5);max-width:66ch}
-.callout p{color:var(--dim);font-size:var(--t-sm);line-height:1.72}
-.callout strong{color:var(--ink);font-weight:400}
-
-@media (max-width:760px){
-  .item{grid-template-columns:auto 1fr;gap:var(--s-4)}
-  .item-go{padding-top:0}
-  /* four columns is too many for a phone : drop the count under the title */
-  .grp-d summary{grid-template-columns:auto 1fr auto;gap:var(--s-4);padding:var(--s-5) 0}
-  .d-inlab{padding-left:var(--s-3)}
-  .g-count{grid-column:2;grid-row:2;justify-self:start}
-  .grp-d summary:hover{padding-left:0}
-}
-
-/* ---- Matches elsewhere in the notebook ----
-   The notebook is three pages now, so a search that only looked at the current
-   one would be a downgrade. Anything matching on another page surfaces here. */
-.off-page{padding-block:var(--s-5) var(--s-7)}
-.off-lead{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--faint);margin-bottom:var(--s-3)}
-.off-row{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s-4);align-items:baseline;
-  padding:var(--s-4) 0;border-top:1px solid var(--line);transition:padding-left var(--mid) var(--ease)}
-.off-row:last-child{border-bottom:1px solid var(--line)}
-.off-row:hover{padding-left:var(--s-3)}
-.off-band{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
-.off-names{color:var(--dim);font-size:var(--t-sm);line-height:1.55}
-.off-n{font-family:var(--f-mono);font-size:10px;color:var(--faint)}
-@media (max-width:640px){ .off-row{grid-template-columns:1fr;gap:4px} }
-
-/* Close, at the bottom of a tall panel. Deliberately quiet : it is a way out,
-   not an action. */
-.d-close{
-  display:inline-flex;align-items:center;gap:8px;margin-top:var(--s-5);
-  font-family:var(--f-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--faint);border:1px solid var(--line);padding:8px 14px;
-  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease);
-}
-.d-close::before{content:'\2212';font-size:12px;line-height:1}
-.d-close:hover{color:var(--accent);border-color:var(--accent-dim)}
-
-/* ---- Bands ----
-   Deliberately quiet: a rule, a label, one line. They are signposts over the
-   groups, not competing headings : if a band shouted as loudly as a group the
-   page would read as twenty-four things instead of three containing twelve. */
-.band{padding-top:clamp(40px,5vw,var(--s-8));padding-bottom:var(--s-3)}
-.band .band-t{color:var(--accent);letter-spacing:.2em}
-.band .band-t em{font-style:normal;color:var(--dim)}
-.band .band-c{color:var(--faint)}
-.band-b{color:var(--dim);font-size:var(--t-sm);line-height:1.7;max-width:56ch;margin-top:var(--s-3)}
-.jump-band{font-family:var(--f-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--accent);padding:0 var(--s-2) 0 var(--s-4);white-space:nowrap;align-self:center;opacity:.85}
-.jump-band:first-child{padding-left:0}
-
-
-@media (max-width:760px){
-  .item-side{flex-direction:row;align-items:center;gap:var(--s-4);grid-column:2;padding-top:2px}
-}
-
-/* ================= PALETTE LAYOUT =================
-   The page asks a question instead of presenting a menu. The groups still
-   render underneath exactly as before, which is what keeps the detail panels and the deep-link anchors working; this hides the
-   accordion chrome and lets the filtered items read as one flat answer. */
-.pal-lead{max-width:720px;margin:0 auto;text-align:center}
-.pal-lead h1{max-width:none;margin-top:var(--s-5)}
-.pal-lead .lede{margin-inline:auto;max-width:56ch}
-.pal-lead .find{margin-inline:auto}
-.pal-lead .find input{border-radius:10px;padding:18px 46px 18px 50px;font-size:16.5px}
-.pal-lead .find svg{left:19px;right:auto}
-.pal-lead .slash{right:18px}
-.pal-lead .find-row{margin-inline:auto;justify-content:center;gap:var(--s-3)}
-
-.pal-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:var(--s-4)}
-.pal-chip{
-  font-family:var(--f-mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--faint);border:1px solid var(--line);border-radius:100px;padding:6px 12px;
-  background:none;cursor:pointer;transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease)
-}
-.pal-chip span{opacity:.55;margin-left:4px}
-.pal-chip:hover{color:var(--ink)}
-.pal-chip[aria-pressed="true"]{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-bg)}
-
-.pal-rest{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
-  padding:var(--s-5) 0 var(--s-2);margin:0;text-align:center}
-
-/* Group chrome is the thing this layout replaces. */
-body.palette .jump{display:none}
-body.palette .grp{border-bottom:0}
-body.palette .grp-d > summary{display:none}
-body.palette .grp-d .items{padding-bottom:0;border-top:0}
-body.palette .band{display:none}
-body.palette .items{border-top:0}
-/* One continuous rule between answers, whichever group they came from. */
-body.palette .item{border-bottom:1px solid var(--line)}
-body.palette #groups{border-top:1px solid var(--line)}
-/* Nothing to expand when there are no doors. */
-body.palette .toggle-all{display:none}
-
-/* An answer should be scannable. The row is unchanged in structure : the
-   detail panel, the save star and the visit link all still work : but the
-   action block was 74px of 48px-tall buttons under every single result,
-   which put three answers on a screen. Touch targets stay at 40px. */
-body.palette .items > .item{padding:var(--s-4) 0}
-body.palette .item-actions{
-  margin-top:12px;padding:0;background:none;gap:6px;
-  grid-template-columns:minmax(0,auto) minmax(0,auto) minmax(0,auto);
-  justify-content:start
-}
-body.palette .item-more,
-body.palette .item-actions .save,
-body.palette .item-visit{
-  min-height:40px;padding:8px 13px;border-radius:8px;font-size:8.5px
-}
-body.palette .item-more small{display:none}
-body.palette .item-main > p{margin-top:2px}
-
-/* The count moved into the resting label above the answers, so the row under
-   the chips holds one button and was mostly empty space. */
-body.palette .find-row{margin-top:10px;max-width:none;gap:var(--s-2)}
-body.palette .find-count{display:none}
-</style>
-<link rel="stylesheet" href="atmosphere.css?v=e2d65dc8247f"><link rel="stylesheet" href="destinations.css?v=6f89310e872c"><link rel="stylesheet" href="page-motion.css?v=4"><script defer src="page-motion.js"></script><script defer src="brand-motion.js?v=4"></script></head>
-<body class="palette notebook-destination">
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="nav-in">
-    <a class="nav-brand" href="index.html" aria-label="LaB Media : home">
-      <img class="nav-logo is-mark" src="images/TheLaB-mark.png" alt="LaB Media : back to the LaB" width="61" height="26">
-    </a>
-    <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
-      <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="resources.html" aria-current="page">Resources</a></li>
-      <li class="nav-drop">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="/#playground">Playground</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="ideas.html">Story Generator</a>
-          <a href="sun.html">Golden Hour Helper</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="droneweather.html">SkyBound : Weather</a>
-          <a href="skybound.html">SkyBound : Drone</a>
-        </div>
-      </li>
-      <li class="nav-drop">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">About
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="contact.html">About LaB</a>
-
-          <hr class="nav-sep" aria-hidden="true">
-
-        </div>
-      </li>
-      </ul></nav>
-    <a class="crew-mark" href="https://crew.labmedia.work" aria-label="Crew access" title="Crew access"><i aria-hidden="true"></i><img src="assets/crew-mark.png" alt="" width="34" height="14"></a><div class="theme" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="dark"  aria-pressed="true"  title="Dark"><span class="sw sw-dark"></span><span class="vh">Dark</span></button>
-      <button type="button" data-theme-set="light" aria-pressed="false" title="Light"><span class="sw sw-light"></span><span class="vh">Light</span></button>
-      <button type="button" data-theme-set="sepia" aria-pressed="false" title="Sepia"><span class="sw sw-sepia"></span><span class="vh">Sepia</span></button>
-      <button type="button" data-theme-set="timber" aria-pressed="false" title="Timber"><span class="sw sw-timber"></span><span class="vh">Timber</span></button>
-      <button type="button" data-theme-set="forest" aria-pressed="false" title="Forest"><span class="sw sw-forest"></span><span class="vh">Forest</span></button>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+<main id="main" tabindex="-1">
+  <p class="vh" id="say" role="status" aria-live="polite"></p>
+  <div class="book" id="book">
+    <nav class="tabs" id="tabs" aria-label="Notebook pages"></nav>
+    <div class="stage" id="stage"></div>
   </div>
-</header>
-
-<main id="main">
-
-<section class="pg-hero wrap">
-  <div class="rule"><span class="mono">The Notebook</span><i></i><span class="mono" id="totalCount">126 entries</span></div>
-
-  <div class="pal-lead">
-    <h1>Good things.<br><em>Kept.</em></h1>
-    <p class="lede">Filmmaking references, tools, and people.</p>
-
-    <div class="find">
-      <label class="vh" for="q">Search the notebook</label>
-      <input type="search" id="q" placeholder="Search everything&hellip;" autocomplete="off">
-      <kbd class="slash" aria-hidden="true">/</kbd>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <noscript>
+    <div class="plain">
+      <p><strong>This list needs JavaScript.</strong> All 126 entries live in one data file and are drawn onto the pages when it loads. <a href="https://labmedia.work/resources-data.js">The raw data file</a> is readable on its own if you'd rather not turn scripts on.</p>
     </div>
-
-    <details class="notebook-index"><summary>Browse every category <span>＋</span></summary><div class="pal-chips" id="palChips"></div></details>
-
-    <div class="find-row">
-      <div class="find-count" id="count" role="status" aria-live="polite"></div>
-      <button class="freebtn" id="freeOnly" type="button" aria-pressed="false">Free only</button>
-      <button type="button" id="toggleAll" class="toggle-all">Expand all</button>
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><p class="pal-rest mono" id="restLabel" role="status" aria-live="polite"></p></div>
-
-<nav class="jump" aria-label="Jump to category"><div class="jump-in" id="jumpNav"></div></nav>
-
-
-<div id="groups"></div>
-<section class="lab-sec wrap" id="inlab"></section>
-<noscript>
-  <section class="sec wrap">
-    <div class="callout">
-      <p><strong>This list needs JavaScript.</strong> All 126 resources live in one data file and
-      are drawn into the page when it loads : that's how the search and the counts
-      all stay in step. With scripts disabled there's nothing here to show you.
-      <a href="https://labmedia.work/resources-data.js" style="color:var(--accent)">The raw data file</a>
-      is readable on its own if you'd rather not enable them.</p>
-    </div>
-  </section>
-</noscript>
-
-<section class="sec wrap" style="border-bottom:0">
-  <div class="callout">
-    <p><strong>Something missing or broken?</strong> This list only stays good if it stays honest. If a link is dead or something great isn't here, <a href="mailto:Bobby@labmedia.work?subject=Suggested%20resource%20for%20the%20Notebook&body=Hi%20Bobby%2C%0A%0AI%27d%20like%20to%20suggest%20something%20for%20the%20resource%20list%3A%0A%0AName%20of%20the%20resource%3A%0A%0AWhat%20it%20does%20%28one%20line%29%3A%0A%0ALink%3A%0A%0AWhy%20it%20belongs%20here%3A%0A" style="color:var(--accent)">email me</a> : I'd rather it be right than long.</p>
-  </div>
-</section>
-
+  </noscript>
 </main>
 
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-top">
-      <div>
-        <img class="foot-mark" src="images/TheLaB-mark.png" alt="The LaB" width="122" height="52" loading="lazy" decoding="async">
-        <p class="foot-blurb">A small film studio and a public notebook, run out of Shelby Township, Michigan.</p>
-      </div>
-      <div class="foot-col">
-        <h3>Resources</h3>
-        <ul>
-          <li><a href="resources.html" aria-current="page">The Notebook</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Tools</h3>
-        <ul>
-          <li><a href="/#playground">Playground</a></li>
-          <li><a href="ideas.html">Story Generator</a></li>
-          <li><a href="sun.html">Golden Hour</a></li>
-          <li><a href="droneweather.html">SkyBound : Weather</a></li>
-          <li><a href="skybound.html">SkyBound : Drone</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Studio</h3>
-        <ul>
-          <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="contact.html">About LaB</a></li>
+<nav class="bar" id="bar" aria-label="Turn the page" hidden>
+  <button type="button" id="prev" aria-label="Previous page"><svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H1.4M5.4 1.8 1.2 6l4.2 4.2"/></svg></button>
+  <button type="button" id="openContents" aria-haspopup="dialog"><svg class="lines" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1.5h14M1 6h14M1 10.5h9"/></svg><span>Contents</span></button>
+  <button type="button" id="next" aria-label="Next page"><svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9.6M6.6 1.8 10.8 6l-4.2 4.2"/></svg></button>
+</nav>
 
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Elsewhere</h3>
-        <ul>
-          <li><a href="https://www.youtube.com/@ThisIsLabMedia" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://instagram.com/thisislabmedia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/baldwinrobert" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bot">
-      <span class="made">Made in Shelby Twp, MI<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-      <span class="visits" id="visitCount" hidden></span>
-      <span class="made">© 2026 LaB Media<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-    </div>
+<dialog class="contents" id="contents" aria-labelledby="contentsTitle"></dialog>
+<dialog class="card" id="card" aria-labelledby="cardTitle"></dialog>
+
+<footer class="foot">
+  <div class="foot-note">
+    <p><strong>Something missing or broken?</strong> This list only stays good if it stays honest. If a link is dead or something great isn't here, <a href="mailto:Bobby@labmedia.work?subject=Suggested%20resource%20for%20the%20Notebook&body=Hi%20Bobby%2C%0A%0AI%27d%20like%20to%20suggest%20something%20for%20the%20resource%20list%3A%0A%0AName%20of%20the%20resource%3A%0A%0AWhat%20it%20does%20%28one%20line%29%3A%0A%0ALink%3A%0A%0AWhy%20it%20belongs%20here%3A%0A">email me</a>. I'd rather it be right than long.</p>
+    <p class="foot-count" id="totalCount">126 entries</p>
   </div>
+  <nav class="foot-links" aria-label="More from LaB Media">
+    <a href="/#playground">Playground</a>
+    <a href="/story-generator/">Story Generator</a>
+    <a href="sun.html">Golden Hour</a>
+    <a href="droneweather.html">Drone Weather</a>
+    <a href="skybound.html">Drone Guide</a>
+    <a href="portfolio.html">Reel</a>
+    <a href="contact.html">About LaB</a>
+    <a href="https://www.youtube.com/@ThisIsLabMedia" target="_blank" rel="noopener">YouTube <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4"/></svg></a>
+    <a href="https://instagram.com/thisislabmedia" target="_blank" rel="noopener">Instagram <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4"/></svg></a>
+    <a href="https://www.linkedin.com/in/baldwinrobert" target="_blank" rel="noopener">LinkedIn <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4"/></svg></a>
+  </nav>
+  <a class="pill home" href="/"><svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H1.4M5.4 1.8 1.2 6l4.2 4.2"/></svg> Back to viewfinder</a>
+  <p class="made">© 2026 LaB Media · Made in Shelby Twp, MI</p>
 </footer>
 
 <script src="resources-data.js?v=20260806b"></script>
-<script>
-/* The whole notebook lives here now. PAGE_BANDS is left unset, which the
-   renderer already treats as "every band" : the split across four pages was
-   what broke search into partial copies of itself, and paid the hero, the
-   search box and the footer four times over to show the same sixteen groups. */
-</script>
-<script src="resources-render.js?v=163ef03508a4"></script>
-
-<script>
-/* Theme switch : remembers the choice, falls back to dark */
-(function(){
-  var root=document.documentElement, KEY='lab-theme-v2';
-  var btns=[].slice.call(document.querySelectorAll('[data-theme-set]'));
-  if(!btns.length)return;
-
-  function apply(t,save){
-    if(t==='dark') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeSet===t))});
-    if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
-  }
-
-  var saved='dark';
-  try{saved=localStorage.getItem(KEY)||'dark'}catch(e){}
-  apply(saved,false);
-
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){apply(b.dataset.themeSet,true)});
-  });
-})();
-</script>
-
+<script src="resources-render.js?v=notebook1"></script>
 <!-- ============================================================
      Visitor counting : GoatCounter.
      No cookies, no persistent identifiers, no personal data, and
@@ -535,28 +111,8 @@ body.palette .find-count{display:none}
   s.src = '//gc.zgo.at/count.js';
   s.setAttribute('data-goatcounter', 'https://' + CODE + '.goatcounter.com/count');
   document.head.appendChild(s);
-
-  /* Show the site total in the footer, drawn ourselves rather than using
-     GoatCounter's own widget : theirs is a 200x80 bordered box with its own
-     branding, which would look like somebody else's furniture in this room.
-     The JSON endpoint just returns a formatted number.
-
-     Requires "Allow adding visitor counts on your website" in the site
-     settings; it defaults to OFF. If it's off, the request fails and the
-     element stays hidden, so nothing breaks and no empty label appears.
-     Their responses are cached up to four hours, so it lags reality. */
-  var el = document.getElementById('visitCount');
-  if (!el || !window.fetch) return;
-  fetch('https://' + CODE + '.goatcounter.com/counter/TOTAL.json')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){
-      if (!j || !j.count) return;
-      el.innerHTML = '<b>' + j.count + '</b> visits';
-      el.hidden = false;
-    })
-    .catch(function(){ /* stay hidden */ });
 })();
 </script>
 <script src="flight-checklist.js"></script>
-<script src="destinations.js?v=f5d7dfd78071"></script><script src="atmosphere.js?v=d82dc5117c63"></script></body>
+</body>
 </html>

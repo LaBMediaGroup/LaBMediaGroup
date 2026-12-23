@@ -351,22 +351,25 @@ test('the old tools address lands on Playground', async () => {
   await page.close();
 });
 
-test('notebook category controls and search work without cover cards', async () => {
+test('notebook pages, search, free filter and cards work', async () => {
   const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await page.route('**/*',r=>r.request().url().startsWith(baseURL)?r.continue():r.abort());
   await page.goto(`${baseURL}/resources.html`);
-  assert.equal(await page.locator('.notebook-shelf').count(),0);
-  await page.locator('.notebook-index summary').click();
-  await page.locator('#palChips [data-gid="software"]').click();
-  const groups=await page.locator('#groups .item:visible').evaluateAll(items=>[...new Set(items.map(i=>i.dataset.gid))]);
-  assert.ok(groups.length>0&&groups.every(g=>g==='software'));
+  assert.equal(await page.locator('.list .hl').count()>=7,true);
+  await page.locator('#openContents').click();
+  await page.locator('#contents [data-page="software"]').click();
+  assert.equal(new URL(page.url()).hash,'#software');
+  assert.match(await page.locator('#stage h2').textContent(),/Software/);
   await page.locator('#q').fill('DaVinci');
-  assert.equal(await page.locator('#palChips [aria-pressed="true"]').count(),0);
-  assert.ok(await page.locator('#groups .item:visible').count()>0);
+  await page.locator('#stage h2',{hasText:'DaVinci'}).waitFor();
+  assert.equal(await page.locator('.e h3').first().textContent(),'DaVinci Resolve');
   await page.locator('#q').fill('not-a-real-resource-974xyz');
-  assert.match(await page.locator('#restLabel').textContent(),/0 matches/);
-  await page.locator('#q').fill('');
-  assert.ok(await page.locator('#groups .item:visible').count()>0);
+  await page.locator('#stage h2',{hasText:'Nothing for'}).waitFor();
+  await page.locator('#clear').click();
+  await page.locator('#freeOnly').click();
+  assert.equal(await page.locator('.e .meta',{hasText:'Paid'}).count(),0);
+  await page.goto(`${baseURL}/resources.html#davinci-resolve`);
+  assert.equal(await page.locator('#card[open] h2').textContent(),'DaVinci Resolve');
   await page.close();
 });
 
