@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Light Loft · LaB Media</title>
+<meta name="description" content="A real-feeling 3D loft you can light. Slide the sun through the day, move a softbox, spot or bounce board, and take the picture.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://labmedia.work/light-loft/">
+<meta property="og:title" content="The Light Loft"><meta property="og:description" content="Slide the sun. Move the lights. Take the picture."><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/light-loft/"><meta property="og:image" content="https://labmedia.work/light-loft/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../golden-hour-loft/assets/mark.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="loft.css">
+<script type="importmap">{"imports":{"three":"../studio/vendor/three/three.module.js","three/addons/":"../studio/vendor/three/addons/"}}</script>
+<script src="sun-calc.js"></script>
+</head>
+<body data-mode="room" data-tab="sun">
+<a class="skip" href="#tray">Skip to the controls</a>
+<main id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D loft. Drag to look around, drag a light to move it. All of it can also be done with the controls below."></canvas>
+  <svg id="ov" aria-hidden="true"><polygon id="ring"/><polygon id="ring2"/><line id="stem"/></svg>
+  <button id="tag" class="tag" hidden></button>
+  <button id="lift" class="lift" hidden aria-label="Height. Drag, or use up and down arrows"><i></i></button>
+  <p id="hint" class="hint">Drag a light to move it. Drag the room to look around.</p>
+  <button id="mon" class="mon" aria-label="Look through the camera"><span>Your camera</span></button>
+</main>
+<header>
+  <a class="back" href="/tools.html"><b aria-hidden="true">←</b> Tools</a>
+  <h1>The Light Loft</h1>
+  <div class="views" role="group" aria-label="View"><button data-view="room" aria-pressed="true">Room</button><button data-view="above" aria-pressed="false">Above</button><button data-view="shot" aria-pressed="false">Camera</button></div>
+</header>
+<button id="shoot" class="shoot" aria-label="Take the picture"><i></i></button>
+<div id="strip" class="strip" aria-label="Your pictures"></div>
+<section id="card" class="card" aria-live="off"></section>
+<section id="tray" aria-label="Lighting controls">
+  <nav class="tabs" role="group" aria-label="Controls"><button data-t="sun">Sun</button><button data-t="lights">Lights</button><button data-t="shot">Camera</button><button data-t="looks">Setups</button></nav>
+  <div class="p lights" data-p="lights"><div id="chips" class="chips" role="group" aria-label="Lights"></div></div>
+  <div class="p looks" data-p="looks"><div id="looks" class="chips" role="group" aria-label="Setups"></div></div>
+  <div class="p sun" data-p="sun">
+    <div class="clock"><output id="time">5:20 PM</output><span id="say"></span></div>
+    <div class="day"><canvas id="sky" aria-hidden="true"></canvas><input id="min" type="range" min="0" max="1439" step="1" aria-label="Time of day"><button id="play" class="play" aria-label="Play the day" aria-pressed="false"><i></i></button></div>
+    <div class="when"><div id="dates" class="seg" role="group" aria-label="Date"></div><div id="skies" class="seg" role="group" aria-label="Sky"></div></div>
+  </div>
+</section>
+<dialog id="print" aria-label="Your picture"><figure><div class="paper"><img id="shotimg" alt="The picture you just took"></div><figcaption id="cap"></figcaption></figure>
+  <div class="acts"><a id="save" class="btn hot" download="light-loft.jpg">Save picture</a><button id="use" class="btn">Use this light</button><button id="link" class="btn">Copy link</button><button id="shut" class="btn">Close</button></div></dialog>
+<dialog id="credits"><h2>Made with</h2><div id="credtext"></div><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
+<button id="cred" class="cred">Credits</button>
+<div id="load"><div><p>The Light Loft</p><i><b id="bar"></b></i><span id="lmsg">Opening the blinds</span></div></div>
+<noscript><p style="position:fixed;inset:40% 20px auto;color:#efe9de">This room needs JavaScript. The <a style="color:inherit" href="/sun.html">sun planner</a> and <a style="color:inherit" href="/room-light.html">room light guide</a> have the same ideas in words and pictures.</p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

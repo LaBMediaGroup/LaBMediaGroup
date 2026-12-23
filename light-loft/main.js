@@ -1,0 +1,156 @@
+import {Engine,solar,localMin,PLACE,SPOT} from './engine.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
+const NAMES={window:'Window',soft:'Softbox',spot:'Spot',board:'Bounce',lamps:'Room lamps',cam:'Camera',subject:'Subject'};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:PLACE.tz}).format(new Date()),YR=today().slice(0,4);
+const DATES=[['Today',today()],['Mar 20',YR+'-03-20'],['Jun 21',YR+'-06-21'],['Oct 18',YR+'-10-18'],['Dec 21',YR+'-12-21']];
+const base=()=>({date:YR+'-10-18',min:1052,sky:'clear',view:'fall',subject:'portrait',turn:-25,window:{on:true},soft:{on:false,x:-1.45,z:1.15,h:1.95,p:.7,k:5600,size:1},spot:{on:false,x:.75,z:-1.25,h:2.1,p:.55,k:3600,beam:24},board:{on:false,x:.45,z:.35,h:1.5,side:'white'},lamps:{on:false},cam:{x:-.62,z:1.75,h:1.5,lens:85,f:2.8,ev:0,wb:5600,tall:false}});
+// each setup only names what it changes; everything else goes back to rest
+const LOOKS={
+ 'Golden hour':{min:1052,turn:-34,board:{on:true,x:.42,z:-.42,h:1.4},cam:{x:-.78,z:1.72,ev:.45,wb:5000}},
+ 'Window light':{min:780,sky:'overcast',turn:-42,board:{on:true,x:.35,z:.3},cam:{x:-.35,z:1.8,f:2}},
+ 'Soft interview':{min:1290,turn:-12,soft:{on:true,x:-1.5,z:1.0,h:1.95,p:.72},spot:{on:true,x:.8,z:-1.3,h:2.15,p:.42,k:4200},lamps:{on:true},cam:{x:-.2,z:1.85,f:2.8,wb:4800}},
+ 'Half and half':{min:1290,turn:0,window:{on:false},soft:{on:true,x:-1.75,z:-.05,h:1.6,p:.75,size:.8},board:{on:true,x:.25,z:-.05,side:'black'},cam:{x:-.5,z:1.85,f:4}},
+ 'Rim':{min:1290,turn:-30,window:{on:false},soft:{on:true,x:-1.8,z:-.85,h:1.9,p:.66,k:6800},spot:{on:true,x:.65,z:-1.1,h:2.05,p:.6,k:3000},cam:{x:-.75,z:1.8,f:2.8,ev:.5}},
+ 'Blue hour':{date:YR+'-12-21',view:'snow',min:1052,turn:-35,lamps:{on:true},soft:{on:true,x:-1.0,z:1.35,h:2.05,p:.13,k:3000},cam:{x:-.2,z:1.9,f:2,wb:4300}}
+};
+function apply(a,b){for(const k in b)b[k]&&typeof b[k]==='object'?apply(a[k],b[k]):a[k]=b[k]}
+const S=base();apply(S,LOOKS['Golden hour']);let sel=null,E,raf=0,tween=null,playing=0,shots=[],mode='room';
+const copy=o=>JSON.parse(JSON.stringify(o));
+const phone=()=>innerWidth<=820;
+
+/* ---------- share links ---------- */
+const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)),+s.cam.tall])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+function dec(h){try{const a=JSON.parse(atob(h.replace(/-/g,'+').replace(/_/g,'/'))),s=base(),n=(v,lo,hi,d)=>Number.isFinite(+v)?clamp(+v,lo,hi):d;if(/^\d\d-\d\d$/.test(a[0]))s.date=YR+'-'+a[0];s.min=n(a[1],0,1439,s.min);s.sky=a[2]==='o'?'overcast':'clear';s.subject={p:'portrait',m:'marble'}[a[3]]||'portrait';if(a[3]==='P')s.subject='product';s.turn=n(a[4],-180,180,0);s.window.on=!!a[5];s.lamps.on=!!a[6];
+  ['soft','spot','board'].forEach((k,i)=>{const q=a[7+i],o=s[k];o.on=!!q[0];o.x=n(q[1],-2.9,3.2,o.x);o.z=n(q[2],-2.7,2.7,o.z);o.h=n(q[3],.9,2.6,o.h);if(k!=='board'){o.p=n(q[4],0,1,o.p);o.k=n(q[5],2500,8000,o.k)}if(k==='soft')o.size=n(q[6],.5,1.4,1);if(k==='spot')o.beam=n(q[7],10,45,24)});
+  s.board.side=a[10]==='b'?'black':'white';[['x',-2.9,3.2],['z',-2.7,2.7],['h',.5,2.4],['lens',24,135],['f',1.4,16],['ev',-3,3],['wb',2800,8000]].forEach(([k,l,h],i)=>s.cam[k]=n(a[11+i],l,h,s.cam[k]));s.cam.tall=!!a[18];s.view=snow(s.date);return s}catch{return null}}
+const snow=d=>/-(12|01|02)-/.test(d)?'snow':'fall';
+const link=s=>location.origin+location.pathname+'#'+enc(s)+(s.subject==='product'?'.P':'');
+
+/* ---------- words ---------- */
+const hhmm=m=>{m=Math.round(m)%1440;const h=m/60|0;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+function say(){const e=E.sol.el;if(!S.window.on)return'The blind is down';if(e<-12)return'Night';if(e<-6)return'Last blue in the sky';if(e<-.8)return'Blue hour';if(S.sky==='overcast')return'Even and soft, no hard shadows';if(E.lit)return e<9?'Low gold sun on your subject':'Direct sun on your subject';const c=Math.cos(E.sol.az*Math.PI/180);if(c>.05)return e<9?'Low gold sun in the room':'Sun near the window';return'Open sky, sun behind the house'}
+
+/* ---------- card ---------- */
+const F={p:['Power',0,1,.01,v=>Math.round(v*100)+'%'],k:['Warmth',2700,7500,50,v=>v+' K'],h:['Height',.95,2.55,.01,v=>v.toFixed(1)+' m'],size:['Size',.5,1.35,.01,v=>Math.round(v*83)+' cm'],beam:['Beam',10,42,.5,v=>Math.round(v*2)+'°'],lens:['Lens',24,135,1,v=>v+' mm'],f:['Blur',0,1,.01,null],ev:['Brightness',-2.5,2.5,.1,v=>(v>0?'+':'')+(+v).toFixed(1)],wb:['White balance',2800,7500,50,v=>v+' K'],turn:['Turn',-180,180,1,v=>Math.round(v)+'°']};
+const fT=f=>1-Math.log2(f/1.4)/Math.log2(16/1.4),Tf=t=>1.4*Math.pow(16/1.4,1-t);
+const row=(o,k)=>{const [n,a,b,s,f]=F[k],v=k==='f'?fT(o.f):o[k],t=k==='f'?'f/'+(o.f<10?(+o.f).toFixed(1):Math.round(o.f)):f(v);return`<label class="row"><span>${n}<output>${t}</output></span><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${v}" class="${/^(k|wb)$/.test(k)?'kel':''}" style="--v:${(v-a)/(b-a)*100}%"></label>`};
+const seg=(k,v,l)=>`<div class="seg" role="group">${l.map(([a,b])=>`<button data-s="${k}" data-v="${a}" aria-pressed="${String(v)===String(a)}">${b}</button>`).join('')}</div>`;
+function card(){const c=$('#card');let k=sel;if(phone()){if(body.dataset.tab==='shot')k=k==='subject'?k:'cam';else if(!k||k==='cam'||k==='subject')k='window'}if(!k){c.innerHTML='';return}const o=k==='subject'?S:S[k];
+  const sw='on'in o&&k!=='subject'?`<button class="sw" role="switch" aria-checked="${o.on}" aria-label="${NAMES[k]} on or off"></button>`:'';let r='';
+  if(k==='soft')r=['p','k','h','size'].map(q=>row(o,q)).join('');if(k==='spot')r=['p','k','h','beam'].map(q=>row(o,q)).join('');if(k==='board')r=row(o,'h');if(k==='cam')r=['lens','f','ev','wb'].map(q=>row(o,q)).join('');if(k==='subject')r=row(S,'turn');
+  let x='';if(k==='board')x=seg('side',o.side,[['white','White, fills'],['black','Black, deepens']]);if(k==='cam')x='<div class="pair">'+seg('tall',o.tall,[[false,'Wide'],[true,'Tall']])+seg('fc',E.fc,[[0,'Picture'],[1,'Exposure']])+'</div>';if(k==='subject'||(k==='cam'&&phone()))x+=seg('subject',S.subject,[['portrait','Portrait'],['marble','Marble'],['product','Product']]);
+  c.innerHTML=`<h2>${NAMES[k]}${sw}</h2><div class="rows">${r}</div>${x}`;c.dataset.k=k}
+$('#card').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;stop();const w=$('#card').dataset.k,o=w==='subject'?S:S[w],v=+e.target.value;if('on'in o&&!o.on&&w!=='subject'){o.on=true;chips();const s=$('#card .sw');s&&s.setAttribute('aria-checked',true)}o[k]=k==='f'?Tf(v):v;const [,a,b,,f]=F[k];e.target.style.setProperty('--v',(v-a)/(b-a)*100+'%');e.target.parentNode.querySelector('output').textContent=k==='f'?'f/'+(o.f<10?o.f.toFixed(1):Math.round(o.f)):f(v);go()});
+$('#card').addEventListener('click',e=>{const w=$('#card').dataset.k;if(e.target.matches('.sw'))return toggle(w);const b=e.target.closest('[data-s]');if(!b)return;const {s,v}=b.dataset;if(s==='side')S.board.side=v;if(s==='tall'){S.cam.tall=v==='true';layout()}if(s==='fc'){E.fc=+v;if(+v&&mode!=='shot')view('shot')}if(s==='subject')S.subject=v;card();go()});
+function toggle(k){stop();S[k].on=!S[k].on;chips();card();go()}
+function pick(k){if(k===sel&&!phone())return;sel=k;if(phone()&&k)tab(k==='cam'||k==='subject'?'shot':'lights',true);chips();card();over()}
+
+/* ---------- chips, setups, dates ---------- */
+function chips(){$('#chips').innerHTML=['window','soft','spot','board','lamps','cam','subject'].filter(k=>!phone()||!/cam|subject/.test(k)).map(k=>`<button data-l="${k}" class="${S[k]?.on?'on':''} ${sel===k?'sel':''}" aria-pressed="${sel===k}">${S[k]?.on!==undefined?'<i></i>':''}${NAMES[k]}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!k)return;hush();if(S[k]?.on!==undefined&&!S[k].on&&sel!==k){S[k].on=true;sel=k;chips();card();go();$(`#chips [data-l=${k}]`)?.focus({preventScroll:true});return}sel=sel===k&&!phone()?null:k;chips();card();over();$(`#chips [data-l=${k}]`)?.focus({preventScroll:true})});
+$('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('');
+$('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.view=snow(t.date);t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
+$('#dates').innerHTML=DATES.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join('');$('#skies').innerHTML='<button data-c="clear">Clear</button><button data-c="overcast">Overcast</button>';
+$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=snow(d);if(e.target.textContent==='Today')S.min=Math.round(localMin(new Date()));sky();go()});
+$('#skies').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){S.sky=c;sky();go()}});
+$('#min').addEventListener('input',e=>{halt();stop();S.min=+e.target.value;hush();go()});
+$('#play').addEventListener('click',()=>{if(playing)return halt();hush();stop();playing=performance.now();$('#play').setAttribute('aria-pressed',true);let a=0,b=1439;for(let m=0;m<1440;m+=4)if(solar(S.date,m).el>-7){a=m;break}for(let m=1439;m>0;m-=4)if(solar(S.date,m).el>-9){b=m;break}playA=a;playB=b;if(S.min<a||S.min>b-15)S.min=a;run()});
+let playA=0,playB=1439;const halt=()=>{if(playing){playing=0;$('#play').setAttribute('aria-pressed',false)}};
+function sky(){const c=$('#sky'),r=Math.min(devicePixelRatio,2),w=c.width=c.clientWidth*r|0,h=c.height=c.clientHeight*r|0,x=c.getContext('2d');if(!w)return;const g=x.createLinearGradient(0,0,w,0),pts=[];
+  for(let i=0;i<=96;i++){const q=solar(S.date,i*15-(i===96));pts.push(q);const e=q.el,o=S.sky==='overcast',k=[[-18,[10,12,20]],[-8,[24,32,62]],[-3,[84,82,120]],[1,[226,132,78]],[7,[236,186,120]],[16,[150,182,206]],[60,[108,158,204]]];let j=0;while(j<k.length-2&&k[j+1][0]<e)j++;const t=clamp((e-k[j][0])/(k[j+1][0]-k[j][0]),0,1);let C=k[j][1].map((v,n)=>v+(k[j+1][1][n]-v)*t);if(o){const l=C[0]*.3+C[1]*.6+C[2]*.1;C=C.map(v=>(v*.12+l*.88)*.86)}g.addColorStop(i/96,`rgb(${C.map(Math.round)})`)}
+  x.fillStyle=g;x.fillRect(0,0,w,h);const Y=e=>h*(.80-.66*Math.max(0,e)/75);x.beginPath();let up=0;pts.forEach((p,i)=>{if(p.el>0){up++?x.lineTo(i/96*w,Y(p.el)):x.moveTo(i/96*w,Y(p.el))}});x.strokeStyle='#fff9';x.lineWidth=1.5*r;x.setLineDash([2*r,5*r]);x.stroke();x.setLineDash([]);
+  if(S.sky!=='overcast'){x.fillStyle='#f0a64a';for(let i=0;i<w;i+=2*r){const q=solar(S.date,i/w*1440);if(q.el>0&&Math.cos(q.az*Math.PI/180)>.12)x.fillRect(i,h-5*r,2*r+1,5*r)}}
+  $$('#dates button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.date&&!b.previousElementSibling===(b.textContent==='Today')));$$('#skies button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.sky))}
+
+/* ---------- moving between states ---------- */
+const stop=()=>{tween=null;$$('#looks .sel').forEach(b=>b.classList.remove('sel'))};
+function glide(t,ms=1100){halt();const from=copy(S);if(calm){Object.assign(S,t);after();return}
+  // lights that arrive start dark, lights that leave fade out
+  for(const k of ['soft','spot']){if(t[k].on&&!S[k].on){Object.assign(S[k],t[k],{p:0,on:true});from[k]=copy(S[k])}}if(t.board.on&&!S.board.on){Object.assign(S.board,t.board)}
+  Object.assign(S,{subject:t.subject,sky:t.sky,date:t.date,view:t.view});S.window.on=t.window.on;S.lamps.on=t.lamps.on;S.cam.tall=t.cam.tall;S.board.side=t.board.side;sky();chips();card();layout();
+  if(t[sel]?.on===false){sel=null;chips();card()}const t0=performance.now();tween=now=>{let a=clamp((now-t0)/ms,0,1);const e=a<.5?4*a**3:1-(-2*a+2)**3/2;for(const k of ['min','turn'])S[k]=from[k]+(t[k]-from[k])*e;for(const k of ['soft','spot','board','cam'])for(const q in t[k])if(typeof t[k][q]==='number'){const goal=q==='p'&&!t[k].on?0:t[k][q];S[k][q]=from[k][q]+(goal-from[k][q])*e}if(a===1){tween=null;Object.assign(S,copy(t));after()}}
+  run()}
+function after(){if(phone()&&body.dataset.tab==='lights'&&S[sel]?.on===false)sel='window';sky();chips();card();layout();go()}
+
+/* ---------- loop ---------- */
+let Q=1; // drops when a device can't keep up
+const run=()=>{raf||=requestAnimationFrame(loop)};let last=0;
+function loop(now){raf=0;const dt=Math.min(60,now-last);last=now;let more=false;if(tween){tween(now);go();more=true}if(playing){S.min+=dt*(playB-playA)/22000;if(S.min>=playB){S.min=playB;halt()}go();more=true}
+  if(document.hidden)return;if(E.strain>2&&Q>.4){Q*=.75;E.strain=0;layout()}if(E.frame(now)||more)run()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E)run()});
+function go(){E.apply(S);const m=Math.round(S.min);$('#min').value=m;$('#min').setAttribute('aria-valuetext',hhmm(m));$('#time').textContent=hhmm(m);$('#say').textContent=say();over();run()}
+function layout(){if(!E)return;const st=$('#stage').getBoundingClientRect(),W=st.width,H=st.height,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt((E.phone?1.1e6:2.3e6)*Q/(W*H))),ph=phone(),as=S.cam.tall?.8:1.5;
+  const top=ph?66:82,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
+  E.shift=ph?[0,.06]:[0,.13];const mw=(ph?W*.30:264)*(S.cam.tall?.66:1),mh=mw/as,mx=W-mw-(ph?10:20),my=ph?66:84;const m=$('#mon');Object.assign(m.style,{left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px'});const tight=H-bot<my+mh+42+320;if(!ph)Object.assign($('#card').style,{top:(mode==='shot'||tight?84:my+mh+42)+'px',right:(tight?(mode==='shot'?124:mw+36):20)+'px'});
+  E.layout(W,H,dpr,[x0/W,1-(y0+fh)/H,fw/W,fh/H],[mx,my,mw,mh]);over();run()}
+function view(v){const from={...E.orbit};E.mode=v==='shot'?'shot':'room';mode=v;body.dataset.mode=v;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+  if(v==='shot'&&!phone()&&!sel){sel='cam';chips()}if(v==='shot'&&phone())tab('shot',true);card();layout();
+  if(v!=='shot'){const ph=phone(),to=v==='above'?{yaw:0,pitch:84,dist:ph?14.5:11.5,x:.1,y:.6,z:0}:{yaw:30,pitch:9,dist:ph?6.6:6.4,x:ph?-.9:-.3,y:1.35,z:0};if(calm){Object.assign(E.orbit,to);E.touch();run();return}const t0=performance.now();const f=n=>{const a=clamp((n-t0)/800,0,1),e=1-(1-a)**3;for(const k in to)E.orbit[k]=from[k]+(to[k]-from[k])*e;E.touch();over();run();if(a<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else{E.touch();run()}}
+$$('.views button').forEach(b=>b.onclick=()=>{hush();view(b.dataset.view)});$('#mon').onclick=()=>{hush();view('shot')};
+function tab(t,quiet){body.dataset.tab=t;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(!quiet){if(t==='shot')sel='cam';else if(t==='lights'&&(!sel||/cam|subject/.test(sel)))sel=['soft','spot','board'].find(k=>S[k].on)||'window';else if(t!=='lights')sel=null;chips()}card();if(t==='sun')sky();over()}
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const hush=()=>$('#hint').classList.add('off');
+
+/* ---------- handles drawn over the picture ---------- */
+const V3=(x,y,z)=>SPOT.clone().set(x,y,z);
+function over(){if(!E?.S)return;const k=sel,q=k==='cam'?S.cam:k==='subject'?{x:SPOT.x,z:SPOT.z,h:E.tgt.y+.22}:S[k],show=mode!=='shot'&&q&&'x'in q&&(q.on!==false);$('#ov').style.display=show?'':'none';$('#tag').hidden=!show;$('#lift').hidden=!show||k==='subject';if(!show)return;
+  const R=k==='subject'?.34:.5,p=[];for(let i=0;i<40;i++){const a=i/40*6.283,s=E.screen(V3(q.x+Math.cos(a)*R,.01,q.z+Math.sin(a)*R));p.push(s.x.toFixed(1)+','+s.y.toFixed(1))}$('#ring').setAttribute('points',p.join(' '));$('#ring2').setAttribute('points',p.join(' '));
+  const b=E.screen(V3(q.x,.01,q.z)),t=E.screen(V3(q.x,q.h+(k==='subject'?.1:k==='cam'?.2:.42),q.z)),l=$('#stem');l.setAttribute('x1',t.x);l.setAttribute('x2',b.x);l.setAttribute('y1',t.y);l.setAttribute('y2',b.y);const H=E.H,W=E.W,ty=clamp(t.y,92,H-60),tx=clamp(t.x,30,W-30);
+  $('#lift').style.transform=`translate(${tx}px,${ty}px)`;const g=$('#tag');g.textContent=NAMES[k];const gw=g.offsetWidth;g.style.transform=`translate(${clamp(b.x-gw/2,8,W-gw-8)}px,${clamp(b.y+14,70,H-(phone()?40:200))}px)`}
+function put(k,x,z){const q=S[k];x=clamp(x,-2.8,3.2);z=clamp(z,-2.6,2.6);const g=k==='cam'?.42:.40;let dx=x-SPOT.x,dz=z-SPOT.z,d=Math.hypot(dx,dz)||1e-3,m=k==='cam'?.75:.55;if(d<m){x=SPOT.x+dx/d*m;z=SPOT.z+dz/d*m}
+  for(const [a,b,c,e] of E.solids){if(x>a-.12&&x<b+.12&&z>c-.12&&z<e+.12){const o=[[x-a+.12,-1,0],[b+.12-x,1,0],[z-c+.12,0,-1],[e+.12-z,0,1]].filter(([v,i,j])=>{const X=x+i*v,Z=z+j*v;return X>-2.85&&X<3.25&&Z>-2.65&&Z<2.65}).sort((u,v)=>u[0]-v[0])[0];if(o){x+=o[1]*o[0];z+=o[2]*o[0]}}}q.x=x;q.z=z}
+
+/* ---------- hands on the picture ---------- */
+const C=$('#c'),P=new Map();let act=null;
+const at=e=>{const r=C.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+C.addEventListener('pointerdown',e=>{if(!E?.S)return;C.setPointerCapture(e.pointerId);const p=at(e);P.set(e.pointerId,p);if(P.size===2){const [a,b]=[...P.values()];act={t:'pinch',d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};return}if(P.size>2)return;stopLite();
+  const k=E.hit(...p,e.pointerType==='touch'?.16:.06);if(k&&mode!=='shot'&&k!=='subject')act={t:'move',k,p0:p};else if(k==='subject')act={t:'turn',p0:p,v:S.turn,k};else act={t:'look',p0:p,last:p};C.classList.add('grab')});
+const stopLite=()=>{if(tween)stop()};
+C.addEventListener('pointermove',e=>{const p=at(e);if(!P.has(e.pointerId)){if(e.pointerType==='mouse'&&E?.S&&!raf){C.classList.toggle('over',!!E.hit(...p,.05))}return}const o=P.get(e.pointerId);P.set(e.pointerId,p);if(!act)return;const dx=p[0]-o[0],dy=p[1]-o[1];
+  if(act.t==='pinch'&&P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];zoom(act.d/d);if(mode!=='shot')pan(m[0]-act.m[0],m[1]-act.m[1]);act.d=d;act.m=m;return}
+  if(Math.hypot(p[0]-act.p0?.[0],p[1]-act.p0?.[1])>4){if(!act.moved){act.moved=1;hush();if(act.k)pick(act.k)}}else if(!act.moved)return;
+  if(act.t==='move'){if(act.start===undefined){act.start=E.screen(V3(S[act.k].x,0,S[act.k].z));act.g=[act.p0[0]-act.start.x,act.p0[1]-act.start.y]}const f=E.floor(p[0]-act.g[0],Math.max(p[1]-act.g[1],horizon()),0);if(f){put(act.k,f.x,f.z);go()}}
+  else if(act.t==='turn'){S.turn=((act.v+(p[0]-act.p0[0])*.6+540)%360)-180;if($('#card').dataset.k==='subject')card();go()}
+  else if(mode==='shot')around(-dx*.35,dy*.004);else{const q=E.orbit;q.yaw=(q.yaw-dx*.28)%360;q.pitch=clamp(q.pitch+dy*.22,2,88);E.touch();over();run()}});
+const horizon=()=>{const q=E.screen(V3(E.orbit.x-Math.sin(E.orbit.yaw*Math.PI/180)*3.2,0,E.orbit.z-Math.cos(E.orbit.yaw*Math.PI/180)*3.2));return q.y};
+const up=e=>{const was=P.delete(e.pointerId);if(!was)return;if(act&&!act.moved&&act.t!=='pinch'){pick(act.k||null);if(!act.k&&!phone()){sel=null;chips();card();over()}}act=P.size===1?{t:'look',p0:[...P.values()][0],moved:1}:null;C.classList.remove('grab')};C.addEventListener('pointerup',up);C.addEventListener('pointercancel',up);
+function zoom(k){if(mode==='shot'){const q=S.cam,dx=q.x-SPOT.x,dz=q.z-SPOT.z,d=Math.hypot(dx,dz),n=clamp(d*k,.75,3.4);put('cam',SPOT.x+dx/d*n,SPOT.z+dz/d*n);go()}else{E.orbit.dist=clamp(E.orbit.dist*k,1.6,16);E.touch();over();run()}}
+function pan(dx,dy){const o=E.orbit,k=o.dist/E.H*.75,y=o.yaw*Math.PI/180;o.x=clamp(o.x-dx*k*Math.cos(y),-2.6,3);o.z=clamp(o.z+dx*k*Math.sin(y),-2.6,2.6);if(o.pitch>50){o.x=clamp(o.x-dy*k*Math.sin(y),-2.6,3);o.z=clamp(o.z-dy*k*Math.cos(y),-2.6,2.6)}else o.y=clamp(o.y+dy*k,.4,2.4);E.touch();over();run()}
+function around(a,h){const q=S.cam,dx=q.x-SPOT.x,dz=q.z-SPOT.z,d=Math.hypot(dx,dz),t=Math.atan2(dx,dz)+a*Math.PI/180;q.h=clamp(q.h+h,.55,2.35);put('cam',SPOT.x+Math.sin(t)*d,SPOT.z+Math.cos(t)*d);go()}
+C.addEventListener('wheel',e=>{e.preventDefault();stopLite();hush();if(e.shiftKey&&mode!=='shot')pan(-e.deltaX-e.deltaY,0);else zoom(Math.exp(clamp(e.deltaY,-60,60)*(e.ctrlKey?.012:.0022)))},{passive:false});
+C.addEventListener('dblclick',e=>{const k=E.hit(...at(e),.08);if(S[k]?.on!==undefined)toggle(k);if(k==='cam')view('shot')});
+{ // height handle and name tag
+  const L=$('#lift');let y0,h0;L.addEventListener('pointerdown',e=>{L.setPointerCapture(e.pointerId);y0=e.clientY;h0=S[sel].h});L.addEventListener('pointermove',e=>{if(!L.hasPointerCapture(e.pointerId))return;const q=S[sel],a=E.screen(V3(q.x,1,q.z)),b=E.screen(V3(q.x,2,q.z)),k=Math.max(40,a.y-b.y);q.h=clamp(h0-(e.clientY-y0)/k,...lim());card();go()});
+  const lim=()=>sel==='cam'?[.55,2.35]:[.95,2.55];const nud=(e)=>{const q=S[sel],d=e.shiftKey?.25:.08,m={ArrowUp:[0,-d],ArrowDown:[0,d],ArrowLeft:[-d,0],ArrowRight:[d,0]}[e.key];return m};
+  L.addEventListener('keydown',e=>{const m=nud(e);if(!m)return;e.preventDefault();S[sel].h=clamp(S[sel].h-m[1]*.6+m[0]*.6,...lim());card();go()});
+  const T=$('#tag');let g;T.addEventListener('pointerdown',e=>{if(sel==='subject')return;T.setPointerCapture(e.pointerId);const p=at(e),s=E.screen(V3(S[sel].x,0,S[sel].z));g=[p[0]-s.x,p[1]-s.y]});T.addEventListener('pointermove',e=>{if(!T.hasPointerCapture(e.pointerId))return;const p=at(e),f=E.floor(p[0]-g[0],Math.max(p[1]-g[1],horizon()),0);if(f){put(sel,f.x,f.z);go()}});
+  T.addEventListener('keydown',e=>{const m=nud(e);if(!m)return;e.preventDefault();if(sel==='subject')S.turn=((S.turn+m[0]*60+540)%360)-180;else put(sel,S[sel].x+m[0],S[sel].z+m[1]);go()});
+}
+addEventListener('keydown',e=>{if(e.target.matches('input')||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='1')view('room');if(e.key==='2')view('above');if(e.key==='3')view('shot');if(e.key==='Escape'){sel=null;chips();card();over()}
+  if(e.target===C){const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(m){e.preventDefault();hush();if(mode==='shot')around(m[0]*4,m[1]*.05);else{E.orbit.yaw+=m[0]*6;E.orbit.pitch=clamp(E.orbit.pitch+m[1]*4,2,88);E.touch();over();run()}}if(e.key==='+'||e.key==='=')zoom(.9);if(e.key==='-')zoom(1.1);if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#shoot').click()}}});
+
+/* ---------- the picture ---------- */
+let ac;function click(){try{ac??=new (window.AudioContext||webkitAudioContext)();const t=ac.currentTime;for(const [d,f,g] of [[0,2600,.16],[.075,1500,.22]]){const n=ac.createBufferSource(),b=ac.createBuffer(1,1600,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<1600;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/170);n.buffer=b;const q=ac.createBiquadFilter();q.type='bandpass';q.frequency.value=f;q.Q.value=.8;const v=ac.createGain();v.gain.value=g;n.connect(q).connect(v).connect(ac.destination);n.start(t+d)}}catch{}}
+const flash=document.createElement('div');flash.id='flash';body.append(flash);let cur=null;
+$('#shoot').onclick=async()=>{const b=$('#shoot');if(b.classList.contains('busy')||!E?.S)return;hush();halt();tween=null;click();if(!calm)flash.animate([{opacity:.55},{opacity:0}],{duration:260,easing:'ease-out'});b.classList.add('busy');b.setAttribute('aria-busy',true);cancelAnimationFrame(raf);raf=-1;
+  try{E.apply(S);const c=await E.shoot(phone()?1350:1800,undefined,q=>b.style.setProperty('--q',q));const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));const s={url:URL.createObjectURL(blob),state:copy(S),w:c.width,h:c.height,cap:`${hhmm(S.min)}, ${new Date(S.date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}`};shots.unshift(s);if(shots.length>8)URL.revokeObjectURL(shots.pop().url);strip();show(s,true)}
+  finally{b.classList.remove('busy');b.removeAttribute('aria-busy');raf=0;run()}};
+function strip(){$('#strip').innerHTML=shots.map((s,i)=>`<button data-i="${i}" style="--r:${[-2,1.5,-1,2][i%4]}deg" aria-label="Picture, ${s.cap}"><img src="${s.url}" alt=""></button>`).join('')}
+$('#strip').onclick=e=>{const b=e.target.closest('button');if(b)show(shots[b.dataset.i])};
+function show(s,fresh){cur=s;const i=$('#shotimg');i.className='';i.src=s.url;i.width=s.w;i.height=s.h;i.style.width='auto';i.style.height='auto';if(fresh&&!calm){void i.offsetWidth;i.className='dev'}$('#cap').textContent=s.cap;$('#save').href=s.url;$('#link').textContent='Copy link';$('#use').hidden=!!fresh;$('#print').showModal()}
+$('#shut').onclick=()=>$('#print').close();$('#print').onclick=e=>{if(e.target===$('#print'))$('#print').close()};$('#use').onclick=()=>{$('#print').close();glide(copy(cur.state))};
+$('#link').onclick=async()=>{const u=link(cur.state);try{await navigator.clipboard.writeText(u);$('#link').textContent='Copied'}catch{prompt('Copy this link',u)}};
+$('#cred').onclick=async()=>{const t=$('#credtext');if(!t.innerHTML)t.innerHTML=await(await fetch('credits.html')).text();$('#credits').showModal()};
+
+/* ---------- start ---------- */
+function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').innerHTML='This browser can’t open the 3D room.<br><br><a href="/sun.html">Sun planner</a> and <a href="/room-light.html">Room light guide</a> cover the same ideas.'}
+(async()=>{
+  if(!document.createElement('canvas').getContext('webgl2'))return fail();
+  const h=location.hash.slice(1).split('.'),s=h[0]&&dec(h[0]);if(s){if(h[1]==='P')s.subject='product';Object.assign(S,s)}
+  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS};
+  try{await E.init()}catch(x){console.error(x);return fail()}
+  E.wake=run;C.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#load').classList.remove('off');$('#lmsg').innerHTML='The room fell asleep. <a href="">Open it again</a>'});
+  const ro=()=>{phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};
+  tab('sun');E.apply(S);view(s?'shot':'room');Object.assign(E.orbit,phone()?{x:-.9,dist:6.6}:{});ro();go();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(ro,80)}).observe($('#stage'));addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(ro,80)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#load').classList.add('off')));window.LOFT.ready=1;
+})();
