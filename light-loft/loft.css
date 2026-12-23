@@ -39,7 +39,7 @@ figcaption{position:relative;margin-top:-42px;text-align:center;color:#2b251d;fo
 [data-mode=shot] .mon,[data-mode=shot] .hint{display:none}
 @media(max-width:1180px) and (min-width:821px){.sun{grid-template-columns:180px 1fr}.when{grid-column:1/-1}:root{--dock:230px}h1{display:none}.looks .chips{overflow-x:auto}#tray{grid-template-columns:auto minmax(0,1fr)}}
 @media(max-height:700px) and (min-width:821px){.card{top:84px;right:320px}}
-@media(max-width:820px){
+@media(max-width:820px), (max-height:480px) and (max-width:950px) and (orientation:landscape){
  :root{--tray:min(352px,46svh)}#stage{inset:0 0 var(--tray)}header{height:60px;padding:0 10px;gap:8px;justify-content:space-between}h1{display:none}.views{position:static;transform:none;margin-left:auto}.views button{padding:0 15px}
  #tray{height:var(--tray);background:#12100e;border-top:1px solid var(--line);padding:0 14px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;pointer-events:auto}.p{display:none}
  .tabs{display:flex;margin:0 -14px;border-bottom:1px solid var(--line);flex:none}.tabs button{flex:1;min-height:48px;font-weight:600;color:var(--dim);border-bottom:2px solid transparent}.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
@@ -52,6 +52,21 @@ figcaption{position:relative;margin-top:-42px;text-align:center;color:#2b251d;fo
  .hint{top:auto;bottom:92px;font-size:13px}.cred{display:none}.mon span{display:none}
  body.credtab .cred{display:block}
 }
-@media(max-width:820px){[data-tab=looks] .cred{display:block;position:fixed;top:auto;left:14px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:3}}
+@media(max-width:820px), (max-height:480px) and (max-width:950px) and (orientation:landscape){[data-tab=looks] .cred{display:block;position:fixed;top:auto;left:14px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:3}}
 @media(max-height:480px) and (max-width:950px) and (orientation:landscape){:root{--tray:0px}#stage{inset:0 340px 0 0}#tray{inset:0 0 0 auto;width:340px;height:auto;background:#12100e;display:flex;flex-direction:column;padding:0 14px;pointer-events:auto}.shoot{right:354px;bottom:14px}.strip{bottom:8px}h1{display:none}header{right:340px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* Extra light controls: original rig, model and render passes retained. */
+.sun-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sun-actions button{min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:650 12px/1.2 var(--sans);border-radius:9px}
+.sun-actions button:disabled{opacity:.45;cursor:default}
+#blackout{border-color:var(--hot);color:var(--hot)}
+#restore-lights{background:var(--ink);color:var(--bg)}
+.clock .sun-position{font-size:11px;line-height:1.3;min-height:0;letter-spacing:.015em;color:var(--dim);margin-top:3px}
+.loft-measure{font-size:12px;line-height:1.4;color:var(--dim);margin:6px 0 4px}
+@media(min-width:821px){.sun{grid-template-columns:minmax(244px,278px) minmax(120px,1fr) auto}.clock .sun-actions{gap:5px}}
+@media(max-width:1180px) and (min-width:821px){.sun{grid-template-columns:minmax(246px,278px) minmax(100px,1fr)}}
+@media(max-width:820px), (max-height:480px) and (max-width:950px) and (orientation:landscape){[data-tab=sun] .sun{overflow-y:auto;min-height:0;flex:1 1 auto;padding-bottom:8px;overscroll-behavior:contain;scrollbar-width:thin}.sun .clock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 9px;align-items:baseline;margin-bottom:8px}.clock .sun-position,.clock .sun-actions{grid-column:1/-1}.sun-actions{margin-top:3px}.sun-actions button{flex:1 1 auto;min-height:44px;padding:0 9px}.loft-measure{margin:4px 0}}
+@media(max-height:480px) and (max-width:950px) and (orientation:landscape){[data-tab=sun] .sun{overflow-y:auto;min-height:0;flex:1 1 auto}.sun .clock{display:grid;grid-template-columns:auto 1fr;gap:3px 8px}.clock .sun-position,.clock .sun-actions{grid-column:1/-1}}
+
+@media(max-height:480px) and (max-width:950px) and (orientation:landscape){#tray{padding-right:max(14px,env(safe-area-inset-right));padding-bottom:max(6px,env(safe-area-inset-bottom))}.sun .when .seg button{padding:0 5px;font-size:12px}.views button{padding:0 14px}}

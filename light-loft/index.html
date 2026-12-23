@@ -38,7 +38,7 @@
   <div class="p lights" data-p="lights"><div id="chips" class="chips" role="group" aria-label="Lights"></div></div>
   <div class="p looks" data-p="looks"><div id="looks" class="chips" role="group" aria-label="Setups"></div></div>
   <div class="p sun" data-p="sun">
-    <div class="clock"><output id="time">5:20 PM</output><span id="say"></span></div>
+    <div class="clock"><output id="time">5:20 PM</output><span id="say"></span><span id="sun-position" class="sun-position"></span><div class="sun-actions" role="group" aria-label="Control daylight and blackout"><button type="button" id="blind-toggle" aria-pressed="false">Close blinds</button><button type="button" id="blackout">Blackout</button><button type="button" id="restore-lights" hidden>Restore lights</button></div></div>
     <div class="day"><canvas id="sky" aria-hidden="true"></canvas><input id="min" type="range" min="0" max="1439" step="1" aria-label="Time of day"><button id="play" class="play" aria-label="Play the day" aria-pressed="false"><i></i></button></div>
     <div class="when"><div id="dates" class="seg" role="group" aria-label="Date"></div><div id="skies" class="seg" role="group" aria-label="Sky"></div></div>
   </div>

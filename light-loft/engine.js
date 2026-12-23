@@ -165,7 +165,7 @@ export class Engine{
       E.add(this.lampC.clone().multiplyScalar(.6)); if(S.board.side==='white')this.boardC=E.multiplyScalar(.86/Math.PI*.88)}
     this.boardMat.color.setRGB(...(S.board.side==='white'?[.86,.86,.84]:[.018,.018,.018]));
     this.faceMat.emissive.setRGB(...this.softC.clone().multiplyScalar(1/(.69*S.soft.size**2)).toArray());this.faceMat.emissiveIntensity=1;this.lensMat.emissive.setRGB(...this.spotC.clone().multiplyScalar(6).toArray());this.lensMat.emissiveIntensity=1;
-    for(const b of this.bulbs||[]){b.emissive.setRGB(...this.lampC.toArray());b.emissiveIntensity=/pipe/.test(b.name)?70:55} for(const q of this.gearMats)q.emissiveIntensity=.03;
+    for(const b of this.bulbs||[]){b.emissive.setRGB(...this.lampC.toArray());b.emissiveIntensity=/pipe/.test(b.name)?70:55} for(const q of this.gearMats)q.emissiveIntensity=winOn||S.soft.on||S.spot.on||S.lamps.on?.03:0;
     U.uPipe.value.copy(this.lampC).multiplyScalar(.477);
     // which baked layers, and how much of each
     const w={};for(const k in this.layers)w[k]=V(); const add=(k,c,s=1)=>w[k]&&w[k].addScaledVector(c,s);
@@ -177,9 +177,11 @@ export class Engine{
     const M=V();for(const k in w)M.add(w[k].clone().multiply(this.layers[k].p).multiplyScalar(Math.PI)); const Mi=.2126*M.x+.7152*M.y+.0722*M.z; const lit=(this.gate(tgt)+this.gate(tgt.clone().add(V(0,-.2,0))))/2;M.addScaledVector(this.sunC,lit/4);
     for(const [C,L] of [[this.softC,this.softP],[this.spotC,this.spotP]])if(C.y>0)M.addScaledVector(C,1/tgt.distanceToSquared(L)/4);
     const lum=this.meter=Math.max(.2126*M.x+.7152*M.y+.0722*M.z,6e-5);U.uAmb.value=lum;this.lit=lit;
-    this.exposure=1.42/Math.pow(lum,.93)*Math.pow(2,c.ev); this.eyeEx=1.9/Math.pow(Math.max(Mi*1.15+(lum-Mi)*.10,5e-5),.90); this.wb=V(1,1,1).divide(kelvin(c.wb));
+    // At true blackout do not auto-gain the tiny renderer floor or camera electronics into a false key light.
+    const noLight=!winOn&&!S.soft.on&&!S.spot.on&&!S.lamps.on;const floor=noLight?.025:5e-5;
+    this.exposure=1.42/Math.pow(Math.max(lum,floor),.93)*Math.pow(2,c.ev); this.eyeEx=1.9/Math.pow(Math.max(Mi*1.15+(lum-Mi)*.10,floor),.90); this.wb=V(1,1,1).divide(kelvin(c.wb));
     // eyes half adjust to the colour of the room, a camera doesn't
-    const a3=[M.x,M.y,M.z].map(x=>Math.pow(clamp(x/lum,.25,4),-.52)),al=.2126*a3[0]*M.x/lum+.7152*a3[1]*M.y/lum+.0722*a3[2]*M.z/lum;this.eyeWb=V(...a3).divideScalar(al);
+    const a3=[M.x,M.y,M.z].map(x=>Math.pow(clamp(x/lum,.25,4),-.52)),al=.2126*a3[0]*M.x/lum+.7152*a3[1]*M.y/lum+.0722*a3[2]*M.z/lum;this.eyeWb=al>1e-8?V(...a3).divideScalar(al):V(1,1,1);
     const v=.0011/this.eyeEx;u.voidC.value.set(v*1.1,v,v*.9);
     this.mixDirty=this.cubeDirty=true;this.touch();
   }
