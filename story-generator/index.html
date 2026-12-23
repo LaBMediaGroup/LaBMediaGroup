@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24221f">
-<title>Story Generator — LaB Media</title><link rel="stylesheet" href="style.css">
-<script defer src="ideas-data.js"></script><script defer src="story.js"></script>
+<title>Story Generator — LaB Media</title><link rel="stylesheet" href="style.css?v=story-share1">
+<script defer src="ideas-data.js"></script><script defer src="story.js?v=story-share1"></script>
 </head><body>
 <a class="skip" href="#main">Skip to the workbench</a>
 <header class="mast">
@@ -18,11 +18,11 @@
       <label for="tone">Tone<select id="tone"><option value="">Any tone</option><option value="drama">Drama</option><option value="comedy">Comedy</option><option value="dark">Dark</option><option value="thriller">Thriller</option><option value="mystery">Mystery</option><option value="horror">Horror</option><option value="tender">Tender</option><option value="experimental">Experimental</option><option value="scifi">Sci-fi</option><option value="action">Action</option><option value="satire">Satire</option><option value="docu">Documentary</option><option value="noir">Neo-noir</option></select></label>
       <label class="switch"><input id="local" type="checkbox"><span>Local shoot<small>2 actors / micro-budget</small></span></label>
       <label class="switch"><input id="light" type="checkbox"><span>Lighter prompts<small>Lower intensity</small></span></label>
-    </div><button type="button" id="roll" class="primary roll"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 3v8h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg> Roll idea</button>
-    <p class="note filter-note">If a filter has no matches, the library widens the pool.</p></aside></div>
+    </div><button type="button" id="roll" class="primary roll"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 3v8h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg> <span id="roll-label">Roll idea</span></button>
+    <p class="filter-pending" id="filter-pending" hidden role="status">Filters changed. Roll again to apply them. Pins stay in place.</p><p class="note filter-note">Tone and intensity may relax; Local shoot stays within practical locations. Always confirm permission to film.</p><p class="filter-warning" id="local-note" hidden></p></aside></div>
 
-    <div class="bottom-actions"><div><button id="save-brief" class="secondary" type="button">Save idea</button><button id="export-brief" class="secondary" type="button">Export brief</button></div><button id="start-draft" class="primary" type="button">Open draft <span aria-hidden="true">↗</span></button></div>
-    <div class="parts-heading"><h2>Build the brief</h2><p>Keep a detail with Pin, or roll it on its own.</p></div>
+    <div class="bottom-actions brief-actions"><div><button id="copy-text" class="secondary" type="button">Copy as text</button><button id="copy-link" class="secondary" type="button">Copy link</button><button id="save-brief" class="secondary" type="button">Save idea</button><button id="export-brief" class="secondary" type="button">Export brief</button></div><button id="start-draft" class="primary" type="button">Open draft <span aria-hidden="true">↗</span></button></div>
+    <div id="copy-fallback" class="copy-fallback" hidden><div><label for="copy-value" id="copy-label">Copy</label><button class="text-btn" id="copy-close" type="button">Close</button></div><textarea id="copy-value" readonly rows="3"></textarea><p class="note">Select and copy the text or link. A share link contains the brief, not your private draft.</p></div><div class="parts-heading"><h2>Build the brief</h2><p>Keep a detail with Pin, or roll it on its own.</p></div>
     <div class="pieces" id="pieces"></div>
     <p id="setting-note" class="setting-note" hidden></p>
 
