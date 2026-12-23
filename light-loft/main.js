@@ -14,7 +14,7 @@ const LOOKS={
  'Blue hour':{date:YR+'-12-21',view:'snow',min:1052,turn:-35,lamps:{on:true},soft:{on:true,x:-1.0,z:1.35,h:2.05,p:.13,k:3000},cam:{x:-.2,z:1.9,f:2,wb:4300}}
 };
 function apply(a,b){for(const k in b)b[k]&&typeof b[k]==='object'?apply(a[k],b[k]):a[k]=b[k]}
-const S=base();apply(S,LOOKS['Golden hour']);let sel=null,E,raf=0,tween=null,playing=0,shots=[],mode='room';
+const S=base();apply(S,LOOKS['Golden hour']);let sel=null,E,raf=0,tween=null,playing=0,shots=[],mode='room',lastStudio='board',lastCamera='cam';
 const copy=o=>JSON.parse(JSON.stringify(o));
 const phone=()=>innerWidth<=820||(innerHeight<=480&&innerWidth<=950&&innerWidth>innerHeight);
 
@@ -64,10 +64,10 @@ const F={p:['Power',0,1,.01,v=>Math.round(v*100)+'%'],k:['Temperature',2700,7500
 const fT=f=>1-Math.log2(f/1.4)/Math.log2(16/1.4),Tf=t=>1.4*Math.pow(16/1.4,1-t);
 const row=(o,k)=>{const [n,a,b,s,f]=F[k],v=k==='f'?fT(o.f):o[k],t=k==='f'?'f/'+(o.f<10?(+o.f).toFixed(1):Math.round(o.f)):f(v);return`<label class="row"><span>${n}<output>${t}</output></span><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${v}" class="${/^(k|wb)$/.test(k)?'kel':''}" style="--v:${(v-a)/(b-a)*100}%"></label>`};
 const seg=(k,v,l)=>`<div class="seg" role="group">${l.map(([a,b])=>`<button data-s="${k}" data-v="${a}" aria-pressed="${String(v)===String(a)}">${b}</button>`).join('')}</div>`;
-function card(){const c=$('#card');let k=sel;if(phone()){if(body.dataset.tab==='shot')k=k==='subject'?k:'cam';else if(!k||k==='cam'||k==='subject')k='window'}if(!k){c.innerHTML='';return}const o=k==='subject'?S:S[k];
+function card(){const c=$('#card'),t=body.dataset.tab;let k=t==='shot'?(sel==='subject'?'subject':'cam'):t==='lights'?(lightKeys.includes(sel)?sel:lastStudio):null;if(!k){c.innerHTML='';delete c.dataset.k;return}const o=k==='subject'?S:S[k];
   const sw='on'in o&&k!=='subject'?`<button class="sw" role="switch" aria-checked="${o.on}" aria-label="${NAMES[k]} on or off"></button>`:'';let r='';
   if(k==='soft')r=['p','k','h','size'].map(q=>row(o,q)).join('');if(k==='spot')r=['p','k','h','beam'].map(q=>row(o,q)).join('');if(k==='board')r=row(o,'h');if(k==='cam')r=['lens','f','ev','wb'].map(q=>row(o,q)).join('');if(k==='subject')r=row(S,'turn');
-  let x='';if(k==='board')x=seg('side',o.side,[['white','White, fills'],['black','Black, deepens']]);if(k==='cam')x='<div class="pair">'+seg('tall',o.tall,[[false,'Wide'],[true,'Tall']])+seg('fc',E.fc,[[0,'Picture'],[1,'Exposure']])+'</div>';if(k==='subject'||(k==='cam'&&phone()))x+=seg('subject',S.subject,[['portrait','Portrait'],['marble','Marble'],['product','Product']]);
+  let x='';if(k==='board')x=seg('side',o.side,[['white','White, fills'],['black','Black, deepens']]);if(k==='cam')x='<div class="pair">'+seg('tall',o.tall,[[false,'Wide'],[true,'Tall']])+seg('fc',E.fc,[[0,'Picture'],[1,'Exposure']])+'</div>';if(k==='subject')x+=seg('subject',S.subject,[['portrait','Portrait'],['marble','Marble'],['product','Product']]);
   c.innerHTML=`<h2>${NAMES[k]}${sw}</h2><div class="loft-measure" id="light-measure"></div><div class="rows">${r}</div>${x}`;c.dataset.k=k;lightReadout()}
 let savedLights=null;
 const lightKeys=['window','soft','spot','board','lamps'];
@@ -76,7 +76,7 @@ function lightReadout(){
   if(!out||!E?.tgt)return;
   let label='';
   if(k==='lamps')label='Room practicals · fixed 2750 K';
-  if(k==='window')label='Blinds '+(S.window.on?'open':'closed')+' · Detroit daylight';
+  if(k==='window')label='Blinds '+(S.window.on?'open':'closed')+' · '+(PLACES[S.place]||PLACES.shelby).name+' daylight';
   if(['soft','spot','board','cam'].includes(k)){
     const q=S[k];let distance=0;
     if(q.on===false)label='Light off · switch on to measure';
@@ -102,6 +102,9 @@ function sunReadout(){
   b.setAttribute('aria-pressed',String(!S.window.on));
   $('#blackout').disabled=lightKeys.every(k=>!S[k].on);
   $('#restore-lights').hidden=!savedLights;
+  const live=lightKeys.filter(k=>k!=='window'&&S[k].on).map(k=>NAMES[k]);
+  const rig='Blinds '+(S.window.on?'open':'closed')+' · '+(live.length?live.join(', '):'No studio lights');
+  const state=$('#workshop-state');if(state.textContent!==rig)state.textContent=rig;
 }
 $('#blind-toggle').onclick=()=>{if(E?.S){hush();toggle('window')}};
 $('#blackout').onclick=()=>{
@@ -116,11 +119,16 @@ $('#restore-lights').onclick=()=>{
 $('#card').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;stop();const w=$('#card').dataset.k,o=w==='subject'?S:S[w],v=+e.target.value;if('on'in o&&!o.on&&w!=='subject'){o.on=true;chips();const s=$('#card .sw');s&&s.setAttribute('aria-checked',true)}o[k]=k==='f'?Tf(v):v;const [,a,b,,f]=F[k];e.target.style.setProperty('--v',(v-a)/(b-a)*100+'%');e.target.parentNode.querySelector('output').textContent=k==='f'?'f/'+(o.f<10?o.f.toFixed(1):Math.round(o.f)):f(v);go()});
 $('#card').addEventListener('click',e=>{const w=$('#card').dataset.k;if(e.target.matches('.sw'))return toggle(w);const b=e.target.closest('[data-s]');if(!b)return;const {s,v}=b.dataset;if(s==='side')S.board.side=v;if(s==='tall'){S.cam.tall=v==='true';layout()}if(s==='fc'){E.fc=+v;if(+v&&mode!=='shot')view('shot')}if(s==='subject')S.subject=v;card();go()});
 function toggle(k){stop();S[k].on=!S[k].on;chips();card();go()}
-function pick(k){if(k===sel&&!phone())return;sel=k;if(phone()&&k)tab(k==='cam'||k==='subject'?'shot':'lights',true);chips();card();over()}
+function pick(k){if(!k){sel=null;chips();card();over();return}sel=k;if(k==='cam'||k==='subject'){lastCamera=k;tab('shot',true)}else if(lightKeys.includes(k)){lastStudio=k;tab('lights',true)}else{chips();card();over()}}
 
 /* ---------- chips, setups, dates ---------- */
-function chips(){$('#chips').innerHTML=['window','soft','spot','board','lamps','cam','subject'].filter(k=>!phone()||!/cam|subject/.test(k)).map(k=>`<button data-l="${k}" class="${S[k]?.on?'on':''} ${sel===k?'sel':''}" aria-pressed="${sel===k}">${S[k]?.on!==undefined?'<i></i>':''}${NAMES[k]}</button>`).join('')}
-$('#chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!k)return;hush();if(S[k]?.on!==undefined&&!S[k].on&&sel!==k){S[k].on=true;sel=k;chips();card();go();$(`#chips [data-l=${k}]`)?.focus({preventScroll:true});return}sel=sel===k&&!phone()?null:k;chips();card();over();$(`#chips [data-l=${k}]`)?.focus({preventScroll:true})});
+function chips(){
+ const selected=body.dataset.tab==='lights'?(lightKeys.includes(sel)?sel:lastStudio):null;
+ $('#chips').innerHTML=lightKeys.map(k=>'<button data-l="'+k+'" class="'+(S[k].on?'on':'')+' '+(selected===k?'sel':'')+'" aria-pressed="'+(selected===k)+'" aria-label="'+NAMES[k]+', '+(S[k].on?'on, select controls':selected===k?'off, controls selected':'off, turn on and select controls')+'"><i aria-hidden="true"></i><span>'+NAMES[k]+'</span><small>'+(S[k].on?'On':'Off')+'</small></button>').join('');
+ $('#camera-chips').innerHTML=['cam','subject'].map(k=>'<button data-camera-control="'+k+'" class="'+(lastCamera===k?'sel':'')+'" aria-pressed="'+(lastCamera===k)+'">'+NAMES[k]+'</button>').join('');
+}
+$('#chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!lightKeys.includes(k))return;hush();const prev=lightKeys.includes(sel)?sel:lastStudio;if(!S[k].on&&prev!==k)S[k].on=true;sel=lastStudio=k;chips();card();go();$('#chips [data-l='+k+']')?.focus({preventScroll:true})});
+$('#camera-chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.cameraControl;if(!['cam','subject'].includes(k))return;sel=lastCamera=k;chips();card();over();$('#camera-chips [data-camera-control='+k+']')?.focus({preventScroll:true})});
 $('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('');
 $('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.date=S.date;t.place=S.place;t.outside=S.outside;t.view=outsideView(t);const d=realDay();if(k==='Golden hour'&&d)t.min=phaseMid(d,phases[2])??t.min;if(k==='Blue hour'&&d)t.min=phaseMid(d,phases[3])??t.min;if(k==='Window light'&&d&&d.solarNoon)t.min=Math.round(localMin(d.solarNoon));t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
 $('#dates').innerHTML=DATES.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join('');$('#skies').innerHTML='<button data-c="clear">Clear</button><button data-c="overcast">Overcast</button>';
@@ -143,7 +151,7 @@ function glide(t,ms=1100){halt();const from=copy(S);if(calm){Object.assign(S,t);
   Object.assign(S,{subject:t.subject,sky:t.sky,date:t.date,place:t.place,outside:t.outside,view:t.view});S.window.on=t.window.on;S.lamps.on=t.lamps.on;S.cam.tall=t.cam.tall;S.board.side=t.board.side;sky();chips();card();layout();
   if(t[sel]?.on===false){sel=null;chips();card()}const t0=performance.now();tween=now=>{let a=clamp((now-t0)/ms,0,1);const e=a<.5?4*a**3:1-(-2*a+2)**3/2;for(const k of ['min','turn'])S[k]=from[k]+(t[k]-from[k])*e;for(const k of ['soft','spot','board','cam'])for(const q in t[k])if(typeof t[k][q]==='number'){const goal=q==='p'&&!t[k].on?0:t[k][q];S[k][q]=from[k][q]+(goal-from[k][q])*e}if(a===1){tween=null;Object.assign(S,copy(t));after()}}
   run()}
-function after(){if(phone()&&body.dataset.tab==='lights'&&S[sel]?.on===false)sel='window';sky();chips();card();layout();go()}
+function after(){if(body.dataset.tab==='lights'&&!lightKeys.includes(sel))sel=lastStudio;sky();chips();card();layout();go()}
 
 /* ---------- loop ---------- */
 let Q=1; // drops when a device can't keep up
@@ -153,6 +161,7 @@ function loop(now){raf=0;const dt=Math.min(60,now-last);last=now;let more=false;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E)run()});
 function go(){E.apply(S);const m=Math.round(S.min);$('#min').value=m;$('#min').setAttribute('aria-valuetext',hhmm(m));$('#time').textContent=hhmm(m);$('#say').textContent=say();sunReadout();lightReadout();over();run()}
 function layout(){if(!E)return;const st=$('#stage').getBoundingClientRect(),W=st.width,H=st.height,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt((E.phone?1.1e6:2.3e6)*Q/(W*H))),ph=phone(),as=S.cam.tall?.8:1.5;
+  if(ph)document.documentElement.style.removeProperty('--dock');else document.documentElement.style.setProperty('--dock',Math.max(100,innerHeight-$('#tray').getBoundingClientRect().top-14)+'px');
   const top=ph?66:82,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
   E.shift=ph?[0,.06]:[0,.13];const mw=(ph?W*.30:264)*(S.cam.tall?.66:1),mh=mw/as,mx=W-mw-(ph?10:20),my=ph?66:84;const m=$('#mon');Object.assign(m.style,{left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px'});const tight=H-bot<my+mh+42+320;if(!ph)Object.assign($('#card').style,{top:(mode==='shot'||tight?84:my+mh+42)+'px',right:(tight?(mode==='shot'?124:mw+36):20)+'px'});
   E.layout(W,H,dpr,[x0/W,1-(y0+fh)/H,fw/W,fh/H],[mx,my,mw,mh]);over();run()}
@@ -160,7 +169,20 @@ function view(v){const from={...E.orbit};E.mode=v==='shot'?'shot':'room';mode=v;
   if(v==='shot'&&!phone()&&!sel){sel='cam';chips()}if(v==='shot'&&phone())tab('shot',true);card();layout();
   if(v!=='shot'){const ph=phone(),to=v==='above'?{yaw:0,pitch:84,dist:ph?14.5:11.5,x:.1,y:.6,z:0}:{yaw:30,pitch:9,dist:ph?6.6:6.4,x:ph?-.9:-.3,y:1.35,z:0};if(calm){Object.assign(E.orbit,to);E.touch();run();return}const t0=performance.now();const f=n=>{const a=clamp((n-t0)/800,0,1),e=1-(1-a)**3;for(const k in to)E.orbit[k]=from[k]+(to[k]-from[k])*e;E.touch();over();run();if(a<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else{E.touch();run()}}
 $$('.views button').forEach(b=>b.onclick=()=>{hush();view(b.dataset.view)});$('#mon').onclick=()=>{hush();view('shot')};
-function tab(t,quiet){body.dataset.tab=t;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(!quiet){if(t==='shot')sel='cam';else if(t==='lights'&&(!sel||/cam|subject/.test(sel)))sel=['soft','spot','board'].find(k=>S[k].on)||'window';else if(t!=='lights')sel=null;chips()}card();if(t==='sun')sky();over()}
+function tab(t,quiet=false){
+ if(!['sun','lights','shot','looks'].includes(t))return;
+ if(lightKeys.includes(sel))lastStudio=sel;
+ if(['cam','subject'].includes(sel))lastCamera=sel;
+ body.dataset.tab=t;
+ $$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
+ $$('#tray .p').forEach(p=>p.hidden=p.dataset.p!==t);
+ $('#rig-actions').hidden=t!=='sun'&&t!=='lights';
+ if(t==='lights'){if(!quiet||!lightKeys.includes(sel))sel=lastStudio}
+ else if(t==='shot'){if(!quiet||!['cam','subject'].includes(sel))sel=lastCamera}
+ else sel=null;
+ chips();card();if(t==='sun')sky();
+ if(E?.S)layout();over();
+}
 $$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 const hush=()=>$('#hint').classList.add('off');
 
@@ -220,7 +242,7 @@ function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').inne
 (async()=>{
   if(!document.createElement('canvas').getContext('webgl2'))return fail();
   const h=location.hash.slice(1).split('.'),s=h[0]&&dec(h[0]);if(s){if(h[1]==='P')s.subject='product';Object.assign(S,s)}
-  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec};
+  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec,tab};
   try{await E.init()}catch(x){console.error(x);return fail()}
   E.wake=run;C.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#load').classList.remove('off');$('#lmsg').innerHTML='The room fell asleep. <a href="">Open it again</a>'});
   const ro=()=>{phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};
