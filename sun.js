@@ -258,7 +258,7 @@
     if(!day)return;
     const text=['Golden Hour · '+site.name+' · '+date.value,site.timeZone,$('skyTime').textContent+' · '+$('phaseVal').textContent,
       $('angle').textContent+' · Camera '+heading+'° '+LaBSun.direction(heading)+' of subject',...windows.map(row=>row[4]+' · '+windowTime(row))].join('\n');
-    try{await navigator.clipboard.writeText(text);$('copyPlan').textContent='Copied ✓';setTimeout(()=>{$('copyPlan').textContent='Copy day plan ↗'},1700)}
+    try{await navigator.clipboard.writeText(text);$('copyPlan').textContent='Copied ✓';setTimeout(()=>{$('copyPlan').innerHTML='Copy day plan<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'},1700)}
     catch{$('manualPlan').hidden=false;$('planText').value=text;$('planText').focus();$('planText').select()}
   };
   formatters();$('place').value=place;date.value=params.get('date')||'';
