@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9e4d8">
+<title>Slate — LaB Media</title>
+<meta name="description" content="A film slate for your phone. Tap to clap, keep a take log, save the sheet. No account; everything stays on your device.">
+<link rel="canonical" href="https://labmedia.work/slate/">
+<meta property="og:title" content="Slate — LaB Media"><meta property="og:description" content="A film slate for your phone. Tap to clap, keep a take log, save the sheet."><meta property="og:url" content="https://labmedia.work/slate/"><meta property="og:image" content="https://labmedia.work/a/playground/slate.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Slate">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap">
+<link rel="stylesheet" href="slate.css?v=1"><script defer src="slate.js?v=1"></script>
+</head><body>
+<a class="skip" href="#clap">Skip to the slate</a>
+<header class="mast"><div class="mast-inner"><a class="wordmark" href="/#playground" aria-label="Back to the Playground"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span><span>LaB Media</span></a><span class="mast-note">Playground / On set</span></div></header>
+<main class="shell">
+  <div class="title-row"><div><h1>Slate<span class="mark">.</span></h1><p>Tap to clap. Every take is logged.</p></div>
+    <button type="button" class="btn dark" id="go-set">Full screen</button></div>
+  <noscript><p class="note">The slate needs JavaScript to run.</p></noscript>
+  <div class="bench">
+    <section class="stage" id="stage" aria-label="Slate">
+      <button type="button" class="leave" id="leave-set" hidden>Close full screen</button>
+      <button type="button" class="slate" id="clap" aria-label="Clap">
+        <span class="sticks" aria-hidden="true"><i class="top" id="stick"></i><i class="low"></i></span>
+        <span class="board" aria-hidden="true">
+          <span class="c prod"><small>Production</small><b id="b-prod"></b></span><span class="c roll"><small>Roll</small><b id="b-roll"></b></span>
+          <span class="c big"><small>Scene</small><b id="b-scene"></b></span><span class="c big"><small>Shot</small><b id="b-shot"></b></span><span class="c big take"><small>Take</small><b id="b-take"></b></span>
+          <span class="c tc"><b id="b-tc">00:00:00:00</b></span>
+          <span class="c mid"><small>Director</small><b id="b-dir"></b></span><span class="c mid"><small>Camera</small><b id="b-dp"></b></span><span class="c mid"><small>Date</small><b id="b-date"></b></span>
+          <span class="c tags"><span id="b-ie"></span><span id="b-dn"></span><span id="b-fps"></span><span id="b-snd"></span></span>
+        </span>
+      </button>
+      <div class="controls">
+        <div class="said"><p id="said" role="status"></p><button type="button" class="btn line" id="undo" hidden>Undo</button></div>
+        <div class="marks" id="marks" role="group" aria-label="Mark the last take"><button type="button" data-mark="circle">Circle</button><button type="button" data-mark="good">Good</button><button type="button" data-mark="ng">No good</button></div>
+        <div class="steps">
+          <div class="step"><label for="scene">Scene</label><input id="scene" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><div><button type="button" data-step="scene,-1" aria-label="Scene back">−</button><button type="button" data-step="scene,1" aria-label="Next scene">+</button></div></div>
+          <div class="step"><label for="shot">Shot</label><input id="shot" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><div><button type="button" data-step="shot,-1" aria-label="Shot back">−</button><button type="button" data-step="shot,1" aria-label="Next shot">+</button></div></div>
+          <div class="step"><label for="take">Take</label><input id="take" maxlength="3" inputmode="numeric" autocomplete="off"><div><button type="button" data-step="take,-1" aria-label="Take back">−</button><button type="button" data-step="take,1" aria-label="Next take">+</button></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="side">
+      <section class="card" aria-labelledby="h-log"><div class="card-head"><h2 id="h-log">Takes</h2><span id="count"></span></div>
+        <p class="note" id="empty">Nothing yet. The first clap starts the list.</p>
+        <ol class="log" id="log"></ol>
+        <div class="log-acts" id="log-acts" hidden><button type="button" class="btn gold" id="save">Save the sheet</button><button type="button" class="btn line" id="clear">Clear takes</button></div>
+        <p class="note" id="save-note" role="status"></p>
+      </section>
+      <section class="card" aria-labelledby="h-det"><div class="card-head"><h2 id="h-det">On the board</h2></div>
+        <div class="fields">
+          <label class="wide">Production<input id="prod" maxlength="40" autocomplete="off"></label>
+          <label>Director<input id="dir" maxlength="28" autocomplete="off"></label><label>Camera<input id="dp" maxlength="28" autocomplete="off"></label>
+          <label>Roll<input id="roll" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label>Frame rate<select id="fps"><option>23.976</option><option>24</option><option>25</option><option>29.97</option><option>30</option></select></label>
+          <label>Inside or out<select id="ie"><option>INT</option><option>EXT</option></select></label><label>Time of day<select id="dn"><option>DAY</option><option>NIGHT</option><option>DAWN</option><option>DUSK</option></select></label>
+        </div>
+        <label class="switch"><input type="checkbox" id="mos"><span>MOS<small>No sound on this take, so no clap or beep</small></span></label>
+        <label class="switch"><input type="checkbox" id="beep"><span>Sync beep<small>A short 1 kHz tone on the clap</small></span></label>
+        <p class="note">The running clock is this device’s time of day. It isn’t locked to your camera’s timecode. On an iPhone, turn silent mode off to hear the clap.</p>
+      </section>
+    </div>
+  </div>
+  <footer class="foot"><span>LaB Media</span><span>No account. Takes stay in this browser.</span></footer>
+</main>
+<div class="flash" id="flash" aria-hidden="true"></div>
+</body></html>
