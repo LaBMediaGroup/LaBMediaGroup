@@ -1,9 +1,9 @@
-import {Engine,solar,localMin,PLACE,SPOT} from './engine.js';
+import {Engine,solar,localMin,PLACE,PLACES,SPOT} from './engine.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
 const NAMES={window:'Window',soft:'Softbox',spot:'Spot',board:'Bounce',lamps:'Room lamps',cam:'Camera',subject:'Subject'};
-const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:PLACE.tz}).format(new Date()),YR=today().slice(0,4);
+const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:PLACE.tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(q=>[q.type,q.value]));return p.year+'-'+p.month+'-'+p.day},YR=today().slice(0,4);
 const DATES=[['Today',today()],['Mar 20',YR+'-03-20'],['Jun 21',YR+'-06-21'],['Oct 18',YR+'-10-18'],['Dec 21',YR+'-12-21']];
-const base=()=>({date:YR+'-10-18',min:1052,sky:'clear',view:'fall',subject:'portrait',turn:-25,window:{on:true},soft:{on:false,x:-1.45,z:1.15,h:1.95,p:.7,k:5600,size:1},spot:{on:false,x:.75,z:-1.25,h:2.1,p:.55,k:3600,beam:24},board:{on:false,x:.45,z:.35,h:1.5,side:'white'},lamps:{on:false},cam:{x:-.62,z:1.75,h:1.5,lens:85,f:2.8,ev:0,wb:5600,tall:false}});
+const base=()=>({date:YR+'-10-18',place:'shelby',outside:'auto',min:1052,sky:'clear',view:'fall',subject:'portrait',turn:-25,window:{on:true},soft:{on:false,x:-1.45,z:1.15,h:1.95,p:.7,k:5600,size:1},spot:{on:false,x:.75,z:-1.25,h:2.1,p:.55,k:3600,beam:24},board:{on:false,x:.45,z:.35,h:1.5,side:'white'},lamps:{on:false},cam:{x:-.62,z:1.75,h:1.5,lens:85,f:2.8,ev:0,wb:5600,tall:false}});
 // each setup only names what it changes; everything else goes back to rest
 const LOOKS={
  'Golden hour':{min:1052,turn:-34,board:{on:true,x:.42,z:-.42,h:1.4},cam:{x:-.78,z:1.72,ev:.45,wb:5000}},
@@ -19,11 +19,40 @@ const copy=o=>JSON.parse(JSON.stringify(o));
 const phone=()=>innerWidth<=820||(innerHeight<=480&&innerWidth<=950&&innerWidth>innerHeight);
 
 /* ---------- share links ---------- */
-const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)),+s.cam.tall])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)), +s.cam.tall,s.date,s.place,s.outside])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
 function dec(h){try{const a=JSON.parse(atob(h.replace(/-/g,'+').replace(/_/g,'/'))),s=base(),n=(v,lo,hi,d)=>Number.isFinite(+v)?clamp(+v,lo,hi):d;if(/^\d\d-\d\d$/.test(a[0]))s.date=YR+'-'+a[0];s.min=n(a[1],0,1439,s.min);s.sky=a[2]==='o'?'overcast':'clear';s.subject={p:'portrait',m:'marble'}[a[3]]||'portrait';if(a[3]==='P')s.subject='product';s.turn=n(a[4],-180,180,0);s.window.on=!!a[5];s.lamps.on=!!a[6];
   ['soft','spot','board'].forEach((k,i)=>{const q=a[7+i],o=s[k];o.on=!!q[0];o.x=n(q[1],-2.9,3.2,o.x);o.z=n(q[2],-2.7,2.7,o.z);o.h=n(q[3],.9,2.6,o.h);if(k!=='board'){o.p=n(q[4],0,1,o.p);o.k=n(q[5],2500,8000,o.k)}if(k==='soft')o.size=n(q[6],.5,1.4,1);if(k==='spot')o.beam=n(q[7],10,45,24)});
-  s.board.side=a[10]==='b'?'black':'white';[['x',-2.9,3.2],['z',-2.7,2.7],['h',.5,2.4],['lens',24,135],['f',1.4,16],['ev',-3,3],['wb',2800,8000]].forEach(([k,l,h],i)=>s.cam[k]=n(a[11+i],l,h,s.cam[k]));s.cam.tall=!!a[18];s.view=snow(s.date);return s}catch{return null}}
+  s.board.side=a[10]==='b'?'black':'white';[['x',-2.9,3.2],['z',-2.7,2.7],['h',.5,2.4],['lens',24,135],['f',1.4,16],['ev',-3,3],['wb',2800,8000]].forEach(([k,l,h],i)=>s.cam[k]=n(a[11+i],l,h,s.cam[k]));s.cam.tall=!!a[18];if(validDate(a[19]))s.date=a[19];s.place=a[20]==='detroit'?'detroit':'shelby';s.outside=['fall','snow'].includes(a[21])?a[21]:'auto';s.view=outsideView(s);return s}catch{return null}}
 const snow=d=>/-(12|01|02)-/.test(d)?'snow':'fall';
+const outsideView=s=>s.outside==='snow'?'snow':s.outside==='fall'?'fall':snow(s.date);
+function validDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||v<'2000-01-01'||v>'2099-12-31')return false;const t=new Date(v+'T12:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===v}
+const phases=[
+ {key:'blue-dawn',name:'Dawn blue',start:'civilDawn',end:'sunrise'},
+ {key:'golden-morning',name:'Morning golden',start:'sunrise',end:'morningGoldenEnd'},
+ {key:'golden-evening',name:'Evening golden',start:'eveningGoldenStart',end:'sunset'},
+ {key:'blue-dusk',name:'Dusk blue',start:'sunset',end:'civilDusk'}
+];
+const solarFmt=new Intl.DateTimeFormat('en-US',{timeZone:PLACE.tz,hour:'numeric',minute:'2-digit'});
+let dayKey='',computedDay=null;
+function realDay(){
+ const key=S.date+'|'+S.place,loc=PLACES[S.place]||PLACES.shelby;
+ if(dayKey!==key){dayKey=key;computedDay=LaBSun.getDay(S.date,loc.lat,loc.lon)}
+ return computedDay;
+}
+function phaseRange(d,p){return d&&d[p.start]&&d[p.end]?solarFmt.format(d[p.start])+' – '+solarFmt.format(d[p.end]):'Unavailable'}
+function phaseMid(d,p){return d&&d[p.start]&&d[p.end]?Math.round(localMin(new Date((d[p.start].getTime()+d[p.end].getTime())/2))):null}
+function paintDayPlan(){
+ const d=realDay(),loc=PLACES[S.place]||PLACES.shelby;
+ $('#plan-date').value=S.date;$('#plan-location').value=S.place;$('#plan-outside').value=S.outside;
+ $('#plan-rises').textContent=d?loc.name+' · Sunrise '+solarFmt.format(d.sunrise)+' · Sunset '+solarFmt.format(d.sunset):'Sunrise and sunset unavailable for this date.';
+ $('#plan-windows').innerHTML=phases.map((p,i)=>`<button type="button" data-phase="${i}" ${d&&d[p.start]&&d[p.end]?'':'disabled'}><span>${p.name}</span><strong>${phaseRange(d,p)}</strong><small>${d&&d[p.start]&&d[p.end]?Math.round((d[p.end]-d[p.start])/60000)+' min · jump to midpoint':'Unavailable'}</small></button>`).join('');
+}
+$('#day-plan').onclick=()=>{paintDayPlan();$('#day-planner').showModal()};
+$('#day-plan-close').onclick=()=>$('#day-planner').close();
+$('#plan-date').onchange=e=>{if(!validDate(e.target.value)){e.target.value=S.date;return}halt();stop();S.date=e.target.value;S.view=outsideView(S);sky();go();paintDayPlan()};
+$('#plan-location').onchange=e=>{if(!PLACES[e.target.value])return;halt();stop();S.place=e.target.value;sky();go();paintDayPlan()};
+$('#plan-outside').onchange=e=>{if(!['auto','fall','snow'].includes(e.target.value))return;halt();stop();S.outside=e.target.value;S.view=outsideView(S);sky();go();paintDayPlan()};
+$('#plan-windows').onclick=e=>{const b=e.target.closest('[data-phase]');if(!b||b.disabled)return;const p=phases[+b.dataset.phase],m=p&&phaseMid(realDay(),p);if(!Number.isFinite(m))return;halt();stop();S.min=m;sky();go();$('#day-planner').close()};
 const link=s=>location.origin+location.pathname+'#'+enc(s)+(s.subject==='product'?'.P':'');
 
 /* ---------- words ---------- */
@@ -63,7 +92,10 @@ function lightReadout(){
 function sunReadout(){
   if(!E?.sol)return;
   const deg=Math.round((E.sol.compass+360)%360),dir=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8],alt=Math.round(E.sol.el);
-  const label='Detroit sun · '+Math.abs(alt)+'° '+(alt<0?'below':'above')+' horizon · '+deg+'° '+dir;
+  const label=(PLACES[S.place]||PLACES.shelby).name+' sun · '+Math.abs(alt)+'° '+(alt<0?'below':'above')+' horizon · '+deg+'° '+dir;
+  const d=realDay(),current=d?LaBSun.phaseAt(new Date(E.sol.t),d):'',p=phases.find(q=>q.key===current);
+  const phaseText=p?p.name+' · '+phaseRange(d,p):d?(current==='night'?'Night':'Daylight')+' · Sunrise '+solarFmt.format(d.sunrise)+' / Sunset '+solarFmt.format(d.sunset):'Light windows unavailable';
+  if($('#sun-phase').textContent!==phaseText)$('#sun-phase').textContent=phaseText;
   if($('#sun-position').textContent!==label)$('#sun-position').textContent=label;
   const b=$('#blind-toggle'),txt=S.window.on?'Close blinds':'Open blinds';
   if(b.textContent!==txt)b.textContent=txt;
@@ -90,25 +122,25 @@ function pick(k){if(k===sel&&!phone())return;sel=k;if(phone()&&k)tab(k==='cam'||
 function chips(){$('#chips').innerHTML=['window','soft','spot','board','lamps','cam','subject'].filter(k=>!phone()||!/cam|subject/.test(k)).map(k=>`<button data-l="${k}" class="${S[k]?.on?'on':''} ${sel===k?'sel':''}" aria-pressed="${sel===k}">${S[k]?.on!==undefined?'<i></i>':''}${NAMES[k]}</button>`).join('')}
 $('#chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!k)return;hush();if(S[k]?.on!==undefined&&!S[k].on&&sel!==k){S[k].on=true;sel=k;chips();card();go();$(`#chips [data-l=${k}]`)?.focus({preventScroll:true});return}sel=sel===k&&!phone()?null:k;chips();card();over();$(`#chips [data-l=${k}]`)?.focus({preventScroll:true})});
 $('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('');
-$('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.view=snow(t.date);t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
+$('#looks').addEventListener('click',e=>{const k=e.target.dataset.look;if(!k)return;hush();const t=base();apply(t,LOOKS[k]);t.date=S.date;t.place=S.place;t.outside=S.outside;t.view=outsideView(t);const d=realDay();if(k==='Golden hour'&&d)t.min=phaseMid(d,phases[2])??t.min;if(k==='Blue hour'&&d)t.min=phaseMid(d,phases[3])??t.min;if(k==='Window light'&&d&&d.solarNoon)t.min=Math.round(localMin(d.solarNoon));t.subject=S.subject;t.cam.tall=S.cam.tall;glide(t);$$('#looks button').forEach(b=>b.classList.toggle('sel',b===e.target))});
 $('#dates').innerHTML=DATES.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join('');$('#skies').innerHTML='<button data-c="clear">Clear</button><button data-c="overcast">Overcast</button>';
-$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=snow(d);if(e.target.textContent==='Today')S.min=Math.round(localMin(new Date()));sky();go()});
+$('#dates').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;S.date=d;S.view=outsideView(S);if(e.target.textContent==='Today')S.min=Math.round(localMin(new Date()));sky();go()});
 $('#skies').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){S.sky=c;sky();go()}});
 $('#min').addEventListener('input',e=>{halt();stop();S.min=+e.target.value;hush();go()});
 $('#play').addEventListener('click',()=>{if(playing)return halt();hush();stop();playing=performance.now();$('#play').setAttribute('aria-pressed',true);let a=0,b=1439;for(let m=0;m<1440;m+=4)if(solar(S.date,m).el>-7){a=m;break}for(let m=1439;m>0;m-=4)if(solar(S.date,m).el>-9){b=m;break}playA=a;playB=b;if(S.min<a||S.min>b-15)S.min=a;run()});
 let playA=0,playB=1439;const halt=()=>{if(playing){playing=0;$('#play').setAttribute('aria-pressed',false)}};
 function sky(){const c=$('#sky'),r=Math.min(devicePixelRatio,2),w=c.width=c.clientWidth*r|0,h=c.height=c.clientHeight*r|0,x=c.getContext('2d');if(!w)return;const g=x.createLinearGradient(0,0,w,0),pts=[];
-  for(let i=0;i<=96;i++){const q=solar(S.date,i*15-(i===96));pts.push(q);const e=q.el,o=S.sky==='overcast',k=[[-18,[10,12,20]],[-8,[24,32,62]],[-3,[84,82,120]],[1,[226,132,78]],[7,[236,186,120]],[16,[150,182,206]],[60,[108,158,204]]];let j=0;while(j<k.length-2&&k[j+1][0]<e)j++;const t=clamp((e-k[j][0])/(k[j+1][0]-k[j][0]),0,1);let C=k[j][1].map((v,n)=>v+(k[j+1][1][n]-v)*t);if(o){const l=C[0]*.3+C[1]*.6+C[2]*.1;C=C.map(v=>(v*.12+l*.88)*.86)}g.addColorStop(i/96,`rgb(${C.map(Math.round)})`)}
+  for(let i=0;i<=96;i++){const q=solar(S.date,i*15-(i===96),S.place);pts.push(q);const e=q.el,o=S.sky==='overcast',k=[[-18,[10,12,20]],[-8,[24,32,62]],[-3,[84,82,120]],[1,[226,132,78]],[7,[236,186,120]],[16,[150,182,206]],[60,[108,158,204]]];let j=0;while(j<k.length-2&&k[j+1][0]<e)j++;const t=clamp((e-k[j][0])/(k[j+1][0]-k[j][0]),0,1);let C=k[j][1].map((v,n)=>v+(k[j+1][1][n]-v)*t);if(o){const l=C[0]*.3+C[1]*.6+C[2]*.1;C=C.map(v=>(v*.12+l*.88)*.86)}g.addColorStop(i/96,`rgb(${C.map(Math.round)})`)}
   x.fillStyle=g;x.fillRect(0,0,w,h);const Y=e=>h*(.80-.66*Math.max(0,e)/75);x.beginPath();let up=0;pts.forEach((p,i)=>{if(p.el>0){up++?x.lineTo(i/96*w,Y(p.el)):x.moveTo(i/96*w,Y(p.el))}});x.strokeStyle='#fff9';x.lineWidth=1.5*r;x.setLineDash([2*r,5*r]);x.stroke();x.setLineDash([]);
-  if(S.sky!=='overcast'){x.fillStyle='#f0a64a';for(let i=0;i<w;i+=2*r){const q=solar(S.date,i/w*1440);if(q.el>0&&Math.cos(q.az*Math.PI/180)>.12)x.fillRect(i,h-5*r,2*r+1,5*r)}}
-  $$('#dates button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.date&&!b.previousElementSibling===(b.textContent==='Today')));$$('#skies button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.sky))}
+  if(S.sky!=='overcast'){x.fillStyle='#f0a64a';for(let i=0;i<w;i+=2*r){const q=solar(S.date,i/w*1440,S.place);if(q.el>0&&Math.cos(q.az*Math.PI/180)>.12)x.fillRect(i,h-5*r,2*r+1,5*r)}}
+  $$('#dates button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.date));$$('#skies button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.sky))}
 
 /* ---------- moving between states ---------- */
 const stop=()=>{tween=null;$$('#looks .sel').forEach(b=>b.classList.remove('sel'))};
 function glide(t,ms=1100){halt();const from=copy(S);if(calm){Object.assign(S,t);after();return}
   // lights that arrive start dark, lights that leave fade out
   for(const k of ['soft','spot']){if(t[k].on&&!S[k].on){Object.assign(S[k],t[k],{p:0,on:true});from[k]=copy(S[k])}}if(t.board.on&&!S.board.on){Object.assign(S.board,t.board)}
-  Object.assign(S,{subject:t.subject,sky:t.sky,date:t.date,view:t.view});S.window.on=t.window.on;S.lamps.on=t.lamps.on;S.cam.tall=t.cam.tall;S.board.side=t.board.side;sky();chips();card();layout();
+  Object.assign(S,{subject:t.subject,sky:t.sky,date:t.date,place:t.place,outside:t.outside,view:t.view});S.window.on=t.window.on;S.lamps.on=t.lamps.on;S.cam.tall=t.cam.tall;S.board.side=t.board.side;sky();chips();card();layout();
   if(t[sel]?.on===false){sel=null;chips();card()}const t0=performance.now();tween=now=>{let a=clamp((now-t0)/ms,0,1);const e=a<.5?4*a**3:1-(-2*a+2)**3/2;for(const k of ['min','turn'])S[k]=from[k]+(t[k]-from[k])*e;for(const k of ['soft','spot','board','cam'])for(const q in t[k])if(typeof t[k][q]==='number'){const goal=q==='p'&&!t[k].on?0:t[k][q];S[k][q]=from[k][q]+(goal-from[k][q])*e}if(a===1){tween=null;Object.assign(S,copy(t));after()}}
   run()}
 function after(){if(phone()&&body.dataset.tab==='lights'&&S[sel]?.on===false)sel='window';sky();chips();card();layout();go()}
@@ -188,7 +220,7 @@ function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').inne
 (async()=>{
   if(!document.createElement('canvas').getContext('webgl2'))return fail();
   const h=location.hash.slice(1).split('.'),s=h[0]&&dec(h[0]);if(s){if(h[1]==='P')s.subject='product';Object.assign(S,s)}
-  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS};
+  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec};
   try{await E.init()}catch(x){console.error(x);return fail()}
   E.wake=run;C.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#load').classList.remove('off');$('#lmsg').innerHTML='The room fell asleep. <a href="">Open it again</a>'});
   const ro=()=>{phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};

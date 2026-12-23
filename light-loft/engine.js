@@ -6,6 +6,7 @@ import {U,patch,mixMat,shMat,accMat,downMat,upMat,lookMat,skyMat,glassMat} from 
 
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), D=Math.PI/180, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), mixn=(a,b,t)=>a+(b-a)*t, HF=THREE.HalfFloatType;
 export const PLACE={lat:42.67,lon:-83.03,tz:'America/Detroit',faces:232};
+export const PLACES={shelby:{lat:42.67,lon:-83.03,name:'Shelby Township'},detroit:{lat:42.3314,lon:-83.0458,name:'Detroit'}};
 export const SPOT=V(-.5,1.02,-.1);                         // top of the posing stand
 const SUNS=[[-52,12],[-52,24],[-52,50],[-25,10],[-25,28],[-25,58],[5,3],[5,18],[5,45],[38,5],[38,22],[38,40],[68,4]];
 const FILMS={filmW:[-2.1,.7],filmS:[-.4,2.1],filmE:[1.5,.4],filmN:[-.4,-1.9]};
@@ -37,10 +38,10 @@ function skyAt(el,az,overcast,snow){
   const land=E.clone().multiplyScalar(1/Math.PI).add(sun.clone().multiplyScalar(.10+.18*Math.max(0,-Math.cos(az*D)))).add(hor.clone().multiplyScalar(.25));
   return {up,hor,glow,sun,win,ground,land,night:clamp((-el-7)/6,0,1)*(overcast?0:1)};
 }
-export function solar(date,min){ // date 'YYYY-MM-DD', minutes after local midnight in Michigan
+export function solar(date,min,location='shelby'){ // date 'YYYY-MM-DD', minutes after local midnight in Michigan
   const [y,m,d]=date.split('-').map(Number), guess=Date.UTC(y,m-1,d,0,min);
   const off=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:PLACE.tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(t)).map(q=>[q.type,+q.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(t/6e4)*6e4};
-  let t=guess-off(guess); t=guess-off(t); const p=LaBSun.position(new Date(t),PLACE.lat,PLACE.lon); return {t,el:p.elevation,az:((p.azimuth-PLACE.faces+540)%360)-180,compass:p.azimuth};
+  let t=guess-off(guess); t=guess-off(t); const loc=PLACES[location]||PLACES.shelby,p=LaBSun.position(new Date(t),loc.lat,loc.lon); return {t,el:p.elevation,az:((p.azimuth-PLACE.faces+540)%360)-180,compass:p.azimuth};
 }
 export function localMin(date){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:PLACE.tz,hourCycle:'h23',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(date).map(q=>[q.type,+q.value]));return p.hour*60+p.minute+p.second/60}
 
@@ -139,11 +140,11 @@ export class Engine{
 
   /* ---------- state to scene ---------- */
   apply(S){
-    this.S=S; const G=this.G, sol=solar(S.date,S.min), sk=skyAt(sol.el,sol.az,S.sky==='overcast',S.view==='snow'), winOn=S.window.on; this.sol=sol;this.sk=sk;
+    this.S=S; const G=this.G, sol=solar(S.date,S.min,S.place), sk=skyAt(sol.el,sol.az,S.sky==='overcast',S.view==='snow'), winOn=S.window.on; this.sol=sol;this.sk=sk;
     const a=sol.az*D,e=sol.el*D,sd=this.sd=V(-Math.cos(a)*Math.cos(e),Math.sin(e),-Math.sin(a)*Math.cos(e)); const sunIn=winOn&&sol.el>-.6&&Math.cos(a)>.02&&S.sky!=='overcast'; this.sunC=sunIn?sk.sun.clone():V();
     const zero=V(); this.winUp=winOn?sk.win:zero;this.winDn=winOn?sk.ground.clone().add(sk.land.clone().multiplyScalar(.06)):zero;
     const u=this.sky.material.uniforms;u.up.value=sk.up;u.hor.value=sk.hor;u.glow.value=sk.glow;u.sunC.value=S.sky==='overcast'?zero:sk.sun;u.sun.value=sd;u.land.value=sk.land;u.haze.value=S.sky==='overcast'?.9:.45;u.night.value=sk.night;
-    if(this.viewKey!==S.view){this.viewKey=S.view;this.texView(S.view).then(t=>{u.view.value=t;this.touch()})}
+    if(this.viewKey!==S.view){const key=this.viewKey=S.view;this.texView(key).then(t=>{if(this.viewKey!==key)return;u.view.value=t;this.touch()})}
     this.blind.visible=!winOn;this.glass.visible=winOn;
     // subject
     for(const k in this.subjects)for(const o of this.subjects[k])o.visible=k===S.subject; this.sub.turn.rotation.y=S.turn*D; const tgt=this.tgt=V(SPOT.x,this.aim[S.subject],SPOT.z);

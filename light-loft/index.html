@@ -38,13 +38,18 @@
   <div class="p lights" data-p="lights"><div id="chips" class="chips" role="group" aria-label="Lights"></div></div>
   <div class="p looks" data-p="looks"><div id="looks" class="chips" role="group" aria-label="Setups"></div></div>
   <div class="p sun" data-p="sun">
-    <div class="clock"><output id="time">5:20 PM</output><span id="say"></span><span id="sun-position" class="sun-position"></span><div class="sun-actions" role="group" aria-label="Control daylight and blackout"><button type="button" id="blind-toggle" aria-pressed="false">Close blinds</button><button type="button" id="blackout">Blackout</button><button type="button" id="restore-lights" hidden>Restore lights</button></div></div>
+    <div class="clock"><output id="time">5:20 PM</output><span id="say"></span><span id="sun-position" class="sun-position"></span><span id="sun-phase" class="sun-phase"></span><div class="sun-actions" role="group" aria-label="Control daylight and blackout"><button type="button" id="blind-toggle" aria-pressed="false">Close blinds</button><button type="button" id="blackout">Blackout</button><button type="button" id="restore-lights" hidden>Restore lights</button><button type="button" id="day-plan" aria-haspopup="dialog">Date &amp; windows</button></div></div>
     <div class="day"><canvas id="sky" aria-hidden="true"></canvas><input id="min" type="range" min="0" max="1439" step="1" aria-label="Time of day"><button id="play" class="play" aria-label="Play the day" aria-pressed="false"><i></i></button></div>
     <div class="when"><div id="dates" class="seg" role="group" aria-label="Date"></div><div id="skies" class="seg" role="group" aria-label="Sky"></div></div>
   </div>
 </section>
 <dialog id="print" aria-label="Your picture"><figure><div class="paper"><img id="shotimg" alt="The picture you just took"></div><figcaption id="cap"></figcaption></figure>
   <div class="acts"><a id="save" class="btn hot" download="light-loft.jpg">Save picture</a><button id="use" class="btn">Use this light</button><button id="link" class="btn">Copy link</button><button id="shut" class="btn">Close</button></div></dialog>
+<dialog id="day-planner" aria-labelledby="day-plan-title"><div class="day-plan-head"><div><p>Plan the real sunlight</p><h2 id="day-plan-title">Date &amp; light windows</h2></div><button type="button" id="day-plan-close" class="btn" aria-label="Close day planner">×</button></div>
+<div class="day-plan-fields"><label for="plan-date">Shoot date<input type="date" id="plan-date" min="2000-01-01" max="2099-12-31"></label><label for="plan-location">Location<select id="plan-location"><option value="shelby">Shelby Township, MI</option><option value="detroit">Detroit, MI</option></select></label><label for="plan-outside">Outdoor scene<select id="plan-outside"><option value="auto">Follow date</option><option value="fall">Fall / no snow</option><option value="snow">Snow</option></select></label></div>
+<p class="day-plan-rises" id="plan-rises"></p><div id="plan-windows" class="day-plan-windows" role="group" aria-label="Jump to a solar light window"></div>
+<p class="day-plan-note">Tap a window to move the real loft sunlight to its midpoint. Times are local Michigan estimates from the existing solar calculator; clear, overcast, and snow are visual scenarios, not a weather forecast. Loft window faces southwest.</p>
+</dialog>
 <dialog id="credits"><h2>Made with</h2><div id="credtext"></div><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
 <button id="cred" class="cred">Credits</button>
 <div id="load"><div><p>The Light Loft</p><i><b id="bar"></b></i><span id="lmsg">Opening the blinds</span></div></div>
