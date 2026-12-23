@@ -1520,7 +1520,7 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-light{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;visibility:hidden}.moz-light path:nth-child(1){stroke:#ffb45a;stroke-opacity:.16;stroke-width:34}.moz-light path:nth-child(2){stroke:#ffc477;stroke-opacity:.34;stroke-width:13}.moz-light path:nth-child(3){stroke:#fff0d2;stroke-width:3.5}
 .moz-room video{transform-origin:0 0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px) 50%}
 .moz-room:after{content:"";position:absolute;inset:auto 0 0;height:64%;background:linear-gradient(#14150f00,#14150f8a 45%,#14150fd9);opacity:var(--copy,1);pointer-events:none}
-.moz-pin{position:absolute;z-index:3;width:max-content;display:flex;align-items:center;color:#292a23;text-decoration:none;transform:translate(-4px,-50%);visibility:hidden;opacity:var(--copy,1);transition:visibility 0s .6s}
+.moz-pin{position:absolute;z-index:3;width:max-content;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;color:#292a23;text-decoration:none;transform:translate(-4px,-50%);visibility:hidden;opacity:var(--copy,1);transition:visibility 0s .6s}
 .moz-pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 4px),-50%)}
 .moz-pin i{position:relative;flex:none;width:clamp(44px,5.5vw,130px);height:1px;background:#f4eee2;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .moz-pin.l i{transform-origin:100% 50%}
@@ -1529,6 +1529,21 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-pin strong{font:400 clamp(21px,1.5vw,34px)/1.1 var(--bodoni);letter-spacing:-.02em}.moz-pin span span{font:600 clamp(14px,.8vw,18px)/1.35 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#292a2366}.moz-pin>span{translate:var(--slide,0) 0}
 .moz-pin:hover span span{text-decoration-color:currentColor}.moz-pin:focus-visible{outline:none}.moz-pin:focus-visible>span{outline:3px solid #ffd43b;outline-offset:3px}
 .moz-room.rest .moz-pin{visibility:visible;transition-delay:0s}.moz-room.rest .moz-pin i{transform:none}.moz-room.rest .moz-pin>span{clip-path:inset(-8px)}
+.moz-pin.out>span{opacity:0}
+.moz-page{box-sizing:border-box;width:min(1960px,88vw);max-width:none;max-height:min(88dvh,1080px);margin:auto;padding:0;border:0;background:#f4eee2;color:#292a23;overflow:auto;overscroll-behavior:contain;transform-origin:0 0}
+.moz-page::backdrop{background:#14150fb8}.moz-page[open]::backdrop{animation:moz-dim .6s ease-out}.moz-page.going::backdrop{opacity:0;transition:opacity .4s}@keyframes moz-dim{from{opacity:0}}
+.moz-page.moving{overflow:hidden}.moz-page.moving .moz-page-x{opacity:0}
+.moz-page-in{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.moz-page figure{margin:0;min-height:min(60vh,760px);position:relative}.moz-page video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.moz-page [src*=pin-painting]{object-position:12% 50%}
+.moz-page-words{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(84px,7vw,140px) clamp(26px,3vw,68px) clamp(28px,3vw,64px)}
+.moz-page h3{margin:0;font:400 clamp(36px,3.5vw,78px)/1 var(--bodoni);letter-spacing:-.035em;text-wrap:balance}
+.moz-page p{margin:clamp(18px,1.6vw,34px) 0 0;font:400 clamp(17px,1.2vw,27px)/1.5 var(--serif);text-wrap:pretty}
+.moz-page .moz-page-credit{font:600 clamp(15px,.85vw,19px)/1.45 var(--sans)}
+.moz-page-go{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px}.moz-page-go :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 clamp(15px,.85vw,19px)/1.3 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
+.moz-page-x{position:absolute;right:10px;top:10px;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;background:#f4eee2;color:#292a23;cursor:pointer}.moz-page-x svg{width:20px;height:20px}
+.moz-page :is(a,button):focus-visible{outline:3px solid #793e27;outline-offset:2px}
+@media(max-width:849px){.moz-page{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.moz-page-in{grid-template-columns:minmax(0,1fr)}.moz-page figure{min-height:0;aspect-ratio:4/3}.moz-page-words{padding:26px 22px 24px}}
+@media(prefers-reduced-motion:reduce){.moz-page::backdrop{animation:none!important}}
 .moz-press{display:inline-flex;align-items:center;min-height:44px;color:#292a23;font:600 clamp(15px,.85vw,19px)/1.3 var(--sans);text-underline-offset:6px;text-decoration-thickness:1px}.moz-press:focus-visible{outline:3px solid #793e27;outline-offset:3px}
 @media(max-width:849px){.moz-pin,.moz-pin.l{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 4px))}.moz-pin i,.moz-pin.l i{width:1px;height:38px;transform:scaleY(0);transform-origin:50% 100%}.moz-pin i:before,.moz-pin.l i:before{left:-4px;right:auto;top:auto;bottom:0}.moz-pin>span,.moz-pin.l>span{padding:11px 15px 12px;clip-path:inset(100% 0 0)}}
 @media(prefers-reduced-motion:reduce){.moz-pin,.moz-pin *{transition:none!important}}
@@ -3470,11 +3485,11 @@ function runBrassArt(){
 
 // The rooms, in walking order. x and m: which part of the frame to keep on wide and tall screens. at: seconds into the film.
 const MOZ_ROOMS=[
-  {k:'nook',t:'The cove',p:'A flex room used to fill this corner. Lyzz knocked the walls down and made a banquette, a wet bar and a wine room.',pin:{d:[.17,.37],m:[.42,.36],side:'r',t:'Lime wash by Color Atelier',p:'Limewash paint and plaster',u:'https://www.coloratelierpaint.com/'},at:9,x:.5,m:.4,alt:'Arched plaster nook with a curved bench and round table'},
-  {k:'bar',t:'Petrified wood',p:'That’s the stone behind the bottles. The solid brass door to the wine room, with its reeded glass, was made by a metalworker in Detroit.',pin:{d:[.31,.53],m:[.42,.5],side:'r',t:'Wood that turned to stone',p:'How it happens, National Park Service',u:'https://www.nps.gov/pefo/learn/nature/petrified-wood.htm'},at:22,x:.5,m:.4,alt:'Lit arch over black stone and green cabinets'},
-  {k:'lounge',t:'100 hours of metal',p:'The same metalworker spent more than 100 hours on the saucer fireplace. He made the range hood and the wine room door, too.',pin:{d:[.385,.45],m:[.478,.36],side:'l',t:'First place, Fireplace',p:'2025 Detroit Design Awards',u:'https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/#:~:text=saucer-style%20fireplace'},at:84,x:.5,m:.47,alt:'Green channeled sofa around a hanging fireplace'},
-  {k:'stair',t:'“It definitely steals the show.”',p:'The client’s dog didn’t like the little metal staircase that was here before. This one is walnut, and a father and daughter did the plaster by hand.',pin:{d:[.7,.22],m:[.6,.24],side:'r',t:'First place, Stair and Railing',p:'2025 Detroit Design Awards',u:'https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/#:~:text=custom%20walnut%20staircase'},at:260,x:.5,m:.6,alt:'Looking down the walnut spiral stairs'},
-  {k:'painting',t:'Painted for this space',p:'Lyzz hung work by local artists all through the loft. This one is by Anthony Brass. We made a film about him, too.',goto:['ab','Meet Anthony'],pin:{d:[.383,.55],m:[.24,.3],side:'r',t:'Anthony Brass',p:'See his paintings',u:'https://www.anthonybrass.com/'},at:4,x:.5,m:.17,alt:'Tall botanical painting by Anthony Brass beside the lit bar'}
+  {k:'nook',t:'The cove',p:'A flex room used to fill this corner. Lyzz knocked the walls down and made a banquette, a wet bar and a wine room.',pin:{h:'Lime wash',b:'It gives the walls their soft, cloudy look, and the builder’s painter did it. In the bathrooms it’s tadelakt, a lime plaster that can get wet.',c:'Made by Color Atelier',s:'Visit Color Atelier',d:[.17,.37],m:[.42,.36],side:'r',t:'Lime wash by Color Atelier',p:'Limewash paint and plaster',u:'https://www.coloratelierpaint.com/'},at:9,x:.5,m:.4,alt:'Arched plaster nook with a curved bench and round table'},
+  {k:'bar',t:'Petrified wood',p:'That’s the stone behind the bottles. The solid brass door to the wine room, with its reeded glass, was made by a metalworker in Detroit.',pin:{h:'Wood that turned to stone',b:'A tree gets buried so deep it can’t rot. Minerals slowly take the place of the wood, until it’s almost solid quartz. This is the stone behind the bottles.',c:'Petrified wood',s:'Read how it happens at the National Park Service',d:[.31,.53],m:[.42,.5],side:'r',t:'Wood that turned to stone',p:'How it happens',u:'https://www.nps.gov/pefo/learn/nature/petrified-wood.htm'},at:22,x:.5,m:.4,alt:'Lit arch over black stone and green cabinets'},
+  {k:'lounge',t:'100 hours of metal',p:'The same metalworker spent more than 100 hours on the saucer fireplace. He made the range hood and the wine room door, too.',pin:{h:'“I’ve always dreamed of having this retro fireplace.”',b:'Lyzz’s metalworker came back with all kinds of ways to hang it, then put more than 100 hours into building it. It burns ethanol.',c:'First place, Fireplace. 2025 Detroit Design Awards, MOZ Interiors with Nightingale Co.',s:'See the award at Detroit Design',d:[.385,.45],m:[.478,.36],side:'l',t:'First place, Fireplace',p:'2025 Detroit Design Awards',u:'https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/#:~:text=saucer-style%20fireplace'},at:84,x:.5,m:.47,alt:'Green channeled sofa around a hanging fireplace'},
+  {k:'stair',t:'“It definitely steals the show.”',p:'The client’s dog didn’t like the little metal staircase that was here before. This one is walnut, and a father and daughter did the plaster by hand.',pin:{h:'“It is so smooth and perfect, I was so blown away.”',b:'Lyzz, on the father and daughter who did the plaster. Under it is a custom walnut staircase, finished in lime wash.',c:'First place, Stair and Railing. 2025 Detroit Design Awards, MOZ Interiors with Nightingale Co.',s:'See the award at Detroit Design',d:[.7,.22],m:[.6,.24],side:'r',t:'First place, Stair and Railing',p:'2025 Detroit Design Awards',u:'https://detroitdesignmag.com/detroit-design-awards/2025-dda-details/#:~:text=custom%20walnut%20staircase'},at:260,x:.5,m:.6,alt:'Looking down the walnut spiral stairs'},
+  {k:'painting',t:'Painted for this space',p:'Lyzz hung work by local artists all through the loft. This one is by Anthony Brass. We made a film about him, too.',goto:['ab','Meet Anthony'],pin:{h:'Signed in the corner',b:'Several paintings in the loft were made for it by local artists. Anthony’s hangs by the front door. We made a film about him, too.',c:'Painted by Anthony Brass',go:['ab','Meet Anthony'],s:'See his paintings on his site',d:[.383,.55],m:[.24,.3],side:'r',t:'Anthony Brass',p:'See his paintings',u:'https://www.anthonybrass.com/'},at:4,x:.5,m:.17,alt:'Tall botanical painting by Anthony Brass beside the lit bar'}
 ];
 // The end card: the facts in a few sentences, then the five rooms, lit one by one, each a way back into the film.
 function mozEndingHTML(p){const R=[['nook','The cove',.8,17],['bar','The wet bar',.8,42],['lounge','The lounge',1.5,50],['stair','The staircase',1,19],['painting','By Anthony Brass',.55,12]];return `<section class="moz-end" aria-label="About the film">
@@ -3503,12 +3518,13 @@ function mozEditorialHTML(p,f){
     <section class="moz-walk" aria-label="A walk through the loft"><div class="moz-walk-stage">
       ${MOZ_ROOMS.map((r,n)=>`<article class="moz-room" data-room="${r.k}" style="--px:${r.x*100}%;--pm:${r.m*100}%">
         <video muted playsinline preload="none" poster="a/moz-walk/${r.k}.webp?2" src="a/moz-walk/${r.k}.mp4?2" aria-label="${r.alt}"></video>
-        <a class="moz-pin ${r.pin.side}" href="${r.pin.u}" target="_blank" rel="noopener"><i aria-hidden="true"></i><span><strong>${r.pin.t}</strong><span>${r.pin.p} ↗</span></span></a>
+        <button type="button" class="moz-pin ${r.pin.side}" data-pin="${r.k}" aria-haspopup="dialog"><i aria-hidden="true"></i><span><strong>${r.pin.t}</strong><span>${r.pin.p}</span></span></button>
         <div class="moz-room-copy"><h3>${r.t}</h3><div class="moz-room-side"><p>${r.p}</p><div class="moz-room-go">${r.goto?`<button type="button" data-goto="${r.goto[0]}">${r.goto[1]}</button>`:''}<button type="button" class="moz-watch" data-at="${r.at}">Watch from ${Math.floor(r.at/60)}:${String(r.at%60).padStart(2,'0')}</button></div></div></div>
       </article>`).join('')}
       <span class="moz-screen" aria-hidden="true"></span>
       <svg class="moz-light" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
     </div></section>
+    <dialog class="moz-page" aria-labelledby="mozPageTitle"><div class="moz-page-in"></div><button type="button" class="moz-page-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 16 16M16 2 2 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></dialog>
     <section class="moz-finds" aria-label="Three things to look for">
       <figure class="moz-shot moz-find-mirror"><img src="a/moz-walk/mirror.webp" alt="Lyzz sliding a tall floor mirror aside to show a lit closet behind it" width="1540" height="1080" loading="lazy"><figcaption><strong>“The child in me really wanted this secret room.”</strong><span>The floor mirror is on a glider. The closet is behind it.</span><button type="button" class="moz-watch" data-at="289">Watch from 4:49</button></figcaption></figure>
       <figure class="moz-shot moz-find-partition"><img src="a/moz-walk/partition.webp" alt="Tall wooden partition of interlocking squares beside a vintage record player" width="810" height="1080" loading="lazy"><figcaption><strong>Flown in from Italy</strong><span>A 1960s partition. They found it there and had it flown over.</span><a class="moz-press" href="https://www.detroitnews.com/story/life/home-garden/2026/12/18/how-to-mix-vintage-and-modern-decor-in-your-home/93228723007/" target="_blank" rel="noopener">In The Detroit News, December 18, 2026 ↗</a><button type="button" class="moz-watch" data-at="128">Watch from 2:08</button></figcaption></figure>
@@ -3516,8 +3532,35 @@ function mozEditorialHTML(p,f){
     </section>
   </div>`;
 }
+// A label opens into a page of its own: the paper grows out of the label, and closing folds it back in.
+function runMozPages(){
+  const page=pin.querySelector('.moz-page'),inside=page?.firstElementChild,shut=page?.querySelector('.moz-page-x');if(!page)return;
+  let from=null,leaving=false,gone=false,move=null;const still=()=>reduce||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fold=()=>{const a=from.lastElementChild.getBoundingClientRect(),b=page.getBoundingClientRect();return`translate(${(a.left-b.left).toFixed(1)}px,${(a.top-b.top).toFixed(1)}px) scale(${(a.width/b.width).toFixed(4)},${(a.height/b.height).toFixed(4)})`};
+  const open=(k,push=true)=>{const room=MOZ_ROOMS.find(m=>m.k===k),q=room?.pin;if(!q||page.open)return;from=pin.querySelector(`[data-pin="${k}"]`);leaving=false;move?.cancel();
+    if(push&&history.state?.labProject){try{history.pushState({...history.state,mozPin:k},'')}catch(_){}}
+    const calm=still();inside.innerHTML=`<figure><video muted playsinline preload="auto" poster="a/moz-walk/pin-${k}${calm?'-end':''}.webp" src="a/moz-walk/pin-${k}.mp4" aria-hidden="true"></video></figure><div class="moz-page-words"><h3 id="mozPageTitle">${q.h}</h3><p>${q.b}</p><p class="moz-page-credit">${q.c}</p><div class="moz-page-go">${q.go?`<button type="button" data-goto="${q.go[0]}">${q.go[1]}</button>`:''}<a href="${q.u}" target="_blank" rel="noopener">${q.s} ↗</a></div></div>`;
+    const walk=pin.querySelector('.moz-walk');walk.dataset.hold='1';from.focus({preventScroll:true}); // the shot stays where it is while the page opens and closes
+    page.showModal();page.scrollTop=0;shut.focus({preventScroll:true});const v=inside.querySelector('video');
+    if(calm)return;
+    from.classList.add('out');page.classList.add('moving');const box=fold();move=page.animate([{transform:box},{transform:'none'}],{duration:680,easing:'cubic-bezier(.3,.75,.15,1)'});
+    inside.animate([{opacity:0},{opacity:0,offset:.28},{opacity:1}],{duration:900});move.finished.then(()=>{page.classList.remove('moving');v.play().catch(()=>{})}).catch(()=>{})};
+  const fade=()=>{if(!page.open)return;const end=()=>{page.classList.remove('moving','going');move=null;page.close()};if(still()||!from?.isConnected){end();return}
+    move?.cancel();page.classList.add('moving','going');inside.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});move=page.animate([{transform:'none'},{transform:fold()}],{duration:420,delay:90,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});const mine=move;move.finished.then(()=>{if(!page.open)return;end();mine.cancel()}).catch(()=>{})};
+  const dismiss=()=>{if(!page.open||leaving)return;leaving=true;if(history.state?.mozPin){try{history.back();return}catch(_){}}fade()};
+  const pick=e=>{const b=e.target.closest('[data-pin]');if(b)open(b.dataset.pin)};
+  pin.addEventListener('click',pick);shut.addEventListener('click',dismiss);
+  page.addEventListener('moz-restore',e=>open(e.detail,false));page.addEventListener('moz-leave',()=>{leaving=true;fade()});
+  page.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+  page.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dismiss()}else if(e.key==='Tab'){const c=[...inside.querySelectorAll('a,button'),shut],i=c.indexOf(document.activeElement);e.preventDefault();c[(i+(e.shiftKey?-1:1)+c.length)%c.length].focus()}});
+  page.addEventListener('click',e=>{if(e.target===page){dismiss();return}if(e.target.closest('[data-goto]')){if(history.state?.mozPin){const{mozPin,...rest}=history.state;try{history.replaceState(rest,'')}catch(_){}}move?.cancel();page.close()}});
+  for(const k of['touchstart','touchmove','touchend'])page.addEventListener(k,e=>e.stopPropagation(),{passive:true});
+  page.addEventListener('close',()=>{leaving=false;from?.classList.remove('out');inside.getAnimations().forEach(a=>a.cancel());inside.innerHTML='';if(!gone&&from?.isConnected)from.focus({preventScroll:true});delete pin.querySelector('.moz-walk')?.dataset.hold});
+  if(history.state?.mozPin)try{const{mozPin,...rest}=history.state;history.replaceState(rest,'')}catch(_){}
+  cleanups.push(()=>{gone=true;pin.removeEventListener('click',pick);move?.cancel();if(page.open)page.close()});
+}
 function runMozEditorial(){
-  runMozEnding();
+  runMozEnding();runMozPages();
   // the tile's picture lands first, then the film cuts to the wide shot
   const card=pin.querySelector('.moz-opening .player'),cover=new Image();cover.className='moz-cover';cover.alt='';cover.decoding='async';cover.src='a/moz-walk/cover.webp';
   let cut=0,gone=false;cover.decode().then(()=>{if(gone||!card)return;card.querySelector('img').after(cover);cut=setTimeout(()=>{const l=pin.querySelector('.moz-logo i'),c=card.getBoundingClientRect(),d=l?.getBoundingClientRect();if(d?.width){const at=(m,size)=>(size/2+(m-size/2)/1.09).toFixed(1)+'px';card.style.setProperty('--sun',at(d.left+d.width/2-c.left,c.width)+' '+at(d.top+d.height/2-c.top,c.height))}cover.getBoundingClientRect();cover.classList.add('on');pin.querySelector('.moz-logo')?.classList.add('on')},reduce?0:1150)}).catch(()=>pin.querySelector('.moz-logo')?.classList.add('on'));cleanups.push(()=>{gone=true;clearTimeout(cut)});
@@ -3584,7 +3627,7 @@ function runMozEditorial(){
     play(seen,...(t===0||n===1||t>.995?[n]:[]),...(l>HOLD-.15&&n!==3?[n+1]:[]))};
   const tick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   // Tab can reach a room that is out of sight: walk there
-  const reach=e=>{const n=rooms.indexOf(e.target.closest('.moz-room'));if(n<0||still()||!e.target.matches(':focus-visible'))return;const v=proj.getBoundingClientRect(),r=walk.getBoundingClientRect();stage.scrollTop=0;proj.scrollTop+=r.top-v.top+(walk.offsetHeight-stage.offsetHeight)*(n+HOLD*.5)/(N-1+HOLD)};
+  const reach=e=>{const n=rooms.indexOf(e.target.closest('.moz-room'));if(n<0||still()||walk.dataset.hold||!e.target.matches(':focus-visible'))return;const v=proj.getBoundingClientRect(),r=walk.getBoundingClientRect();stage.scrollTop=0;proj.scrollTop+=r.top-v.top+(walk.offsetHeight-stage.offsetHeight)*(n+HOLD*.5)/(N-1+HOLD)};
   walk.addEventListener('focusin',reach);
   proj.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick,{passive:true});document.addEventListener('visibilitychange',tick);motion.addEventListener('change',tick);
   const film=new MutationObserver(tick);film.observe(fp,{attributes:true,attributeFilter:['hidden']});tick();
@@ -4834,6 +4877,11 @@ addEventListener('popstate',e=>{
   const swShow=pin.querySelector('.sw-show');
   if(isOpen&&q?.key==='sw'&&swShow&&(swShow.open||e.state?.swShow)){
     if(e.state?.swShow)swShow.dispatchEvent(new CustomEvent('sw-restore',{detail:e.state.swShow}));else swShow.close();
+    return;
+  }
+  const mozPage=pin.querySelector('.moz-page');
+  if(isOpen&&q?.key==='moz'&&mozPage&&(mozPage.open||e.state?.mozPin)){
+    mozPage.dispatchEvent(e.state?.mozPin?new CustomEvent('moz-restore',{detail:e.state.mozPin}):new Event('moz-leave'));
     return;
   }
   if(q&&Number.isInteger(q.idx)&&ORDER[q.idx]&&byK(q.key)){
