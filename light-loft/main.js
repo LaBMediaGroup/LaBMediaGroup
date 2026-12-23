@@ -1,4 +1,4 @@
-import {Engine,solar,localMin,PLACE,PLACES,SPOT} from './engine.js?v=20261223a';
+import {Engine,solar,localMin,PLACE,PLACES,SPOT} from './engine.js?v=20261223b';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
 const NAMES={window:'Window',soft:'Softbox',spot:'Spot',board:'Bounce',lamps:'Room lamps',cam:'Camera',subject:'Subject'};
 const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:PLACE.tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(q=>[q.type,q.value]));return p.year+'-'+p.month+'-'+p.day},YR=today().slice(0,4);
@@ -221,7 +221,9 @@ const V3=(x,y,z)=>SPOT.clone().set(x,y,z);
 function over(){if(!E?.S)return;const k=sel,q=k==='cam'?S.cam:k==='subject'?{x:SPOT.x,z:SPOT.z,h:E.tgt.y+.22}:S[k],show=mode!=='shot'&&q&&'x'in q&&(q.on!==false);$('#ov').style.display=show?'':'none';$('#tag').hidden=!show;$('#lift').hidden=!show||k==='subject';if(!show)return;
   const R=k==='subject'?.34:.5,p=[];for(let i=0;i<40;i++){const a=i/40*6.283,s=E.screen(V3(q.x+Math.cos(a)*R,.01,q.z+Math.sin(a)*R));p.push(s.x.toFixed(1)+','+s.y.toFixed(1))}$('#ring').setAttribute('points',p.join(' '));$('#ring2').setAttribute('points',p.join(' '));
   const b=E.screen(V3(q.x,.01,q.z)),t=E.screen(V3(q.x,q.h+(k==='subject'?.1:k==='cam'?.2:.42),q.z)),l=$('#stem');l.setAttribute('x1',t.x);l.setAttribute('x2',b.x);l.setAttribute('y1',t.y);l.setAttribute('y2',b.y);const H=E.H,W=E.W,ty=clamp(t.y,92,H-60),tx=clamp(t.x,30,W-30);
-  $('#lift').style.transform=`translate(${tx}px,${ty}px)`;const g=$('#tag');g.textContent=NAMES[k];const gw=g.offsetWidth;g.style.transform=`translate(${clamp(b.x-gw/2,8,W-gw-8)}px,${clamp(b.y+14,70,H-(phone()?40:200))}px)`}
+  // the shutter button always wins its corner: a label or handle that would land under it slides to its left
+  const s0=$('#stage').getBoundingClientRect(),s1=$('#shoot').getBoundingClientRect(),clear=(x,y,w,h)=>{const l=s1.left-s0.left-8,r=s1.right-s0.left+8,u=s1.top-s0.top-8,d=s1.bottom-s0.top+8;return x+w>l&&x<r&&y+h>u&&y<d?l-w:x};
+  $('#lift').style.transform=`translate(${clear(tx-22,ty-22,44,44)+22}px,${ty}px)`;const g=$('#tag');g.textContent=NAMES[k];const gw=g.offsetWidth,gy=clamp(b.y+14,70,H-(phone()?40:200));g.style.transform=`translate(${clear(clamp(b.x-gw/2,8,W-gw-8),gy,gw,g.offsetHeight)}px,${gy}px)`}
 function put(k,x,z){const q=S[k];x=clamp(x,-2.8,3.2);z=clamp(z,-2.6,2.6);const g=k==='cam'?.42:.40;let dx=x-SPOT.x,dz=z-SPOT.z,d=Math.hypot(dx,dz)||1e-3,m=k==='cam'?.75:.55;if(d<m){x=SPOT.x+dx/d*m;z=SPOT.z+dz/d*m}
   for(const [a,b,c,e] of E.solids){if(x>a-.12&&x<b+.12&&z>c-.12&&z<e+.12){const o=[[x-a+.12,-1,0],[b+.12-x,1,0],[z-c+.12,0,-1],[e+.12-z,0,1]].filter(([v,i,j])=>{const X=x+i*v,Z=z+j*v;return X>-2.85&&X<3.25&&Z>-2.65&&Z<2.65}).sort((u,v)=>u[0]-v[0])[0];if(o){x+=o[1]*o[0];z+=o[2]*o[0]}}}q.x=x;q.z=z}
 

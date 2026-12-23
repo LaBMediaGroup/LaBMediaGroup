@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.module.js';
-import {U,patch,mixMat,shMat,accMat,downMat,upMat,lookMat,skyMat,glassMat} from './shaders.js?v=20261223a';
+import {U,patch,mixMat,shMat,accMat,downMat,upMat,lookMat,skyMat,glassMat} from './shaders.js?v=20261223b';
 
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), D=Math.PI/180, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), mixn=(a,b,t)=>a+(b-a)*t, HF=THREE.HalfFloatType;
 export const PLACE={lat:42.67,lon:-83.03,tz:'America/Detroit',faces:232};
