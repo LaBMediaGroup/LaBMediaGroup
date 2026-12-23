@@ -304,30 +304,60 @@
 .sheet>.grab,.sheet>header,.sheet>.tabs,.sheet .tabs{flex:none}
 .sheet>.pane,.sheet .pane{flex:1 1 auto;min-height:0}
 
-/* the Meet Labcoon intro (replaces the plain loading screen) */
-.loading.intro{background:radial-gradient(120% 80% at 50% 0%,#24343a 0%,#12191a 70%);overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));place-items:center}
-.loading.intro .box{width:min(440px,100%);text-align:left;color:var(--ink);padding:22px 22px 18px;border-radius:26px;margin:auto}
-.loading.intro .kicker{font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.loading.intro .title{font:400 64px/.9 var(--head);margin:6px 0 8px;color:var(--ink);letter-spacing:.5px}
-.loading.intro .lede{margin:0 0 12px;font:600 15.5px/1.45 var(--body);color:var(--ink)}
-.loading.intro .now{display:flex;gap:9px;align-items:center;margin:0 0 12px;padding:9px 13px;border-radius:999px;background:#fffaf1;border:2px solid var(--ink);font:700 13.5px/1.3 var(--body)}
-.loading.intro .now i{flex:none;width:10px;height:10px;border-radius:50%;background:#5bbf6a;box-shadow:0 0 0 0 rgba(91,191,106,.6);animation:nowPulse 1.8s infinite}
-.loading.intro .now.asleep i{background:#7d8fb3;box-shadow:none;animation:none}
-@keyframes nowPulse{70%{box-shadow:0 0 0 8px rgba(91,191,106,0)}100%{box-shadow:0 0 0 0 rgba(91,191,106,0)}}
-.loading.intro .todo{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:5px;font:600 14px/1.35 var(--body)}
-.loading.intro .todo li{position:relative;padding-left:20px}
-.loading.intro .todo li::before{content:'';position:absolute;left:2px;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--orange);border:2px solid var(--ink)}
-.loading.intro .lane{border-bottom-color:rgba(34,48,47,.3);margin:12px 0 6px;height:40px}
-.loading.intro .loadline{color:var(--ink-soft);font:700 13px/1.3 var(--body);text-align:center;margin:0 0 12px}
-.loading.intro .go{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
-.loading.intro .go .st-pill{font-size:16px;padding:13px 22px}
-.loading.intro .go .st-pill:disabled{opacity:.45;cursor:wait}
-.loading.intro .go a{color:var(--ink);font:800 14px/1 var(--body)}
-.loading.intro .fine{margin:14px 0 0;font:600 12px/1.4 var(--body);color:var(--ink-soft)}
-.loading.intro .box{box-sizing:border-box}
-.loading.intro .now{color:var(--ink)}
-.loading.intro p.loadline{color:var(--ink-soft)}
-.loading.intro p.fine{color:var(--ink-soft)}
+/* meeting Labcoon (meet.js): the dark, his eyes, then the field with his name in it */
+.loading.meet{display:block;background:none;padding:0;overflow:hidden;color:#f7efe0;opacity:1;transition:opacity .7s;font-family:var(--body)}
+.loading.meet.gone{opacity:0;pointer-events:none}
+html.meeting #hud2{opacity:0;pointer-events:none;visibility:hidden}
+#hud2{transition:opacity .8s .5s}
+.meet .dark{position:absolute;inset:0;background:#060908;transition:opacity 2.6s cubic-bezier(.3,0,.2,1)}
+.world-in .meet .dark{opacity:.94}
+.met .meet .dark{opacity:0}
+.meet::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(90deg,rgba(6,9,8,.80),rgba(6,9,8,.42) 38%,transparent 62%)}
+.met .meet::after{opacity:1}
+.met .meet.gone::after{opacity:0}
+.meet .eyes{--size:.42;position:absolute;left:50%;top:44%;width:0;height:0;scale:var(--size);z-index:1;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),scale .7s cubic-bezier(.4,0,.2,1),opacity .9s .5s;animation:peer 1.2s .5s backwards}
+.world-in .meet .eyes{--size:.62}
+.meet .eyes i{position:absolute;width:26px;height:26px;top:-13px;border-radius:50%;background:radial-gradient(circle at 46% 44%,#fbffd9 0 18%,#d5e88a 46%,#7d9a3a 74%,transparent 78%);box-shadow:0 0 26px 5px rgba(196,222,120,.32);animation:blink 4.6s 1.6s infinite}
+.meet .eyes i:first-child{left:-44px}
+.meet .eyes i:last-child{left:18px}
+.met .meet .eyes{opacity:0}
+.meet .loadline{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));margin:0;text-align:center;font:700 14px/1.3 var(--body);color:#aeb8ae;animation:peer .8s 1.4s backwards}
+.meet .words{position:absolute;z-index:2;left:clamp(24px,6vw,96px);bottom:max(clamp(26px,7vh,72px),env(safe-area-inset-bottom));width:min(500px,calc(100vw - 48px));visibility:hidden}
+.met .meet .words{visibility:visible}
+.meet .words>*{opacity:0;translate:0 14px}
+.met .meet .words>*{opacity:1;translate:0 0;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.2,1)}
+.met .meet .title{transition-delay:.9s}.met .meet .lede{transition-delay:1.15s}.met .meet .words>figure{transition-delay:1.5s}.met .meet .go{transition-delay:1.5s}.met .meet .fine{transition-delay:1.9s}
+.meet .title{font:400 clamp(84px,12vw,164px)/.84 var(--head);margin:0 0 14px -.03em;color:#f7efe0;letter-spacing:0}
+.meet p.lede{margin:0;font:700 17px/1.5 var(--body);color:#f2eadb}
+.meet figure{margin:18px 0 0}
+.meet blockquote{margin:0;font:italic 600 clamp(20px,2vw,25px)/1.35 var(--body);color:#fff;text-wrap:balance}
+.meet figcaption{margin-top:6px;font:700 13px/1.4 var(--body);color:#c3cabd}
+.meet .go[hidden]{display:none}
+.meet .go:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:24px 0 0}
+.meet .go button{font:800 17px/1 var(--body);padding:17px 26px;border:0;border-radius:999px;background:var(--orange);color:#1d2322;cursor:pointer;transition:scale .15s,background .2s}
+.meet .go button:hover{background:#ffb454}.meet .go button:active{scale:.97}
+.meet .go a{font:800 16px/1 var(--body);color:#f7efe0;padding:15px 0;text-underline-offset:4px}
+.meet .go :focus-visible{outline:3px solid #f7efe0;outline-offset:4px}
+.meet p.fine{margin:16px 0 0;font:600 13px/1.45 var(--body);color:#c3cabd}
+.meet.back figure,.meet.back .go,.meet.back .fine{display:none}
+.waytip{position:fixed;z-index:4;left:50%;bottom:max(96px,calc(84px + env(safe-area-inset-bottom)));translate:-50% 10px;width:max-content;box-sizing:border-box;max-width:min(600px,calc(100vw - 40px));margin:0;padding:12px 18px;border-radius:18px;background:#0c1110;color:#f7efe0;font:700 16px/1.4 var(--body);text-align:center;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .45s,translate .45s cubic-bezier(.2,.7,.2,1)}
+.waytip.on{opacity:1;translate:-50% 0}
+@media (max-aspect-ratio:21/20){
+  .meet::after{background:linear-gradient(0deg,rgba(6,9,8,.94) 0,rgba(6,9,8,.80) 34%,rgba(6,9,8,.3) 54%,transparent 66%)}
+  .meet .title{font-size:clamp(68px,21vw,120px);margin-bottom:8px}.meet p.lede{font-size:16px;line-height:1.45}.meet figure{margin-top:12px}.meet blockquote{font-size:19px}.meet .go{margin-top:16px;gap:4px 22px}
+  .waytip{bottom:auto;top:calc(190px + env(safe-area-inset-top));max-width:290px}
+}
+@media (max-aspect-ratio:21/20) and (max-height:700px){.meet figure{display:none}.meet .title{font-size:64px}.meet p.fine{margin-top:8px}.meet .go button{padding:15px 20px}}
+@media (min-width:1800px) and (min-height:900px){.meet .words{zoom:1.4}}
+@media (max-height:480px){.meet .title{font-size:64px;margin-bottom:6px}.meet p.lede{font-size:15px}.meet figure,.meet p.fine{display:none}.meet .go{margin-top:12px}.meet .words{bottom:16px;width:min(420px,48vw)}.waytip{bottom:auto;top:84px;left:auto;right:20px;translate:0 -8px;max-width:300px;font-size:15px}.waytip.on{translate:0 0}}
+.no-world .meet{background:#0b0f0e url(/pond/labcoon/v2/meet.jpg) 62% 40%/cover;overflow-y:auto}
+.no-world .meet figure{display:block}
+.no-world .meet blockquote{font-size:18px}
+@media (max-aspect-ratio:21/20){.no-world .meet .words{position:relative;margin:46vh 0 40px;bottom:auto}}
+.no-world .meet .dark,.no-world .meet .eyes{display:none}
+@keyframes peer{from{opacity:0}}
+@keyframes blink{0%,91%,100%{scale:1 1}94.5%{scale:1 .06}}
+@media (prefers-reduced-motion:reduce){.meet .eyes,.meet .eyes i{animation:none;transition:opacity .4s}.meet .words>*{translate:none!important}.meet .dark{transition-duration:.5s}}
 
 /* journal: jump to his first page (read from day one) or back to the latest */
 .book-jump{display:flex;justify-content:space-between;gap:10px;margin-top:10px}

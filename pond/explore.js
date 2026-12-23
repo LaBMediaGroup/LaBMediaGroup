@@ -19,6 +19,7 @@ import {field as fieldSound, sfx, coon as coonSound} from './explore-audio.js?v=
 import {fieldLitter} from './field-litter.js?v=2';
 import {takePhoto} from './photo-mode.js?v=1';
 import {loadBody, V2} from './labcoon/v2/body.js?v=1';
+import {createMeet} from './meet.js?v=1';
 
 // His body: V2 (Dec 2026). To go back to the original raccoon, make this null; ?coon=v1 shows him on one visit.
 let SHAPE = new URLSearchParams(location.search).get('coon') === 'v1' ? null : V2, body = null;
@@ -33,6 +34,7 @@ const VID = (() => { try { let v = localStorage.getItem('labcoon-vid'); if (!v) 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const perf = document.getElementById('perf'); if (q.has('debug')) perf.hidden = false;
+let meet = null;           // the way in (meet.js)
 let H = null;              // the HUD (explore-hud.js), made at boot
 
 /* ---------------- walker ---------------- */
@@ -175,6 +177,7 @@ function lightFromSky() {
   if (night > .05) {
     hemi.color.lerp(MOON, night * .8); hemi.intensity += .22 * night;
     if (U.uSunDir.value.y <= 0) { sun.color.copy(MOON); sun.intensity = .95 * night; sun.position.set(coon.pos.x - Math.sin(coon.yaw) * 4, coon.pos.y + 6, coon.pos.z - Math.cos(coon.yaw) * 4); }
+    if (meet?.glow > 0) hemi.intensity += .95 * night * meet.glow;      // moonlight on his face while you are being introduced
   }
   // eyeshine: a raccoon's tapetum throws light back green-gold when he faces you in the dark
   const toCam = TMP2.copy(W.camera.position).sub(coon.pos).setY(0).normalize();
@@ -611,7 +614,7 @@ function updateLabcoon(dt, now) {
 /* ---------------- input ---------------- */
 addEventListener('keydown', e => {
   if (e.target.closest?.('input,textarea')) return;
-  const k = e.key.toLowerCase();
+  const k = e.key.toLowerCase(); if (me.mode === 'meet') return;
   if (k === 'f' || (k === 'escape' && me.mode === 'follow')) { toggleFollow(); return; }
   keys.add(k); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   me.target = null;
@@ -853,7 +856,8 @@ function update(dt, camera) {
     }
     camPos.set(me.pos.x, ground(me.pos.x, me.pos.z) + EYE, me.pos.z);
     look.set(-Math.sin(me.yaw) * Math.cos(me.pitch), Math.sin(me.pitch), -Math.cos(me.yaw) * Math.cos(me.pitch)).add(camPos);
-  } else {
+  } else if (me.mode === 'meet') meet.camera(camPos, look, dt);
+  else {
     // third person: stay behind and above Labcoon, ease round when he turns
     // Show all of him: walking, the camera leads from a front three-quarter (you see his face coming);
     // stopped, it circles him slowly. A drag takes over for a few seconds.
@@ -874,9 +878,9 @@ function update(dt, camera) {
     look.set(coon.pos.x, coon.pos.y + (SHAPE?.look ?? .17), coon.pos.z);
   }
   if (first || reduce) { camera.position.copy(camPos); first = false; }
-  else camera.position.lerp(camPos, 1 - Math.pow(.0005, dt));
+  else { const pace = meet?.pace(dt) || 7.6; camera.position.lerp(camPos, 1 - Math.exp(-pace * dt)); }
   if(me.mode==='follow'&&!clearShot(camera.position))camera.position.copy(camPos);
-  W.uniforms.uFollowSubject.value.set(coon.pos.x,coon.pos.y,coon.pos.z,me.mode==='follow'?1:0);
+  W.uniforms.uFollowSubject.value.set(coon.pos.x,coon.pos.y,coon.pos.z,me.mode!=='walk'?1:0);
   camera.lookAt(look);
   if (!reduce) {                                         // the camera breathes a little, like someone standing in a field
     camera.rotateX(Math.sin(now * .53 + 1) * .0045); camera.rotateZ(Math.sin(now * .31) * .0035);
@@ -952,16 +956,26 @@ if(localField||remoteField){
 loadLabcoon().then(() => {
   document.documentElement.classList.add('labcoon-ready');
   const l = document.getElementById('loading'); if (!l) return;
-  document.getElementById('loadCoon').style.left = 'calc(100% - 54px)';
-  const enter = () => { try { localStorage.setItem('labcoon-intro-seen', '1'); } catch {} l.classList.add('gone'); setTimeout(() => l.remove(), 700); };
-  // The intro waits for a first visitor's tap (which also wakes the sound); returning visitors walk straight in.
+  const remember = () => { try { localStorage.setItem('labcoon-intro-seen', '1'); } catch {} };
   let seen = false; try { seen = !!localStorage.getItem('labcoon-intro-seen'); } catch {}
-  const force = q.get('intro') === '1', skip = q.has('journal') || q.get('intro') === '0' || (navigator.webdriver && !force);
-  if ((seen || skip) && !force) { setTimeout(enter, 450); return; }
-  const go = document.getElementById('introGo'), line = document.getElementById('loadingText');
-  if (line) line.textContent = 'He’s ready when you are.';
-  if (go) { go.disabled = false; go.focus(); go.addEventListener('click', enter, {once: true}); }
-  document.getElementById('introJournal')?.addEventListener('click', () => { try { localStorage.setItem('labcoon-intro-seen', '1'); } catch {} });
+  const force = q.get('intro') === '1', skip = !force && (q.has('journal') || q.get('intro') === '0' || navigator.webdriver);
+  if (skip) { document.documentElement.classList.remove('meeting'); l.classList.add('gone'); setTimeout(() => l.remove(), 700); return; }
+  meet = createMeet({coon, me, W, ground, dry, blocked, clearShot, faceTo, fishing, taskDone, reduce, takeMeTo, headAt: SHAPE?.head ?? .42});
+  meet.start(); first = true;
+  const enter = () => { if (!meet.on) return; remember(); meet.enter(); };
+  setTimeout(() => meet.reveal(), 250);                             // one drawn frame first, so his eyes can be found on screen
+  document.getElementById('loadingText').textContent = '';
+  document.getElementById('introJournal').addEventListener('click', remember);
+  if (seen && !force) { l.classList.add('back'); l.addEventListener('pointerdown', enter); setTimeout(enter, reduce ? 900 : 3400); return; }      // someone who has met him: a glance, then in
+  const go = document.getElementById('introGo'); go.addEventListener('click', enter);
+  setTimeout(() => { go.disabled = false; }, reduce ? 100 : 1500);
+  document.getElementById('coach').hidden = true;                           // the way to walk is said once he has been met, not on a card
+  go.addEventListener('click', () => {
+    try { localStorage.setItem('labcoon-coached', '1'); } catch {}
+    const tip = document.createElement('p'); tip.className = 'waytip'; tip.setAttribute('role', 'status'); document.body.append(tip);
+    setTimeout(() => { tip.textContent = coarse ? 'Tap the ground to walk. Drag to look. Tap him to say hi.' : 'Click the ground or use WASD to walk. Drag to look. Click him to say hi.'; tip.classList.add('on'); }, 1500);
+    const off = () => { tip.classList.remove('on'); setTimeout(() => tip.remove(), 500); }; setTimeout(off, 9500); setTimeout(() => addEventListener('pointerdown', off, {once: true}), 1500);
+  }, {once: true});
 })
   .catch(err => { console.error(err); say('Labcoon could not load: ' + err.message); });
 window.LabExplore = {me, coon, world: W, get live() { return liveOn; }, follow: toggleFollow, followCam: follow, tapAt, get perf() { return perf?.textContent; }};
