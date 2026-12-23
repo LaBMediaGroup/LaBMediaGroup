@@ -1,1146 +1,1525 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <style>@view-transition{navigation:auto}</style>
-    <script>(function(){var K="lab-theme-v2",O="lab-theme",M={stone:"sepia",sepia:"timber"};try{var t=localStorage.getItem(K);if(t===null){var l=localStorage.getItem(O);if(l){t=M[l]||l;localStorage.setItem(K,t);}}if(t&&t!=="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkyBound : Drone &amp; FPV, Step by Step | LaB Media</title>
-<meta name="description" content="A guided path into drone and FPV flying: simulate before you buy, learn from pilots worth following, build your kit, then get your Part 107.">
-<link rel="canonical" href="https://labmedia.work/skybound.html">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="images/favicon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://labmedia.work/skybound.html">
-<meta property="og:site_name" content="LaB Media">
-<meta property="og:title" content="SkyBound : Drone &amp; FPV, Step by Step | LaB Media">
-<meta property="og:description" content="A guided path into drone and FPV flying: simulate before you buy, learn from pilots worth following, build your kit, then get your Part 107.">
-<meta property="og:image" content="https://labmedia.work/images/og/skybound.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SkyBound : Drone &amp; FPV, Step by Step | LaB Media">
-<meta name="twitter:description" content="A guided path into drone and FPV flying: simulate before you buy, learn from pilots worth following, build your kit, then get your Part 107.">
-<meta name="twitter:image" content="https://labmedia.work/images/og/skybound.jpg">
-
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--black);
-            color: var(--light-gray);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3 {
-            font-family: var(--f-display);
-            color: var(--white);
-            font-weight: 400;
-            letter-spacing: -0.02em;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 2rem 4rem;
-            text-align: center;
-            background: linear-gradient(180deg, var(--near-black) 0%, var(--black) 100%);
-            border-bottom: 1px solid var(--gray);
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 7rem);
-            margin-bottom: 1rem;
-            letter-spacing: -0.025em;
-            line-height: 1;
-            color: var(--sky);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: center;
-            gap: 1rem;
-        }
-        .hero h1 em, h2 em {
-            color: var(--accent);
-            font-style: italic;
-        }
-
-        .hero .hero-tagline {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--faint);
-            border: 1px solid var(--line);
-            padding: 0.4rem 0.8rem;
-        }
-
-        .hero p {
-            font-size: 1.125rem;
-            max-width: 600px;
-            margin: 0 auto;
-            color: var(--light-gray);
-        }
-
-        .hero .hero-mine {
-            font-size: 0.95rem;
-            color: var(--faint);
-            margin-top: 1.25rem;
-        }
-        .hero .hero-mine a {
-            color: var(--sky);
-            text-decoration: none;
-            border-bottom: 1px solid rgba(169,205,228,.35);
-            padding-bottom: 1px;
-            transition: border-color var(--fast) var(--ease);
-        }
-        .hero .hero-mine a:hover { border-bottom-color: var(--sky); }
-
-        .hero .hero-wx {
-            font-family: var(--f-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--dim);
-            margin-top: 1.5rem;
-        }
-        .hero .hero-wx a {
-            color: var(--accent);
-            border-bottom: 1px solid var(--accent-dim);
-            padding-bottom: 2px;
-            transition: border-color var(--fast) var(--ease);
-        }
-        .hero .hero-wx a:hover { border-bottom-color: var(--accent); }
-
-        /* Container */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        /* Collapsible sections (to reduce scroll length) */
-        details.section {
-            border-top: 1px solid var(--gray);
-            padding-top: 2rem;
-            margin-top: 2rem;
-        }
-
-        details.section[open] {
-            padding-bottom: 1.5rem;
-        }
-
-        summary.section-summary {
-            list-style: none;
-            cursor: pointer;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 1.5rem;
-            user-select: none;
-        }
-
-        summary.section-summary::-webkit-details-marker { display: none; }
-
-        .summary-left {
-            display: grid;
-            gap: 0.35rem;
-        }
-
-        .summary-kicker {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--light-gray);
-        }
-
-        .summary-title {
-            font-family: var(--f-display);
-            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-            letter-spacing: -0.02em;
-            color: var(--white);
-            line-height: 1;
-        }
-
-        .summary-right {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            border: 1px solid var(--accent-strong);
-            padding: 0.35rem 0.6rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            white-space: nowrap;
-        }
-
-        /* This used to read "Toggle" as visible text inside the <summary>, which
-           meant every step announced as "...Toggle" : a generic label bolted onto
-           a control that already conveys its own state. <summary> has an implicit
-           disclosure role, so the browser announces expanded/collapsed for free;
-           the word added nothing and "Show step / Hide step" would only duplicate
-           what is already being said. The +/- stays as the visual affordance and
-           is hidden from assistive tech, which is what it always should have been. */
-        details.section[open] .summary-right::after { content: '–'; }
-        details.section:not([open]) .summary-right::after { content: '+'; }
-
-        /* Section Titles */
-        h2.section-title {
-            color: var(--accent);
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 0.5rem;
-            line-height: 1.05;
-        }
-
-        .section-subtitle {
-            font-size: 1rem;
-            color: var(--light-gray);
-            margin-bottom: 3rem;
-            font-weight: 300;
-        }
-
-        /* Grid Layouts */
-        .grid {
-            display: grid;
-            gap: 2rem;
-            margin-bottom: 6rem;
-        }
-
-        .grid-3 {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        }
-
-        .grid-2 {
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-        }
-
-        .grid-4 {
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        }
-
-        /* Cards */
-        .card {
-            background: var(--dark-gray);
-            border: 1px solid var(--gray);
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .card:hover {
-            border-color: var(--accent-strong);
-            transform: translateY(-2px);
-        }
-
-        .card-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--accent-strong);
-            color: var(--accent);
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.25rem 0.75rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .card p {
-            font-size: 0.95rem;
-            color: var(--light-gray);
-            margin-bottom: 1.5rem;
-        }
-
-        .card-link {
-            display: inline-flex;
-            align-items: center;
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .card-link:hover {
-            color: var(--white);
-            opacity: 0.8;
-        }
-
-        .card-link::after {
-            content: '→';
-            margin-left: 0.5rem;
-            transition: margin-left 0.2s ease;
-        }
-
-        .card-link:hover::after {
-            margin-left: 1rem;
-        }
-
-        .card-meta {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--light-gray);
-        }
-
-        /* Filter Tabs */
-        .filter-tabs {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-tab {
-            background: transparent;
-            border: 1px solid var(--gray);
-            color: var(--light-gray);
-            padding: 0.75rem 1.5rem;
-            font-family: var(--f-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-        }
-
-        .filter-tab:hover,
-        .filter-tab.active {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: var(--accent-strong);
-            color: var(--white);
-        }
-
-        /* Part 107 Steps */
-        .steps {
-            counter-reset: step;
-        }
-
-        .step-card {
-            background: var(--paper-2);
-            border: 1px solid var(--line);
-            border-left: 2px solid var(--accent);
-            padding: 1.75rem 2rem;
-            margin-bottom: 1px;
-            position: relative;
-            transition: background var(--fast) var(--ease);
-        }
-        .step-card:hover { background: var(--paper-3); }
-
-        /* Numbered the same way every other page on the site numbers things:
-           a mono index, not a floating circle that hangs off the card edge. */
-        .step-card::before {
-            counter-increment: step;
-            content: counter(step, decimal-leading-zero);
-            display: block;
-            font-family: var(--f-mono);
-            font-size: 10px;
-            letter-spacing: 0.18em;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-        }
-
-        .step-card h3 {
-            font-size: 1.75rem;
-            margin-bottom: 0.5rem;
-            margin-left: 0;
-            line-height: 1.1;
-        }
-
-        .step-card p {
-            margin-left: 0;
-            margin-bottom: 1.25rem;
-            color: var(--dim);
-            max-width: 64ch;
-            line-height: 1.7;
-        }
-
-        .step-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-left: 0;
-        }
-
-        .step-link {
-            background: transparent;
-            border: 1px solid var(--line-2);
-            color: var(--ink);
-            padding: 11px 18px;
-            text-decoration: none;
-            font-family: var(--f-mono);
-            font-size: 10px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
-        }
-
-        .step-link:hover {
-            border-color: var(--accent-strong);
-            color: var(--white);
-        }
-
-        /* Resource Links */
-        .resource-list {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .resource-item {
-            background: var(--dark-gray);
-            border: 1px solid var(--gray);
-            padding: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-
-        .resource-item:hover {
-            border-color: var(--accent-strong);
-        }
-
-        .resource-info h4 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-            color: var(--white);
-        }
-
-        .resource-info p {
-            font-size: 0.9rem;
-            color: var(--light-gray);
-        }
-
-        .resource-link-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--accent-strong);
-            color: var(--white);
-            padding: 0.75rem 1.5rem;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .resource-link-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        /* Lab Pick Badge */
-        .lab-pick {
-            position: relative;
-        }
-
-        .lab-pick::after {
-            content: '★ LaB Pick';
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--accent-strong);
-            color: var(--white);
-            padding: 0.25rem 0.75rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-
-            .hero {
-                padding: 6rem 1.5rem 3rem;
-            }
-
-            .hero h1 {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .container {
-                padding: 3rem 1.5rem;
-            }
-
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
-
-            .step-card::before {
-                position: static;
-                margin-bottom: 1rem;
-            }
-
-            .step-card h3,
-            .step-card p,
-            .step-links {
-                margin-left: 0;
-            }
-
-            .resource-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-
-        /* The four Start Here tiles were <div>s that lifted and glowed on
-           hover but did nothing. They're anchors now : these rules keep the
-           look identical while making the affordance honest. */
-        a.card {
-            display: block;
-            color: inherit;
-            text-decoration: none;
-        }
-        a.card:hover h3 { color: var(--accent); }
-        a.card:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-        }
-        .card-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .card-go {
-            color: var(--accent);
-            font-size: 0.85rem;
-            transition: transform 0.3s ease;
-        }
-        a.card:hover .card-go { transform: translateY(3px); }
-
-        /* the accordion target needs somewhere to land under the sticky nav */
-        details.section { scroll-margin-top: 76px; }
-    </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lab.css?v=20261004a">
-<link rel="stylesheet" href="atmosphere.css?v=e2d65dc8247f"><link rel="stylesheet" href="page-motion.css?v=4"><script defer src="page-motion.js"></script><script defer src="brand-motion.js?v=4"></script><link rel="stylesheet" href="field-tools.css"><link rel="stylesheet" href="tool-surface.css"><script defer src="tool-surface.js"></script><link rel="stylesheet" href="/edition/instruments.css"></head>
+  <script src="/edition/forecast.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#232721">
+  <title>Drone Guide &amp; FAA Rules — LaB Media</title>
+  <meta name="description" content="Pre-flight FAA Part 107 &amp; recreational rules checked against FAA.gov, quick airspace links, FPV simulators, gear, and certification steps.">
+  <link rel="canonical" href="https://labmedia.work/skybound.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://labmedia.work/skybound.html">
+  <meta property="og:site_name" content="LaB Media">
+  <meta property="og:title" content="Drone Guide &amp; FAA Rules — LaB Media">
+  <meta property="og:description" content="Pre-flight checks, FAA Part 107 &amp; Remote ID rules, FPV simulators, gear, and certification path.">
+  <meta property="og:image" content="https://labmedia.work/images/og/skybound.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drone Guide &amp; FAA Rules — LaB Media">
+  <meta name="twitter:description" content="Pre-flight checks, FAA rules checked against FAA.gov, FPV simulators, gear, and Part 107 path.">
+  <meta name="twitter:image" content="https://labmedia.work/images/og/skybound.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232721'/%3E%3Cpath d='M7 11V7h4M25 11V7h-4M7 21v4h4M25 21v4h-4' stroke='%23d7ad52' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f6f2e8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Shared Playground / Drone Weather studio palette (also styles flight-checklist.js) */
+      --bg: #e9e4d8;
+      --paper: #f6f2e8;
+      --paper-2: #ede8dc;
+      --ink: #1e211c;
+      --dim: #464941;
+      --faint: #5e6157;
+      --line: #c7c3b7;
+      --line-2: #aeaa9c;
+      --deck: #232721;
+      --deck-2: #2d332a;
+      --deck-ink: #f6f2e8;
+      --deck-mute: #b9bea9;
+      --deck-line: #3f463c;
+      --accent: #9a6d17;
+      --accent-gold: #d7ad52;
+      --accent-dim: rgba(154, 109, 23, 0.45);
+      --accent-bg: rgba(215, 173, 82, 0.14);
+      --good: #256842;
+      --good-bright: #79c39a;
+      --good-bg: #dbece1;
+      --warn: #8a5708;
+      --warn-bright: #e5ad48;
+      --warn-bg: #f4e6c7;
+      --bad: #962b1c;
+      --bad-bright: #e37158;
+      --f-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --f-body: "Hanken Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --f-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--f-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid #8c5623;
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 99;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--deck);
+      color: var(--deck-ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---- Masthead (paired with Drone Weather) ---- */
+    .mast {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .mast-inner {
+      max-width: 1520px;
+      margin: auto;
+      padding: calc(10px + var(--sat)) clamp(16px, 2.5vw, 32px) 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .wordmark-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: background .18s var(--ease), border-color .18s var(--ease);
+    }
+    .wordmark:hover .wordmark-arrow { background: var(--paper); border-color: var(--ink); }
+    .mast-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .pair-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pair-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--dim);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .18s var(--ease), color .18s var(--ease);
+    }
+    .pair-link:hover { color: var(--ink); }
+    .pair-link[aria-current="page"] {
+      background: var(--deck);
+      color: var(--deck-ink);
+    }
+    .mast-note {
+      font-size: 13px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    /* ---- Main Shell ---- */
+    .shell {
+      max-width: 1520px;
+      margin: auto;
+      padding: clamp(20px, 2.8vw, 34px) clamp(16px, 2.5vw, 32px) calc(44px + var(--sab));
+    }
+
+    /* ---- Title Row ---- */
+    .title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 28px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(18px, 2.4vw, 26px);
+    }
+    .title-row h1 {
+      margin: 0;
+      font: 400 clamp(40px, 5vw, 70px)/.95 var(--f-display);
+      letter-spacing: -.045em;
+    }
+    .title-row h1 .mark { color: var(--accent); }
+    .title-row .lede {
+      margin: 10px 0 0;
+      max-width: 62ch;
+      color: var(--faint);
+      font-size: 15px;
+    }
+    .title-row .lede a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .title-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--good-bg);
+      border: 1px solid rgba(37, 104, 66, 0.3);
+      color: var(--good);
+      font: 600 12px/1.2 var(--f-mono);
+      letter-spacing: .04em;
+    }
+    .verified-pill i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--good);
+      display: inline-block;
+    }
+    .sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 6px 13px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--paper);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dim);
+      transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
+    }
+    .sub-pill:hover { background: #fffcf5; border-color: var(--ink); color: var(--ink); }
+
+    /* ---- Band 1: Pre-Flight Deck (dark #232721, paired with Drone Weather hero) ---- */
+    .preflight-deck {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      background: var(--deck);
+      color: var(--deck-ink);
+      border: 1px solid #353b32;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(20, 24, 18, 0.14);
+    }
+    .preflight-deck::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      z-index: 3;
+      background: repeating-linear-gradient(125deg, rgba(215, 173, 82, 0.55) 0 10px, transparent 10px 19px);
+      pointer-events: none;
+    }
+    .preflight-deck button:focus-visible,
+    .preflight-deck a:focus-visible { outline-color: #f7e4ad; }
+
+    .preflight-actions-col {
+      padding: clamp(22px, 3vw, 36px) clamp(20px, 3vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+    }
+    .deck-kicker {
+      font: 500 11px/1.3 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+    .deck-title {
+      margin: 6px 0 0;
+      font: 400 clamp(30px, 3.6vw, 50px)/1.03 var(--f-display);
+      letter-spacing: -.03em;
+      color: var(--deck-ink);
+    }
+    .deck-title em { font-style: italic; color: var(--accent-gold); }
+    .deck-sub {
+      margin: 8px 0 0;
+      color: #dedad0;
+      font-size: 15px;
+      max-width: 52ch;
+    }
+
+    /* 4 thumb-fast pre-flight buttons */
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .launch-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 86px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--deck-line);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--deck-ink);
+      text-decoration: none;
+      text-align: left;
+      transition: background .16s var(--ease), border-color .16s var(--ease);
+    }
+    .launch-btn:hover {
+      background: rgba(255, 255, 255, 0.095);
+      border-color: var(--accent-gold);
+    }
+    .launch-btn.is-gold {
+      background: var(--accent-gold);
+      border-color: #c79a3d;
+      color: #1f2018;
+    }
+    .launch-btn.is-gold:hover { background: #e4be6c; }
+    .launch-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 700 10px/1 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+    .launch-btn.is-gold .launch-btn-top { color: #3c341e; }
+    .launch-btn strong {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+    }
+    .launch-btn small {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--deck-mute);
+    }
+    .launch-btn.is-gold small { color: #342d1a; }
+
+    .live-wx-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--good-bright);
+    }
+    .live-wx-chip[data-level="yellow"] { color: var(--warn-bright); }
+    .live-wx-chip[data-level="red"] { color: var(--bad-bright); }
+    .live-wx-chip i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    /* Right column: Pocket Limits Cheat Sheet */
+    .limits-col {
+      padding: clamp(20px, 2.6vw, 32px) clamp(20px, 2.8vw, 34px);
+      background: #1d211b;
+      border-left: 1px solid var(--deck-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+    .limits-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--deck-line);
+    }
+    .limits-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--deck-ink);
+    }
+    .limits-head span {
+      font: 500 10px/1 var(--f-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+    .limits-list {
+      margin: 0;
+      display: grid;
+      gap: 0;
+    }
+    .limit-row {
+      display: grid;
+      grid-template-columns: minmax(112px, 0.42fr) minmax(0, 1fr);
+      gap: 8px 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: baseline;
+    }
+    .limit-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .limit-row dt {
+      font: 600 10px/1.3 var(--f-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+    .limit-row dd {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #e4e0d3;
+    }
+    .limit-row dd strong { color: var(--deck-ink); }
+    .limits-foot {
+      font: 500 11px/1.4 var(--f-mono);
+      color: var(--deck-mute);
+      padding-top: 10px;
+      border-top: 1px solid var(--deck-line);
+    }
+
+    /* ---- Quick Jump Strip (phone-friendly horizontal rail) ---- */
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: clamp(18px, 2.2vw, 24px) 0 0;
+      padding-bottom: 4px;
+      overflow-x: auto;
+      scrollbar-color: var(--line-2) transparent;
+    }
+    .jump-bar a {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dim);
+      white-space: nowrap;
+      transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
+    }
+    .jump-bar a:hover { background: #fffdf7; border-color: var(--ink); color: var(--ink); }
+    .jump-bar a span {
+      font: 600 10px/1 var(--f-mono);
+      color: var(--accent);
+    }
+
+    /* ---- Section Headings ---- */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 18px;
+      flex-wrap: wrap;
+      margin: clamp(28px, 3.6vw, 44px) 0 14px;
+      scroll-margin-top: 20px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font: 400 clamp(26px, 2.8vw, 36px)/1.08 var(--f-display);
+      letter-spacing: -.03em;
+    }
+    .sec-head h2 em { font-style: italic; color: var(--accent); }
+    .sec-head p { margin: 0; font-size: 13px; color: var(--faint); }
+
+    /* ---- Band 2: FAA Rules Breakdown ---- */
+    .rules-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .rule-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--line-2);
+      border-radius: 10px;
+      padding: clamp(18px, 2.2vw, 24px);
+      min-width: 0;
+    }
+    .rule-card.is-part107 { border-top-color: var(--deck); }
+    .rule-card.is-rec { border-top-color: var(--accent); }
+    .rule-kicker {
+      display: inline-block;
+      font: 700 10px/1 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .rule-card h3 {
+      margin: 0 0 10px;
+      font: 500 22px/1.15 var(--f-display);
+      letter-spacing: -.02em;
+    }
+    .rule-bullets {
+      margin: 0;
+      padding: 0 0 0 18px;
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--dim);
+    }
+    .rule-bullets strong { color: var(--ink); }
+
+    .rules-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .rule-mini {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .rule-mini h3 {
+      margin: 0 0 7px;
+      font: 500 19px/1.2 var(--f-display);
+      letter-spacing: -.015em;
+    }
+    .rule-mini p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--dim);
+    }
+    .rule-mini a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* FAA Audit Trail Drawer */
+    .audit-box {
+      margin-top: 14px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .audit-box summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .audit-box summary::-webkit-details-marker { display: none; }
+    .audit-box summary span:last-child {
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .audit-box summary span:last-child::after { content: " +"; color: var(--accent); }
+    .audit-box[open] summary span:last-child::after { content: " −"; }
+    .audit-list {
+      margin: 12px 0 0;
+      padding: 12px 0 0 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--dim);
+    }
+    .audit-list strong { color: var(--ink); }
+
+    /* ---- Band 3: Collapsible Guide Drawers (Part 107, Sims, Watch & Learn, Gear, Shops, Official) ---- */
+    .drawers-wrap {
+      border-top: 1px solid var(--line-2);
+    }
+    details.guide-section {
+      border-bottom: 1px solid var(--line-2);
+      scroll-margin-top: 20px;
+    }
+    details.guide-section summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(18px, 2.4vw, 26px) 4px;
+      user-select: none;
+    }
+    details.guide-section summary::-webkit-details-marker { display: none; }
+    .drawer-head {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    .drawer-kicker {
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-title {
+      font: 400 clamp(24px, 2.7vw, 34px)/1.08 var(--f-display);
+      letter-spacing: -.025em;
+      color: var(--ink);
+    }
+    .drawer-sub {
+      font-size: 13.5px;
+      color: var(--faint);
+    }
+    .drawer-toggle {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper);
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    details.guide-section[open] .drawer-toggle::after { content: " −"; color: var(--accent); }
+    details.guide-section:not([open]) .drawer-toggle::after { content: " +"; color: var(--accent); }
+    .drawer-body {
+      padding: 4px 0 clamp(24px, 3vw, 34px);
+    }
+
+    /* Part 107 6-step grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-num {
+      font: 700 10px/1 var(--f-mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .step-card h3 {
+      margin: 0;
+      font: 500 20px/1.15 var(--f-display);
+      letter-spacing: -.015em;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--dim);
+    }
+    .step-links {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .step-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--line-2);
+      background: var(--bg);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background .16s var(--ease), border-color .16s var(--ease);
+    }
+    .step-link:hover { background: #fffdf7; border-color: var(--ink); }
+
+    /* Resource card grids (Sims, Channels, Shops, Official FAA) */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .res-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      transition: border-color .16s var(--ease), background .16s var(--ease), transform .16s var(--ease);
+    }
+    .res-card:hover {
+      background: #fffdf7;
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .res-card.is-featured {
+      grid-column: 1 / -1;
+      background: var(--deck);
+      border-color: #353b32;
+      color: var(--deck-ink);
+    }
+    .res-card.is-featured:hover { background: var(--deck-2); border-color: var(--accent-gold); }
+    .res-card.is-featured p { color: var(--deck-mute); }
+    .res-card.is-featured .res-tag { color: var(--accent-gold); }
+    .res-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .res-card h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .res-tag {
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .res-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--dim);
+    }
+    .res-go {
+      font: 600 12px/1 var(--f-body);
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .res-card.is-featured .res-go { color: var(--accent-gold); }
+
+    .sub-group-title {
+      margin: 22px 0 10px;
+      font: 600 12px/1.2 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    /* Gear filter tabs */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-tab {
+      min-height: 40px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper);
+      color: var(--dim);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
+    }
+    .filter-tab:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-tab[aria-pressed="true"] {
+      background: var(--deck);
+      border-color: var(--deck);
+      color: var(--deck-ink);
+    }
+    .gear-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+    .gear-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-dim);
+      color: var(--accent);
+      font: 700 10px/1 var(--f-mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    /* ---- Footer (identical rhythm to Drone Weather) ---- */
+    .foot {
+      margin-top: clamp(32px, 4vw, 52px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line-2);
+      display: grid;
+      gap: 12px;
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .foot-source {
+      font: 500 11px/1.5 var(--f-mono);
+      color: var(--dim);
+      margin: 0;
+    }
+    .foot-disclaimer { margin: 0; max-width: 92ch; }
+    .foot-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .foot-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px 18px;
+      flex-wrap: wrap;
+    }
+    .foot-nav a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+    .foot-nav a:hover { color: var(--ink); }
+
+    /* ---- Ultra-wide 2400px ---- */
+    @media (min-width: 1800px) {
+      .mast-inner, .shell { max-width: 1780px; }
+      .preflight-deck { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+      .res-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    }
+
+    /* ---- Tablet / Small Laptop ---- */
+    @media (max-width: 1080px) {
+      .preflight-deck { grid-template-columns: 1fr; }
+      .limits-col { border-left: 0; border-top: 1px solid var(--deck-line); }
+      .rules-compare, .rules-trio { grid-template-columns: 1fr; }
+      .steps-grid, .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ---- Phone ---- */
+    @media (max-width: 680px) {
+      html { scrollbar-gutter: auto; }
+      .mast-note { display: none; }
+      .mast-right { width: 100%; }
+      .pair-switch { width: 100%; }
+      .pair-link { flex: 1; }
+      .title-row h1 { font-size: 42px; }
+      .preflight-actions-col, .limits-col { padding: 20px 18px; }
+      .deck-title { font-size: 32px; }
+      .launch-grid { grid-template-columns: 1fr; }
+      .launch-btn { min-height: 74px; }
+      .limit-row { grid-template-columns: 1fr; gap: 3px; }
+      .steps-grid, .res-grid { grid-template-columns: 1fr; }
+      .drawer-toggle { padding: 6px 9px; }
+    }
+
+    /* ---- Reduce Motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .res-card:hover { transform: none; }
+    }
+  </style>
+</head>
 <body data-instrument="skybound">
-<a class="skip-link" href="#main">Skip to content</a>
-    <!-- Navigation -->
-    <header class="nav">
-  <div class="nav-in">
-    <a class="nav-brand" href="index.html" aria-label="LaB Media : home">
-      <img class="nav-logo is-mark" src="images/TheLaB-mark.png" alt="LaB Media : back to the LaB" width="61" height="26">
-    </a>
-    <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
-      <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li class="nav-drop" data-current="true">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="/#playground">Playground</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="ideas.html">Story Generator</a>
-          <a href="sun.html">Golden Hour Helper</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="droneweather.html">SkyBound : Weather</a>
-          <a href="skybound.html" aria-current="page">SkyBound : Drone</a>
-        </div>
-      </li>
-      <li class="nav-drop">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">About
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="contact.html">About LaB</a>
+  <a class="skip" href="#main">Skip to pre-flight guide</a>
 
-          <hr class="nav-sep" aria-hidden="true">
-
-        </div>
-      </li>
-      </ul></nav>
-    <a class="crew-mark" href="https://crew.labmedia.work" aria-label="Crew access" title="Crew access"><i aria-hidden="true"></i><img src="assets/crew-mark.png" alt="" width="34" height="14"></a><div class="theme" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="dark"  aria-pressed="true"  title="Dark"><span class="sw sw-dark"></span><span class="vh">Dark</span></button>
-      <button type="button" data-theme-set="light" aria-pressed="false" title="Light"><span class="sw sw-light"></span><span class="vh">Light</span></button>
-      <button type="button" data-theme-set="sepia" aria-pressed="false" title="Sepia"><span class="sw sw-sepia"></span><span class="vh">Sepia</span></button>
-      <button type="button" data-theme-set="timber" aria-pressed="false" title="Timber"><span class="sw sw-timber"></span><span class="vh">Timber</span></button>
-      <button type="button" data-theme-set="forest" aria-pressed="false" title="Forest"><span class="sw sw-forest"></span><span class="vh">Forest</span></button>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="wordmark" href="/#playground" aria-label="Back to LaB Media Playground">
+        <span class="wordmark-arrow" aria-hidden="true">←</span>
+        <span>LaB Media</span>
+      </a>
+      <div class="mast-right">
+        <nav class="pair-switch" aria-label="Drone tools">
+          <a class="pair-link" href="droneweather.html">Drone Weather</a>
+          <a class="pair-link" href="skybound.html" aria-current="page">Drone Guide</a>
+        </nav>
+        <span class="mast-note">Playground / Drone guide</span>
+      </div>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-<nav class="instrument-dock" aria-label="Switch tools"><a href="sun.html?light=golden#sunStage" class="sky" aria-label="Light planner"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M3 32h66M10 32Q34 -9 61 32" stroke-dasharray="2 4"/><path d="M5 35l17-5 11 3 16-7 18 7"/><circle cx="44" cy="13" r="5" fill="currentColor"/></svg><span>Light</span></a><a href="ideas.html#concept" class="story" aria-label="Story generator"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 30 21)"><rect x="16" y="5" width="30" height="30" rx="2"/></g><rect x="25" y="6" width="30" height="29" rx="2"/><path d="M30 14h16m-16 6h12"/></svg><span>Story</span></a><a href="droneweather.html#wxSceneStage" class="wind" aria-label="Drone weather"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g class="moving"><path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/></g></svg><span>Weather</span></a><a href="skybound.html#flight-path" class="route" aria-label="Drone guide" aria-current="page"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M8 33C20 31 21 10 34 14s17 14 28-7" stroke-dasharray="2 3"/><circle cx="8" cy="33" r="3"/><g class="moving"><path d="m50 9 14-6-5 15-2-7z" fill="currentColor"/></g></svg><span>Guide</span></a></nav>
-<main id="main">
+  </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <h1>
-            <span><span style="color:var(--sky)">Sky</span><em>Bound</em></span>
-            <span class="hero-tagline">a resource by LaB Media</span>
-        </h1>
-        <p>Drone gear, FPV resources, and your path to Part 107 certification.</p>
-        <p class="hero-mine">
-          This is the path I actually walked : you can watch me still walking it over at<br>
-          <a href="https://www.youtube.com/@BobtastiCFPV" target="_blank" rel="noopener">BobtastiC FPV&nbsp;↗</a>.
-        </p>
-        <p class="hero-wx">
-          About to fly? Check live local conditions at <a href="droneweather.html">SkyBound Weather &amp; Safety &rarr;</a>
-        </p>
+  <main id="main" class="shell">
+    <div class="title-row">
+      <div>
+        <h1>Drone Guide<span class="mark">.</span></h1>
+        <p class="lede">Pre-flight checks and FAA rules up front, followed by the FPV &amp; Part 107 path Bobby actually walked — watch him still walking it on <a href="https://www.youtube.com/@BobtastiCFPV" target="_blank" rel="noopener">BobtastiC FPV ↗</a>.</p>
+      </div>
+      <div class="title-meta">
+        <span class="verified-pill"><i aria-hidden="true"></i>FAA rules checked Dec 23, 2026</span>
+        <a class="sub-pill" href="sun.html">Golden Hour <span aria-hidden="true">↗</span></a>
+        <a class="sub-pill" href="/#playground">Playground</a>
+      </div>
+    </div>
+
+    <!-- Band 1: Pre-Flight Deck (what you need right before launch, phone-first) -->
+    <section class="preflight-deck" aria-label="Pre-flight quick launch">
+      <div class="preflight-actions-col">
+        <div>
+          <span class="deck-kicker">Field deck · Start here before takeoff</span>
+          <h2 class="deck-title">Before you <em>launch.</em></h2>
+          <p class="deck-sub">Four checks to run on your phone before the props spin: local wind, pre-flight list, airspace authorization, and active TFRs.</p>
+        </div>
+
+        <div class="launch-grid">
+          <a class="launch-btn" href="droneweather.html">
+            <span class="launch-btn-top"><span>01 · Wind &amp; gusts</span><span class="live-wx-chip" id="liveWxChip" hidden><i aria-hidden="true"></i><span id="liveWxChipText">Live</span></span></span>
+            <strong>Check live Drone Weather ↗</strong>
+            <small id="liveWxSub">Steady wind, peak gusts, 260 ft flow &amp; 12-hour windows.</small>
+          </a>
+
+          <button class="launch-btn is-gold" type="button" data-open-flight-checklist aria-controls="lab-flight-checklist" aria-expanded="false">
+            <span class="launch-btn-top"><span>02 · Airframe &amp; site</span><span id="fcBadgeCount">0 / 18</span></span>
+            <strong>Open Pre-Flight Checklist</strong>
+            <small>18-point saved list: batteries, props, Remote ID, home point.</small>
+          </button>
+
+          <a class="launch-btn" href="https://www.faa.gov/uas/getting_started/b4ufly" target="_blank" rel="noopener">
+            <span class="launch-btn-top"><span>03 · Airspace &amp; LAANC</span><span>FAA</span></span>
+            <strong>B4UFLY &amp; LAANC Apps ↗</strong>
+            <small>Airspace Link, Aloft, AutoPylot, Avision, FlightLoop, UASidekick.</small>
+          </a>
+
+          <a class="launch-btn" href="https://tfr.faa.gov/" target="_blank" rel="noopener">
+            <span class="launch-btn-top"><span>04 · Restrictions</span><span>FAA</span></span>
+            <strong>Active TFR Map ↗</strong>
+            <small>Stadiums, VIPs, wildfires, and temporary airspace closures.</small>
+          </a>
+        </div>
+      </div>
+
+      <aside class="limits-col" aria-label="Part 107 pocket limits">
+        <div class="limits-head">
+          <h3>Part 107 pocket limits</h3>
+          <span>14 CFR Part 107</span>
+        </div>
+        <dl class="limits-list">
+          <div class="limit-row">
+            <dt>Max altitude</dt>
+            <dd><strong>400 ft AGL</strong> — or up to 400 ft above a structure when within 400 ft horizontally (lower in controlled airspace).</dd>
+          </div>
+          <div class="limit-row">
+            <dt>Weather mins</dt>
+            <dd><strong>3 statute miles</strong> flight visibility from control station; <strong>500 ft below</strong> &amp; <strong>2,000 ft horizontal</strong> from clouds.</dd>
+          </div>
+          <div class="limit-row">
+            <dt>Weight &amp; speed</dt>
+            <dd><strong>Under 55 lbs</strong> total with payload; <strong>100 mph</strong> (87 knots) max groundspeed.</dd>
+          </div>
+          <div class="limit-row">
+            <dt>VLOS &amp; FPV</dt>
+            <dd><strong>Unaided visual line of sight</strong> at all times (glasses/contacts OK). Flying FPV goggles requires a briefed Visual Observer.</dd>
+          </div>
+          <div class="limit-row">
+            <dt>Night &amp; twilight</dt>
+            <dd>Allowed without a waiver with updated training + <strong>anti-collision strobe visible for 3 SM</strong> (LAANC still required in controlled airspace).</dd>
+          </div>
+          <div class="limit-row">
+            <dt>Carry &amp; broadcast</dt>
+            <dd><strong>Remote Pilot cert</strong>, paper/digital <strong>registration</strong>, exterior ID label, and active <strong>Remote ID</strong>.</dd>
+          </div>
+        </dl>
+        <div class="limits-foot">Yield right-of-way to all crewed aircraft. Always verify controlled airspace before launch.</div>
+      </aside>
     </section>
 
-    <!-- Explanation Section -->
-    <div class="container">
-        <h2 id="flight-path" class="section-title">Start <em>Here</em></h2>
-        <p class="section-subtitle">SkyBound is a guided path: learn the basics, simulate before you buy, then build your kit and certification plan.</p>
+    <!-- Quick Jump Bar -->
+    <nav class="jump-bar" aria-label="Jump to guide section">
+      <a href="#rules"><span>01</span> FAA Rules</a>
+      <a href="#part107"><span>02</span> Part 107 Path</a>
+      <a href="#simulators"><span>03</span> Simulators</a>
+      <a href="#watch-learn"><span>04</span> Watch &amp; Learn</a>
+      <a href="#gear"><span>05</span> Gear</a>
+      <a href="#shops"><span>06</span> Shops</a>
+      <a href="#faa"><span>07</span> Official FAA Links</a>
+    </nav>
 
-        <div class="grid grid-4">
-            <a class="card" href="#simulators">
-                <div class="card-badge">01</div>
-                <h3>Simulators</h3>
-                <p>Fly safely, build muscle memory, and save money before you invest in hardware.</p>
-                <div class="card-meta">Confidence → Control<span class="card-go" aria-hidden="true">↓</span></div>
-            </a>
-            <a class="card" href="#watch-learn">
-                <div class="card-badge">02</div>
-                <h3>Watch &amp; Learn</h3>
-                <p>Follow trusted pilots and training channels that explain the why, not just the how.</p>
-                <div class="card-meta">Knowledge → Skill<span class="card-go" aria-hidden="true">↓</span></div>
-            </a>
-            <a class="card" href="#gear">
-                <div class="card-badge">03–04</div>
-                <h3>Gear &amp; Shops</h3>
-                <p>Start with radios, then goggles and drones. Buy from reputable vendors.</p>
-                <div class="card-meta">Setup → Flight<span class="card-go" aria-hidden="true">↓</span></div>
-            </a>
-            <a class="card" href="#part107">
-                <div class="card-badge">05</div>
-                <h3>Part 107</h3>
-                <p>Go legit with the FAA path and official resources to fly commercially.</p>
-                <div class="card-meta">Practice → Certification<span class="card-go" aria-hidden="true">↓</span></div>
-            </a>
+    <!-- Band 2: FAA Rules Breakdown -->
+    <div class="sec-head" id="rules">
+      <h2>FAA rules <em>that trip people up.</em></h2>
+      <p>Verified directly against faa.gov on Dec 23, 2026.</p>
+    </div>
+
+    <section aria-label="Part 107 and recreational rules comparison">
+      <div class="rules-compare">
+        <article class="rule-card is-part107">
+          <span class="rule-kicker">Commercial / non-recreational · 14 CFR Part 107</span>
+          <h3>Flying for work, clients, or anything beyond pure fun</h3>
+          <ul class="rule-bullets">
+            <li><strong>Register every drone — even under 250 g:</strong> $5 per drone on FAADroneZone, valid for 3 years. Label the exterior before flying.</li>
+            <li><strong>Remote ID is mandatory:</strong> Every Part 107 registered drone must broadcast Remote ID (built-in Standard Remote ID or add-on Broadcast Module) unless flying inside an FAA-Recognized Identification Area (FRIA).</li>
+            <li><strong>Certificate &amp; 24-month currency:</strong> Hold a Remote Pilot Certificate (16+ years old) and complete free online recurrent training (<code>ALC-677</code>) every 24 calendar months.</li>
+            <li><strong>No cross-transfer:</strong> A drone registered under Recreational cannot be flown under Part 107 without its own Part 107 registration.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card is-rec">
+          <span class="rule-kicker">Purely recreational · 49 U.S.C. § 44809</span>
+          <h3>Flying strictly for personal enjoyment</h3>
+          <ul class="rule-bullets">
+            <li><strong>TRUST is required for everyone:</strong> Pass the free online TRUST safety test through an FAA-approved test administrator and carry proof when flying.</li>
+            <li><strong>Sub-250 g (≤ 0.55 lb) exemption:</strong> Drones 250 g or less flown <em>exclusively</em> recreationally do not require FAA registration or Remote ID.</li>
+            <li><strong>Over 250 g:</strong> Register once on FAADroneZone ($5 covers all recreational drones in your inventory for 3 years), label each airframe, and comply with Remote ID (or fly at a FRIA).</li>
+            <li><strong>Safety guidelines &amp; airspace:</strong> Follow an FAA-recognized CBO&rsquo;s safety guidelines, stay at or below 400 ft AGL in Class G, and get LAANC authorization for controlled airspace.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="rules-trio">
+        <article class="rule-mini">
+          <h3>Remote ID: 3 ways to comply</h3>
+          <p>Fly a <strong>Standard Remote ID</strong> drone (built-in), attach an FAA-approved <strong>Remote ID Broadcast Module</strong> (must stay within VLOS), or fly inside a designated <strong>FRIA</strong>. List your drone or module serial number in <a href="https://faadronezone-access.faa.gov/" target="_blank" rel="noopener">FAADroneZone ↗</a>.</p>
+        </article>
+        <article class="rule-mini">
+          <h3>Controlled airspace &amp; over people</h3>
+          <p>Class B, C, D, and surface Class E require prior authorization via <a href="https://www.faa.gov/uas/getting_started/laanc" target="_blank" rel="noopener">LAANC ↗</a> or FAADroneZone — including at night. Flying over non-participants without a waiver requires meeting FAA Operations Over People Categories 1–4.</p>
+        </article>
+        <article class="rule-mini">
+          <h3>Accident reporting (§ 107.9)</h3>
+          <p>Report to the FAA via <a href="https://faadronezone-access.faa.gov/" target="_blank" rel="noopener">FAADroneZone ↗</a> within <strong>10 calendar days</strong> if an operation causes serious injury, loss of consciousness, or more than <strong>$500</strong> in damage to property other than the drone.</p>
+        </article>
+      </div>
+
+      <details class="audit-box">
+        <summary>
+          <span>FAA rule audit · Checked Dec 23, 2026 against faa.gov</span>
+          <span>What changed</span>
+        </summary>
+        <ul class="audit-list">
+          <li><strong>Fixed FAASafety.gov link label:</strong> The old guide labeled <code>cID=677</code> as "TRUST and Recurrent training." Course <code>ALC-677</code> is specifically Part 107 Recurrent training (every 24 calendar months); recreational TRUST is separate through FAA-approved administrators (<a href="https://www.faa.gov/uas/recreational_flyers/knowledge_test_updates" target="_blank" rel="noopener">faa.gov TRUST page ↗</a>).</li>
+          <li><strong>Completed the Part 107 steps:</strong> The old 4-step path ended at scheduling the PSI exam. Added Step 5 (submit FAA Form 8710-13 in IACRA with your 17-digit Exam ID, allowing up to 48 hours for results) and Step 6 (register each Part 107 drone on FAADroneZone for $5/3 years + Remote ID + 24-month recurrent training).</li>
+          <li><strong>Updated B4UFLY providers:</strong> FAA moved B4UFLY from a single app to six approved B4UFLY/LAANC service providers (Airspace Link, Aloft, AutoPylot, Avision, FlightLoop, UASidekick; FAA page updated Dec 2, 2026).</li>
+          <li><strong>Added missing pre-flight rules:</strong> Added the sub-250 g Part 107 vs. Recreational registration/Remote ID rule, 400 ft AGL + structure exception, 3 SM visibility / 500-below &amp; 2,000-horizontal cloud clearances, FPV Visual Observer requirement, 3 SM night/twilight anti-collision strobe rule, and 10-day / $500 accident reporting rule.</li>
+          <li><strong>Verified all official FAA URLs:</strong> Confirmed HTTP 200 on every FAA link (<code>commercial_operators</code>, <code>become_a_drone_pilot</code>, <code>uas_acs.pdf</code>, <code>remote_id</code>, <code>b4ufly</code>, <code>laanc</code>, <code>recreational_flyers</code>, <code>faadronezone-access</code>, <code>iacra</code>, <code>psiexams</code>, <code>faasafety ALC-677</code>, <code>tfr.faa.gov</code>).</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Band 3: Step-by-Step Guide & Resource Drawers -->
+    <div class="sec-head" id="flight-path">
+      <h2>Learn, build &amp; <em>certify.</em></h2>
+      <p>The step-by-step path from first simulator hours to Part 107 — tap any drawer to open.</p>
+    </div>
+
+    <div class="drawers-wrap">
+      <!-- Part 107 Path -->
+      <details class="guide-section" id="part107" open>
+        <summary>
+          <div class="drawer-head">
+            <span class="drawer-kicker">Certification</span>
+            <span class="drawer-title">Part 107 Path</span>
+            <span class="drawer-sub">Six steps from IACRA account to legal commercial flights and 24-month currency.</span>
+          </div>
+          <span class="drawer-toggle">6 steps</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">Step 01</span>
+              <h3>Get your FTN on IACRA</h3>
+              <p>Confirm eligibility (16+, read/write/speak English, fit to fly) and create an IACRA profile to receive your FAA Tracking Number before booking your exam.</p>
+              <div class="step-links">
+                <a class="step-link" href="https://iacra.faa.gov/IACRA/Default.aspx" target="_blank" rel="noopener">Open IACRA ↗</a>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">Step 02</span>
+              <h3>Study the official ACS</h3>
+              <p>Review the FAA Unmanned Aircraft Systems Airman Certification Standards so you know every airspace, weather, and regulation topic on the UAG exam.</p>
+              <div class="step-links">
+                <a class="step-link" href="https://www.faa.gov/sites/faa.gov/files/training_testing/testing/acs/uas_acs.pdf" target="_blank" rel="noopener">UAS ACS PDF ↗</a>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">Step 03</span>
+              <h3>Prep with proven instructors</h3>
+              <p>Drill sectional charts, METAR/TAF weather, airspace classes, loading, and night rules using free YouTube courses or structured paid test prep.</p>
+              <div class="step-links">
+                <a class="step-link" href="https://www.youtube.com/@MrMigsClassroom" target="_blank" rel="noopener">Free: Mr. Migs ↗</a>
+                <a class="step-link" href="https://www.youtube.com/@mikesytes" target="_blank" rel="noopener">Free: Mike Sytes ↗</a>
+                <a class="step-link" href="https://kingschools.com/drone-pilot-license-test-prep-course" target="_blank" rel="noopener">Paid: King Schools ↗</a>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">Step 04</span>
+              <h3>Pass the UAG exam at PSI</h3>
+              <p>Book your in-person Unmanned Aircraft General — Small (UAG) test at an FAA-approved PSI testing center. Bring a valid government-issued photo ID.</p>
+              <div class="step-links">
+                <a class="step-link" href="https://faa.psiexams.com/faa/login" target="_blank" rel="noopener">Schedule via PSI ↗</a>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">Step 05</span>
+              <h3>Submit Form 8710-13 in IACRA</h3>
+              <p>Log back into IACRA (allow up to 48 hours for your 17-digit Exam ID to appear), submit Form 8710-13 for Remote Pilot, clear TSA screening, and print your temporary cert.</p>
+              <div class="step-links">
+                <a class="step-link" href="https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot" target="_blank" rel="noopener">Full FAA steps ↗</a>
+              </div>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">Step 06</span>
+              <h3>Register drones &amp; stay current</h3>
+              <p>Register every Part 107 drone on FAADroneZone ($5 each, 3 years) with its Remote ID serial, label the frame, and take free online recurrent training every 24 calendar months.</p>
+              <div class="step-links">
+                <a class="step-link" href="https://faadronezone-access.faa.gov/" target="_blank" rel="noopener">FAADroneZone ↗</a>
+                <a class="step-link" href="https://www.faasafety.gov/gslac/ALC/CourseLanding.aspx?cID=677" target="_blank" rel="noopener">Recurrent ALC-677 ↗</a>
+              </div>
+            </article>
+          </div>
         </div>
+      </details>
+
+      <!-- Simulators -->
+      <details class="guide-section" id="simulators">
+        <summary>
+          <div class="drawer-head">
+            <span class="drawer-kicker">Step 01 · Practice first</span>
+            <span class="drawer-title">Simulators</span>
+            <span class="drawer-sub">Train your thumbs before buying a quad — sim time saves props, frames, and nerves.</span>
+          </div>
+          <span class="drawer-toggle">5 sims</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="res-grid">
+            <a class="res-card" href="https://store.steampowered.com/app/410340/Liftoff_FPV_Drone_Racing/" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Liftoff</h4><span class="res-tag">Steam</span></div><p>The most popular FPV sim for freestyle and muscle memory training.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://steamcommunity.com/app/1881200" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Tryp FPV</h4><span class="res-tag">Steam</span></div><p>Freestyle-first sim with cinematic environments and flow-focused flying.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.velocidrone.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>VelociDrone</h4><span class="res-tag">Desktop</span></div><p>Racing-focused sim with deep tuning and multiplayer options.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://store.steampowered.com/app/1682970/Uncrashed__FPV_Drone_Simulator/" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Uncrashed</h4><span class="res-tag">Steam</span></div><p>Freestyle-heavy sim with fast load times and smooth feel.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://fpvlogic.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>FPV Logic</h4><span class="res-tag">Desktop</span></div><p>Adjustable sim for practice sessions, throttle control, and line choice.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+          </div>
         </div>
+      </details>
 
-    <!-- Simulators Section -->
-    <div class="container">
-        <details class="section" id="simulators">
-            <summary class="section-summary">
-                <div class="summary-left">
-                    <div class="summary-kicker">Step 1</div>
-                    <div class="summary-title">Simulators</div>
-                    <div class="section-subtitle" style="margin: 0;">Train your reflexes before buying hardware. Sim time makes every first flight safer.</div>
-                </div>
-                <div class="summary-right" aria-hidden="true"></div>
-            </summary>
+      <!-- Watch & Learn -->
+      <details class="guide-section" id="watch-learn">
+        <summary>
+          <div class="drawer-head">
+            <span class="drawer-kicker">Step 02 · Study &amp; inspiration</span>
+            <span class="drawer-title">Watch &amp; Learn</span>
+            <span class="drawer-sub">Trusted pilots who explain the why, plus focused Part 107 study channels.</span>
+          </div>
+          <span class="drawer-toggle">7 channels</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="res-grid">
+            <a class="res-card is-featured" href="https://www.youtube.com/@JoshuaBardwell" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Joshua Bardwell</h4><span class="res-tag">Start here</span></div><p>The "Godfather" of FPV. Deep dives into gear, building, Betaflight setup, and troubleshooting.</p></div>
+              <span class="res-go">Watch on YouTube ↗</span>
+            </a>
+          </div>
 
-            <div style="margin-top: 2rem;">
-                <div class="resource-list" id="simulators-list">
-                    <!-- Simulators will be inserted here by JavaScript -->
-                </div>
+          <p class="sub-group-title">Watch · Freestyle, reviews &amp; flight feel</p>
+          <div class="res-grid">
+            <a class="res-card" href="https://www.dji.com/camera-drones" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>DJI</h4><span class="res-tag">Ecosystem</span></div><p>Official channel for the industry-leading camera drone ecosystem.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.youtube.com/@CAPTAINDRONE798" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>CAPTAIN DRONE</h4><span class="res-tag">Reviews</span></div><p>Comprehensive FPV tutorials, reviews, and high-quality flight content.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.youtube.com/@MrSteeleFPV" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Mr Steele</h4><span class="res-tag">Freestyle</span></div><p>Legendary FPV freestyle. The gold standard for cinematic movement.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.youtube.com/@BOTGRINDER" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>BOTGRINDER</h4><span class="res-tag">Freestyle</span></div><p>Aggressive freestyle, raw energy, and pure FPV inspiration.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+          </div>
+
+          <p class="sub-group-title">Learn · Part 107 &amp; airspace study</p>
+          <div class="res-grid">
+            <a class="res-card" href="https://www.youtube.com/@mikesytes" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Mike Sytes (Part 107)</h4><span class="res-tag">Study</span></div><p>Walkthroughs and practical guidance for the Part 107 exam.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.youtube.com/@MrMigsClassroom" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Mr. Migs Classroom</h4><span class="res-tag">Study</span></div><p>Structured classroom-style lessons covering everything in the Part 107.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Gear -->
+      <details class="guide-section" id="gear">
+        <summary>
+          <div class="drawer-head">
+            <span class="drawer-kicker">Step 03 · Build your kit</span>
+            <span class="drawer-title">Gear</span>
+            <span class="drawer-sub">Start with a radio for the sim, then goggles and cinewhoops or sub-250g quads.</span>
+          </div>
+          <span class="drawer-toggle">9 items</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="filter-row">
+            <div class="filter-tabs" role="group" aria-label="Filter gear by category">
+              <button type="button" class="filter-tab" data-filter="radio" aria-pressed="true">Radios</button>
+              <button type="button" class="filter-tab" data-filter="goggles" aria-pressed="false">Goggles</button>
+              <button type="button" class="filter-tab" data-filter="drone" aria-pressed="false">Drones</button>
+              <button type="button" class="filter-tab" data-filter="all" aria-pressed="false">All</button>
             </div>
-        </details>
+            <p class="gear-note">Sub-250 g drones still need FAA registration &amp; Remote ID when flown under Part 107.</p>
+          </div>
 
-        <details class="section" id="watch-learn">
-            <summary class="section-summary">
-                <div class="summary-left">
-                    <div class="summary-kicker">Step 2</div>
-                    <div class="summary-title">Watch & Learn</div>
-                    <div class="section-subtitle" style="margin: 0;">Learn from the best, then dive into focused watch and study tracks.</div>
-                </div>
-                <div class="summary-right" aria-hidden="true"></div>
-            </summary>
+          <div class="res-grid" id="products-grid">
+            <a class="res-card" data-category="radio" href="https://www.amazon.com/RadioMaster-Pocket-Portable-Remote-Controller/dp/B0DF45P8B6?" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>RadioMaster Pocket</h4><span class="gear-badge">Beginner Choice</span></div><p>Portable, powerful, and affordable. The perfect entry point for any FPV pilot.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="radio" href="https://amzn.to/4jOt4Ig" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>RadioMaster Boxer Crush</h4><span class="res-tag">Radio</span></div><p>High-performance ELRS radio with full-size gimbals and incredible range.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="radio" href="https://amzn.to/4pUCGmm" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>RadioMaster TX15 2.4GHz</h4><span class="res-tag">Radio</span></div><p>A solid, versatile radio controller for standard drone connectivity.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="goggles" href="https://amzn.to/4pTmOR3" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>DJI Goggles 3</h4><span class="res-tag">Goggles</span></div><p>High-definition digital FPV goggles with real-view PiP and ultra-low latency transmission.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="goggles" href="https://amzn.to/4bcB2c8" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>DJI Goggles N3</h4><span class="res-tag">Goggles</span></div><p>Immersive digital FPV experience from DJI, designed for comfort and clarity.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="drone" href="https://betafpv.com/collections/betafpv-naked-camera-series/products/pavo-femto-brushless-whoop-quadcopter" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>BetaFPV Pavo Femto</h4><span class="gear-badge">Micro King</span></div><p>Ultra-light brushless whoop. Note: Requires DJI O4 Air Unit for digital FPV.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="drone" href="https://betafpv.com/collections/betafpv-naked-camera-series/products/pavo20-pro-brushless-whoop-quadcopter?variant=42022567477382" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>BetaFPV Pavo 20 Pro</h4><span class="res-tag">Drone</span></div><p>Cinewhoop for DJI O4 Air Unit. Pro-grade performance in a compact frame.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="drone" href="https://betafpv.com/collections/betafpv-naked-camera-series/products/pavo20-pro-ii-brushless-whoop-quadcopter" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>BetaFPV Pavo 20 Pro II</h4><span class="res-tag">Drone</span></div><p>Next-gen Pavo 20. Note: Requires DJI O4 Pro Unit for maximum imaging quality.</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+            <a class="res-card" data-category="drone" href="https://www.getfpv.com/beginner-diy-fpv-drone-kit-qav-s-2-sub-250-joshua-bardwell-se-3-hd-ready.html" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>QAV-S 2 Sub-250 Bardwell SE</h4><span class="res-tag">DIY Kit</span></div><p>The definitive 3" DIY kit by Joshua Bardwell. Sub-250 g weight. (Does not include O4 Pro Unit).</p></div>
+              <span class="res-go">View product ↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
 
-            <div style="margin-top: 2rem;">
-                <div class="resource-list" id="featured-channel">
-                    <!-- Featured channel will be inserted here by JavaScript -->
-                </div>
+      <!-- Shops -->
+      <details class="guide-section" id="shops">
+        <summary>
+          <div class="drawer-head">
+            <span class="drawer-kicker">Step 04 · Trusted vendors</span>
+            <span class="drawer-title">Shops</span>
+            <span class="drawer-sub">Reputable US and direct retailers for FPV parts, batteries, and camera drones.</span>
+          </div>
+          <span class="drawer-toggle">5 shops</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="res-grid">
+            <a class="res-card" href="https://www.getfpv.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>GetFPV</h4><span class="res-tag">US Retailer</span></div><p>Major US retailer for all things FPV.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.racedayquads.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>RaceDayQuads</h4><span class="res-tag">US Retailer</span></div><p>Fast shipping and a massive inventory.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://pyrodrone.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Pyrodrone</h4><span class="res-tag">US Retailer</span></div><p>Premium FPV components and parts.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://betafpv.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>BetaFPV</h4><span class="res-tag">Direct</span></div><p>Direct from the micro drone specialists.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+            <a class="res-card" href="https://www.dji.com" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>DJI Store</h4><span class="res-tag">Direct</span></div><p>Official source for DJI drones and gear.</p></div>
+              <span class="res-go">Visit ↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
 
-                <h3 class="section-title" style="margin-top: 2.5rem; font-size: 2rem;">Watch</h3>
-                <p class="section-subtitle">Freestyle, reviews, and inspiration to sharpen your eye.</p>
-                <div class="resource-list" id="watch-list">
-                    <!-- Watch channels will be inserted here by JavaScript -->
-                </div>
-
-                <h3 class="section-title" style="margin-top: 2.5rem; font-size: 2rem;">Learn</h3>
-                <p class="section-subtitle">Study-first channels to prep for knowledge tests and airspace rules.</p>
-                <div class="resource-list" id="learn-list">
-                    <!-- Learn channels will be inserted here by JavaScript -->
-                </div>
-            </div>
-        </details>
-
-        <details class="section" id="gear">
-            <summary class="section-summary">
-                <div class="summary-left">
-                    <div class="summary-kicker">Step 3</div>
-                    <div class="summary-title">Gear</div>
-                    <div class="section-subtitle" style="margin: 0;">Curated equipment for FPV and drone work.</div>
-                </div>
-                <div class="summary-right" aria-hidden="true"></div>
-            </summary>
-
-            <div style="margin-top: 2rem;">
-                <div class="filter-tabs">
-                    <button class="filter-tab active" data-filter="radio">Radios</button>
-                    <button class="filter-tab" data-filter="goggles">Goggles</button>
-                    <button class="filter-tab" data-filter="drone">Drones</button>
-                    <button class="filter-tab" data-filter="all">All</button>
-                </div>
-
-                <div class="grid grid-3" id="products-grid">
-                    <!-- Products will be inserted here by JavaScript -->
-                </div>
-            </div>
-        </details>
-
-        <details class="section" id="shops">
-            <summary class="section-summary">
-                <div class="summary-left">
-                    <div class="summary-kicker">Step 4</div>
-                    <div class="summary-title">Shops</div>
-                    <div class="section-subtitle" style="margin: 0;">Where to buy FPV gear (reputable vendors).</div>
-                </div>
-                <div class="summary-right" aria-hidden="true"></div>
-            </summary>
-
-            <div style="margin-top: 2rem;">
-                <div class="resource-list" id="shops-list">
-                    <!-- Shops will be inserted here by JavaScript -->
-                </div>
-            </div>
-        </details>
-
-        <details class="section" id="part107">
-            <summary class="section-summary">
-                <div class="summary-left">
-                    <div class="summary-kicker">Step 5</div>
-                    <div class="summary-title">Part 107 Path</div>
-                    <div class="section-subtitle" style="margin: 0;">Your roadmap to commercial drone certification.</div>
-                </div>
-                <div class="summary-right" aria-hidden="true"></div>
-            </summary>
-
-            <div style="margin-top: 2rem;">
-                <div class="steps">
-                    <div class="step-card">
-                        <h3>Register on IACRA</h3>
-                        <p>Create an account on the Integrated Airman Certification and Rating Application to get your FAA Tracking Number (FTN).</p>
-                        <div class="step-links">
-                            <a href="https://iacra.faa.gov/IACRA/Default.aspx" target="_blank" class="step-link" rel="noopener">Go to IACRA</a>
-                        </div>
-                    </div>
-
-                    <div class="step-card">
-                        <h3>Study the ACS</h3>
-                        <p>Review the Airman Certification Standards to know exactly what concepts will be tested.</p>
-                        <div class="step-links">
-                            <a href="https://www.faa.gov/sites/faa.gov/files/training_testing/testing/acs/uas_acs.pdf" target="_blank" class="step-link" rel="noopener">Download ACS PDF</a>
-                        </div>
-                    </div>
-
-                    <div class="step-card">
-                        <h3>Prep with Experts</h3>
-                        <p>Master aviation weather, sectional charts, and laws. Choose a path that fits your budget.</p>
-                        <div class="step-links">
-                            <a href="https://www.youtube.com/@MrMigsClassroom" target="_blank" class="step-link" rel="noopener">Free: Mr. Migs (YT)</a>
-                            <a href="https://www.youtube.com/@mikesytes" target="_blank" class="step-link" rel="noopener">Free: Mike Sytes (YT)</a>
-                            <a href="https://kingschools.com/drone-pilot-license-test-prep-course" target="_blank" class="step-link" rel="noopener">Paid: King Schools</a>
-                        </div>
-                    </div>
-
-                    <div class="step-card">
-                        <h3>Schedule PSI Test</h3>
-                        <p>Book your in-person knowledge exam at a certified testing center via the official portal.</p>
-                        <div class="step-links">
-                            <a href="https://faa.psiexams.com/faa/login" target="_blank" class="step-link" rel="noopener">Schedule via PSI</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </details>
-
-        <details class="section" id="faa">
-            <summary class="section-summary">
-                <div class="summary-left">
-                    <div class="summary-kicker">Reference</div>
-                    <div class="summary-title">Official FAA Links</div>
-                    <div class="section-subtitle" style="margin: 0;">Government resources for certification.</div>
-                </div>
-                <div class="summary-right" aria-hidden="true"></div>
-            </summary>
-
-            <div style="margin-top: 2rem;">
-                <div class="resource-list" id="official-links">
-                    <!-- Official links will be inserted here by JavaScript -->
-                </div>
-            </div>
-        </details>
+      <!-- Official FAA Links -->
+      <details class="guide-section" id="faa">
+        <summary>
+          <div class="drawer-head">
+            <span class="drawer-kicker">Reference · Checked Dec 23, 2026</span>
+            <span class="drawer-title">Official FAA Links</span>
+            <span class="drawer-sub">Direct government portals for registration, airspace, testing, Remote ID, and currency.</span>
+          </div>
+          <span class="drawer-toggle">9 links</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="res-grid">
+            <a class="res-card" href="https://faadronezone-access.faa.gov/" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>FAADroneZone</h4><span class="res-tag">Register</span></div><p>Register drones ($5 / 3 yrs), enter Remote ID serials, request waivers, and file accident reports.</p></div>
+              <span class="res-go">Open portal ↗</span>
+            </a>
+            <a class="res-card" href="https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Become a Drone Pilot</h4><span class="res-tag">Part 107</span></div><p>Official FAA step-by-step path for first-time Remote Pilots and 24-month recency.</p></div>
+              <span class="res-go">Read rules ↗</span>
+            </a>
+            <a class="res-card" href="https://www.faa.gov/uas/getting_started/remote_id" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Remote ID</h4><span class="res-tag">Compliance</span></div><p>Standard Remote ID, Broadcast Modules, and FAA-Recognized Identification Areas (FRIAs).</p></div>
+              <span class="res-go">Read rules ↗</span>
+            </a>
+            <a class="res-card" href="https://www.faa.gov/uas/getting_started/b4ufly" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>B4UFLY &amp; LAANC</h4><span class="res-tag">Airspace</span></div><p>Six FAA-approved desktop and mobile service providers for airspace status and LAANC authorizations.</p></div>
+              <span class="res-go">Check providers ↗</span>
+            </a>
+            <a class="res-card" href="https://tfr.faa.gov/" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>FAA TFR List</h4><span class="res-tag">Airspace</span></div><p>Active Temporary Flight Restrictions nationwide before every flight.</p></div>
+              <span class="res-go">Check TFRs ↗</span>
+            </a>
+            <a class="res-card" href="https://iacra.faa.gov/IACRA/Default.aspx" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>IACRA System</h4><span class="res-tag">Certification</span></div><p>Get your FTN and file FAA Form 8710-13 after passing your UAG knowledge test.</p></div>
+              <span class="res-go">Open IACRA ↗</span>
+            </a>
+            <a class="res-card" href="https://faa.psiexams.com/faa/login" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>FAA PSI Exams</h4><span class="res-tag">Testing</span></div><p>Schedule your in-person Part 107 Unmanned Aircraft General (UAG) exam.</p></div>
+              <span class="res-go">Schedule test ↗</span>
+            </a>
+            <a class="res-card" href="https://www.faasafety.gov/gslac/ALC/CourseLanding.aspx?cID=677" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>Part 107 Recurrent (ALC-677)</h4><span class="res-tag">Currency</span></div><p>Free FAASTeam online course to maintain Part 107 currency every 24 calendar months.</p></div>
+              <span class="res-go">Start course ↗</span>
+            </a>
+            <a class="res-card" href="https://www.faa.gov/uas/recreational_flyers/knowledge_test_updates" target="_blank" rel="noopener">
+              <div><div class="res-top"><h4>TRUST (Recreational)</h4><span class="res-tag">Recreational</span></div><p>Free mandatory safety test for recreational flyers through FAA-approved test administrators.</p></div>
+              <span class="res-go">Find TRUST ↗</span>
+            </a>
+          </div>
+        </div>
+      </details>
     </div>
 
-    <script>
-        // Data from constants
-        const PRODUCTS = [
-            { id: 'g3', name: 'DJI Goggles 3', description: 'High-definition digital FPV goggles with real-view PiP and ultra-low latency transmission.', link: 'https://amzn.to/4pTmOR3', category: 'goggles' },
-            { id: 'gn3', name: 'DJI Goggles N3', description: 'Immersive digital FPV experience from DJI, designed for comfort and clarity.', link: 'https://amzn.to/4bcB2c8', category: 'goggles' },
-            { id: 'rpocket', name: 'RadioMaster Pocket', description: 'Portable, powerful, and affordable. The perfect entry point for any FPV pilot.', link: 'https://www.amazon.com/RadioMaster-Pocket-Portable-Remote-Controller/dp/B0DF45P8B6?', category: 'radio', badge: 'Beginner Choice' },
-            { id: 'rcboxer', name: 'RadioMaster Boxer Crush', description: 'High-performance ELRS radio with full-size gimbals and incredible range.', link: 'https://amzn.to/4jOt4Ig', category: 'radio' },
-            { id: 'tx15', name: 'RadioMaster TX15 2.4GHz', description: 'A solid, versatile radio controller for standard drone connectivity.', link: 'https://amzn.to/4pUCGmm', category: 'radio' },
-            { id: 'femto', name: 'BetaFPV Pavo Femto', description: 'Ultra-light brushless whoop. Note: Requires DJI O4 Air Unit for digital FPV.', link: 'https://betafpv.com/collections/betafpv-naked-camera-series/products/pavo-femto-brushless-whoop-quadcopter', category: 'drone', badge: 'Micro King' },
-            { id: 'pavo20pro', name: 'BetaFPV Pavo 20 Pro', description: 'Cinewhoop for DJI O4 Air Unit. Pro-grade performance in a compact frame.', link: 'https://betafpv.com/collections/betafpv-naked-camera-series/products/pavo20-pro-brushless-whoop-quadcopter?variant=42022567477382', category: 'drone' },
-            { id: 'pavo20pro2', name: 'BetaFPV Pavo 20 Pro II', description: 'Next-gen Pavo 20. Note: Requires DJI O4 Pro Unit for maximum imaging quality.', link: 'https://betafpv.com/collections/betafpv-naked-camera-series/products/pavo20-pro-ii-brushless-whoop-quadcopter', category: 'drone' },
-            { id: 'qavs2', name: 'QAV-S 2 Sub-250 Bardwell SE', description: 'The definitive 3" DIY kit by Joshua Bardwell. Sub-250g weight. (Does not include O4 Pro Unit).', link: 'https://www.getfpv.com/beginner-diy-fpv-drone-kit-qav-s-2-sub-250-joshua-bardwell-se-3-hd-ready.html', category: 'drone' }
-        ];
-
-        const SHOPS = [
-            { name: 'GetFPV', description: 'Major US retailer for all things FPV.', url: 'https://www.getfpv.com' },
-            { name: 'RaceDayQuads', description: 'Fast shipping and a massive inventory.', url: 'https://www.racedayquads.com' },
-            { name: 'Pyrodrone', description: 'Premium FPV components and parts.', url: 'https://pyrodrone.com' },
-            { name: 'BetaFPV', description: 'Direct from the micro drone specialists.', url: 'https://betafpv.com' },
-            { name: 'DJI Store', description: 'Official source for DJI drones and gear.', url: 'https://www.dji.com' }
-        ];
-
-        const OFFICIAL_LINKS = [
-            { name: 'FAA Drone Certification', description: 'Official FAA path for Part 107.', url: 'https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot' },
-            { name: 'FAA PSI Exams', description: 'Login and schedule your knowledge test.', url: 'https://faa.psiexams.com/faa/login' },
-            { name: 'IACRA System', description: 'Official application for your certificate.', url: 'https://iacra.faa.gov/IACRA/Default.aspx' },
-            { name: 'FAA Safety Course', description: 'TRUST and Recurrent training portal.', url: 'https://www.faasafety.gov/gslac/ALC/CourseLanding.aspx?cID=677' },
-            { name: 'UAS ACS PDF', description: 'Airman Certification Standards (The Syllabus).', url: 'https://www.faa.gov/sites/faa.gov/files/training_testing/testing/acs/uas_acs.pdf' }
-        ];
-
-        // Render functions
-        function renderProducts(filter = 'all') {
-            const grid = document.getElementById('products-grid');
-            const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
-
-            grid.innerHTML = filtered.map(product => `
-                <div class="card" data-category="${product.category}">
-                    ${product.badge ? `<div class="card-badge">${product.badge}</div>` : ''}
-                    <h3>${product.name}</h3>
-                    <p>${product.description}</p>
-                    <a href="${product.link}" target="_blank" class="card-link" rel="noopener">View Product</a>
-                </div>
-            `).join('');
-        }
-
-        function renderResourceList(items, containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) {
-                return;
-            }
-
-            const existingItems = container.querySelectorAll('.resource-item');
-            if (existingItems.length) {
-                return;
-            }
-
-            container.innerHTML = items.map(item => `
-                <div class="resource-item ${item.isLaBPick ? 'lab-pick' : ''}">
-                    <div class="resource-info">
-                        <h4>${item.name}</h4>
-                        <p>${item.description}</p>
-                    </div>
-                    <a href="${item.url}" target="_blank" class="resource-link-btn" rel="noopener">Visit</a>
-                </div>
-            `).join('');
-        }
-
-        // Filter tabs
-        document.querySelectorAll('.filter-tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                renderProducts(tab.dataset.filter);
-            });
-        });
-
-        const FEATURED_CHANNEL = [
-            { name: 'Joshua Bardwell', description: 'The "Godfather" of FPV. Deep dives into gear, building, and troubleshooting.', url: 'https://www.youtube.com/@JoshuaBardwell' }
-        ];
-
-        const WATCH_CHANNELS = [
-            { name: 'DJI', description: 'Official channel for the industry-leading camera drone ecosystem.', url: 'https://www.dji.com/camera-drones' },
-            { name: 'CAPTAIN DRONE', description: 'Comprehensive FPV tutorials, reviews, and high-quality flight content.', url: 'https://www.youtube.com/@CAPTAINDRONE798' },
-            { name: 'Mr Steele', description: 'Legendary FPV freestyle. The gold standard for cinematic movement.', url: 'https://www.youtube.com/@MrSteeleFPV' },
-            { name: 'BOTGRINDER', description: 'Aggressive freestyle, raw energy, and pure FPV inspiration.', url: 'https://www.youtube.com/@BOTGRINDER' }
-        ];
-
-        const LEARN_CHANNELS = [
-            { name: 'Mike Sytes (Part 107)', description: 'Walkthroughs and practical guidance for the Part 107 exam.', url: 'https://www.youtube.com/@mikesytes' },
-            { name: 'Mr. Migs Classroom', description: 'Structured classroom-style lessons covering everything in the Part 107.', url: 'https://www.youtube.com/@MrMigsClassroom' }
-        ];
-
-        const SIMULATORS = [
-            { name: 'Liftoff', description: 'The most popular FPV sim for freestyle and muscle memory training.', url: 'https://store.steampowered.com/app/410340/Liftoff_FPV_Drone_Racing/' },
-            { name: 'Tryp FPV', description: 'Freestyle-first sim with cinematic environments and flow-focused flying.', url: 'https://steamcommunity.com/app/1881200' },
-            { name: 'VelociDrone', description: 'Racing-focused sim with deep tuning and multiplayer options.', url: 'https://www.velocidrone.com' },
-            { name: 'Uncrashed', description: 'Freestyle-heavy sim with fast load times and smooth feel.', url: 'https://store.steampowered.com/app/1682970/Uncrashed__FPV_Drone_Simulator/' },
-            { name: 'FPV Logic', description: 'Adjustable sim for practice sessions, throttle control, and line choice.', url: 'https://fpvlogic.com' }
-        ];
-
-        // Initial render
-        renderProducts('radio');
-        renderResourceList(FEATURED_CHANNEL, 'featured-channel');
-        renderResourceList(WATCH_CHANNELS, 'watch-list');
-        renderResourceList(LEARN_CHANNELS, 'learn-list');
-        renderResourceList(SIMULATORS, 'simulators-list');
-        renderResourceList(SHOPS, 'shops-list');
-        renderResourceList(OFFICIAL_LINKS, 'official-links');
-
-        /* The old nav's JS lived here : ~80 lines driving #menuToggle and
-           .nav-dropdown, neither of which exists since the shared nav landed.
-           It threw a TypeError on every page load and killed the rest of this
-           script block. The replacement nav has its own handler further down. */
-    </script>
-    </main>
-</div>
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-top">
-      <div>
-        <img class="foot-mark" src="images/TheLaB-mark.png" alt="The LaB" width="122" height="52" loading="lazy" decoding="async">
-        <p class="foot-blurb">A small film studio and a public notebook, run out of Shelby Township, Michigan.</p>
+    <footer class="foot">
+      <p class="foot-source">FAA rules &amp; official links checked against faa.gov on Dec 23, 2026 · Not a legal document — if anything here disagrees with FAA.gov or 14 CFR Part 107, the FAA is right.</p>
+      <p class="foot-disclaimer">Check local wind, controlled airspace (LAANC), and active TFRs before every flight. Companion live wind &amp; gust readout lives on <a href="droneweather.html">Drone Weather</a>.</p>
+      <div class="foot-bottom">
+        <span>Made in Shelby Twp, MI · © 2026 LaB Media</span>
+        <nav class="foot-nav" aria-label="Playground links">
+          <a href="/#playground">Playground</a>
+          <a href="droneweather.html">Drone weather</a>
+          <a href="sun.html">Golden Hour</a>
+          <a href="room-light.html">Room Light</a>
+          <a href="/">LaB Viewfinder</a>
+        </nav>
       </div>
-      <div class="foot-col">
-        <h3>Resources</h3>
-        <ul>
-          <li><a href="resources.html">The Notebook</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Tools</h3>
-        <ul>
-          <li><a href="/#playground">Playground</a></li>
-          <li><a href="ideas.html">Story Generator</a></li>
-          <li><a href="sun.html">Golden Hour</a></li>
-          <li><a href="droneweather.html">SkyBound : Weather</a></li>
-          <li><a href="skybound.html" aria-current="page">SkyBound : Drone</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Studio</h3>
-        <ul>
-          <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="contact.html">About LaB</a></li>
+    </footer>
+  </main>
 
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Elsewhere</h3>
-        <ul>
-          <li><a href="https://www.youtube.com/@ThisIsLabMedia" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://instagram.com/thisislabmedia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/baldwinrobert" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bot">
-      <span class="made">Made in Shelby Twp, MI<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-      <span class="visits" id="visitCount" hidden></span>
-      <span class="made">© 2026 LaB Media<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-    </div>
-  </div>
-</footer>
+  <script>
+  (function(){
+    'use strict';
 
-<script>
-(function(){
-  var t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
-  var desktop=function(){return window.innerWidth>760};
-
-  if(t&&l){t.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=t.getAttribute('aria-expanded')==='true';
-    t.setAttribute('aria-expanded',String(!open));
-    l.setAttribute('data-open',String(!open));
-  });}
-
-  function setOpen(d,on){
-    d.setAttribute('data-open',String(on));
-    d.querySelector('.nav-drop-btn').setAttribute('aria-expanded',String(on));
-    if(!on) d.removeAttribute('data-pinned');
-  }
-  function closeAll(except){
-    document.querySelectorAll('.nav-drop').forEach(function(o){ if(o!==except) setOpen(o,false); });
-  }
-
-  document.querySelectorAll('.nav-drop').forEach(function(d){
-    var b=d.querySelector('.nav-drop-btn');
-
-    /* Click pins it open, so hovering away can't yank it shut mid-reach. */
-    b.addEventListener('click',function(e){
-      e.stopPropagation();
-      var open=d.getAttribute('data-open')==='true';
-      var pinned=d.hasAttribute('data-pinned');
-      closeAll(d);
-      if(open&&pinned){ setOpen(d,false); }
-      else { setOpen(d,true); d.setAttribute('data-pinned','1'); }
-    });
-
-    d.addEventListener('mouseenter',function(){ if(desktop()){ closeAll(d); setOpen(d,true); } });
-    d.addEventListener('mouseleave',function(){
-      if(desktop() && !d.hasAttribute('data-pinned')) setOpen(d,false);
-    });
-
-    /* Keyboard, handled in JS rather than by a CSS :focus-within rule.
-       That rule used to force the menu visible whenever anything inside the
-       drop had focus : which meant clicking the button to CLOSE it set
-       data-open="false" and aria-expanded="false" while the menu stayed on
-       screen, because the button you just clicked still had focus. The menu
-       then hung there until you clicked somewhere else entirely. Routing
-       focus through the same setOpen() the mouse uses keeps one source of
-       truth. focusin fires before click, so the toggle still works: the
-       first click opens and pins, the second closes for real. */
-    d.addEventListener('focusin',function(){ closeAll(d); setOpen(d,true); });
-    d.addEventListener('focusout',function(){
-      setTimeout(function(){
-        if(!d.contains(document.activeElement)) setOpen(d,false);
-      },0);
-    });
-
-    /* following a link should never leave a menu hanging open */
-    d.querySelectorAll('.nav-drop-menu a').forEach(function(a){
-      a.addEventListener('click',function(){ setOpen(d,false); });
-    });
-  });
-
-  document.addEventListener('click',function(){ closeAll(null); });
-
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='Escape')return;
-    closeAll(null);
-    if(t){t.setAttribute('aria-expanded','false');l.setAttribute('data-open','false');}
-  });
-})();
-</script>
-
-<script>
-/* Theme switch : remembers the choice, falls back to dark */
-(function(){
-  var root=document.documentElement, KEY='lab-theme-v2';
-  var btns=[].slice.call(document.querySelectorAll('[data-theme-set]'));
-  if(!btns.length)return;
-
-  function apply(t,save){
-    if(t==='dark') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeSet===t))});
-    if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
-  }
-
-  var saved='dark';
-  try{saved=localStorage.getItem(KEY)||'dark'}catch(e){}
-  apply(saved,false);
-
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){apply(b.dataset.themeSet,true)});
-  });
-})();
-</script>
-
-<script>
-/* Start Here tiles point at <details> sections, which are closed by default,
-   a bare anchor jump would scroll you to a shut accordion and look broken.
-   Open the target first, then let the browser scroll to it. Also covers a
-   hash typed straight into the address bar or arriving from another page. */
-(function(){
-  function reveal(hash, smooth){
-    if(!hash || hash.length < 2) return false;
-    var el;
-    try { el = document.querySelector(hash); } catch(e){ return false; }
-    if(!el) return false;
-    if(el.tagName === 'DETAILS') el.open = true;
-    var p = el.parentElement;
-    while(p){ if(p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
-    if(smooth){
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    /* 1. Gear category filter (progressive enhancement — all items exist in HTML without JS) */
+    var tabs = [].slice.call(document.querySelectorAll('.filter-tab'));
+    var items = [].slice.call(document.querySelectorAll('#products-grid [data-category]'));
+    function applyGearFilter(cat){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed', String(t.dataset.filter === cat)); });
+      items.forEach(function(el){ el.hidden = (cat !== 'all' && el.dataset.category !== cat); });
     }
-    return true;
-  }
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){ applyGearFilter(t.dataset.filter); });
+    });
+    if (tabs.length) applyGearFilter('radio');
 
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if(!a) return;
-    var hash = a.getAttribute('href');
-    if(hash === '#' || hash === '#main') return;
-    if(reveal(hash, true)){
-      e.preventDefault();
-      history.pushState(null, '', hash);
+    /* 2. Open target <details> drawer on anchor click or direct hash URL */
+    function reveal(hash, smooth){
+      if (!hash || hash.length < 2) return false;
+      var el;
+      try { el = document.querySelector(hash); } catch (e) { return false; }
+      if (!el) return false;
+      if (el.tagName === 'DETAILS') el.open = true;
+      var p = el.parentElement;
+      while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
+      if (smooth) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+      return true;
     }
-  });
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var hash = a.getAttribute('href');
+      if (hash === '#' || hash === '#main') return;
+      if (reveal(hash, true)) {
+        e.preventDefault();
+        try { history.pushState(null, '', hash); } catch (err) {}
+      }
+    });
+    window.addEventListener('hashchange', function(){ reveal(location.hash, true); });
+    if (location.hash) setTimeout(function(){ reveal(location.hash, false); }, 0);
 
-  window.addEventListener('hashchange', function(){ reveal(location.hash, true); });
-  if(location.hash) setTimeout(function(){ reveal(location.hash, false); }, 0);
-})();
-</script>
+    /* 3. Mirror saved pre-flight checklist progress right onto the launch card */
+    function syncChecklistBadge(){
+      var badge = document.getElementById('fcBadgeCount');
+      if (!badge) return;
+      try {
+        var saved = JSON.parse(localStorage.getItem('lab-preflight') || '[]');
+        var count = Array.isArray(saved) ? saved.length : 0;
+        badge.textContent = count === 18 ? '18 / 18 Ready' : count + ' / 18';
+      } catch (e) {}
+    }
+    syncChecklistBadge();
+    document.addEventListener('change', function(e){
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-fc-check')) setTimeout(syncChecklistBadge, 10);
+    });
+    document.addEventListener('click', function(e){
+      if (e.target && e.target.closest && e.target.closest('[data-fc="reset"]')) setTimeout(syncChecklistBadge, 20);
+    });
 
-<!-- ============================================================
-     Visitor counting : GoatCounter.
-     No cookies, no persistent identifiers, no personal data, and
-     ~3.5 KB. Their own docs say it needs no GDPR notice, which is
-     why this site still has no consent banner.
-
-     Live at labmedia.goatcounter.com. Local and file:// visits are
-     skipped so opening a page from Finder never counts as traffic.
-     ============================================================ -->
-<script>
-(function(){
-  var CODE = 'labmedia';                       // labmedia.goatcounter.com
-  if (location.hostname === 'localhost' || location.protocol === 'file:') return;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = '//gc.zgo.at/count.js';
-  s.setAttribute('data-goatcounter', 'https://' + CODE + '.goatcounter.com/count');
-  document.head.appendChild(s);
-
-  /* Show the site total in the footer, drawn ourselves rather than using
-     GoatCounter's own widget : theirs is a 200x80 bordered box with its own
-     branding, which would look like somebody else's furniture in this room.
-     The JSON endpoint just returns a formatted number.
-
-     Requires "Allow adding visitor counts on your website" in the site
-     settings; it defaults to OFF. If it's off, the request fails and the
-     element stays hidden, so nothing breaks and no empty label appears.
-     Their responses are cached up to four hours, so it lags reality. */
-  var el = document.getElementById('visitCount');
-  if (!el || !window.fetch) return;
-  fetch('https://' + CODE + '.goatcounter.com/counter/TOTAL.json')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){
-      if (!j || !j.count) return;
-      el.innerHTML = '<b>' + j.count + '</b> visits';
-      el.hidden = false;
-    })
-    .catch(function(){ /* stay hidden */ });
-})();
-</script>
-<script src="flight-checklist.js"></script>
-<script src="atmosphere.js?v=d82dc5117c63"></script></body>
+    /* 4. Live wind badge on Card 01 so Drone Guide & Drone Weather feel like a real pair */
+    if (window.LaBFieldForecast && typeof window.LaBFieldForecast.load === 'function') {
+      window.LaBFieldForecast.load().then(function(data){
+        if (!data || !data.current) return;
+        var w = data.current;
+        var ws = Math.round(w.wind_speed_10m);
+        var wg = Math.round(w.wind_gusts_10m);
+        var visMi = Number(w.visibility || 0) / 1609.344;
+        var precip = Number(w.precipitation || 0);
+        var level = (ws >= 18 || wg >= 18 || visMi < 3 || precip >= 0.5) ? 'red'
+          : (ws >= 12 || wg >= 14 || visMi < 5 || precip > 0) ? 'yellow' : 'green';
+        var label = level === 'red' ? 'Hold' : level === 'yellow' ? 'Marginal' : 'Go';
+        var chip = document.getElementById('liveWxChip');
+        var txt = document.getElementById('liveWxChipText');
+        var sub = document.getElementById('liveWxSub');
+        if (chip && txt) {
+          chip.dataset.level = level;
+          txt.textContent = label + ' · ' + ws + '/' + wg + ' mph';
+          chip.hidden = false;
+        }
+        if (sub) {
+          sub.textContent = 'Shelby Twp now: ' + ws + ' mph steady, gusts to ' + wg + ' mph. Open full wind & 12h forecast.';
+        }
+      }).catch(function(){ /* stay quietly on static fallback copy */ });
+    }
+  })();
+  </script>
+  <script src="flight-checklist.js"></script>
+</body>
 </html>
