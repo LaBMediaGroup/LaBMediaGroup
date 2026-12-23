@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.module.js';
-import {U,patch,mixMat,shMat,accMat,downMat,upMat,lookMat,skyMat,glassMat} from './shaders.js';
+import {U,patch,mixMat,shMat,accMat,downMat,upMat,lookMat,skyMat,glassMat} from './shaders.js?v=20261223a';
 
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), D=Math.PI/180, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), mixn=(a,b,t)=>a+(b-a)*t, HF=THREE.HalfFloatType;
 export const PLACE={lat:42.67,lon:-83.03,tz:'America/Detroit',faces:232};
@@ -36,7 +36,8 @@ function skyAt(el,az,overcast,snow){
   win.multiplyScalar(1.7);
   const alb=snow?V(.62,.64,.68):V(.10,.085,.055), ground=E.clone().multiply(alb).multiplyScalar(1/Math.PI);
   const land=E.clone().multiplyScalar(1/Math.PI).add(sun.clone().multiplyScalar(.10+.18*Math.max(0,-Math.cos(az*D)))).add(hor.clone().multiplyScalar(.25));
-  return {up,hor,glow,sun,win,ground,land,night:clamp((-el-7)/6,0,1)*(overcast?0:1)};
+  const n=clamp((-el-3.5)/4.5,0,1),dark=n*n*(3-2*n); // 0 through blue hour, 1 once it is properly night
+  return {up,hor,glow,sun,win,ground,land,dark,night:clamp((-el-7)/6,0,1)*(overcast?0:1)};
 }
 export function solar(date,min,location='shelby',facing=PLACE.faces){ // date 'YYYY-MM-DD', minutes after local midnight in Michigan
   const [y,m,d]=date.split('-').map(Number), guess=Date.UTC(y,m-1,d,0,min);
@@ -143,9 +144,9 @@ export class Engine{
     this.S=S; const G=this.G, sol=solar(S.date,S.min,S.place,S.window.facing), sk=skyAt(sol.el,sol.az,S.sky==='overcast',S.view==='snow'), winOn=S.window.on; this.sol=sol;this.sk=sk;
     const a=sol.az*D,e=sol.el*D,sd=this.sd=V(-Math.cos(a)*Math.cos(e),Math.sin(e),-Math.sin(a)*Math.cos(e)); const sunIn=winOn&&sol.el>-.6&&Math.cos(a)>.02&&S.sky!=='overcast'; this.sunIn=sunIn;this.sunC=sunIn?sk.sun.clone():V();
     const zero=V(); this.winUp=winOn?sk.win:zero;this.winDn=winOn?sk.ground.clone().add(sk.land.clone().multiplyScalar(.06)):zero;
-    const u=this.sky.material.uniforms;u.up.value=sk.up;u.hor.value=sk.hor;u.glow.value=sk.glow;u.sunC.value=S.sky==='overcast'?zero:sk.sun;u.sun.value=sd;u.land.value=sk.land;u.haze.value=S.sky==='overcast'?.9:.45;u.night.value=sk.night;
+    const u=this.sky.material.uniforms;u.up.value=sk.up;u.hor.value=sk.hor;u.glow.value=sk.glow;u.sunC.value=S.sky==='overcast'?zero:sk.sun;u.sun.value=sd;u.land.value=sk.land;u.haze.value=S.sky==='overcast'?.9:.45;u.night.value=sk.night;u.dark.value=sk.dark;u.town.value=S.view==='snow'?1:0;
     if(this.viewKey!==S.view){const key=this.viewKey=S.view;this.texView(key).then(t=>{if(this.viewKey!==key)return;u.view.value=t;this.touch()})}
-    this.blind.visible=!winOn;this.glass.visible=winOn;
+    this.blind.visible=!winOn;this.glass.visible=winOn;this.glass.material.uniforms.blur.value=sk.dark;
     // subject
     for(const k in this.subjects)for(const o of this.subjects[k])o.visible=k===S.subject; this.sub.turn.rotation.y=S.turn*D; const tgt=this.tgt=V(SPOT.x,this.aim[S.subject],SPOT.z);
     // clock
@@ -180,9 +181,13 @@ export class Engine{
     const lum=this.meter=Math.max(.2126*M.x+.7152*M.y+.0722*M.z,6e-5);U.uAmb.value=lum;this.lit=lit;
     // At true blackout do not auto-gain the tiny renderer floor or camera electronics into a false key light.
     const noLight=!winOn&&!S.soft.on&&!S.spot.on&&!S.lamps.on;const floor=noLight?.025:5e-5;
-    this.exposure=1.42/Math.pow(Math.max(lum,floor),.93)*Math.pow(2,c.ev); this.eyeEx=1.9/Math.pow(Math.max(Mi*1.15+(lum-Mi)*.10,floor),.90); this.wb=V(1,1,1).divide(kelvin(c.wb));
+    // At night neither the eye nor the camera gains the room back up to daytime: moonlight stays dim, lamps carry the picture.
+    const made=V();for(const k in w)if(/^(film|lamps)/.test(k))made.add(w[k].clone().multiply(this.layers[k].p).multiplyScalar(Math.PI));
+    const share=clamp((.2126*made.x+.7152*made.y+.0722*made.z)/lum*2,0,1),nite=noLight?0:sk.dark,dim=(x,f)=>Math.hypot(Math.max(x,floor),f*nite);
+    this.exposure=1.42/Math.pow(dim(lum,.00075),.93)*Math.pow(2,c.ev); this.eyeEx=1.9/Math.pow(dim(Mi*1.15+(lum-Mi)*.10,.0010),.90)*(1+.35*nite*share); this.wb=V(1,1,1).divide(kelvin(c.wb));
     // eyes half adjust to the colour of the room, a camera doesn't
-    const a3=[M.x,M.y,M.z].map(x=>Math.pow(clamp(x/lum,.25,4),-.52)),al=.2126*a3[0]*M.x/lum+.7152*a3[1]*M.y/lum+.0722*a3[2]*M.z/lum;this.eyeWb=al>1e-8?V(...a3).divideScalar(al):V(1,1,1);
+    const a3=[M.x,M.y,M.z].map(x=>Math.pow(clamp(x/lum,.25,4),-.52*(1-.4*nite))),al=.2126*a3[0]*M.x/lum+.7152*a3[1]*M.y/lum+.0722*a3[2]*M.z/lum;this.eyeWb=al>1e-8?V(...a3).divideScalar(al):V(1,1,1);
+    const moon=nite*(1-share);this.eyeWb.lerp(V(.86,.99,1.16),moon); // by moonlight alone the room reads blue
     const v=.0011/this.eyeEx;u.voidC.value.set(v*1.1,v,v*.9);
     this.mixDirty=this.cubeDirty=true;this.touch();
   }

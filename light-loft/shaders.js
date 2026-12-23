@@ -157,9 +157,9 @@ void main(){
 
 // sky dome, tree line and the dark set around the loft, all only visible through the window opening
 export const skyMat = () => new THREE.ShaderMaterial({side:THREE.BackSide, depthWrite:false, blending:THREE.NoBlending, toneMapped:false,
-  uniforms:{view:{value:null},up:{value:new THREE.Vector3()},hor:{value:new THREE.Vector3()},glow:{value:new THREE.Vector3()},sunC:{value:new THREE.Vector3()},sun:{value:new THREE.Vector3(-1,.2,0)},land:{value:new THREE.Vector3()},haze:{value:0},soft:{value:0},night:{value:0},voidC:{value:new THREE.Vector3(.01,.009,.008)}},
+  uniforms:{view:{value:null},up:{value:new THREE.Vector3()},hor:{value:new THREE.Vector3()},glow:{value:new THREE.Vector3()},sunC:{value:new THREE.Vector3()},sun:{value:new THREE.Vector3(-1,.2,0)},land:{value:new THREE.Vector3()},haze:{value:0},soft:{value:0},night:{value:0},dark:{value:0},town:{value:0},voidC:{value:new THREE.Vector3(.01,.009,.008)}},
   vertexShader:`varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);gl_Position.z=gl_Position.w*.99999;}`,
-  fragmentShader:`varying vec3 vP;uniform sampler2D view;uniform vec3 up,hor,glow,sunC,sun,land,voidC;uniform float haze,soft,night;
+  fragmentShader:`varying vec3 vP;uniform sampler2D view;uniform vec3 up,hor,glow,sunC,sun,land,voidC;uniform float haze,soft,night,dark,town;
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){vec3 d=normalize(vP-cameraPosition);
  float t=(-3.35-cameraPosition.x)/d.x;vec2 w=cameraPosition.zy+d.zy*t;
@@ -167,14 +167,22 @@ void main(){vec3 d=normalize(vP-cameraPosition);
  if(!seen){gl_FragColor=vec4(voidC,0.);return;}
  float e=max(d.y,0.),g=max(dot(d,sun),0.);
  vec3 c=mix(hor,up,1.-exp(-e*3.2))+glow*(pow(g,6.)*.5+pow(g,48.)*1.6)*(1.-.6*e)+sunC*(pow(g,900.)*.12+smoothstep(.99985,.99997,g)*6.);
+ const vec3 LU=vec3(.2126,.7152,.0722);c=mix(c,dot(c,LU)*vec3(.075,.12,.215),dark);
  if(night>0.){vec2 q=vec2(atan(d.z,-d.x),d.y)*210.;vec2 f=floor(q);float r=h1(f);if(r>.985&&d.y>.12){float m=smoothstep(.42,.0,length(fract(q)-.5));c+=night*m*(r-.985)*vec3(.09,.1,.13);}}
  float az=atan(d.z,-d.x),el=asin(clamp(d.y,-1.,1.));vec2 uv=vec2(.5-az/2.6179939,(el+.4886922)/1.0471976);
- if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){vec4 v=texture2D(view,uv);vec3 k=v.rgb*land;k=mix(k,hor*.8,haze*smoothstep(-.12,.12,el)*.55);c=mix(c,k,smoothstep(.35,.65,v.a));}
+ if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){vec4 v=texture2D(view,uv);vec3 k=v.rgb*land;k=mix(k,hor*.8,haze*smoothstep(-.12,.12,el)*.55);
+  if(dark>0.){ // the photograph was shot in daylight: drop its colour, let trees go to silhouette and snow hold the moonlight
+   float y=mix(v.g*2.6,v.b,town);vec3 m=dot(land,LU)*vec3(.66,.96,1.42)*(y*y*.30+y*.012);
+   if(town>0.){for(int i=0;i<7;i++){float s=float(i);vec2 p=vec2(.4545+s*.0118+.004*sin(s*5.1),.4808+.0016*sin(s*3.7)),o=(uv-p)*vec2(2.5,1.);float r=dot(o,o);m+=(vec3(1.,.55,.20)*exp(-r*1.6e6)*.020+vec3(1.,.50,.18)*exp(-r*2.2e4)*.00045)*(.6+.4*sin(s*2.3));}}
+   k=mix(k,m,dark);}
+  c=mix(c,k,smoothstep(.35,.65,v.a));}
  else if(d.y<0.)c=land*.18;
  gl_FragColor=vec4(c,0.);}`});
 
-export const glassMat = () => new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor, toneMapped:false, uniforms:{c:{value:null}},
+export const glassMat = () => new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor, toneMapped:false, uniforms:{c:{value:null},blur:{value:0}},
   vertexShader:`varying vec3 vWP;void main(){vWP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWP,1.);}`,
-  fragmentShader:`varying vec3 vWP;uniform samplerCube c;const vec3 B0=vec3(-3.2,0.,-3.),B1=vec3(3.6,3.3,3.),CAP=vec3(-.4,1.5,-.1);
+  fragmentShader:`varying vec3 vWP;uniform samplerCube c;uniform float blur;const vec3 B0=vec3(-3.2,0.,-3.),B1=vec3(3.6,3.3,3.),CAP=vec3(-.4,1.5,-.1);
 void main(){vec3 d=normalize(vWP-cameraPosition);if(d.x>0.)discard;vec3 r=vec3(-d.x,d.yz),a=(B1-vWP)/r,b=(B0-vWP)/r,m=max(a,b);r=vWP+r*min(min(m.x,m.y),m.z)-CAP;
-float f=.07+.9*pow(1.-abs(d.x),5.);vec4 v=textureLod(c,r,0.);gl_FragColor=vec4(min(v.rgb,vec3(30.))*v.a*f,0.);}`});
+float f=.07+.9*pow(1.-abs(d.x),5.);vec4 v=textureLod(c,r,0.);vec3 q=min(v.rgb,vec3(30.))*v.a;
+if(blur>0.){vec3 n=normalize(r),x=normalize(cross(n,vec3(0.,1.,0.))),y=cross(n,x),s=vec3(0.);float W=0.;for(int i=0;i<24;i++){float k=(float(i)+.5)/24.,a=float(i)*2.3999632,w=exp(-2.5*k);vec4 t=textureLod(c,n+(x*cos(a)+y*sin(a))*sqrt(k)*.075,1.5);s+=min(t.rgb,vec3(30.))*t.a*w;W+=w;}q=mix(q,s/W*.6,blur);} // lamps in dark glass: a soft glow, not cube-map pixels
+gl_FragColor=vec4(q*f,0.);}`});

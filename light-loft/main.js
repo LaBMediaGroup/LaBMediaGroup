@@ -1,4 +1,4 @@
-import {Engine,solar,localMin,PLACE,PLACES,SPOT} from './engine.js';
+import {Engine,solar,localMin,PLACE,PLACES,SPOT} from './engine.js?v=20261223a';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
 const NAMES={window:'Window',soft:'Softbox',spot:'Spot',board:'Bounce',lamps:'Room lamps',cam:'Camera',subject:'Subject'};
 const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:PLACE.tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(q=>[q.type,q.value]));return p.year+'-'+p.month+'-'+p.day},YR=today().slice(0,4);
@@ -56,7 +56,9 @@ $('#face-detail').onclick=()=>{readCompass();$('#face-dialog').showModal()};
 $('#face-close').onclick=$('#face-done').onclick=()=>$('#face-dialog').close();
 $('#face-azimuth').oninput=e=>setFacing(+e.target.value);
 $('#face-default').onclick=()=>setFacing(PLACE.faces);
-$('#day-now').onclick=()=>{halt();stop();const now=new Date();S.date=today();S.min=Math.floor(localMin(now));S.view=outsideView(S);sky();go()};
+$('#day-now').onclick=()=>{halt();stop();const now=new Date();S.date=today();S.min=Math.floor(localMin(now));S.view=outsideView(S);evening();sky();go()};
+// Now after dark, with nothing lit: put the room lamps on, as you would. Now in daylight turns them back off. A blackout or a lamp you set yourself is left alone.
+let eveningLamps=null;function evening(){const dark=solar(S.date,S.min,S.place,S.window.facing).el<-6;if(eveningLamps==='yours'||savedLights||!S.window.on)return;if(dark&&!S.soft.on&&!S.spot.on&&!S.lamps.on){S.lamps.on=true;eveningLamps='on'}else if(!dark&&eveningLamps==='on'){S.lamps.on=false;eveningLamps=null}chips();card()}
 $('#day-plan').onclick=()=>{paintDayPlan();$('#day-planner').showModal()};
 $('#day-plan-close').onclick=()=>$('#day-planner').close();
 $('#plan-date').onchange=e=>{if(!validDate(e.target.value)){e.target.value=S.date;return}halt();stop();S.date=e.target.value;S.view=outsideView(S);sky();go();paintDayPlan()};
@@ -146,7 +148,7 @@ $('#restore-lights').onclick=()=>{
 };
 $('#card').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;stop();const w=$('#card').dataset.k,o=w==='subject'?S:S[w],v=+e.target.value;if('on'in o&&!o.on&&w!=='subject'){o.on=true;chips();const s=$('#card .sw');s&&s.setAttribute('aria-checked',true)}o[k]=k==='f'?Tf(v):v;const [,a,b,,f]=F[k];e.target.style.setProperty('--v',(v-a)/(b-a)*100+'%');e.target.parentNode.querySelector('output').textContent=k==='f'?'f/'+(o.f<10?o.f.toFixed(1):Math.round(o.f)):f(v);go()});
 $('#card').addEventListener('click',e=>{const w=$('#card').dataset.k;if(e.target.matches('.sw'))return toggle(w);const b=e.target.closest('[data-s]');if(!b)return;const {s,v}=b.dataset;if(s==='side')S.board.side=v;if(s==='tall'){S.cam.tall=v==='true';layout()}if(s==='fc'){E.fc=+v;if(+v&&mode!=='shot')view('shot')}if(s==='subject')S.subject=v;card();go()});
-function toggle(k){stop();S[k].on=!S[k].on;chips();card();go()}
+function toggle(k){if(k==='lamps')eveningLamps='yours';stop();S[k].on=!S[k].on;chips();card();go()}
 function pick(k){if(!k){sel=null;chips();card();over();return}sel=k;if(k==='cam'||k==='subject'){lastCamera=k;tab('shot',true)}else if(lightKeys.includes(k)){lastStudio=k;tab('lights',true)}else{chips();card();over()}}
 
 /* ---------- chips, setups, dates ---------- */
