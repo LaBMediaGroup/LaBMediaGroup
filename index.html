@@ -1445,16 +1445,18 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .case-moz .case-moz-title{font:400 clamp(64px,10.5vw,154px)/.84 var(--serif);letter-spacing:-.07em;max-width:none}
 .case-moz .meta{margin-top:28px;letter-spacing:.06em}
 .case-moz .line{font-size:clamp(20px,1.9vw,29px);line-height:1.38;max-width:49ch}
-.case-moz .moz-editorial{margin-top:clamp(28px,5vw,65px);display:flex;flex-direction:column;gap:clamp(46px,8vw,100px);opacity:1;transform:none}
+.case-moz .moz-editorial{margin-top:clamp(28px,5vw,65px);margin-bottom:0;display:flex;flex-direction:column;gap:clamp(46px,8vw,100px);opacity:1;transform:none}
 .case-moz .moz-opening{margin:0;position:relative}
 .case-moz .moz-opening .player{width:100%;border-radius:0;aspect-ratio:16/9;box-shadow:none}
 .case-moz .moz-opening .player img{width:100%;height:100%;object-fit:cover}
 .case-moz .moz-opening .player .pl{position:absolute;top:18px;bottom:auto;left:18px;right:auto;background:#ede8df;color:#292a23;border-radius:0;padding:13px 22px;letter-spacing:.01em}
 .case-moz .moz-opening .player .pl i{border-left-color:#292a23}
 .moz-caption{display:flex;justify-content:space-between;gap:20px;font:12px/1.5 var(--mono);color:#51544b;padding-top:12px;border-top:1px solid #a89f90;margin-top:14px}
-.moz-walk{position:relative;left:50%;width:100vw;margin-left:-50vw;height:calc(100svh + 460svh)}
+.moz-walk{position:relative;left:50%;width:100vw;margin-left:-50vw;height:calc(100svh + 690svh)}
 .moz-walk-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#292a23;isolation:isolate}
-.moz-room{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}.moz-room.here{opacity:1;pointer-events:auto}
+.moz-room{position:absolute;inset:0;overflow:hidden;isolation:isolate;opacity:0;pointer-events:none}.moz-room.here{opacity:1;pointer-events:auto}
+.moz-room:before{content:"";position:absolute;z-index:1;inset:0;background:#0d0c08;opacity:var(--dim,0);pointer-events:none}
+.moz-light{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;visibility:hidden}.moz-light path:nth-child(1){stroke:#ffb45a;stroke-opacity:.16;stroke-width:34}.moz-light path:nth-child(2){stroke:#ffc477;stroke-opacity:.34;stroke-width:13}.moz-light path:nth-child(3){stroke:#fff0d2;stroke-width:3.5}
 .moz-room video{transform-origin:0 0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px) 50%}
 .moz-room:after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(#14150f00,#14150fc4);opacity:var(--copy,1);pointer-events:none}
 .moz-room-copy{position:absolute;z-index:2;left:clamp(20px,5vw,80px);right:20px;bottom:calc(clamp(26px,5vh,54px) + var(--sab));color:#fbf6ea;opacity:var(--copy,1);transform:translate3d(0,calc((1 - var(--copy,1))*14px),0)}
@@ -1466,12 +1468,28 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-room-go button:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 .moz-room[data-room=painting] .moz-room-copy{left:auto;right:clamp(20px,5vw,80px);width:min(40vw,560px)}
 .moz-screen{position:absolute;z-index:3;top:0;left:0;height:100%;aspect-ratio:390/720;background:url(a/moz-lattice.jpg) center/100% 100%;box-shadow:0 0 60px #0009;visibility:hidden;will-change:transform}
-.moz-back{min-height:44px;padding:10px 18px;border:1px solid #565d4c;color:#303a2a;background:transparent;border-radius:0;font:600 14px var(--sans);cursor:pointer;margin-top:16px}
-.case-moz .facts,.case-moz .go{margin-top:36px}
-.case-moz .endcta,.moz-back{max-width:640px;margin-inline:auto;display:block}
-.moz-back:focus-visible{outline:3px solid #793e27;outline-offset:4px}
-@media(min-width:850px){.case-moz .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start;column-gap:35px}.case-moz .grab,.case-moz .case-moz-title,.case-moz .moz-editorial,.case-moz .facts,.case-moz .go,.case-moz .endcta,.case-moz .moz-back{grid-column:1/-1}.case-moz .line{margin:22px 0 0}.case-moz .meta{margin-top:25px}}
-@media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-caption{display:grid;gap:5px}.moz-walk{height:calc(100svh + 400svh)}.moz-room video{object-position:var(--pm) 50%}.moz-room[data-room=painting] .moz-room-copy{left:20px;right:20px;width:auto}}
+.moz-end{position:relative;left:50%;width:100vw;margin:0 0 calc(-60px - var(--sab)) -50vw;padding:clamp(84px,15vh,170px) max(22px,calc((100vw - 1560px)/2)) calc(clamp(34px,6vh,64px) + var(--sab));background:linear-gradient(#292a23,#1b1b15);color:#f4ecdc;display:flex;flex-direction:column;align-items:center;text-align:center}
+.moz-end-words{margin:0;max-width:33em;font:400 clamp(23px,2vw,38px)/1.4 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.moz-lights{display:flex;align-items:flex-start;justify-content:center;gap:clamp(24px,3.4vw,64px);width:100%;max-width:1320px;margin-top:clamp(56px,10vh,112px)}
+.moz-lights button{flex:var(--r) 1 0;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.moz-pane{display:block;aspect-ratio:var(--r);overflow:hidden;box-shadow:0 0 0 1px #ffd9a000;transition:box-shadow .8s calc(var(--n)*260ms + .15s),transform .5s cubic-bezier(.2,.7,.2,1)}
+[data-shape=nook] .moz-pane,[data-shape=bar] .moz-pane{border-radius:999px 999px 0 0}[data-shape=stair] .moz-pane{border-radius:50%}
+.moz-pane img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--x) 50%;filter:brightness(.16);transition:filter 1.1s calc(var(--n)*260ms)}
+.moz-lights .lit img{filter:none}.moz-lights .lit .moz-pane{box-shadow:0 0 0 2px #ffe2b4,0 0 34px 2px #ffb45a4d}
+.moz-pane-name{display:block;margin-top:18px;font:500 15px/1.3 var(--sans)}
+.moz-pane-time{display:block;margin-top:3px;font:400 13px/1.3 var(--sans);color:#c9bfa9;font-variant-numeric:tabular-nums}
+@media(hover:hover){.moz-lights button:hover .moz-pane{transform:translateY(-6px);box-shadow:0 0 0 3px #fff0d2,0 0 54px 8px #ffb45a80;transition-delay:0s;transition-duration:.35s}}
+.moz-lights button:focus-visible,.moz-end-visit:focus-visible,.moz-end .moz-inline-back:focus-visible{outline:2px solid #ffd43b;outline-offset:8px}
+.moz-end-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 34px;margin-top:clamp(56px,9vh,100px)}
+.moz-end-visit{display:inline-flex;align-items:center;min-height:48px;color:inherit;font:600 17px/1.2 var(--sans);text-decoration:underline;text-decoration-color:#f4ecdc66;text-decoration-thickness:1px;text-underline-offset:7px}
+.moz-end-visit:hover{text-decoration-color:currentColor}
+.moz-end .endcta{width:auto;margin:0;padding:16px 30px;background:#f4ecdc;color:#292a23}
+.moz-inline-back{margin-top:16px;min-height:48px;padding:0 16px;border:0;background:none;color:#d8cfbb;font:500 15px/1.3 var(--sans);cursor:pointer}
+.moz-inline-back:hover{color:#fff}
+@media(max-width:849px){.moz-lights{flex-wrap:wrap;gap:34px 22px}.moz-lights button{flex:0 1 auto;width:calc(var(--r)*41vw)}.moz-lights [data-shape=lounge]{width:100%}.moz-lights [data-shape=stair]{width:46vw}.moz-lights [data-shape=painting]{width:25.3vw}.moz-end-go{flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){.moz-light{display:none}.moz-pane,.moz-pane img{transition:none!important}.moz-lights button:hover .moz-pane{transform:none}}
+@media(min-width:850px){.case-moz .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start;column-gap:35px}.case-moz .grab,.case-moz .case-moz-title,.case-moz .moz-editorial,.moz-end{grid-column:1/-1}.case-moz .line{margin:22px 0 0}.case-moz .meta{margin-top:25px}}
+@media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-caption{display:grid;gap:5px}.moz-walk{height:calc(100svh + 570svh)}.moz-room video{object-position:var(--pm) 50%}.moz-room[data-room=painting] .moz-room-copy{left:20px;right:20px;width:auto}}
 @media(prefers-reduced-motion:reduce){.moz-walk,.moz-walk-stage{height:auto;position:relative}.moz-walk-stage{overflow:visible}.moz-room{position:relative;height:78svh;min-height:460px;opacity:1;pointer-events:auto}.moz-screen{display:none}}
 
 
@@ -3139,9 +3157,21 @@ const MOZ_ROOMS=[
   {k:'nook',t:'The dining nook',at:9,x:.5,m:.34,alt:'Arched plaster nook with a curved bench and round table'},
   {k:'bar',t:'The wet bar',at:22,x:.5,m:.4,alt:'Lit arch over black marble and green cabinets'},
   {k:'lounge',t:'The lounge',at:84,x:.5,m:.4,alt:'Green channeled sofa around a hanging fireplace'},
-  {k:'stair',t:'The stairs, from the top',at:267,x:.5,m:.42,alt:'Looking down the wooden spiral stairs'},
+  {k:'stair',t:'The staircase',at:267,x:.5,m:.42,alt:'Looking down the wooden spiral stairs'},
   {k:'painting',t:'By Anthony Brass',p:'His painting hangs beside the bar. We made a film about him, too.',goto:['ab','Meet Anthony'],at:11,x:.5,m:.17,alt:'Tall botanical painting by Anthony Brass beside the lit bar'}
 ];
+// The end card: the facts in a few sentences, then the five rooms, lit one by one, each a way back into the film.
+function mozEndingHTML(p){const R=[['nook','The dining nook',.8,17],['bar','The wet bar',.8,42],['lounge','The lounge',1.5,50],['stair','The stairs',1,19],['painting','By Anthony Brass',.55,20]];return `<section class="moz-end" aria-label="About the film">
+  <p class="moz-end-words">A brand film, shot in one day in the finished spaces on July 1, 2024. Camera and edit by me on A-cam and Larry on B-cam. It runs 6:02.</p>
+  <div class="moz-lights">${R.map(([k,t,r,x],n)=>{const at=MOZ_ROOMS.find(m=>m.k===k).at,c=Math.floor(at/60)+':'+String(at%60).padStart(2,'0');return`<button type="button" class="moz-watch" data-at="${at}" data-shape="${k}" style="--r:${r};--x:${x}%;--n:${n}" aria-label="${t}: watch the film from ${c}"><span class="moz-pane"><img src="a/moz-walk/${k}.webp" alt="" decoding="async"></span><span class="moz-pane-name">${t}</span><span class="moz-pane-time">${c}</span></button>`}).join('')}</div>
+  <div class="moz-end-go"><a class="moz-end-visit" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a><button type="button" class="endcta" data-goto="say">Say hi →</button></div>
+  <button type="button" class="moz-inline-back">← Back to Viewfinder</button>
+</section>`}
+function runMozEnding(){
+  const end=pin.querySelector('.moz-end');if(!end)return;const panes=[...end.querySelectorAll('.moz-watch')];
+  if(reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver){panes.forEach(e=>e.classList.add('lit'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io.unobserve(e.target)}}),{root:proj,rootMargin:'0px 0px -18% 0px'});panes.forEach(e=>io.observe(e));cleanups.push(()=>io.disconnect());
+}
 function mozEditorialHTML(p,f){
   return `<div class="showcase moz-editorial" aria-label="MOZ Interiors film showcase">
     <figure class="moz-opening">
@@ -3154,48 +3184,67 @@ function mozEditorialHTML(p,f){
         <div class="moz-room-copy"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}<div class="moz-room-go">${r.goto?`<button type="button" data-goto="${r.goto[0]}">${r.goto[1]}</button>`:''}<button type="button" class="moz-watch" data-at="${r.at}">Watch from ${Math.floor(r.at/60)}:${String(r.at%60).padStart(2,'0')}</button></div></div>
       </article>`).join('')}
       <span class="moz-screen" aria-hidden="true"></span>
+      <svg class="moz-light" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
     </div></section>
   </div>`;
 }
 function runMozEditorial(){
+  runMozEnding();
   pin.querySelector('.moz-inline-back')?.addEventListener('click',()=>closeProject());
   const walk=pin.querySelector('.moz-walk');if(!walk)return;
-  const stage=walk.firstElementChild,rooms=[...walk.querySelectorAll('.moz-room')],screen=walk.querySelector('.moz-screen'),clips=rooms.map(r=>r.querySelector('video')),N=rooms.length,motion=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=.56;
-  walk.querySelectorAll('.moz-watch').forEach(b=>b.addEventListener('click',()=>openFilm('moz',b,+b.dataset.at)));
+  const stage=walk.firstElementChild,rooms=[...walk.querySelectorAll('.moz-room')],screen=walk.querySelector('.moz-screen'),clips=rooms.map(r=>r.querySelector('video')),N=rooms.length,motion=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=.4,DRAW=.22,light=walk.querySelector('.moz-light'),lines=[...light.children];
+  pin.querySelectorAll('.moz-watch').forEach(b=>b.addEventListener('click',()=>openFilm('moz',b,+b.dataset.at)));
   const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),mix=(a,b,t)=>a+(b-a)*t,still=()=>reduce||motion.matches;
   // where a point of the film frame lands on this screen
   const at=(n,fx,fy)=>{const W=stage.clientWidth,H=stage.clientHeight,w=Math.max(W,H*16/9),h=w*9/16,px=W<850?MOZ_ROOMS[n].m:MOZ_ROOMS[n].x;return[(W-w)*px+fx*w,(H-h)*.5+fy*h,w,h]};
   const poly=pts=>'polygon('+pts.map(q=>q.map(v=>v.toFixed(1)+'px').join(' ')).join(',')+')';
-  // keep point c of a room's picture under (x,y) while its opening travels
-  const hold=(n,c,x,y,z)=>{clips[n].style.transform=`translate(${(x-c[0]*z).toFixed(1)}px,${(y-c[1]*z).toFixed(1)}px) scale(${z.toFixed(4)})`};
-  // each room opens in the shape of something in the loft
+  // keep point c of a room's picture under (x,y) while its opening travels, and keep the opening [left, top, right, bottom] filled
+  const hold=(n,c,x,y,z,box)=>{const W=stage.clientWidth,H=stage.clientHeight;z=Math.max(z,(x-Math.max(0,box[0]))/c[0],(Math.min(W,box[2])-x)/(W-c[0]),(y-Math.max(0,box[1]))/c[1],(Math.min(H,box[3])-y)/(H-c[1]));clips[n].style.transform=`translate(${(x-c[0]*z).toFixed(1)}px,${(y-c[1]*z).toFixed(1)}px) scale(${z.toFixed(4)})`};
+  // where things sit in each clip as its camera moves, every half second: the bar's arch [x, y, radius], the fireplace [x, y, radius], the painting [left, right]
+  const SPOTS={0:[[.722,.345,.06],[.714,.348,.057],[.706,.35,.054],[.7,.352,.052]],2:[[.475,.475,.083],[.473,.46,.07],[.469,.445,.058],[.467,.435,.05],[.468,.425,.045],[.467,.42,.042],[.469,.417,.04],[.469,.416,.039]],4:[[.146,.429],[.142,.42],[.129,.406],[.119,.396],[.106,.388]]};
+  const spot=n=>{const a=SPOTS[n],q=Math.min(a.length-1.001,(clips[n].currentTime||0)*2),i=Math.floor(q);return a[i].map((v,k)=>mix(v,a[i+1][k],q-i))};
+  // walk toward a point of the room we are leaving
+  const push=(n,x,y,t)=>{const z=1+.16*t;clips[n].style.transform=`translate(${(x*(1-z)).toFixed(1)}px,${(y*(1-z)).toFixed(1)}px) scale(${z.toFixed(4)})`};
+  const grow=(from,to,t)=>from*Math.exp(Math.log(to/from)*t);
+  // Each room opens in the shape of something in the loft. A line of light, like the strip in the bar, draws the shape first; then it opens.
+  // A door gives back [the opening, the line].
   const doors=[null,
     t=>{ // the lit arch at the back of the nook
-      const W=stage.clientWidth,H=stage.clientHeight,a=at(0,.71,.42),k=ease(clamp(t/.55)),r=a[2]*.05*Math.min(1,t*8)*Math.exp(Math.log(1.7*Math.max(W,H)/(a[2]*.05))*t),x=mix(Math.min(a[0],W-24),W/2,k),y=mix(a[1],H*.5,k),pts=[],c=at(1,.42,.5),z=mix(.55,1,k);
-      hold(1,c,x+(c[0]-W/2)*k,mix(y,c[1],k),z);
+      const W=stage.clientWidth,H=stage.clientHeight,q=spot(0),a=at(0,q[0],q[1]),k=ease(clamp(t/.7)),r0=a[2]*q[2],x0=Math.min(a[0],W-r0-14),r=grow(r0,1.7*Math.max(W,H),t),x=mix(x0,W/2,k),y=mix(a[1],H*.5,k),pts=[],c=at(1,.42,.5),z=mix(.55,1,k);
+      push(0,x0,a[1],t);hold(1,c,x+(c[0]-W/2)*k,mix(y,c[1],k),z,[x-r,y-r,x+r,y+r*1.7]);
       for(let d=0;d<=28;d++)pts.push([x-r*Math.cos(Math.PI*d/28),y-r*Math.sin(Math.PI*d/28)]);
-      return poly([...pts,[x+r,y+r*1.7],[x-r,y+r*1.7]])},
-    t=>{ // the wooden screen slides across, the lounge is behind it
-      const W=stage.clientWidth,b=screen.offsetWidth,x=mix(W,-b,t);screen.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;
-      return`inset(0 0 0 ${Math.max(0,Math.min(W,x+b*.5)).toFixed(1)}px)`},
-    t=>{ // the turn of the stairs
-      const W=stage.clientWidth,H=stage.clientHeight,a=at(3,.4,.62),r=Math.hypot(Math.max(a[0],W-a[0]),Math.max(a[1],H-a[1]))*1.01,k=ease(clamp(t/.6)),x=mix(W*.8,a[0],k),y=mix(H*.24,a[1],k);
-      hold(3,a,x,y,1);
-      return`circle(${(r*Math.pow(t,1.5)).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`},
+      return[poly([...pts,[x+r,y+r*1.7],[x-r,y+r*1.7]]),`M${x-r} ${y+r*1.7}V${y}A${r} ${r} 0 0 1 ${x+r} ${y}V${y+r*1.7}`]},
+    null, // the wooden screen, below
+    t=>{ // the round fireplace, then the turn of the stairs
+      const W=stage.clientWidth,H=stage.clientHeight,q=spot(2),f=at(2,q[0],q[1]),r0=f[2]*q[2]*1.2,a=at(3,.4,.62),far=Math.hypot(Math.max(a[0],W-a[0]),Math.max(a[1],H-a[1]))*1.01,k=ease(clamp(t/.75)),x0=Math.max(r0+10,Math.min(W-r0-10,f[0])),x=mix(x0,a[0],k),y=mix(f[1],a[1],k),r=grow(r0,far,t);
+      push(2,x0,f[1],t);hold(3,a,x,y,1,[x-r,y-r,x+r,y+r]);
+      return[`circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,`M${x} ${y-r}A${r} ${r} 0 0 1 ${x} ${y+r}A${r} ${r} 0 0 1 ${x} ${y-r}`]},
     t=>{ // the picture frame first, then the wall it hangs on
-      const W=stage.clientWidth,H=stage.clientHeight,a=at(4,.135,.03),b=at(4,.415,.95),up=ease(clamp(t/.45)),out=ease(clamp((t-.5)/.5));
-      const L=Math.max(0,a[0]),R=Math.min(W,b[0]),T=Math.max(0,a[1]),B=Math.min(H,b[1]);
-      return`inset(${mix(mix(B,T,up),0,out).toFixed(1)}px ${mix(W-R,0,out).toFixed(1)}px ${mix(H-B,0,out).toFixed(1)}px ${mix(L,0,out).toFixed(1)}px)`}];
-  let raf=0;
+      const W=stage.clientWidth,H=stage.clientHeight,pic=spot(4),a=at(4,pic[0],.036),b=at(4,pic[1],.954),up=ease(clamp(t/.45)),out=ease(clamp((t-.55)/.45));
+      const L=Math.max(0,a[0]),R=Math.min(W,b[0]),T=Math.max(0,a[1]),B=Math.min(H,b[1]),l=mix(L,-20,out),q=mix(R,W+20,out),o=mix(T,-20,out),u=mix(B,H+20,out);
+      return[`inset(${mix(mix(B,T,up),0,out).toFixed(1)}px ${mix(W-R,0,out).toFixed(1)}px ${mix(H-B,0,out).toFixed(1)}px ${mix(L,0,out).toFixed(1)}px)`,`M${l} ${u}V${o}H${q}V${u}Z`]}];
+  // the wooden screen slides across, the lounge is behind it
+  const slide=t=>{const W=stage.clientWidth,b=screen.offsetWidth,x=mix(W,-b,(t+ease(t))/2);screen.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;return`inset(0 0 0 ${Math.max(0,Math.min(W,x+b*.5)).toFixed(1)}px)`};
+  let raf=0,shown=null,last=0;
   const play=(on,...live)=>clips.forEach((v,n)=>{if(on&&live.includes(n)){if(v.paused){v.muted=true;v.play().catch(()=>{})}}else if(!v.paused)v.pause()});
-  const draw=()=>{raf=0;const v=proj.getBoundingClientRect(),r=walk.getBoundingClientRect(),seen=r.top<v.bottom&&r.bottom>v.top&&!document.hidden&&fp.hidden;
-    if(still()){rooms.forEach((el,k)=>{clips[k].style.transform='';el.style.clipPath='';el.style.removeProperty('--copy')});play(false);return}
-    const f=clamp((v.top-r.top)/Math.max(1,walk.offsetHeight-stage.offsetHeight))*(N-1+HOLD),n=Math.min(N-1,Math.floor(f)),l=f-n,t=n<N-1?clamp((l-HOLD)/(1-HOLD)):0;
+  const draw=now=>{raf=0;const v=proj.getBoundingClientRect(),r=walk.getBoundingClientRect(),seen=r.top<v.bottom&&r.bottom>v.top&&!document.hidden&&fp.hidden;
+    if(still()){rooms.forEach((el,k)=>{clips[k].style.transform='';el.style.clipPath='';el.style.opacity='';el.style.removeProperty('--copy');el.style.removeProperty('--dim')});play(false);return}
+    const target=clamp((v.top-r.top)/Math.max(1,walk.offsetHeight-stage.offsetHeight))*(N-1+HOLD);
+    // the camera eases after the scroll, and a hard flick can't rush a doorway
+    if(shown===null||r.top>=v.bottom||r.bottom<=v.top)shown=target;else{const dt=last?Math.min(.05,(now-last)/1000):.016,d=target-shown,step=d*(1-Math.exp(-dt/.18)),most=Math.max(.45,Math.abs(d)*.9)*dt;shown=Math.abs(d)<.0008?target:shown+Math.max(-most,Math.min(most,step))}
+    last=shown===target?0:now;if(last)tick();
+    const f=shown,n=Math.min(N-1,Math.floor(f)),l=f-n,t=n<N-1?clamp((l-HOLD)/(1-HOLD)):0;
     if(r.top<v.bottom+stage.offsetHeight)[n,n+1].forEach(k=>{if(clips[k]&&clips[k].preload==='none')clips[k].preload='auto'});
-    screen.style.visibility=n===1&&t>0?'visible':'hidden';
-    rooms.forEach((el,k)=>{const next=k===n+1&&t>0;el.classList.toggle('here',k===n||next);if(!next||t>=.995)clips[k].style.transform='';el.style.clipPath=next&&t<.995?doors[k](t):'none';el.style.setProperty('--copy',(k===n?1-clamp(t*4):0).toFixed(3))});
-    if(n+1<N&&t>.9)rooms[n+1].style.setProperty('--copy',clamp((t-.9)*10).toFixed(3));
-    play(seen,n,...(l>HOLD-.15?[n+1]:[]))};
+    const wood=n===1,u=wood?t:clamp((t-DRAW)/(1-DRAW)),going=t>0&&t<.995;
+    screen.style.visibility=wood&&t>0?'visible':'hidden';
+    rooms.forEach((el,k)=>{const next=k===n+1&&t>0;el.classList.toggle('here',k===n||next);if(!next||!going)clips[k].style.transform='';el.style.clipPath=next&&going?'inset(100% 0 0)':'none';el.style.opacity='';el.style.setProperty('--dim',(k===n&&t>0?ease(clamp(t/.6))*.62:0).toFixed(3));el.style.setProperty('--copy',(k===n?1-clamp(t*5):0).toFixed(3))});
+    let line='';
+    if(going){const el=rooms[n+1];if(wood)el.style.clipPath=slide(t);else{const[open,d]=doors[n+1](u);line=d;if(u>0){el.style.clipPath=open;el.style.opacity=clamp(u/.1).toFixed(3)}}}
+    light.style.visibility=line?'visible':'hidden';
+    if(line){const on=ease(clamp(t/DRAW));lines.forEach(q=>{q.setAttribute('d',line);q.style.strokeDasharray='1 1';q.style.strokeDashoffset=(1-on).toFixed(4)});light.style.opacity=(1-clamp((u-.8)/.2)).toFixed(3)}
+    if(n+1<N&&t>.88)rooms[n+1].style.setProperty('--copy',clamp((t-.88)/.12).toFixed(3));
+    // a room holds still while its doorway draws and opens; the walk forward does the moving
+    play(seen,...(t===0||n===1||t>.995?[n]:[]),...(l>HOLD-.15&&n!==3?[n+1]:[]))};
   const tick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   // Tab can reach a room that is out of sight: walk there
   const reach=e=>{const n=rooms.indexOf(e.target.closest('.moz-room'));if(n<0||still()||!e.target.matches(':focus-visible'))return;const v=proj.getBoundingClientRect(),r=walk.getBoundingClientRect();stage.scrollTop=0;proj.scrollTop+=r.top-v.top+(walk.offsetHeight-stage.offsetHeight)*(n+HOLD*.5)/(N-1+HOLD)};
@@ -4072,11 +4121,11 @@ function paintProject(p){
     `<p class="line">${p.line}</p>`+
     `${topShowcaseHTML(p)}`+
     `${p.show==='sb'?sweetBabeStoryHTML():''}`+
-    `${p.k==='ab'?brassEndingHTML(p):p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
-    `${p.link&&p.k!=='ab'?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
+    `${p.k==='ab'?brassEndingHTML(p):p.k==='moz'?mozEndingHTML(p):p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
+    `${p.link&&p.k!=='ab'&&p.k!=='moz'?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
-    `${p.k==='say'||p.k==='ab'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Say hi →</button>'}`+
-    (p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':p.show==='sw'?'<button type="button" class="sw-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
+    `${p.k==='say'||p.k==='ab'||p.k==='moz'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Say hi →</button>'}`+
+    (p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.show==='sw'?'<button type="button" class="sw-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
   if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
   cta.classList.toggle('away',p.k==='say');
