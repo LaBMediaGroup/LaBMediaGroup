@@ -35,7 +35,9 @@ const htmlFiles = byExtension('.html');
    redirects so existing links and bookmarks still land on the right band, but
    they are not pages: no nav, no footer, no assistant, and not in the sitemap.
    Detected by the refresh rather than by name, so a future one is caught too. */
-const redirectStubs = htmlFiles.filter((file) => /http-equiv="refresh"/i.test(read(file)));
+// Events was retired in December 2026. Both addresses keep a short note for old bookmarks.
+const retiredPages = ['events.html', 'events-archive.html'];
+const redirectStubs = htmlFiles.filter((file) => retiredPages.includes(file) || /http-equiv="refresh"/i.test(read(file)));
 const realPages = htmlFiles.filter((file) => !redirectStubs.includes(file));
 /* Full-screen apps reached only by a direct link: noindex, out of the sitemap, and without the
    page furniture (nav, footer, assistant, checklist) that would sit over the app. The usage
@@ -322,7 +324,7 @@ test('local file references resolve', async (t) => {
 test('floating assistant coverage matches page intent', () => {
   for (const file of realPages) {
     const html = read(file);
-    if ([...unlistedApps, 'index.html', 'portfolio.html', 'events.html','sun.html'].includes(file)) {
+    if ([...unlistedApps, 'index.html', 'portfolio.html','sun.html'].includes(file)) {
       assert.doesNotMatch(html, /assistant-widget\.js/);
       continue;
     }
@@ -335,7 +337,7 @@ test('floating assistant coverage matches page intent', () => {
 test('flight checklist follows visitors without exposing the private usage page', () => {
   for (const file of realPages) {
     const html = read(file);
-    if ([...unlistedApps, 'index.html', 'portfolio.html', 'events.html'].includes(file)) assert.doesNotMatch(html, /flight-checklist\.js/);
+    if ([...unlistedApps, 'index.html', 'portfolio.html'].includes(file)) assert.doesNotMatch(html, /flight-checklist\.js/);
     else assert.match(html, /flight-checklist\.js/, `${file} is missing the persistent flight checklist`);
   }
   const checklist = read('flight-checklist.js');
@@ -430,11 +432,6 @@ test('every published page carries the shared nav and footer', () => {
   for (const file of realPages) {
     const html = read(file);
     if (unlistedApps.includes(file)) continue;
-    if (file === 'events.html') {
-      assert.match(html, /aria-label="The LaB directory"/);
-      assert.match(html, /href="\.\.\/events-archive\.html#past-events"/);
-      continue;
-    }
     // The film-led home and Reel have intentionally compact editorial shells.
     // Validate their real navigation rather than requiring the directory template.
     if (file === 'index.html') {
@@ -583,4 +580,14 @@ test('every published gallery film has its own complete color track',()=>{
   assert.ok(track.samples.every(s=>s.length===9&&s.every(v=>Number.isInteger(v)&&v>=0&&v<=255)));
   assert.match(read('projection.js'),new RegExp(id));
  }
+});
+
+test('retired work stays off the site', () => {
+  for (const file of retiredPages) {
+    assert.match(read(file), /name="robots" content="noindex"/);
+    assert.doesNotMatch(read('sitemap.xml'), new RegExp(file.replace('.', '\\.')));
+  }
+  // field.html is an old, unlinked 3D page whose notice board still points at the note.
+  for (const file of realPages.filter((name) => name !== 'field.html')) assert.doesNotMatch(read(file), /href="\/?events(-archive)?\.html/, `${file} still links Events`);
+  for (const file of trackedRootFiles.filter((name) => /\.(html|js|json|xml)$/.test(name))) assert.doesNotMatch(read(file), /juic/i, file);
 });

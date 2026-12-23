@@ -74,9 +74,9 @@ duplicate IDs, broken local images and horizontal overflow.
 
 ## Data files
 
-Only 18 of the 127 resources have explicit IDs; the others use stable name-derived anchors.
+Only 17 of the 126 resources have explicit IDs; the others use stable name-derived anchors.
 
-- `resources-data.js` — 127 entries. 6 are collaborators (people actually worked
+- `resources-data.js` — 126 entries. 5 are collaborators (people actually worked
   with) and are exempt from the Free/Paid tags.
 
   Four were removed in July 2026. **Detroit Independent Film Festival** —
@@ -218,7 +218,7 @@ the thing it is describing.
 
 ## Images
 
-Only seven folders under `images/` ship: `brass`, `itsaboy`, `lejuice`,
+Only six folders under `images/` ship: `brass`, `itsaboy`,
 `lookout`, `moz`, `scattered`, `traildead`. Each has a `thumb/` subfolder at
 560px for grid loading; full 1800px files load only when the lightbox opens.
 

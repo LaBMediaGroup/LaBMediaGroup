@@ -283,7 +283,7 @@
   if(clear)clear.addEventListener('click',function(){
     log.replaceChildren();
     try{localStorage.removeItem(SESSION_KEY);}catch(error){}
-    addMessage('assistant','Fresh page. Ask me about a film, the kit, a checked resource, an event, or how the site works.',[],'retrieval',false);
+    addMessage('assistant','Fresh page. Ask me about a film, the kit, a checked resource, or how the site works.',[],'retrieval',false);
     input.focus();
   });
   if(modelToggle)modelToggle.addEventListener('click',function(){

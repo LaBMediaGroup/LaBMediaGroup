@@ -6,8 +6,6 @@ var LAB_ASSISTANT_KNOWLEDGE = {
       summary:'The front door to LaB’s reel, tools and public filmmaking notebook.' },
     { title:'The Reel', url:'portfolio.html', tags:'films work portfolio production notes behind the scenes bts',
       summary:'Eight films with production timelines, honest notes and behind-the-scenes galleries.' },
-    { title:'Michigan Film Events', url:'events.html', tags:'events screenings festivals community detroit michigan',
-      summary:'Upcoming Michigan screenings, gatherings and evergreen film organizations.' },
     { title:'Watch & Learn', url:'learn.html', tags:'learn tutorials youtube channels filmmaking education references',
       summary:'Filmmaking channels and reference sites worth learning from.' },
     { title:'Software & Assets', url:'resources.html', tags:'software ai music stock footage fonts type 3d code tools',
@@ -24,8 +22,8 @@ var LAB_ASSISTANT_KNOWLEDGE = {
       summary:'Live Metro Detroit wind, cloud and weather guidance, conservative flight thresholds, a local-time scene with a phase-aware moon, and a persistent 18-point pre-flight checklist.' },
     { title:'SkyBound : Drone', url:'skybound.html', tags:'skybound drone fpv learn simulator part 107 flight path training licence license',
       summary:'A practical drone path: simulate, learn, build a kit, then work toward Part 107.' },
-    { title:'LaB Assistant', url:'assistant.html', tags:'assistant ask search films gear resources events sourced model ollama nemotron hybrid privacy',
-      summary:'Ask the site about LaB’s films, kit, checked resources, events and build notes.' },
+    { title:'LaB Assistant', url:'assistant.html', tags:'assistant ask search films gear resources sourced model ollama nemotron hybrid privacy',
+      summary:'Ask the site about LaB’s films, kit, checked resources and build notes.' },
     { title:'About LaB', url:'contact.html', tags:'about bobby contact email shelby township detroit work hire',
       summary:'LaB Media is Bobby: one person with a camera, a full-time job and a weekend filmmaking habit.' },
   ],
@@ -55,10 +53,7 @@ var LAB_ASSISTANT_KNOWLEDGE = {
       summary:'A late entry to The Comedy Roll, shot across four days in a Michigan spring; the competition cut is public on YouTube and a finished version is in the works.' },
     { title:'Scattered', url:'portfolio.html#scattered', year:'2026', filmed:'July 25–26, 2026', kind:'Short film · 48 Hour',
       tags:'48 hour detroit film project timed six minutes festival',
-      summary:'Made for the Detroit 48 Hour Film Project and uploaded with six minutes left.' },
-    { title:'Le Juicé', url:'portfolio.html#lejuice', year:'2026', filmed:'June 1, 2026', kind:'Commercial · Brand film',
-      tags:'commercial brand juice rochester moz interiors green terrazzo',
-      summary:'A Rochester juice-bar brand film made for Le Juicé and MOZ Interiors.' }
+      summary:'Made for the Detroit 48 Hour Film Project and uploaded with six minutes left.' }
   ],
   faqs: [
     { title:'What is LaB Media?', url:'contact.html',

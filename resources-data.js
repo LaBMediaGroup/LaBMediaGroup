@@ -10,19 +10,6 @@ const resources = [
     // ============================================
 
     {
-        id: 'le-juice-rochester',
-        added: '2026-07-27',
-        name: 'Le Juicé',
-        category: 'collaborators',
-        desc: 'Cold-pressed juice bar in downtown Rochester, in a space designed by MOZ Interiors.',
-        fullDesc: 'Le Juicé is a juice and wellness bar in downtown Rochester, Michigan. The interior is MOZ Interiors work : deep green millwork, terrazzo, brass fixtures and marble counters, assembled with the kind of restraint that makes a small room feel considered rather than decorated. LaB Media filmed a brand piece on location in June 2026.',
-        url: 'https://www.lejuicerochester.com',
-        instagramUrl: 'https://www.instagram.com/lejuicerochester/',
-        features: ['Juice Bar', 'Rochester, MI', 'Brand Film Client', 'MOZ Interior'],
-        paid: false
-    },
-
-    {
         id: 'anthony-r-brass',
         name: 'Anthony R Brass',
         category: 'collaborators',

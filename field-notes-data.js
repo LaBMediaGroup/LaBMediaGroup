@@ -136,17 +136,6 @@
       ]
     },
     {
-      id: 'lab-films-le-juice',
-      url: 'resources.html#le-juice-rochester',
-      title: 'Le Juicé (2026) : Commercial Workflow & Color',
-      tags: 'le juice rochester brand film commercial moz interiors lyzz green millwork terrazzo brass fruit clog3 canon log 3 lut BT709_CanonLog3-to-BT709_WideDR_65_FF_Ver.2.0 who shot who edited crew veda al bobby june 1 2026 one day 4pm 10pm shoot hours not open yet opened week after pre-opening',
-      note: 'Commercial brand film for Le Juicé and MOZ Interiors.',
-      answer: 'Le Juicé (2026) is a commercial brand film for a cold-pressed juice bar in downtown Rochester, Michigan, designed by Lyzz (MOZ Interiors). Shot June 1, 2026 in a single day running from about 4 PM to 10 PM, with Veda, Al and Bobby on it; Bobby is cutting it. The shop had not opened to the public yet at the time of the shoot : it opened the following week. Bobby shot C-Log 3 footage on the Canon R50 and converted it using the technical LUT BT709_CanonLog3-to-BT709_WideDR_65_FF_Ver.2.0, grading manually to match the client’s real-space color target.',
-      sources: [
-        { title: 'Le Juicé Resource', url: 'resources.html#le-juice-rochester', note: 'Checked resource & film entry' }
-      ]
-    },
-    {
       id: 'lab-crew-and-community',
       url: 'people.html',
       title: 'LaB Crew & Community Connections (ST Park, Comedy Roll, 48HFP)',

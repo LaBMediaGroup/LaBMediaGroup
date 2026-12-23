@@ -113,14 +113,14 @@ test('pages load cleanly in mobile Chromium', async (t) => {
   }
 });
 
-test('the website tour lets pointer events reach all three film rows', async () => {
+test('the website tour lets pointer events reach both film rows', async () => {
   for (const mobile of [false,true]) {
     const page=await browser.newPage({viewport:{width:mobile?390:1280,height:844},isMobile:mobile,hasTouch:mobile});
     try {
       await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
       await useArchivedHomepage(page);
       await page.goto(baseURL+'/#films',{waitUntil:'domcontentloaded'});
-      for (const id of ['moz','brass','lejuice']) {
+      for (const id of ['moz','brass']) {
         const row=page.locator('#film-list [data-film="'+id+'"]');
         await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
         if (mobile) await row.tap();
@@ -828,15 +828,15 @@ test('mobile homepage leads with the websites and working tools', async () => {
   }
 });
 
-test('all three selected films open in place and return to their row', async () => {
+test('both selected films open in place and return to their row', async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
     await useArchivedHomepage(page);
     await page.goto(baseURL + '/#films');
     const rows = page.locator('#film-list [data-film]');
     await rows.first().waitFor();
-    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), ['moz', 'brass', 'lejuice']);
-    for (const id of ['moz', 'brass', 'lejuice']) {
+    assert.deepEqual(await rows.evaluateAll(items => items.map(item => item.dataset.film)), ['moz', 'brass']);
+    for (const id of ['moz', 'brass']) {
       await page.locator('[data-film="' + id + '"]').click();
       assert.equal(await page.locator('#viewer[open] video').getAttribute('src'), '/pond/film-full/' + id + '.mp4');
       await page.keyboard.press('Escape');

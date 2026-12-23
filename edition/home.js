@@ -5,7 +5,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const phone = matchMedia("(max-width:720px)");
 const viewer = $("#viewer"),
   viewerBody = $("#viewer-body");
-const films = window.LAB_WORK.films.filter(film => ["moz", "brass", "lejuice"].includes(film.id));
+const films = window.LAB_WORK.films.filter(film => ["moz", "brass"].includes(film.id));
 const sites = ["sweetbabe", "ballcap", "sideways", "splitbone"].map((id) =>
   window.LAB_WORK.websites.find((site) => site.id === id),
 );
@@ -322,7 +322,6 @@ function openFilm(id, trigger) {
   viewerBody.append(section);
   player.play().catch(() => {});
   const starts = {
-    lejuice: "inset(0 30% 0 30%)",
     moz: "inset(0 0 0 92%)",
     brass: "polygon(0 0, 5% 0, 0 100%, 0 100%)",
   };

@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){var K="lab-theme-v2",O="lab-theme",M={stone:"sepia",sepia:"timber"};try{var t=localStorage.getItem(K);if(t===null){var l=localStorage.getItem(O);if(l){t=M[l]||l;localStorage.setItem(K,t);}}if(t&&t!=="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <title>LaB Assistant : Ask the Site</title>
-<meta name="description" content="Ask LaB Media about its films, filmmaking resources, gear, Michigan events, Story Generator, SkyBound, and how the site works.">
+<meta name="description" content="Ask LaB Media about its films, filmmaking resources, gear, Story Generator, SkyBound, and how the site works.">
 <link rel="canonical" href="https://labmedia.work/assistant.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://labmedia.work/assistant.html">
 <meta property="og:site_name" content="LaB Media">
 <meta property="og:title" content="LaB Assistant : Ask the Site">
-<meta property="og:description" content="A sourced assistant grounded in LaB’s films, resources, gear, events, and notes.">
+<meta property="og:description" content="A sourced assistant grounded in LaB’s films, resources, gear, and notes.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="LaB Assistant : Ask the Site">
-<meta name="twitter:description" content="A sourced assistant grounded in LaB’s films, resources, gear, events, and notes.">
+<meta name="twitter:description" content="A sourced assistant grounded in LaB’s films, resources, gear, and notes.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -200,7 +200,6 @@ main{background:var(--paper)}
     </a>
     <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
       <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="events.html">Events</a></li>
       <li><a href="resources.html">Resources</a></li>
       <li class="nav-drop" data-current="true">
         <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
@@ -248,7 +247,7 @@ main{background:var(--paper)}
   <section class="as-hero wrap">
     <div class="assistant-seal" role="img" aria-label="LaB Assistant"><img src="images/WhiteBeakerLogo.png" alt="" width="1350" height="1080" decoding="async"></div>
     <h1>LaB <em>Assistant.</em></h1>
-    <p class="lede">Ask naturally about the films, working kit, useful resources, Michigan events, drones, or how this whole thing was built. Every factual answer stays tied to the page it came from.</p>
+    <p class="lede">Ask naturally about the films, working kit, useful resources, drones, or how this whole thing was built. Every factual answer stays tied to the page it came from.</p>
     <div class="as-status-row">
       <div class="as-status" id="assistantStatus" data-model-state="checking" role="status"><i aria-hidden="true"></i><span>Local index ready · checking for Ollama</span></div>
       <button class="assistant-model-toggle" id="assistantModelToggle" type="button" aria-pressed="true" title="Switch to sourced-only answers">Nemotron</button>
@@ -281,7 +280,6 @@ main{background:var(--paper)}
     <aside class="as-side" aria-label="Suggested questions">
       <h2>Try asking <em>this.</em></h2>
       <div class="prompt-list">
-        <button type="button" data-assistant-prompt="What events are coming up?">What events are coming up?</button>
         <button type="button" data-assistant-prompt="What cameras do you own?">What cameras do you own?</button>
         <button type="button" data-assistant-prompt="Where can I rent a lens?">Where can I rent a lens?</button>
         <button type="button" data-assistant-prompt="Which film won an editing award?">Which film won an editing award?</button>
@@ -320,7 +318,6 @@ main{background:var(--paper)}
         <h3>Studio</h3>
         <ul>
           <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="events.html">Events</a></li>
           <li><a href="contact.html">About LaB</a></li>
 
         </ul>

@@ -81,8 +81,6 @@ const gearData = [
     id: 'support',
     title: 'Support &amp; <em>movement</em>',
     blurb: 'Gimbals, sticks and rails : whatever keeps the camera where it should be, or moves it on purpose.',
-    photo: 'images/kit/support.jpg',
-    photoAlt: 'A camera on an RS 3 Mini set up on the counter at Le Juic\u00e9.',
     items: [
       { name: 'DJI RS 3 Mini ×2', key: true,
         what: 'The workhorse gimbal. Two of them means a second angle without a rebalance.' },

@@ -6,7 +6,7 @@ Direction: graphite and pale green; existing LaB symbol as layered CSS sculpture
 
 Ballcap public homepage retrieved successfully with curl on November 17. Source shows film-led tunnel, location scenes, crew and film navigation; this informed keeping LaB focused on tools. No Ballcap visual/motion certification claimed.
 
-Reuses ideas-data.js concepts and sun-calc.js at Shelby Township coordinates. Framing preview uses a 16:9 source with crop dimensions based on a 3840 × 2160 frame. Work copy and YouTube IDs are taken from existing portfolio.html. Anthony Brass and MOZ only; Le Juicé remains excluded pending selection.
+Reuses ideas-data.js concepts and sun-calc.js at Shelby Township coordinates. Framing preview uses a 16:9 source with crop dimensions based on a 3840 × 2160 frame. Work copy and YouTube IDs are taken from existing portfolio.html. Anthony Brass and MOZ only.
 
 Verified: JavaScript syntax; all local HTML asset/link targets exist; prompt library and solar calculations load; browser prompt reroll, arrow-key tab switching, 9:16 result (1215 × 2160), solar slider end state, and motion pause. Browser viewport checks at 390 and 320 pixels showed no horizontal overflow. Inspected desktop and phone composition. No physical-phone or broad cross-browser certification. Reduced-motion CSS and media-query handling implemented; system preference emulation not tested.
 

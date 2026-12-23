@@ -93,28 +93,6 @@
   function gearUrl(){
     return 'gear-data.js';
   }
-  function eventUrl(event){
-    return event&&event.id?'events.html#event-'+event.id:'events.html';
-  }
-  function parseDate(value){
-    var p=String(value||'').split('-');
-    if(p.length!==3) return null;
-    var d=new Date(+p[0],+p[1]-1,+p[2]);
-    return isNaN(d.getTime()) ? null : d;
-  }
-  function localToday(now){
-    var d=now ? new Date(now) : new Date();
-    d.setHours(0,0,0,0);
-    return d;
-  }
-  function dateLabel(event){
-    var start=parseDate(event.date), end=parseDate(event.until);
-    if(!start) return '';
-    var opts={month:'short',day:'numeric',year:'numeric'};
-    var label=start.toLocaleDateString(undefined,opts);
-    if(end) label+='–'+end.toLocaleDateString(undefined,opts);
-    return label+(event.time?' · '+event.time:'');
-  }
   function editDistance(a,b){
     if(a===b)return 0;
     if(!a.length)return b.length;if(!b.length)return a.length;
@@ -162,7 +140,6 @@
     data=data||{};
     var resourceList=data.resources||[];
     var gearSections=data.gearData||[];
-    var eventList=data.spotlight||[];
     var knowledge=data.knowledge||{pages:[],films:[],faqs:[]};
     var fieldNotes=data.fieldNotes||[];
     var docs=[];
@@ -196,75 +173,10 @@
       docs.push({type:'field-note',title:n.title,url:n.url,record:n,tags:n.tags,text:n.answer});
     });
 
-    function eventMention(query,event){
-      var q=tokens(query), titleTokens=tokens(plain(event.title)).filter(function(t){return t.length>2;});
-      var hits=titleTokens.filter(function(t){return q.some(function(qt){return tokenHit(qt,t)>0;});}).length;
-      return hits>=Math.min(2,titleTokens.length);
-    }
-    function eventsAnswer(now,query){
-      var today=localToday(now);
-      function endOf(e){ return parseDate(e.until)||parseDate(e.date); }
-
-      var live=[], past=[];
-      eventList.forEach(function(e){
-        var end=endOf(e);
-        if(!end)return;
-        (end>=today ? live : past).push(e);
-      });
-      live.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
-      past.sort(function(a,b){return endOf(b)-endOf(a);});          // newest first
-
-      function listOf(events){
-        return events.slice(0,4).map(function(e){
-          return plain(e.title)+': '+dateLabel(e)+(e.where?' · '+plain(e.where):'')+(e.by?' · Presented by '+plain(e.by):'');
-        });
-      }
-      function sourcesOf(events){
-        return events.slice(0,4).map(function(e){return source(plain(e.title),eventUrl(e),dateLabel(e));});
-      }
-
-      /* Asked about what has already been : answer from the archive, never
-         from the current list. Events stopped deleting themselves when Past
-         Events shipped, so there is now something real to point at. */
-      if(/\b(expired|past|old|already|happened|missed|last month|used to)\b/.test(normalize(query||''))){
-        if(!past.length){
-          return {kind:'events',confidence:1,answer:'Nothing has expired out of the list yet. Once an event’s final day passes it moves to the Past Events section at the bottom of the Events page rather than disappearing.',
-            sources:[source('Michigan Film Events','events.html#past-events','Past Events')]};
-        }
-        return {kind:'events',confidence:1,
-          answer:'These have already happened. They stay on the Events page under Past Events, struck through, with their links intact:\n'+listOf(past).join('\n'),
-          sources:sourcesOf(past)};
-      }
-
-      var namedLive=live.filter(function(e){return eventMention(query||'',e);});
-      var namedPast=past.filter(function(e){return eventMention(query||'',e);});
-
-      /* Named something that has been and gone : say so plainly rather than
-         falling through to "here is what is current", which reads like the
-         thing they asked about is still coming up. */
-      if(!namedLive.length && namedPast.length){
-        return {kind:'events',confidence:1,
-          answer:'That one has already happened : '+listOf(namedPast).join('\n')+'\nIt is still on the Events page under Past Events.',
-          sources:sourcesOf(namedPast)};
-      }
-
-      if(namedLive.length)live=namedLive;
-      else{
-        var months=['january','february','march','april','may','june','july','august','september','october','november','december'];
-        var month=months.indexOf(tokens(query||'').filter(function(t){return months.indexOf(t)>-1;})[0]);
-        if(month>-1)live=live.filter(function(e){
-          var start=parseDate(e.date),end=parseDate(e.until);
-          return (start&&start.getMonth()===month)||(end&&end.getMonth()===month);
-        });
-      }
-      if(!live.length){
-        var none='I don’t have a current dated event in the spotlight list right now. The Events page still has Michigan organizations and recurring places to check';
-        return {kind:'events',confidence:1,
-          answer:none+(past.length?', and everything that has already happened is archived under Past Events.':'.'),
-          sources:[source('Michigan Film Events','events.html')]};
-      }
-      return {kind:'events',confidence:1,answer:'Here’s what is still current in the event list:\n'+listOf(live).join('\n'),
-        sources:sourcesOf(live)};
+    function eventsAnswer(){
+      return {kind:'events',confidence:1,
+        answer:'Bobby stopped keeping the Michigan events calendar, so I don’t have dates to give you. The Notebook still lists people and places to follow.',
+        sources:[source('The Notebook','resources.html')]};
     }
     function gearAnswer(query){
       var nq=normalize(query), borrowed=/\b(borrow|borrowed|shared|collaborator|not ours)\b/.test(nq);
@@ -411,7 +323,7 @@
         .filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;});
       var queryTokens=tokens(query);
       if(!ranked.length || ranked[0].score<6 || (queryTokens.length>1&&ranked[0].coverage<.5)){
-        return {kind:'unknown',confidence:0,answer:'I couldn’t find that in the LaB site yet. Try asking about a film, owned or borrowed gear, a free resource, an upcoming event, Story Generator, SkyBound, or how the site was built.',
+        return {kind:'unknown',confidence:0,answer:'I couldn’t find that in the LaB site yet. Try asking about a film, owned or borrowed gear, a free resource, Story Generator, SkyBound, or how the site was built.',
           sources:[source('Browse the LaB','index.html')]};
       }
       var top=ranked.slice(0,3), first=top[0].doc;
@@ -443,13 +355,13 @@
     }
     function ask(query,options){
       query=String(query||'').trim().slice(0,280);
-      if(!query)return {kind:'empty',confidence:0,answer:'Ask me something about the films, kit, resources, events or how this place works.',sources:[]};
+      if(!query)return {kind:'empty',confidence:0,answer:'Ask me something about the films, kit, resources or how this place works.',sources:[]};
       var nq=normalize(query);
       if(/^(hello|hi|hey|good morning|good afternoon|good evening|how are you)( there)?$/.test(nq)){
         return {
           kind:'greeting',
           confidence:1,
-          answer:'Hey: I’m the LaB Assistant. Ask me about a film, the gear LaB actually owns, a checked resource, a Michigan event, SkyBound, or how the site was built.',
+          answer:'Hey: I’m the LaB Assistant. Ask me about a film, the gear LaB actually owns, a checked resource, SkyBound, or how the site was built.',
           sources:[source('LaB Assistant','assistant.html')]
         };
       }
@@ -463,8 +375,7 @@
         var hiring=(knowledge.faqs||[]).filter(function(f){return f.title==='Is LaB taking projects?';})[0];
         if(hiring)return {kind:'faq',confidence:1,answer:hiring.answer,sources:[source(hiring.title,hiring.url)]};
       }
-      var namesEvent=eventList.some(function(e){return eventMention(query,e);});
-      if(namesEvent||/\b(event|events|screening|screenings|festival|festivals|coming up|happening)\b/.test(nq))return eventsAnswer(options&&options.now,query);
+      if(/\b(event|events|screening|screenings|festival|festivals|coming up|happening)\b/.test(nq))return eventsAnswer();
       if(/\b(music video|48 hour|48 hours|award|won|winner|comedies|brand pieces|horror film)\b/.test(nq)){
         var earlyFilm=filmAnswer(query);if(earlyFilm)return earlyFilm;
       }
@@ -477,7 +388,7 @@
       if(/\b(tool|tools|music|stock|font|fonts|tutorial|tutorials|grading)\b/.test(nq)){
         var r=resourceAnswer(query,/\bfree\b/.test(nq));if(r)return r;
       }
-      if(/\b(film|films|movie|movies|reel|portfolio|award|horror|comedy|comedies|funny|commercial|commercials|48 hour|trail dead|scattered|pandys|moz|juic|anthony brass|lookout)\b/.test(nq)){
+      if(/\b(film|films|movie|movies|reel|portfolio|award|horror|comedy|comedies|funny|commercial|commercials|48 hour|trail dead|scattered|pandys|moz|anthony brass|lookout)\b/.test(nq)){
         var f=filmAnswer(query);if(f)return f;
       }
       return genericAnswer(query);

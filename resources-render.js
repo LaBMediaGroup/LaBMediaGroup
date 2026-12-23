@@ -238,7 +238,7 @@ function detailHTML(r){
   }
 
   /* The summary row already shows the first three features. This used to print
-     the WHOLE set again, so 106 of the 127 entries repeated their own tags the
+     the WHOLE set again, so 106 of the 126 entries repeated their own tags the
      moment you opened them : which is what made an expanded row look like it
      had lost its place. Only the ones that didn't fit go here. */
   var rest=(r.features||[]).slice(3);
@@ -315,8 +315,8 @@ function itemHTML(r,i,isCopy,gid){
    assign each resource to the FIRST matching group so nothing duplicates
    and nothing falls through. */
 
-/* A saved kit needs a stable key per entry. Only 18 of the 127 entries carry
-   an explicit id, but all 127 names are unique and slugify uniquely : so the
+/* A saved kit needs a stable key per entry. Only 18 of the 126 entries carry
+   an explicit id, but all 126 names are unique and slugify uniquely : so the
    key is derived rather than hand-authored, and no data file had to change.
    Derived from name, not array position, so reordering the list never
    invalidates somebody's saved kit or a link they already shared. */
@@ -344,7 +344,7 @@ function catsOf(r){return String(r.category||'').split(',').map(function(s){retu
    WHERE THINGS LIVE
    Splitting the notebook across three pages would quietly break
    the one thing search was for : finding anything from anywhere.
-   So every page searches all 127 and anything that belongs to a
+   So every page searches all 126 and anything that belongs to a
    band it does not own is listed separately, with a link to the
    page that has it. Declared once, here, because a lookup table
    duplicated per page is a lookup table that will disagree.
@@ -484,7 +484,7 @@ function groupOfEntry(r){
   });
   /* `claimed` is exactly what this page rendered, so "new" is counted from that
      rather than from ALL : otherwise a page could advertise a new entry that
-     lives on one of the other two. And the count says "n of 127" so the slice
+     lives on one of the other two. And the count says "n of 126" so the slice
      is honest about being a slice. */
   var fresh=claimed.filter(isNew).length;
   var el=document.getElementById('totalCount');
@@ -559,7 +559,7 @@ document.addEventListener('click',function(e){
      cost tag at all, so they stay; they are people, not a purchase. */
   /* The palette layout is the same filter with a different resting state: it
      asks a question instead of presenting a menu, so at rest it answers with
-     the picks rather than showing all 127 or nothing at all. The groups still
+     the picks rather than showing all 126 or nothing at all. The groups still
      render exactly as before, which is what keeps the
      detail panels and the deep-link anchors working untouched. */
   var PALETTE = document.body.classList.contains('palette');
@@ -625,7 +625,7 @@ document.addEventListener('click',function(e){
 
   /* ---- Matches on the other two pages ----
      Search used to cover the whole notebook because the whole notebook was one
-     page. Now it isn't, so a query is run against all 127 and anything that
+     page. Now it isn't, so a query is run against all 126 and anything that
      lives in a band this page does not own is listed here with a link to the
      page that has it. Without this, splitting the pages would have quietly
      turned one good search into three partial ones. */
@@ -641,7 +641,7 @@ document.addEventListener('click',function(e){
     if(!v){ offEl.hidden=true; offEl.innerHTML=''; return; }
 
     /* Unset means this page owns every band, the same way it does for OWN
-       above. Defaulting to an empty set here would have declared all 127
+       above. Defaulting to an empty set here would have declared all 126
        results to be somewhere else and linked them to pages that are now
        redirects: the whole notebook listed as "elsewhere" on the page it
        is actually on. */
@@ -685,7 +685,7 @@ document.addEventListener('click',function(e){
 
   /* The grouped layout arrives correct without ever running the filter, so it
      never needed a first pass. The palette does: its resting state is the
-     picks, and without this the page opens showing all 127. */
+     picks, and without this the page opens showing all 126. */
   if(PALETTE && !q.value) run();
 
   /* Resource detail controls : delegated, because rows are built at runtime.

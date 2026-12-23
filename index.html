@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M7 11V7h4M25 11V7h-4M7 21v4h4M25 21v4h-4' stroke='%23ffd23a' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ebe6db'/%3E%3C/svg%3E">
 <!-- Faster first load (Sideband #561/#566): the first photo anyone sees is the Anthony Brass tile (the opening move starts there, and it sits
      beside "hi." on repeat visits). The wall is built by script, so fetch that one photo now at high priority. Only this image, per Hermes. -->
-<link rel="preload" as="image" href="/a/brass.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/a/brass-wall.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
@@ -1418,8 +1418,8 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-space img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transform:scale(calc(1.045 + var(--moz-progress,0)*.055));transform-origin:center}
 .moz-space:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#252b20b5,transparent 66%);pointer-events:none}
 .moz-space-copy{position:absolute;z-index:2;left:clamp(20px,4.5vw,67px);bottom:clamp(22px,4vw,62px);width:min(460px,58%);color:#f5eee1}
-.moz-space-copy h3,.moz-threshold h3,.moz-materials h3,.moz-lejuice h3{font:400 clamp(42px,5.5vw,82px)/.95 var(--serif);letter-spacing:-.045em;margin:0}
-.moz-space-copy p,.moz-threshold p,.moz-materials p,.moz-lejuice p{font:400 clamp(16px,1.45vw,21px)/1.5 var(--sans);margin-top:14px;max-width:36ch}
+.moz-space-copy h3,.moz-threshold h3,.moz-materials h3{font:400 clamp(42px,5.5vw,82px)/.95 var(--serif);letter-spacing:-.045em;margin:0}
+.moz-space-copy p,.moz-threshold p,.moz-materials p{font:400 clamp(16px,1.45vw,21px)/1.5 var(--sans);margin-top:14px;max-width:36ch}
 .moz-rail{position:absolute;z-index:1;inset:0 auto 0 73%;width:27%;background:url(a/moz-lattice.jpg) center/cover no-repeat;box-shadow:-12px 0 40px #26291d55;pointer-events:none;transform:translateX(calc(var(--moz-progress,0)*32vw));opacity:1}
 .moz-threshold{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:clamp(22px,6vw,84px);margin:0}
 .moz-threshold figure{margin:0;position:relative}
@@ -1433,17 +1433,12 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .moz-materials .moz-detail-large{grid-column:1/8;aspect-ratio:4/3}
 .moz-materials .moz-detail-small{grid-column:8/-1;aspect-ratio:4/3;margin-top:clamp(15px,8vw,110px)}
 .moz-materials .moz-detail-full{grid-column:3/11;aspect-ratio:2/1;margin-top:-1.5vw}
-.moz-lejuice{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,5vw,76px);padding:clamp(24px,4vw,54px);background:#c5ceba;margin:0}
-.moz-lejuice-visual{position:relative;aspect-ratio:16/9;overflow:hidden;background:#364c3c}
-.moz-lejuice-visual img,.moz-lejuice-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.moz-lejuice-visual video:not(.moz-playing){opacity:0}
-.moz-lejuice button,.moz-back{min-height:44px;padding:10px 18px;border:1px solid #565d4c;color:#303a2a;background:transparent;border-radius:0;font:600 14px var(--sans);cursor:pointer;margin-top:16px}
-.moz-lejuice label{font:12px var(--mono);color:#465143}
+.moz-back{min-height:44px;padding:10px 18px;border:1px solid #565d4c;color:#303a2a;background:transparent;border-radius:0;font:600 14px var(--sans);cursor:pointer;margin-top:16px}
 .case-moz .facts,.case-moz .go{margin-top:36px}
 .case-moz .endcta,.moz-back{max-width:640px;margin-inline:auto;display:block}
-.moz-threshold .moz-back{margin-inline:0}.moz-back:focus-visible,.moz-lejuice button:focus-visible{outline:3px solid #793e27;outline-offset:4px}
+.moz-threshold .moz-back{margin-inline:0}.moz-back:focus-visible{outline:3px solid #793e27;outline-offset:4px}
 @media(min-width:850px){.case-moz .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start;column-gap:35px}.case-moz .grab,.case-moz .case-moz-title,.case-moz .moz-editorial,.case-moz .facts,.case-moz .go,.case-moz .endcta,.case-moz .moz-back{grid-column:1/-1}.case-moz .line{margin:22px 0 0}.case-moz .meta{margin-top:25px}}
-@media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-space{aspect-ratio:4/5;min-height:400px}.moz-space img{object-position:46% 50%}.moz-space-copy{bottom:25px}.moz-threshold,.moz-lejuice{grid-template-columns:minmax(0,1fr);gap:22px}.moz-threshold img{aspect-ratio:4/3}.moz-materials{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.moz-materials h3,.moz-materials>p,.moz-materials .moz-detail-full{grid-column:1/-1}.moz-materials .moz-detail-large{grid-column:1;aspect-ratio:1}.moz-materials .moz-detail-small{grid-column:2;aspect-ratio:1;margin-top:25px}.moz-materials .moz-detail-full{margin-top:0;aspect-ratio:16/9}.moz-caption{font-size:11px;display:grid;gap:5px}.moz-lejuice{padding:20px}.moz-threshold-copy{padding:0}}
+@media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-space{aspect-ratio:4/5;min-height:400px}.moz-space img{object-position:46% 50%}.moz-space-copy{bottom:25px}.moz-threshold{grid-template-columns:minmax(0,1fr);gap:22px}.moz-threshold img{aspect-ratio:4/3}.moz-materials{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.moz-materials h3,.moz-materials>p,.moz-materials .moz-detail-full{grid-column:1/-1}.moz-materials .moz-detail-large{grid-column:1;aspect-ratio:1}.moz-materials .moz-detail-small{grid-column:2;aspect-ratio:1;margin-top:25px}.moz-materials .moz-detail-full{margin-top:0;aspect-ratio:16/9}.moz-caption{font-size:11px;display:grid;gap:5px}.moz-threshold-copy{padding:0}}
 @media(prefers-reduced-motion:reduce){.moz-space img,.moz-rail{transform:none!important}}
 
 
@@ -1582,7 +1577,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 <div class="hud">
   <span class="l" aria-label="Viewfinder standby"><span class="standby-dot" aria-hidden="true"></span><span>STANDBY</span></span>
   <div class="lens-sw" id="lens-sw" role="group" aria-label="Viewfinder zoom">
-    <button type="button" id="b-wide" aria-pressed="false">Zoom out</button>
+    <button type="button" id="b-wide" aria-pressed="false" aria-label="See all nine projects">See all</button>
     <button type="button" id="b-tight" aria-pressed="true" class="on">Zoom in</button>
   </div>
 </div>
@@ -1693,7 +1688,7 @@ const P=[
   },
   {
     k:'moz', n:'MOZ Interiors', wn:'MOZ', d:'Film · 6:02', yr:'2024', c:'#c9c3b8',
-    img:'a/moz.jpg', still:'a/moz-still.jpg', stills:['a/moz.jpg','a/moz-still.jpg'], dur:'6:02',
+    img:'a/moz.jpg', wall:'a/moz-wall.jpg', still:'a/moz-still.jpg', stills:['a/moz.jpg','a/moz-still.jpg'], dur:'6:02',
     exp:{iso:400,f:2.8,sh:50,lv:.72}, // bright architectural interior
     meta:['Brand film','2024','6:02'],
     line:'A film for MOZ Interiors, moving through the textures, light and character of a Detroit-designed space.',
@@ -1709,7 +1704,7 @@ const P=[
   },
   {
     k:'ab', n:'Anthony Brass', wn:'A. Brass', d:'Film · 10:01', yr:'2024', c:'#2f9c7f',
-    img:'a/brass.jpg', still:'a/brass-still.jpg', stills:['a/brass.jpg','a/brass-still.jpg'], dur:'10:01',
+    img:'a/brass.jpg', wall:'a/brass-wall.jpg', still:'a/brass-still.jpg', stills:['a/brass.jpg','a/brass-still.jpg'], dur:'10:01',
     exp:{iso:1250,f:2.0,sh:50,lv:.32}, // moody painter studio
     meta:['Artist spotlight','2024','10:01'],
     line:'Anthony Brass makes vivid paintings and murals inspired by the small things in nature we tend to pass by. In this short film, he takes us through his Ferndale home studio and talks about the work in his own words.',
@@ -1791,8 +1786,11 @@ const snapStop=(val,arr)=>{
 // 3x3 wall, hi. in the center
 const ORDER=['sb','sw','moz','ab','hi','3d','tl','photo','say'];
 // Real pixel sizes of the wall's photo tiles, so the browser knows each shape before the file arrives (#561).
-const PHOTO_WH={moz:[900,504],ab:[900,504],'3d':[1440,810]};
+const PHOTO_WH={moz:[1000,562],ab:[900,600],'3d':[1440,810]};
 const byK=k=>P.find(p=>p.k===k);
+// Each project has its own address, so one can be shared: labmedia.work/#moz
+const ADDRESS={sb:'sweet-babe',sw:'sideways',moz:'moz',ab:'anthony-brass',hi:'about',tl:'tools',photo:'playground',say:'say-hi'};
+const projectAddress=k=>ADDRESS[k]?location.pathname+location.search+'#'+ADDRESS[k]:'';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 
@@ -2374,7 +2372,7 @@ function build(){
     const photo=['3d','moz','ab'].includes(t.k);
     const bg=t.img&&t.k!=='sb'&&!photo?`background-image:url(${t.img});`:'';
     const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:
-      photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.img}" width="${PHOTO_WH[t.k][0]}" height="${PHOTO_WH[t.k][1]}" decoding="async"${front&&t.k==='ab'?' fetchpriority="high"':''} alt="" draggable="false">`:'';
+      photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.wall||t.img}" width="${PHOTO_WH[t.k][0]}" height="${PHOTO_WH[t.k][1]}" decoding="async"${front&&t.k==='ab'?' fetchpriority="high"':''} alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
     return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
@@ -2931,7 +2929,7 @@ function playgroundHTML(){
       <p class="pg-model-distinction">The new character design is the basis for his Playground animations. A new 3D model and rig are still to come. The recorded world uses his original Blender character.</p>
       <a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a><p class="pg-replay-mode">Replay only. This does not contact the live brain or start a conversation.</p></div></dialog>
     </section>
-    <div class="pg-footer-actions"><button type="button" class="endcta" data-goto="say">Tell me about your project →</button><button type="button" class="pg-inline-back">← Back to Viewfinder</button></div>
+    <div class="pg-footer-actions"><button type="button" class="endcta" data-goto="say">Say hi →</button><button type="button" class="pg-inline-back">← Back to Viewfinder</button></div>
   </section>`;
 }
 function startPlayground(){
@@ -3017,26 +3015,15 @@ function mozEditorialHTML(p,f){
       <figure class="moz-detail-small"><img src="a/moz-stone.jpg" width="1280" height="720" alt="Veined marble kitchen detail" loading="lazy"></figure>
       <figure class="moz-detail-full"><img src="a/moz-partition.jpg" width="1280" height="720" alt="A wooden lattice partition creates an opening to the living space" loading="lazy"></figure>
     </section>
-    <section class="moz-lejuice" aria-label="Related MOZ commercial interior project LéJuice">
-      <div class="moz-lejuice-visual"><img src="a/moz-lejuice.jpg" width="960" height="540" alt="Green framed cabinetry and warm café accents at LéJuice" loading="lazy">${reduce?'':`<video muted playsinline loop preload="none" data-moz-src="a/moz-lejuice-detail.mp4" aria-label="Silent design excerpt of LéJuice"></video>`}</div>
-      <div><label>Interior design by MOZ · 2026</label><h3>LéJuice</h3><p>Color, patterned materials and softly curved seating in a commercial interior. A short silent excerpt from the separate LaB Media footage. Film by LaB Media.</p>${reduce?'':`<button type="button" data-moz-preview aria-pressed="false">Play 12-second preview</button>`}</div>
-    </section>
   </div>`;
 }
 function runMozEditorial(){
-  const scene=pin.querySelector('.moz-space'),v=pin.querySelector('[data-moz-src]'),btn=pin.querySelector('[data-moz-preview]');
+  const scene=pin.querySelector('.moz-space');
   if(!scene)return;
   let raf=0;
   const draw=()=>{raf=0;const r=scene.getBoundingClientRect(),h=proj.clientHeight;const f=Math.max(0,Math.min(1,(h-r.top)/(h+r.height)));scene.style.setProperty('--moz-progress',f.toFixed(4))};
   const tick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   if(!reduce){proj.addEventListener('scroll',tick,{passive:true});tick();cleanups.push(()=>{proj.removeEventListener('scroll',tick);cancelAnimationFrame(raf)})}
-  if(v&&btn){
-    let playing=false;
-    const pause=()=>{v.pause();btn.setAttribute('aria-pressed','false');btn.textContent='Play 12-second preview';playing=false};
-    btn.addEventListener('click',()=>{if(playing){pause();return}if(!v.src)v.src=v.dataset.mozSrc;v.play().then(()=>{playing=true;v.classList.add('moz-playing');btn.setAttribute('aria-pressed','true');btn.textContent='Pause preview'}).catch(pause)});
-    const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)pause()},{root:proj,threshold:.05});io.observe(v);
-    cleanups.push(()=>{io.disconnect();pause()});
-  }
   pin.querySelector('.moz-inline-back')?.addEventListener('click',()=>closeProject());
 }
 
@@ -3912,7 +3899,7 @@ function paintProject(p){
     `${p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
     `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
-    `${p.k==='say'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`+
+    `${p.k==='say'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Say hi →</button>'}`+
     (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
   if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
@@ -3954,7 +3941,7 @@ function playContactCue(){
 }
 function swapTo(k,restore=false){
   const p=byK(k);if(!p||closingProject)return;
-  if(!restore&&history.state?.labProject){try{history.replaceState({...history.state,labProject:{...history.state.labProject,key:k}},'')}catch(_){}}
+  if(!restore&&history.state?.labProject){try{history.replaceState({...history.state,labProject:{...history.state.labProject,key:k}},'',projectAddress(k))}catch(_){}}
   saveDraft();stopShow();
   const generation=projectGeneration;
   const swap=()=>{if(!isOpen||closingProject||generation!==projectGeneration)return;paintProject(p);startShow(p);$('#ptitle').focus({preventScroll:true})};
@@ -4129,7 +4116,7 @@ function openProject(idx,src,restore=null){
   const p=restore?.key&&byK(restore.key)|| (tileData.same?byK(tileData.same):tileData);
   if(p.k==='3d'&&!restore){location.assign('/newsroom/');return}
   const generation=++projectGeneration;
-  if(!restore){try{history.pushState({...history.state,labProject:{idx,key:p.k,src}},'')}catch(_){}}
+  if(!restore){try{history.pushState({...history.state,labProject:{idx,key:p.k,src}},'',p.k==='3d'?'':projectAddress(p.k))}catch(_){}}
   const recordOrigin=p.show==='sb'?recordTileOrigin(idx,src):null;
   const wallOrigins=wallBeatSource(idx,p,src);
   isOpen=true; openedFrom=src; openIdx=idx;
@@ -4516,8 +4503,9 @@ function init(){
     goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
   }
   if(location.hash==='#3d-gallery'){const i=ORDER.indexOf('3d');try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){};goto(i,()=>openProject(i,'cta',{key:'3d',gallery:true}));return}
-  if(location.hash==='#tools'||location.hash==='#playground'){
-    const i=ORDER.indexOf(location.hash==='#tools'?'tl':'photo');
+  const addressed=Object.keys(ADDRESS).find(k=>'#'+ADDRESS[k]===location.hash);
+  if(addressed){
+    const i=ORDER.indexOf(addressed);
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
     goto(i,()=>openProject(i,'cta'));
     return;

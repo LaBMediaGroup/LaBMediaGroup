@@ -31,7 +31,6 @@
       +'<div class="lab-chat-prompts">'
         +'<button type="button" data-chat-prompt="What cameras do you own?">Owned cameras</button>'
         +'<button type="button" data-chat-prompt="Which film won an editing award?">Award winner</button>'
-        +'<button type="button" data-chat-prompt="What events are coming up?">Upcoming events</button>'
       +'</div>'
       +'<form class="lab-chat-form">'
         +'<label for="labChatInput" class="vh">Ask a question about this site</label>'
@@ -329,7 +328,7 @@
       localStorage.removeItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
     }catch(error){}
-    var intro=addMessage('assistant','Ask about a film, the kit, a checked resource, an event, or where something lives on the site.',[],'retrieval');
+    var intro=addMessage('assistant','Ask about a film, the kit, a checked resource, or where something lives on the site.',[],'retrieval');
     intro.classList.add('is-intro');
     prompts.hidden=false;
     if(client)input.focus();
@@ -364,7 +363,7 @@
     stored.forEach(function(item){addMessage(item.kind,item.text,item.sources,item.mode,false);});
     prompts.hidden=true;
   }else{
-    var intro=addMessage('assistant','Ask about a film, the kit, a checked resource, an event, or where something lives on the site.',[],'retrieval',false);
+    var intro=addMessage('assistant','Ask about a film, the kit, a checked resource, or where something lives on the site.',[],'retrieval',false);
     intro.classList.add('is-intro');
   }
 
