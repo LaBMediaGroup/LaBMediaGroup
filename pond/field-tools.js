@@ -307,7 +307,7 @@ window.createFieldTools = function ({world,now,dayKey,live,lat,lon,reduced,onShu
         const link=document.createElement('a'),source=answer.sources[0];
         link.href=new URL(source.url,new URL('../',document.baseURI));link.textContent=source.title+' ↗';box.append(document.createElement('br'),link);
       }
-    }catch{box.textContent='The index is unavailable. Open the assistant below.';}
+    }catch{box.textContent='The index is unavailable right now.';}
   });
   function select(tab,focus=false) {
     const tool=tab.dataset.tool;

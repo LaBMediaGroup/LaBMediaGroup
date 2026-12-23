@@ -305,7 +305,7 @@ test('shared atmosphere panel works at narrow widths and remembers the palette',
   const context = await browser.newContext({ viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
-  for (const file of ['tools.html', 'portfolio.html']) {
+  for (const file of ['whats-new.html', 'portfolio.html']) {
     await page.goto(`${baseURL}/${file}`);
     await page.locator('.appearance summary').click();
     await page.locator('[data-palette="forest"]').click();
@@ -342,26 +342,12 @@ test('the reel enters a single screening room and Escape stops playback', async 
   await page.close();
 });
 
-test('tool index opens previews and supports keyboard controls', async () => {
+test('the old tools address lands on Playground', async () => {
   const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await page.route('**/*',r=>r.request().url().startsWith(baseURL)?r.continue():r.abort());
   await page.goto(`${baseURL}/tools.html`);
-  assert.equal(await page.locator('#light').isVisible(),true);
-  await page.waitForFunction(()=>document.querySelector('#ghSky').width>0);
-  assert.equal(await page.locator('.gh-sky').getAttribute('data-phase'),'golden-evening');
-  await page.locator('#ghScrub').press('Home');
-  assert.equal(await page.locator('#ghClock').textContent(),'12:00 AM');
-  assert.equal(await page.locator('.gh-sky').getAttribute('data-phase'),'night');
-  await page.locator('#ghScrub').press('End');
-  assert.equal(await page.locator('#ghClock').textContent(),'11:59 PM');
-  assert.equal(await page.locator('#ghScrub').getAttribute('aria-valuetext'),'11:59 PM · Night');
-  await page.locator('.bench-index a[href="#story"]').click();
-  const before=await page.locator('#promptText').textContent();
-  await page.locator('#promptBtn').click();
-  await page.waitForFunction(previous=>document.querySelector('#promptText').textContent!==previous,before);
-  await page.locator('.bench-index a[href="#assistant"]').press('Enter');
-  assert.equal(new URL(page.url()).hash, '#assistant');
-  assert.equal(await page.locator('.bench .tool:visible').count(),5);
+  await page.waitForURL(`${baseURL}/#playground`);
+  await page.getByRole('heading',{name:'Playground',exact:true}).waitFor();
   await page.close();
 });
 
@@ -439,7 +425,7 @@ test('mobile tiles expand real tools inside the directory and Back restores the 
     await page.route('**/*',r=>r.request().url().startsWith(baseURL)?r.continue():r.abort());
     await useArchivedHomepage(page);
     await page.goto(baseURL+'/#directory');
-    for (const [tile,control] of [['sky','#timeSlider'],['story','#roll'],['wind','#wxWind'],['route','#flight-path'],['search','#assistantInput']]) {
+    for (const [tile,control] of [['sky','#timeSlider'],['story','#roll'],['wind','#wxWind'],['route','#flight-path']]) {
       const link=page.locator('.instrument-link.'+tile);
       await link.tap();
       assert.equal(new URL(page.url()).pathname,'/directory/index.html');
@@ -1065,7 +1051,7 @@ test('the Ballcap story returns to the open project index after a fresh scroll a
     await page.mouse.wheel(0,180);
     await page.waitForURL(baseURL+'/#site-index');
     await page.locator('body.wide #wf .tile').first().waitFor({state:'visible'});
-    assert.equal(await page.locator('#wf .tile').count(),9);
+    assert.equal(await page.locator('#wf .tile').count(),8);
     await page.goBack();
     assert.match(page.url(),/crossing\/index\.html#story$/);
   } finally {await page.close();}
@@ -1123,11 +1109,11 @@ test('production viewfinder keeps old tool and project bookmarks working', async
   const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   try {
     await page.goto(baseURL+'/#tools');
-    await page.getByRole('heading',{name:'Tools',exact:true}).waitFor();
-    assert.equal(await page.locator('#proj a[href="tools.html"]').count(),1);
+    await page.getByRole('heading',{name:'Playground',exact:true}).waitFor();
+    assert.equal(await page.locator('#proj .pg-shelf a').count(),4);
     await page.goto(baseURL+'/index.html#site-index');
-    assert.equal(await page.locator('body.wide #wf .tile').count(),9);
-    assert.match(await page.locator('#shelbyCredit').innerText(),/❤️/u);
+    assert.equal(await page.locator('body.wide #wf .tile').count(),8);
+    assert.equal(await page.locator('#shelbyCredit .mitten-heart').count(),1);
     await page.goto(baseURL+'/#directory');
     await page.waitForURL(baseURL+'/directory/');
     await page.goto(baseURL+'/#films');

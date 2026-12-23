@@ -99,17 +99,10 @@ body.wide #view{cursor:default}
   transform:perspective(420px) rotateX(16deg) rotateY(-18deg);
   text-shadow:5px 5px 0 #2a2350;
 }
-.t-tl{
-  background:radial-gradient(circle at 50% 44%,#ffcf8a 0,#ff8a3d 26%,#2a1608 66%,#0b0a09 100%);
-}
-.t-tl .mark{
-  font-family:var(--disp);font-style:normal;
-  font-size:min(19vw,124px);line-height:.9;
-  color:#0b0a09;mix-blend-mode:multiply;
-  letter-spacing:.02em;
-}
 .t-say{background:#ff5b5b;color:#17150f;font-size:min(20vw,130px)}
 .t-photo{background:#1d2425;color:#eee9dc}
+.tile.t-photo .pg-wall{transform:scale(1.35)}
+.pg-shelf{display:flex;flex-wrap:wrap;gap:6px 30px;grid-column:1/-1}.pg-shelf a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:600 17px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.pg-shelf a:hover{text-decoration-thickness:2px}.pg-shelf a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .pg-wall{display:grid;gap:clamp(5px,1.2vw,16px);justify-items:center;width:88%;line-height:1;text-align:center;pointer-events:none}
 .pg-letters{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.5vw,8px);perspective:500px}
 .pg-letters i{display:grid;place-items:center;width:clamp(24px,6vw,75px);aspect-ratio:.82;font:700 clamp(20px,5vw,60px)/1 var(--sans);font-style:normal;color:#151d1c;transition:transform .32s cubic-bezier(.18,.75,.24,1)}
@@ -337,7 +330,6 @@ body.wide #view{cursor:default}
 .wall-handoff-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .handoff-tool-art{width:100%;height:100%;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;pointer-events:none}
 .handoff-tool-art img{width:22%;height:66%;object-fit:cover;display:block;border-radius:5%;box-shadow:0 4px 16px #130a05a8}
-.t-tl .tool-wall-caption{position:absolute;bottom:8%;left:0;right:0;text-align:center;font:650 clamp(10px,2vw,28px)/1 var(--mono);letter-spacing:.21em;color:#f8e5ca;text-shadow:0 1px 8px #170900}
 .handoff-layer{position:fixed;inset:0;z-index:29;pointer-events:none}
 .handoff-layer>:first-child{display:block;position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 .wall-handoff-hidden{visibility:hidden!important}
@@ -1395,8 +1387,6 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
  body.wide #wf .tile[data-i="5"]:is(.hover-react,.key-react) .wall-handoff-photo{transform:translate(1%,-1%) scale(1.045)}
  body.wide #wf .tile.t-hi:is(.hover-react,.key-react) [data-wall-handoff=greeting]{transform:translateY(-4%) rotate(-4deg) scale(1.025)}
  body.wide #wf .tile.t-say:is(.hover-react,.key-react) [data-wall-handoff=contact]{transform:translateY(-3%) rotate(-3deg) scale(1.03)}
- body.wide #wf .tile.t-tl:is(.hover-react,.key-react) .handoff-tool-art img:nth-child(1){transform:translate(-4%,-5%) rotate(-5deg)}
- body.wide #wf .tile.t-tl:is(.hover-react,.key-react) .handoff-tool-art img:nth-child(2){transform:translate(4%,-5%) rotate(5deg)}
  body.wide #wf .tile.t-photo:is(.hover-react,.key-react) .pg-letters i{transform:translateY(-5%) rotate(0deg)}
  body.wide #wf .tile.t-photo .pg-letters i:nth-child(2){transition-delay:18ms}
  body.wide #wf .tile.t-photo .pg-letters i:nth-child(3){transition-delay:36ms}
@@ -1697,8 +1687,8 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
       <li><a href="/ideas.html">Story generator</a></li>
       <li><a href="/droneweather.html">Drone weather</a></li>
       <li><a href="/skybound.html">SkyBound</a></li>
-      <li><a href="/assistant.html">LaB Assistant</a></li>
-      <li><a href="/tools.html">All tools</a></li>
+      <li><a href="/light-loft/">The Light Loft</a></li>
+      <li><a href="/story-generator/">Story Generator</a></li>
       <li><a href="/resources.html">Resources</a></li>
       <li><a href="/portfolio.html">Films</a></li>
       <li><a href="/contact.html">Contact</a></li>
@@ -1877,22 +1867,6 @@ const P=[
     facts:[]
   },
   {
-    k:'tl', n:'Tools', d:'Golden Hour · Room Light', c:'#ff8a3d',
-    txt:'<span class="tool-wall-caption">TOOLS</span><span class="handoff-tool-art"><img data-wall-handoff="sun" src="a/tool-sun.jpg" alt=""><img data-wall-handoff="room" src="a/tool-room.jpg" alt=""></span>', cls:'t-tl',
-    exp:{iso:640,f:2.5,sh:50,lv:.48}, // golden hour glow
-    meta:['Tools I made','Free to use'],
-    line:'Small tools that make work, and life, a little easier.',
-    show:'tools',
-    facts:[
-      ['Golden Hour','Shoot time and sun direction','https://labmedia.work/sun.html'],
-      ['Room Light','Where to place your lights','https://labmedia.work/room-light.html'],
-      ['Story generator','Shoot ideas','https://labmedia.work/ideas.html'],
-      ['Drone weather','Before you fly','https://labmedia.work/droneweather.html'],
-      ['Drone guide','Where and how to fly','https://labmedia.work/skybound.html'],
-      ['LaB Assistant','Ask about a shoot','https://labmedia.work/assistant.html']
-    ]
-  },
-  {
     k:'photo', n:'Playground', d:'Interactive experiments', c:'#e8e3d8',
     txt:'<span class="pg-wall" aria-hidden="true"><span class="pg-letters"><i>p</i><i>l</i><i>a</i><i>y</i></span><strong>ground</strong><small>Things I built to explore</small></span>', cls:'t-photo',
     exp:{iso:200,f:4.5,sh:250,lv:.72},
@@ -1923,13 +1897,15 @@ const snapStop=(val,arr)=>{
   return best;
 };
 
-// 3x3 wall, hi. in the center
-const ORDER=['sb','sw','moz','ab','hi','3d','tl','photo','say'];
+// 3x3 wall, hi. in the center. A tile can span cells: Playground holds the old Tools spot until Photography opens there.
+const ORDER=['sb','sw','moz','ab','hi','3d','photo','say'],SPAN={photo:2};
+const SLOT=[];ORDER.reduce((n,k,i)=>{const w=SPAN[k]||1;SLOT[i]={col:n%3,row:Math.floor(n/3),w};return n+w},0);
+const tileAt=(col,row)=>SLOT.findIndex(c=>c.row===row&&col>=c.col&&col<c.col+c.w);
 // Real pixel sizes of the wall's photo tiles, so the browser knows each shape before the file arrives (#561).
 const PHOTO_WH={moz:[1000,562],ab:[900,600],'3d':[1440,810]};
 const byK=k=>P.find(p=>p.k===k);
 // Each project has its own address, so one can be shared: labmedia.work/#moz
-const ADDRESS={sb:'sweet-babe',sw:'sideways',moz:'moz',ab:'anthony-brass',hi:'about',tl:'tools',photo:'playground',say:'say-hi'};
+const ADDRESS={sb:'sweet-babe',sw:'sideways',moz:'moz',ab:'anthony-brass',hi:'about',photo:'playground',say:'say-hi'};
 const projectAddress=k=>ADDRESS[k]?location.pathname+location.search+'#'+ADDRESS[k]:'';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
@@ -2553,10 +2529,10 @@ function build(){
   rs.setProperty('--tile-ring',(2.2/ws).toFixed(2)+'px');
 
   const html=front=>ORDER.map((k,i)=>{
-    const t=byK(k), col=i%3, rw=Math.floor(i/3);
+    const t=byK(k), {col,row:rw,w:cells}=SLOT[i], tileW=cells*tw+(cells-1)*gap;
     const x=col*(tw+gap), y=rw*(th+gap);
-    tilePos[i]={x,y,w:tw,h:th};
-    centers[i]={x:x+tw/2,y:y+th/2};
+    tilePos[i]={x,y,w:tileW,h:th};
+    centers[i]={x:x+tileW/2,y:y+th/2};
     const label=t.wn||(t.k==='hi'?'About me':t.n);
     const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}`;
     const photo=['3d','moz','ab'].includes(t.k);
@@ -2565,7 +2541,7 @@ function build(){
       photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.wall||t.img}" width="${PHOTO_WH[t.k][0]}" height="${PHOTO_WH[t.k][1]}" decoding="async"${front&&t.k==='ab'?' fetchpriority="high"':''} alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
-    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
+    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tileW}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
   }).join('');
 
   wb.innerHTML=html(false);
@@ -2662,10 +2638,10 @@ function applyPan(){
 function bounds(){
   const c=fc();
   return{
-    minX:c.x-centers[8].x-tw*.22,
-    maxX:c.x-centers[0].x+tw*.22,
-    minY:c.y-centers[8].y-th*.22,
-    maxY:c.y-centers[0].y+th*.22
+    minX:c.x-Math.max(...centers.map(q=>q.x))-tw*.22,
+    maxX:c.x-Math.min(...centers.map(q=>q.x))+tw*.22,
+    minY:c.y-Math.max(...centers.map(q=>q.y))-th*.22,
+    maxY:c.y-Math.min(...centers.map(q=>q.y))+th*.22
   };
 }
 
@@ -2929,20 +2905,20 @@ function onPointerEnd(e){
   let i=nearestTo(ox+vx*24,oy+vy*24);
   const startI=nearestTo(d.ox,d.oy);
   if(Math.hypot(vx,vy)>9){
-    const col=startI%3, rw=Math.floor(startI/3);
+    const {col,row:rw,w:cells}=SLOT[startI];
     const ax=Math.abs(vx), ay=Math.abs(vy);
     // within ~27° of a diagonal the flick means both axes, so it can reach a corner tile
     const diag=Math.min(ax,ay)/Math.max(ax,ay)>.5;
     const clamp=v=>Math.max(0,Math.min(2,v));
-    const nc=clamp(diag||ax>=ay?col-Math.sign(vx):col);
+    const nc=clamp(diag||ax>=ay?(vx<0?col+cells:col-1):col);
     const nr=clamp(diag||ay>ax?rw-Math.sign(vy):rw);
-    if(i===startI)i=nr*3+nc;
+    if(i===startI)i=tileAt(nc,nr);
     else if(diag){
       // a diagonal coast tends to land nearer an edge tile than the corner; keep both axes moving
-      let ic=i%3, ir=Math.floor(i/3);
+      let {col:ic,row:ir}=SLOT[i];
       if(ic===col)ic=nc;
       if(ir===rw)ir=nr;
-      i=ir*3+ic;
+      i=tileAt(ic,ir);
     }
   }
   goto(i);
@@ -2990,11 +2966,11 @@ addEventListener('keydown',e=>{
   if(e.key==='Escape'&&zoomedOut){setZoom(false);return}
   if(e.key==='z'||e.key==='Z'){setZoom(!zoomedOut);return}
   if(zoomedOut)return;
-  const col=cur%3, rw=Math.floor(cur/3);
+  const {col,row:rw,w:cells}=SLOT[cur];
   const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(m){
-    const nc=col+m[0], nr=rw+m[1];
-    if(nc>=0&&nc<3&&nr>=0&&nr<3){e.preventDefault();goto(nr*3+nc)}
+    const nc=m[0]>0?col+cells:col+m[0], nr=rw+m[1];
+    if(nc>=0&&nc<3&&nr>=0&&nr<3){e.preventDefault();goto(tileAt(nc,nr))}
   }else if(e.key==='Enter'){
     openProject(cur,'wall');
   }
@@ -3103,6 +3079,7 @@ function playgroundHTML(){
 
       <a class="pg-tool pg-story" href="/story-generator/" data-pg-tool="story-generator"><div class="pg-tool-visual"><img src="/a/playground/story-generator-v2.jpg" alt="The live Story Generator workbench with its premise, pin controls and next-roll options" width="1280" height="800" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Writing desk</span><h4>Story Generator</h4><p>Roll, pin and edit story ideas, then save or export a draft.</p><span class="pg-tool-open">Open Story Generator <span aria-hidden="true">↗</span></span></div></a>
     </div>
+    <nav class="pg-shelf" aria-label="More tools"><a href="/droneweather.html">Drone weather</a><a href="/skybound.html">Drone guide</a><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a></nav>
     <section class="pg-resident pg-resident-v22 pg-resident-v24" aria-label="LaBcoon project">
       <div class="pg-den" aria-hidden="true">
       <svg class="pg-den-back" viewBox="0 0 160 82"><defs><linearGradient id="pg-den-fabric" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c3b4a1"/><stop offset="1" stop-color="#97836f"/></linearGradient><linearGradient id="pg-den-cushion" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e2d4bd"/><stop offset="1" stop-color="#baa489"/></linearGradient></defs><ellipse cx="80" cy="75" rx="65" ry="5" fill="#6d5a4426"/><ellipse cx="80" cy="48" rx="75" ry="28" fill="url(#pg-den-fabric)" stroke="#8e7964" stroke-width="1.4"/><ellipse cx="80" cy="31" rx="68" ry="26" fill="url(#pg-den-fabric)" stroke="#8f7b67" stroke-width="1.2"/><ellipse cx="80" cy="44" rx="58" ry="19" fill="url(#pg-den-cushion)" stroke="#9d8975" stroke-width="1"/><path d="M23 39 Q80 14 137 39" fill="none" stroke="#e0cdb4" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/></svg>
@@ -3402,22 +3379,6 @@ function topShowcaseHTML(p){
   }
   if(p.show==='form')return formHTML();
   if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`+aboutMapHTML();
-  if(p.show==='tools'){
-    return `<div class="showcase">
-      <div class="duo">
-        <a href="https://labmedia.work/sun.html" target="_blank" rel="noopener">
-          <div class="phone"><div class="scr"><img src="a/tool-sun.jpg" alt="Golden Hour shoot planner"></div></div>
-          <p class="cap"><span><b>Golden Hour ↗</b> · Find the light before a shoot</span></p>
-        </a>
-        <a href="https://labmedia.work/room-light.html" target="_blank" rel="noopener">
-          <div class="phone"><div class="scr"><img src="a/tool-room.jpg" alt="Room Light field guide"></div></div>
-          <p class="cap"><span><b>Room Light ↗</b> · Plan where your lights go</span></p>
-        </a>
-      </div>
-      <p class="cap"><a href="tools.html">All tools ↗</a><a href="resources.html">Resources ↗</a></p>
-      <div class="tool-lab-bridge"><span aria-hidden="true">✦</span><div><strong>Want to move the lights yourself?</strong><p>Try the new Light Loft or compare the interactive stages in Playground.</p></div><button type="button" data-goto="photo">Playground →</button></div>
-    </div>`;
-  }
   if(p.show==='3d'){
     const im=(f,a)=>`<img src="a/3d/${f}.webp" alt="${a}" loading="lazy">`;
     return `<div class="showcase">
@@ -4321,7 +4282,6 @@ cta.addEventListener('click',()=>{
 
 const WALL_BEATS={
   '3d':{dest:{picture:'#news-scene-frame'},ms:660,ease:'cubic-bezier(.42,.02,.25,1)'},
-  tl:{dest:{sun:'.duo a:first-child img',room:'.duo a:last-child img'},ms:555,ease:'cubic-bezier(.19,.8,.2,1)'},
   moz:{dest:{picture:'.player img'},ms:600,ease:'cubic-bezier(.37,.1,.23,1)'},
   ab:{dest:{picture:'.player img'},ms:625,ease:'cubic-bezier(.48,.06,.22,1)'},
   hi:{dest:{greeting:'.about-hi-glyph'},ms:1000,ease:'linear'},
@@ -4375,11 +4335,11 @@ function playWallBeat(p,origins){
     dest.classList.add('wall-handoff-hidden');
     const landing=dest.closest('.player');landing?.classList.add('arriving');
     const clip=(l,t,r,d,radius)=>'inset('+[Math.max(0,t),Math.max(0,innerWidth-r),Math.max(0,innerHeight-d),Math.max(0,l)].map(x=>x+'px').join(' ')+' round '+radius+'px)';
-    const startClip=clip(visible.left,visible.top,visible.right,visible.bottom,p.k==='tl'?5:3);
+    const startClip=clip(visible.left,visible.top,visible.right,visible.bottom,3);
     const box=dest.closest('.player,.scr,.scene-monitor')||dest;
     const rounded=parseFloat(getComputedStyle(box).borderTopLeftRadius)||0;
     const tailClip=clip(end.left,end.top,end.right,end.bottom,rounded);
-    const dur=beat.ms+(p.k==='tl'?i*70:0),opts={duration:dur,fill:'both',easing:beat.ease};
+    const dur=beat.ms,opts={duration:dur,fill:'both',easing:beat.ease};
     const path=(x,y,sx,sy)=>'translate3d('+x+'px,'+y+'px,0) scale('+sx+','+sy+')';
     // The greeting itself leaves the tile, takes a little breath, swings along an arc,
     // and tips back into the actual heading. Other handoffs remain unchanged.
@@ -4847,8 +4807,10 @@ function init(){
   // Older LaB pages and shared bookmarks still point to the old homepage anchors.
   if(location.hash==='#directory'){location.replace('/directory/');return}
   if(location.hash==='#films'){location.replace('/portfolio.html');return}
+  if(location.hash==='#tools')try{history.replaceState(history.state,'',location.pathname+location.search+'#playground')}catch(_){location.hash='#playground'}
   if(location.hash==='#site-index'||location.hash==='#sites'){setZoom(true);return}
   const remembered=history.state?.labProject;
+  if(remembered&&ORDER.includes(remembered.key))remembered.idx=ORDER.indexOf(remembered.key);
   if(remembered&&Number.isInteger(remembered.idx)&&ORDER[remembered.idx]&&byK(remembered.key)){
     goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
   }

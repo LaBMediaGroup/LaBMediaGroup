@@ -346,13 +346,6 @@ window.LAB_WORK = {
    "line": "From first sim hours to a legal first flight.",
    "href": "/skybound.html",
    "img": "/pond/img/course-portrait.webp"
-  },
-  {
-   "id": "ask",
-   "title": "LaB Assistant",
-   "line": "Ask where to find music, sound effects, stock or software.",
-   "href": "/assistant.html",
-   "img": "/assets/resources-hero.webp"
   }
  ],
  "droneSchool": {

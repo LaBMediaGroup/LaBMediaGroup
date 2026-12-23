@@ -35,8 +35,8 @@ const htmlFiles = byExtension('.html');
    redirects so existing links and bookmarks still land on the right band, but
    they are not pages: no nav, no footer, no assistant, and not in the sitemap.
    Detected by the refresh rather than by name, so a future one is caught too. */
-// Events was retired in December 2026. Both addresses keep a short note for old bookmarks.
-const retiredPages = ['events.html', 'events-archive.html'];
+// Events and the LaB Assistant were retired in December 2026. Their addresses keep a short note for old bookmarks.
+const retiredPages = ['events.html', 'events-archive.html', 'assistant.html'];
 const redirectStubs = htmlFiles.filter((file) => retiredPages.includes(file) || /http-equiv="refresh"/i.test(read(file)));
 const realPages = htmlFiles.filter((file) => !redirectStubs.includes(file));
 /* Full-screen apps reached only by a direct link: noindex, out of the sitemap, and without the
@@ -321,16 +321,11 @@ test('local file references resolve', async (t) => {
   }
 });
 
-test('floating assistant coverage matches page intent', () => {
+test('the retired assistant is not loaded or linked by any page', () => {
   for (const file of realPages) {
     const html = read(file);
-    if ([...unlistedApps, 'index.html', 'portfolio.html','sun.html'].includes(file)) {
-      assert.doesNotMatch(html, /assistant-widget\.js/);
-      continue;
-    }
-    assert.match(html, /assistant-guide\.js/, `${file} is missing assistant-guide.js`);
-    if (file === 'assistant.html') assert.doesNotMatch(html, /assistant-widget\.js/);
-    else assert.match(html, /assistant-widget\.js/, `${file} is missing assistant-widget.js`);
+    assert.doesNotMatch(html, /assistant-(widget|guide|client)\.js/, `${file} still loads the assistant`);
+    assert.doesNotMatch(html, /href="\/?assistant\.html/, `${file} still links the assistant`);
   }
 });
 
@@ -405,7 +400,7 @@ test('AI Usage is unlinked — the egg is the only way in', () => {
 });
 
 test('new tool pages have complete social preview metadata', () => {
-  for (const file of ['droneweather.html', 'sun.html', 'tools.html', 'whats-new.html']) {
+  for (const file of ['droneweather.html', 'sun.html', 'whats-new.html']) {
     const html = read(file);
     assert.match(html, /property="og:image"/);
     assert.match(html, /name="twitter:card" content="summary_large_image"/);
@@ -437,7 +432,8 @@ test('every published page carries the shared nav and footer', () => {
     if (file === 'index.html') {
       assert.match(html, /id="view"[^>]*aria-label=/);
       assert.match(html, /<footer\b/);
-      assert.match(html, /href="\/?tools\.html"/);
+      assert.match(html, /photo:'playground'|playground/);
+      assert.doesNotMatch(html, /href="\/?tools\.html"/);
       assert.match(html, /id="shelbyCredit">Mitten Made/);
       assert.match(html, /class="mitten-heart"/);
       assert.match(html, /k:'sb'[^\n]*\n\s+img:'a\/sb-record\.webp'/);
@@ -449,13 +445,13 @@ test('every published page carries the shared nav and footer', () => {
       assert.match(html, /<header\b/);
       assert.match(html, /<nav\b/);
       assert.match(html, /<footer\b/);
-      assert.match(html, /href="(?:https:\/\/labmedia.work\/)?tools\.html"/);
+      assert.match(html, /href="(?:https:\/\/labmedia.work)?\/#playground"/);
       assert.doesNotMatch(html, /name="robots" content="noindex/);
       continue;
     }
     assert.match(html, /<header class="nav">/, `${file} is missing the shared nav`);
     assert.match(html, /<footer class="foot">/, `${file} is missing the shared footer`);
-    assert.match(html, /href="tools\.html"/, `${file} cannot reach the tools index`);
+    assert.match(html, /href="\/#playground"/, `${file} cannot reach Playground`);
     // The markup alone is inert. tools.html and whats-new.html both shipped
     // with the header drawn and neither behaviour wired, so the dropdowns
     // would not open and the theme swatches did nothing. The four resource
@@ -473,23 +469,12 @@ test('every published page carries the shared nav and footer', () => {
   }
 });
 
-test('the tools index groups every tool and quotes the data honestly', () => {
-  const tools = read('tools.html');
-  for (const page of ['ideas.html', 'sun.html', 'droneweather.html',
-    'skybound.html', 'assistant.html']) {
-    assert.match(tools, new RegExp(`href="${page.replace('.', '\\.')}"`), `tools.html omits ${page}`);
+test('the old tools address leads to Playground, which links every remaining tool', () => {
+  assert.match(read('tools.html'), /http-equiv="refresh" content="0;url=\/#playground"/);
+  const home = read('index.html');
+  for (const page of ['droneweather.html', 'skybound.html', 'sun.html']) {
+    assert.match(home, new RegExp(`href="/?${page.replace('.', '\\.')}`), `Playground omits ${page}`);
   }
-  // The three counts on the Assistant card are typed by hand. They are only
-  // worth printing if they still match what the assistant actually searches.
-  const promptTotal = Object.values(loadConst('ideas-data.js', 'ideasData'))
-    .filter(Array.isArray).reduce((sum, list) => sum + list.length, 0);
-  const gearItems = loadConst('gear-data.js', 'gearData')
-    .reduce((sum, section) => sum + (section.items || []).length, 0);
-  const resourceCount = loadConst('resources-data.js', 'resources').length;
-  assert.match(tools, new RegExp(`<b>${promptTotal.toLocaleString('en-US')}</b>`),
-    `tools.html should say ${promptTotal} prompts`);
-  assert.match(tools, new RegExp(`<b>${gearItems}</b>`), `tools.html should say ${gearItems} gear entries`);
-  assert.match(tools, new RegExp(`<b>${resourceCount}</b>`), `tools.html should say ${resourceCount} resources`);
 });
 
 test('the changelog timeline adds each item once', () => {

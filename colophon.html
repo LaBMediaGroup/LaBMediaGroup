@@ -6,20 +6,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How This Site Is Built | LaB Media</title>
-<meta name="description" content="Thirteen pages, one design system, no framework, no build step, and no first-party cookies. What it took and what broke along the way.">
+<meta name="description" content="Nine pages, one design system, no framework, no build step, and no first-party cookies. What it took and what broke along the way.">
 <link rel="canonical" href="https://labmedia.work/colophon.html">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://labmedia.work/colophon.html">
 <meta property="og:site_name" content="LaB Media">
 <meta property="og:title" content="How This Site Is Built">
-<meta property="og:description" content="Thirteen pages, one design system, no framework, no build step, and no first-party cookies.">
+<meta property="og:description" content="Nine pages, one design system, no framework, no build step, and no first-party cookies.">
 <meta property="og:image" content="https://labmedia.work/images/og/colophon.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How This Site Is Built">
-<meta name="twitter:description" content="Thirteen pages, one design system, no framework, no build step, and no first-party cookies.">
+<meta name="twitter:description" content="Nine pages, one design system, no framework, no build step, and no first-party cookies.">
 <meta name="twitter:image" content="https://labmedia.work/images/og/colophon.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -139,15 +139,13 @@
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
         </button>
         <div class="nav-drop-menu">
-          <a href="tools.html">All Tools</a>
+          <a href="/#playground">Playground</a>
           <hr class="nav-sep" aria-hidden="true">
           <a href="ideas.html">Story Generator</a>
           <a href="sun.html">Golden Hour Helper</a>
           <hr class="nav-sep" aria-hidden="true">
           <a href="droneweather.html">SkyBound : Weather</a>
           <a href="skybound.html">SkyBound : Drone</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="assistant.html">LaB Assistant</a>
         </div>
       </li>
       <li class="nav-drop" data-current="true">
@@ -180,10 +178,9 @@
   <div class="rule"><span class="mono">Colophon</span><i></i><span class="mono" style="color:var(--faint)">Updated August 2026</span></div>
   <div class="hero-def">
     <div>
-      <h1>Thirteen pages, one <em>design system.</em></h1>
+      <h1>Nine pages, one <em>design system.</em></h1>
       <p class="lede">This site has no framework or build step. It&rsquo;s hand-written HTML, CSS and
-      JavaScript on free hosting, plus one small Cloudflare Worker that protects the assistant&rsquo;s
-      optional AI phrasing. If you&rsquo;re a filmmaker who also tinkers, this is the part you might find useful.</p>
+      JavaScript on free hosting. If you&rsquo;re a filmmaker who also tinkers, this is the part you might find useful.</p>
     </div>
 
     <aside class="def" aria-label="Definition of colophon">
@@ -204,10 +201,9 @@
   </div>
 
   <dl class="figs">
-    <div class="fig"><dt>Pages</dt><dd>13</dd></div>
+    <div class="fig"><dt>Pages</dt><dd>9</dd></div>
     <div class="fig"><dt>Stylesheets</dt><dd>02</dd></div>
     <div class="fig"><dt>Themes</dt><dd>05</dd></div>
-    <div class="fig"><dt>Cloud Worker</dt><dd>01</dd></div>
     <div class="fig"><dt>Site Cookies</dt><dd>00</dd></div>
   </dl>
 </section>
@@ -237,7 +233,7 @@
       behind-the-scenes photographs remain readable with JavaScript switched off.</p>
     </div>
     <div class="col-side">
-      <p>The notebook pages, gear list, Story Generator and LaB Assistant are built from shared data
+      <p>The notebook pages, gear list and Story Generator are built from shared data
       files. JavaScript handles rendering, search and live counts; each page includes a
       plain <code>&lt;noscript&gt;</code> explanation instead of leaving an empty shell.</p>
       <p>That trade keeps 127 resources, 67 gear items and 1,334 prompts in one source of truth.</p>
@@ -344,17 +340,17 @@
       <span class="bug-n">07</span>
       <div class="bug-main">
         <h3>A chatbot with <em>search in charge</em></h3>
-        <p>The assistant searches the site&rsquo;s film notes, 127 resources, 67 gear entries, dated
-        events and authored field notes before it answers. Every factual response keeps a source,
-        while exact field-note answers bypass model rewriting so filenames and paths remain intact.
-        Follow an internal citation and an orange guide moves to the cited film, resource, event or
+        <p>The LaB Assistant retired in December 2026. While it was here, it searched the site&rsquo;s film notes, 127 resources, 67 gear entries, dated
+        events and authored field notes before it answered. Every factual response kept a source,
+        while exact field-note answers bypassed model rewriting so filenames and paths stayed intact.
+        Follow an internal citation and an orange guide moved to the cited film, resource, event or
         item of kit.</p>
       </div>
       <div class="bug-side">
-        <p>On the public site, a protected Cloudflare Worker can hand the retrieved answer to a
-        fixed model for a natural voice. The raw visitor question is omitted from that cloud request;
-        only the already-sourced public answer is sent for phrasing. A grounding check rejects any
-        rewrite that drops or changes a date or claim. <em>The model can change the phrasing; it cannot change the facts.</em></p>
+        <p>On the public site, a protected Cloudflare Worker could hand the retrieved answer to a
+        fixed model for a natural voice. The raw visitor question was left out of that cloud request;
+        only the already-sourced public answer was sent for phrasing. A grounding check rejected any
+        rewrite that dropped or changed a date or claim. <em>The model could change the phrasing; it could not change the facts.</em></p>
       </div>
     </div>
     <div class="bug" id="solar-engine">
@@ -502,12 +498,11 @@
       <div class="foot-col">
         <h3>Tools</h3>
         <ul>
-          <li><a href="tools.html">All Tools</a></li>
+          <li><a href="/#playground">Playground</a></li>
           <li><a href="ideas.html">Story Generator</a></li>
           <li><a href="sun.html">Golden Hour</a></li>
           <li><a href="droneweather.html">SkyBound : Weather</a></li>
           <li><a href="skybound.html">SkyBound : Drone</a></li>
-          <li><a href="assistant.html">LaB Assistant</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -677,7 +672,5 @@
 
 <script src="lab-egg.js"></script>
 <script src="flight-checklist.js"></script>
-<script src="assistant-guide.js"></script>
-<script src="assistant-widget.js?v=3403d5e96883"></script>
 <script src="atmosphere.js?v=d82dc5117c63"></script></body>
 </html>
