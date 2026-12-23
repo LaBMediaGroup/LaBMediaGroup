@@ -208,6 +208,8 @@ body.wide #view{cursor:default}
 .pg-comparison a{min-height:44px;display:inline-flex;align-items:center;color:#294335;font-weight:700;text-underline-offset:3px}
 .pg-comparison a:focus-visible{outline:3px solid #006bb3;outline-offset:3px}
 @media(max-width:600px){.pg-workshop .pg-tool.pg-story{display:flex}.pg-workshop .pg-tool.pg-story img{height:auto;aspect-ratio:16/10}.pg-comparison{gap:0 14px}}
+/* Small-screen breathing room gives the same visitor a clear, unboxed walkway outside photographs. */
+@media(max-width:920px){.pg-workshop .pg-tools{margin-top:39px;gap:72px}.pg-workshop .pg-comparison{margin-top:9px}}
 .pg-workshop .pg-roamer{position:absolute;left:0;top:0;z-index:4;width:156px;height:136px;pointer-events:none!important;transform-origin:0 0;contain:layout paint;will-change:transform}
 .pg-resident.pg-resident-v22{max-width:none;width:100%;min-height:96px;display:flex;justify-content:flex-end;align-items:flex-end;gap:12px;padding:12px 0 0;border:0;margin:0;position:relative}
 .pg-resident-v22 .pg-meet-meta{display:grid;gap:3px;justify-items:end;text-align:right}.pg-resident-v22 .pg-coon-links{display:flex;gap:8px;align-items:center;justify-content:flex-end}
@@ -2575,7 +2577,7 @@ function startPlayground(){
   dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dialog.close();return}if(e.key==='Tab'){const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];if(!controls.length)return;const i=controls.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===controls.length-1)){e.preventDefault();controls[0].focus()}}});
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('close',()=>{if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
-  import('/a/playground/labcoon-v22/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
+  import('/a/playground/labcoon-v23/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 function brassArtHTML(){
