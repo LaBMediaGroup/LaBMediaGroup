@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ece4dc">
+<title>LaBcoon V2 beside the current LaBcoon</title>
+<meta name="description" content="The new LaBcoon, a raccoon with real strand fur, next to the one living at the pond today.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="./page.css">
+<script type="importmap">{"imports":{"three":"/pond/vendor/three/three.module.js","three/addons/":"/pond/vendor/three/addons/"}}</script>
+<script type="module" src="./stage.js"></script>
+</head>
+<body data-show="both">
+<header>
+  <a class="back" href="/#playground">Back</a>
+  <h1>LaBcoon V2</h1>
+  <div class="set" role="group" aria-label="Which raccoon to show"><button type="button" data-set="new">New</button><button type="button" data-set="both">Both</button><button type="button" data-set="old">Current</button></div>
+</header>
+<main>
+  <canvas id="stage" tabindex="0" aria-label="Two 3D raccoons. Drag or use the arrow keys to turn them, plus and minus to zoom."></canvas>
+  <p class="tag new">New</p><p class="tag old">Current</p>
+  <p class="wait">Brushing him out…</p>
+  <p class="fail" id="failNew" hidden>The new raccoon couldn’t load here. Refresh to try again.</p>
+  <p class="fail" id="failOld" hidden>The current raccoon couldn’t load here.</p>
+  <button class="zoom" type="button" data-zoom aria-pressed="false">See the fur</button>
+</main>
+<nav id="moves" aria-label="Moves"></nav>
+<footer><a href="/explore.html?live=">Visit the current LaBcoon at the pond</a><a href="./CREDITS.txt">Credits</a></footer>
+</body>
+</html>
