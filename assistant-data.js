@@ -66,7 +66,7 @@ var LAB_ASSISTANT_KNOWLEDGE = {
       answer:'LaB Media is Bobby: one person with a camera, a full-time job and a habit of finishing films on weekends. The site is both a reel and a public folder of useful filmmaking links.' },
     { title:'Is LaB taking projects?', url:'contact.html',
       tags:'hire hiring available project shoot booking client work',
-      answer:'Probably not. LaB is a hobby site, not a booking funnel, and Bobby is not currently taking projects. He is open to talking shop or answering how something was made.' },
+      answer:'Sometimes, when it fits. Bobby has a full-time job and LaB is not a booking funnel, but he is up for the odd project, and always happy to talk shop or explain how something was made. The best way to find out is to say hi.' },
     { title:'Where should I start?', url:'index.html',
       tags:'start beginner where navigation help',
       answer:'For films, start with The Reel. To learn, open Watch & Learn. For filmmaking tools, use Software & Assets. If drones are the goal, start with SkyBound.' },

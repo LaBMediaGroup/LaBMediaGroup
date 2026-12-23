@@ -3,25 +3,29 @@
   if (!form?.dataset.endpoint) return;
 
   const paths = {
-    Website: {
-      icon: 'M3 5h18v14H3z M3 9h18 M6 7h1',
-      prompt: 'What should this site help people do?',
-      fields: ['Is there a site to look at?', 'What needs to work better?']
-    },
-    Video: {
-      icon: 'M3 6h12v12H3z M15 10l6-3v10l-6-3z',
-      prompt: 'What story do you want to tell?',
-      fields: ['Where will people watch it?', 'What footage or locations do you have?']
-    },
-    Tool: {
-      icon: 'M3 7h7m5 0h6M3 17h12m4 0h2 M10 4v6h5V4z M15 14v6h4v-6z',
-      prompt: 'What job should the tool make easier?',
-      fields: ['Who will use it?', 'What do they use today?']
-    },
-    'Something else': {
-      icon: 'M4 20l5-1 11-11-4-4L5 15z M13 7l4 4',
-      prompt: 'What do you have in mind?',
+    'An idea': {
+      medium: 'website',
+      icon: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3 11v2h6v-2a6 6 0 0 0-3-11z',
+      prompt: 'What are you thinking?',
       fields: ['Who is it for?', 'Is there a date you’re working toward?']
+    },
+    'A question': {
+      medium: 'video',
+      icon: 'M8 9a4 4 0 1 1 5 4c-1 .4-1 1-1 2 M12 19v.5',
+      prompt: 'What do you want to know?',
+      fields: ['Which film, site or tool is it about?']
+    },
+    'A broken link': {
+      medium: 'tool',
+      icon: 'M10 7l2-2a4 4 0 0 1 6 6l-2 2 M14 17l-2 2a4 4 0 0 1-6-6l2-2 M4 5l3 2 M20 19l-3-2',
+      prompt: 'What’s broken?',
+      fields: ['Which page were you on?']
+    },
+    'Just saying hi': {
+      medium: 'something',
+      icon: 'M4 5h16v11H11l-5 4v-4H4z',
+      prompt: 'Hi. What’s up?',
+      fields: []
     }
   };
   const body = form.querySelector('.inquiry-body');
@@ -38,7 +42,7 @@
   const change = document.createElement('button');
   change.type = 'button';
   change.className = 'type-change';
-  change.textContent = 'Change type';
+  change.textContent = 'Change';
   change.hidden = true;
 
   const choices = [];
@@ -53,7 +57,7 @@
   function showDetails(type) {
     details.replaceChildren();
     prompt.textContent = type ? paths[type].prompt : originalPrompt;
-    if (!type) return;
+    if (!type || !paths[type].fields.length) return;
     const group = document.createElement('fieldset');
     const legend = document.createElement('legend');
     legend.textContent = 'Optional details';
@@ -140,7 +144,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'type-choice';
-    button.dataset.medium = name.toLowerCase().split(' ')[0];
+    button.dataset.medium = paths[name].medium;
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 24 24');
     svg.setAttribute('aria-hidden','true');
@@ -201,30 +205,12 @@
     status.textContent='';
     choices[0].focus();
   });
-  function startToolInquiry() {
-    if (body.disabled) return;
-    if (!receipt.hidden) form.querySelector('.inquiry-restart').click();
-    if (selected === 'Tool') return;
-    saveDetails();
-    cancelFlights();
-    clearChoice();
-    pick(choices.find(button=>button.dataset.medium==='tool'));
-  }
-  const toolLink = document.querySelector('.tool-inquiry');
-  toolLink?.addEventListener('click',event=>{
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    startToolInquiry();
-    location.hash='contact';
-    document.querySelector('#contact').scrollIntoView({block:'start'});
-  });
-  if (toolLink && new URLSearchParams(location.search).get('project')==='tool' && location.hash==='#contact') startToolInquiry();
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if (body.disabled || body.hidden || !form.reportValidity()) return;
     if (!message.value.trim() || !form.elements.name.value.trim()) {
       const field = message.value.trim() ? form.elements.name : message;
-      field.setCustomValidity(field === message ? 'Tell Bobby a little about your project.' : 'Add your name.');
+      field.setCustomValidity(field === message ? 'Write Bobby a line first.' : 'Add your name.');
       field.reportValidity();
       field.addEventListener('input',()=>field.setCustomValidity(''),{once:true});
       return;
@@ -242,7 +228,7 @@
     send.disabled=true;
     send.firstElementChild.textContent='Sending…';
     status.textContent='Sending…';
-    const failure='Couldn’t send your inquiry. Your answers are still here. Try again or use the email link.';
+    const failure='Couldn’t send your note. Your answers are still here. Try again or use the email link.';
     try {
       const response=await fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fields)});
       const result=await response.json().catch(()=>null);

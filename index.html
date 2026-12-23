@@ -661,58 +661,10 @@ body.wide .hint{opacity:0}
 .compare .tag{position:absolute;top:10px;padding:4px 9px;border-radius:99px;background:rgba(11,10,9,.66);color:#efe9de;font:11px var(--mono);pointer-events:none}
 .compare .tag.l{left:10px}.compare .tag.r{right:10px}
 
-/* Say hi: guided inquiry (same questions as the live labmedia.work form) */
-
-.say-guide{margin:clamp(50px,8vw,98px) 0 38px;border-top:1px solid #14120e80;padding-top:17px}
-.say-guide-index{margin:0 0 8px;font:12px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase}
-.say-guide h3{font:400 clamp(36px,8vw,67px)/.94 var(--serif);letter-spacing:-.065em;margin:0 0 12px;text-wrap:balance}
-.say-guide-intro{margin:0 0 22px;max-width:39ch;font:16px/1.45 var(--sans)}
-.say-brief{border-top:1px solid #14120e65}
-.say-brief:last-child{border-bottom:1px solid #14120e65}
-.say-brief summary{position:relative;display:grid;grid-template-columns:27px 1fr 34px;column-gap:10px;row-gap:2px;align-items:center;padding:15px 0;min-height:58px;cursor:pointer;list-style:none}
-.say-brief summary::-webkit-details-marker{display:none}
-.say-brief summary:focus-visible,.say-brief-action:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.say-brief-count{font:11px var(--mono);align-self:center}
-.say-brief-name{font:700 clamp(21px,4vw,27px)/1.1 var(--sans);grid-column:2;letter-spacing:-.035em}
-.say-brief-label{font:13px/1.34 var(--mono);grid-column:2;grid-row:2;opacity:.82}
-.say-brief-toggle{grid-column:3;grid-row:1 / span 2;justify-self:end;border:1px solid #14120e70;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
-.say-brief-toggle svg{width:13px;transition:transform 250ms cubic-bezier(.2,.75,.25,1)}
-.say-brief[open] .say-brief-toggle{background:#14120e;color:#fff1dc}
-.say-brief[open] .say-brief-toggle svg{transform:rotate(45deg)}
-.say-brief-detail{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.2fr);align-items:stretch;margin:0 0 14px;border-radius:10px;overflow:hidden;background:#f7ead3;color:#17150f}
-.say-brief[data-brief="Video"] .say-brief-detail{background:#24282e;color:#fff5df}
-.say-brief[data-brief="Tool"] .say-brief-detail{background:#e0edcc;color:#16241a}
-.say-brief-art{background:#1d2428;color:#ffe2a5;min-height:180px;align-content:center;display:grid;position:relative;overflow:hidden}
-.say-brief[data-brief="Video"] .say-brief-art{background:#493334;color:#ffd2a3}
-.say-brief[data-brief="Tool"] .say-brief-art{background:#203a30;color:#caf265}
-.say-brief-art-label{font:10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;position:absolute;top:12px;left:14px}
-.say-brief-art svg{width:100%;height:auto;display:block;padding:15px;max-height:220px}
-.say-brief[open] .say-brief-art svg{animation:brief-art-in .57s cubic-bezier(.15,.75,.31,1) both}
-.say-brief[open] .say-brief-copy{animation:brief-copy-in .39s .075s cubic-bezier(.2,.8,.2,1) both}
-@keyframes brief-art-in{from{opacity:.2;transform:translateY(14px) scale(1.08)}to{opacity:1;transform:none}}
-@keyframes brief-copy-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.say-brief-copy{padding:clamp(15px,3vw,22px);display:grid;align-content:start;gap:13px}
-.say-brief-copy h4{font:700 13px/1.2 var(--sans);margin:0 0 4px}
-.say-brief-copy p{font:14px/1.46 var(--sans);margin:0}
-.say-brief-action{border:0;border-bottom:1px solid;justify-self:start;background:transparent;color:inherit;font:650 13px/1.3 var(--sans);padding:5px 0;min-height:39px;cursor:pointer;text-align:left}
-@media(max-width:520px){.say-brief-detail{grid-template-columns:1fr}.say-brief-art{min-height:132px}.say-brief-art svg{height:138px;padding:20px 32px 8px}.say-brief-summary{margin-bottom:8px}}
-@media(prefers-reduced-motion:reduce){.say-brief[open] .say-brief-art svg,.say-brief[open] .say-brief-copy{animation:none}.say-brief-toggle svg{transition:none}}
+/* Say hi: one open question */
 .ask{margin-top:24px}
-.ask fieldset{border:0;margin:0;padding:0;min-width:0}
-.ask legend{font:600 15px/1.3 var(--sans);margin-bottom:10px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative}
-.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chips span{
-  display:inline-block;padding:10px 15px;border-radius:99px;
-  border:1.5px solid currentColor;font:600 15px/1 var(--sans);
-  transition:background .2s ease,color .2s ease;
-}
-.chips input:checked + span{background:#14120e;color:var(--pbg,#ff5b5b);border-color:#14120e}
-.chips input:focus-visible + span{outline:3px solid #14120e;outline-offset:2px}
 .ask .fld{display:block;margin-top:16px}
 .ask .fld > span{display:block;font:600 14px/1.3 var(--sans);margin-bottom:6px}
-.ask .fld > span em{font-style:normal;font-weight:400;opacity:.72}
 .ask input[type=text],.ask input[type=email],.ask textarea{
   width:100%;padding:12px 13px;border-radius:10px;
   border:1.5px solid rgba(20,18,14,.55);background:rgba(255,255,255,.38);
@@ -720,7 +672,6 @@ body.wide .hint{opacity:0}
 }
 .ask input:focus,.ask textarea:focus{outline:none;border-color:#14120e;background:rgba(255,255,255,.6)}
 .ask textarea{min-height:120px;resize:vertical}
-.ask .more{margin-top:4px}
 .ask .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ask .send{
@@ -810,6 +761,20 @@ body.wide .hint{opacity:0}
   transition:transform .4s var(--cam),opacity .3s ease,background .3s ease,color .3s ease;
 }
 .cta:active{transform:scale(.96)}
+/* the "hi" gives a small wave a few times after each page opens, then rests */
+.cta-hi{display:inline-block;transform-origin:15% 90%}
+@media(prefers-reduced-motion:no-preference){
+  .cta-hi{animation:cta-wave 6s 2.5s ease-in-out 4}
+  .cta.inproj .cta-hi{animation-name:cta-wave-page;animation-delay:1.2s}
+  .cta:focus-visible .cta-hi{animation:cta-wave-now .75s ease-in-out}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .cta:hover{box-shadow:0 12px 24px -10px rgba(0,0,0,.7),0 0 0 4px rgba(255,210,58,.28)}
+  .cta:hover .cta-hi{animation:cta-wave-now .75s ease-in-out}
+}
+@keyframes cta-wave{0%,13%,100%{transform:none}2.5%{transform:translateY(-2px) rotate(-14deg)}5%{transform:translateY(-2px) rotate(11deg)}7.5%{transform:translateY(-1px) rotate(-9deg)}10%{transform:rotate(5deg)}}
+@keyframes cta-wave-page{0%,13%,100%{transform:none}2.5%{transform:translateY(-2px) rotate(-14deg)}5%{transform:translateY(-2px) rotate(11deg)}7.5%{transform:translateY(-1px) rotate(-9deg)}10%{transform:rotate(5deg)}}
+@keyframes cta-wave-now{0%,100%{transform:none}20%{transform:translateY(-2px) rotate(-14deg)}42%{transform:translateY(-2px) rotate(11deg)}64%{transform:translateY(-1px) rotate(-9deg)}82%{transform:rotate(5deg)}}
 .fx-toggle{
   position:fixed;z-index:13;top:calc(9px + var(--sat));left:50%;
   transform:translateX(-50%);min-height:40px;padding:0 10px;
@@ -1230,7 +1195,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
   </span>
   <span class="right" id="exp-r">LaB Media</span>
 </div>
-<button class="cta" id="cta" type="button">Say hi</button>
+<button class="cta" id="cta" type="button">Say <span class="cta-hi">hi</span></button>
 <button class="fx-toggle" id="fxToggle" type="button" aria-label="Site sound effects" aria-pressed="true">FX on</button>
 <footer class="end-credit" id="endCredit" aria-label="LaB Media credits">
   <a id="ballcapLink" href="https://bcp.labmedia.work/" aria-label="Film work at Ballcap Productions"><b aria-hidden="true">B<span class="bp-slash">/</span>P</b> Ballcap <span aria-hidden="true">↗</span></a>
@@ -1393,7 +1358,7 @@ const P=[
     k:'say', n:'Say hi', d:'Contact', c:'#ff5b5b',
     txt:'<span data-wall-handoff="contact">say hi</span>', cls:'t-say',
     exp:{iso:500,f:2.8,sh:50,lv:.58},
-    meta:['Website · Video · Tool · Something else'],
+    meta:['Goes straight to me'],
     line:'Making something? Tell me about it.',
     show:'form',
     facts:[]
@@ -2399,76 +2364,15 @@ const filmCard=(k,poster,label)=>`<button type="button" class="player" data-film
   <span class="pl"><i></i>${label}</span>
 </button>`;
 
-// Say hi: the same guided questions as the live labmedia.work form
-const ASK={
-  Website:['What should this site help people do?','Is there a site to look at?','What needs to work better?'],
-  Video:['What story do you want to tell?','Where will people watch it?','What footage or locations do you have?'],
-  Tool:['What job should the tool make easier?','Who will use it?','What do they use today?'],
-  'Something else':['What do you have in mind?','Who is it for?','Is there a date you’re working toward?']
-};
+// Say hi: one open question
 const CONTACT_URL='https://sideways.labmedia.work/api/lab-contact';
 const MAIL=['Bobby','LaBMediadot','com'];
 const LIVE_HOST=/^(www\.)?labmedia\.work$/.test(location.hostname);
 let draft={};
 
-const SAY_BRIEFS=[
-  {kind:'Website',line:'A site that works the way you do',plate:'01 / Design the useful part',action:'Start a website note',
-   work:'We’ll start with what someone should be able to do on the site. For a band, that might be finding the next gig or booking a show. For a tattoo shop, it might be getting to the right artist without digging through Instagram.',
-   bring:'Send your current site if you have one, and tell me what people struggle to find or do. A couple of links you like are enough; no full brief needed.',
-   art:'<rect x="24" y="29" width="180" height="104" rx="9"/><path d="M24 53h180m-162 14h61v46H42zm77 2h65m-65 14h52m-52 14h37"/><circle cx="40" cy="42" r="2"/><circle cx="49" cy="42" r="2"/><circle cx="58" cy="42" r="2"/><path d="m147 101 25 37 3-15 14-7z" fill="currentColor" stroke="none"/><path d="m42 111 18-23 14 14 13-16 16 16"/>'},
-  {kind:'Video',line:'Start with the story',plate:'02 / Find the opening shot',action:'Start a video note',
-   work:'Tell me what you want people to understand or feel. That could be a short doc, an artist profile, or an idea for a collaboration. We can see whether it needs an interview, existing footage, or one strong visual to build around.',
-   bring:'Tell me who the story is about, where it might be seen, and what material you already have. A rough idea is fine.',
-   art:'<rect x="23" y="35" width="182" height="91" rx="7"/><path d="M23 55h182M23 107h182M68 55v52m92-52v52"/><path d="M98 67v29l25-14z" fill="currentColor" stroke="none"/><path d="M37 44h17m30 0h17m30 0h17m30 0h14M37 117h17m30 0h17m30 0h17m30 0h14"/>'},
-  {kind:'Tool',line:'Make a frustrating task easier',plate:'03 / Lose the extra steps',action:'Start a tool note',
-   work:'It might be a calculator, a checklist people actually use, or a small dashboard that replaces a pile of tabs. Start with one annoying job and make that job easier before adding anything else.',
-   bring:'Show me how you do it now. A screenshot, a rough sketch, or a list of the steps is plenty. Tell me where you usually get stuck.',
-   art:'<rect x="24" y="32" width="56" height="97" rx="8"/><path d="m36 56 5 5 10-11m-15 27 5 5 10-11m-15 27 5 5 10-11m7-36h9m-9 21h9m-9 21h9M91 82h36m-7-6 7 6-7 6"/><rect x="140" y="40" width="65" height="80" rx="9"/><circle cx="172.5" cy="78" r="19"/><path d="m163 78 7 7 13-15"/>'}
-];
-function sayGuideHTML(){
- return `<section class="say-guide" aria-labelledby="say-guide-title">
-  <p class="say-guide-index">Field notes / Working together</p>
-  <h3 id="say-guide-title">Not sure what to put?</h3>
-  <p class="say-guide-intro">Pick the closest thing below. Here’s what we’d talk about and what helps me get oriented.</p>
-  ${SAY_BRIEFS.map((item,i)=>`<details class="say-brief" data-brief="${item.kind}">
-    <summary><span class="say-brief-count" aria-hidden="true">0${i+1}</span><strong class="say-brief-name">${item.kind}</strong><span class="say-brief-label">${item.line}</span><span class="say-brief-toggle" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2v14M2 9h14"/></svg></span></summary>
-    <div class="say-brief-detail">
-      <div class="say-brief-art" aria-hidden="true"><span class="say-brief-art-label">${item.plate}</span><svg viewBox="0 0 230 154" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">${item.art}</svg></div>
-      <div class="say-brief-copy"><div><h4>What we’d work on</h4><p>${item.work}</p></div><div><h4>What helps me get started</h4><p>${item.bring}</p></div><button class="say-brief-action" type="button" data-brief-start="${item.kind}">${item.action} ↑</button></div>
-    </div>
-  </details>`).join('')}
- </section>`;
-}
-function wireSayGuide(){
- const guide=pin.querySelector('.say-guide');
- if(!guide)return;
- const cards=[...guide.querySelectorAll('details')];
- for(const card of cards)card.querySelector('summary').addEventListener('click',()=>{
-   if(!card.open)for(const other of cards)if(other!==card)other.open=false;
- });
- guide.addEventListener('click',e=>{
-   const action=e.target.closest('[data-brief-start]');
-   if(!action)return;
-   const form=pin.querySelector('#ask');
-   if(!form){pin.querySelector('#again')?.focus();return}
-   const radio=[...form.querySelectorAll('input[name="kind"]')].find(r=>r.value===action.dataset.briefStart);
-   if(radio&&!radio.checked)radio.click();
-   const field=form.elements.message;
-   field.focus({preventScroll:true});field.scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'});
- });
-}
-
 function formHTML(){
   return `<form class="ask" id="ask" novalidate>
-    <fieldset>
-      <legend>What are you making?</legend>
-      <div class="chips">${Object.keys(ASK).map((k,i)=>`<label><input type="radio" name="kind" value="${k}"${i?'':' checked'}><span>${k}</span></label>`).join('')}</div>
-    </fieldset>
-    <label class="fld"><span id="askq">${ASK.Website[0]}</span><textarea name="message" required maxlength="4000" aria-labelledby="askq"></textarea></label>
-    <div class="row2 more">
-      <label class="fld"><span id="ask1">${ASK.Website[1]} <em>optional</em></span><input type="text" name="a1" maxlength="300"></label>
-      <label class="fld"><span id="ask2">${ASK.Website[2]} <em>optional</em></span><input type="text" name="a2" maxlength="300"></label>
-    </div>
+    <label class="fld"><span>What’s on your mind?</span><textarea name="message" required maxlength="4500"></textarea></label>
     <div class="row2">
       <label class="fld"><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="120"></label>
       <label class="fld"><span>Your email</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
@@ -2630,7 +2534,7 @@ function topShowcaseHTML(p){
       ${p.filmCaption?`<p class="cap"><span><b>${p.filmCaption[0]}</b> · ${p.filmCaption[1]}</span><span>${p.meta[1]}</span></p>`:`<p class="cap"><span><b>Plays right here</b> · full film, with sound</span><span>${p.meta[1]}</span></p>`}
     </div>`;
   }
-  if(p.show==='form')return formHTML()+sayGuideHTML();
+  if(p.show==='form')return formHTML();
   if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`+aboutMapHTML();
   if(p.show==='tools'){
     return `<div class="showcase">
@@ -3216,7 +3120,7 @@ function startShow(p,origin){
     r.addEventListener('input',()=>cmp.style.setProperty('--cut',r.value+'%'));
   }
 
-  if(p.show==='form'){wireForm();wireSayGuide()}
+  if(p.show==='form')wireForm();
 }
 
 function saveDraft(){
@@ -3230,29 +3134,11 @@ function wireForm(){
   const f=document.getElementById('ask');
   if(!f)return;
   const stat=document.getElementById('askstat');
-  const q=[$('#askq'),$('#ask1'),$('#ask2')];
-  const setKind=k=>{
-    q[0].textContent=ASK[k][0];
-    q[1].innerHTML=`${ASK[k][1]} <em>optional</em>`;
-    q[2].innerHTML=`${ASK[k][2]} <em>optional</em>`;
-  };
   // put back anything typed before the page was closed
   Object.entries(draft).forEach(([k,v])=>{
-    const el=f.elements[k];if(!el)return;
-    if(k==='kind'){const r=f.querySelector(`input[name=kind][value="${v}"]`);if(r)r.checked=true}
-    else el.value=v;
+    const el=f.elements[k];if(el)el.value=v;
   });
-  setKind(f.elements.kind.value);
-  f.addEventListener('change',e=>{if(e.target.name==='kind')setKind(e.target.value)});
-
-  const compose=()=>{
-    const k=f.elements.kind.value, d=ASK[k];
-    let t=`Project: ${k}\n\n${d[0]}\n${f.elements.message.value.trim()}`;
-    if(f.elements.a1.value.trim())t+=`\n\n${d[1]}\n${f.elements.a1.value.trim()}`;
-    if(f.elements.a2.value.trim())t+=`\n\n${d[2]}\n${f.elements.a2.value.trim()}`;
-    return t;
-  };
-  const mailHref=()=>`mailto:${MAIL[0]}@${MAIL[1]}.${MAIL[2]}?subject=${encodeURIComponent('Project: '+f.elements.kind.value)}&body=${encodeURIComponent(compose()+'\n\n— '+f.elements.name.value.trim())}`;
+  const mailHref=()=>`mailto:${MAIL[0]}@${MAIL[1]}.${MAIL[2]}?subject=${encodeURIComponent('Hi from labmedia.work')}&body=${encodeURIComponent(f.elements.message.value.trim()+'\n\n— '+f.elements.name.value.trim())}`;
   const fallback=msg=>{stat.innerHTML=`${msg} <a href="${mailHref()}">Open it as an email</a>.`};
 
   f.addEventListener('submit',async e=>{
@@ -3260,14 +3146,14 @@ function wireForm(){
     const name=f.elements.name.value.trim(), email=f.elements.email.value.trim(), msg=f.elements.message.value.trim();
     const bad=!msg?f.elements.message:!name?f.elements.name:!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)?f.elements.email:null;
     if(bad){
-      stat.textContent=bad===f.elements.email?'That email doesn’t look right.':bad===f.elements.name?'Add your name so I know who to write back to.':'Tell me a little about it first.';
+      stat.textContent=bad===f.elements.email?'That email doesn’t look right.':bad===f.elements.name?'Add your name so I know who to write back to.':'Write me a line first.';
       bad.focus();return;
     }
     if(!LIVE_HOST){location.href=mailHref();stat.textContent='Opening an email draft. The real site sends this straight to me.';return}
     const btn=f.querySelector('.send');btn.disabled=true;stat.textContent='Sending…';
     try{
       const r=await fetch(CONTACT_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name,email,message:compose(),company:f.elements.company.value})});
+        body:JSON.stringify({name,email,message:msg,company:f.elements.company.value})});
       const j=await r.json().catch(()=>({}));
       if(r.ok&&j.ok){
         draft={};
@@ -3752,7 +3638,7 @@ backTop.addEventListener('click',closeProject);
 // swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
 let sy=null, dy=0;
 proj.addEventListener('touchstart',e=>{
-  if(e.target.closest('.sb-case-deck,#cmp,.ask,.say-guide,.pmap-stage,.pg-resident-dialog'))return;
+  if(e.target.closest('.sb-case-deck,#cmp,.ask,.pmap-stage,.pg-resident-dialog'))return;
   if(proj.scrollTop<=0){
     sy=e.touches[0].clientY; dy=0;
     pin.style.transition='none';
