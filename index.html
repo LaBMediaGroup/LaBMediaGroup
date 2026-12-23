@@ -767,7 +767,7 @@ body.wide .hint{opacity:0}
 
 /* facts rows that link out */
 .proj .facts a{text-decoration:none;color:inherit}
-.proj .facts a b::after{content:" ↗";font-weight:400;opacity:.6}
+.proj .facts a b::after{content:"";display:inline-block;width:.66em;height:.66em;margin-left:.34em;vertical-align:.02em;opacity:.6;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3.6 2H10v6.4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3.6 2H10v6.4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}.arr-out{width:.66em;height:.66em;margin-left:.34em;flex:none;display:inline-block;vertical-align:.02em}.pg-tool-open .arr-out{margin-left:0;width:.9em;height:.9em}.pg-resident-button svg.arr-out{display:inline-block;width:.66em;height:.66em}
 .proj .go + .go{margin-left:18px}
 .proj .go.btn{background:none;border:0;border-bottom:2px solid currentColor;color:inherit;font:inherit;font-weight:600;padding:0 0 2px;cursor:pointer}
 
@@ -1840,7 +1840,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 <button class="cta" id="cta" type="button">Say <span class="cta-hi">hi</span></button>
 <button class="fx-toggle" id="fxToggle" type="button" aria-label="Site sound effects" aria-pressed="true">FX on</button>
 <footer class="end-credit" id="endCredit" aria-label="LaB Media credits">
-  <a id="ballcapLink" href="https://bcp.labmedia.work/" aria-label="Film work at Ballcap Productions"><b aria-hidden="true">B<span class="bp-slash">/</span>P</b> Ballcap <span aria-hidden="true">↗</span></a>
+  <a id="ballcapLink" href="https://bcp.labmedia.work/" aria-label="Film work at Ballcap Productions"><b aria-hidden="true">B<span class="bp-slash">/</span>P</b> Ballcap<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   <a class="crew-mark" href="https://crew.labmedia.work" aria-label="LaB Crew Room"><img src="/assets/lab-crew-room.webp" alt="" width="330" height="60"></a>
   <button type="button" class="shelby-credit" id="shelbyCredit">Mitten Made
     <svg class="mitten-mark" viewBox="0 0 32 28" aria-hidden="true" focusable="false">
@@ -2471,7 +2471,7 @@ function runSidewaysWork(){
     const one=k=>{
       const v=w.videos[k];
       body.querySelector('.sw-show-screen').innerHTML=`<iframe src="${src(v)}" title="${w.name}${v[2]?': '+v[2]:''}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-      const a=body.querySelector('.sw-show-foot a');a.href=page(v);a.textContent=`Watch it on ${v[0]==='v'?'Vimeo':'YouTube'} ↗`;
+      const a=body.querySelector('.sw-show-foot a');a.href=page(v);a.innerHTML=`Watch it on ${v[0]==='v'?'Vimeo':'YouTube'}<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
       body.querySelectorAll('.sw-show-eps button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
     };
     const next=w.id==='reel'?SW_WORK[0]:SW_WORK[(SW_WORK.indexOf(w)+1)%SW_WORK.length];
@@ -3323,14 +3323,14 @@ function sweetBabeStoryHTML(){
         <time datetime="2026-12-12T18:00:00-05:00">Dec. 12, 2026 · 6–9 p.m.</time>
         <p class="sb-gig-city">Kyle Keaser solo · Shelby Township, MI</p>
         <p class="sb-story-copy">I put the next gig right on the homepage. Tap a date for the flyer, directions and a calendar link. When the set ends, the listing comes off the schedule on its own.</p>
-        <div class="sb-story-links"><a href="https://sweetbabemusic.com/#shows" target="_blank" rel="noopener">See Kyle’s current shows ↗</a></div>
+        <div class="sb-story-links"><a href="https://sweetbabemusic.com/#shows" target="_blank" rel="noopener">See Kyle’s current shows<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
       </div>
     </div>
     <div class="sb-book">
       <p class="sb-story-kicker">For people putting on a show</p>
       <h3>Book your own night.</h3>
       <p class="sb-story-copy">For a venue night, wedding or party, tell Kyle the date and the room, and whether you want him solo or with the full band. The request goes straight to him.</p>
-      <div class="sb-story-links"><a href="https://sweetbabemusic.com/#book" target="_blank" rel="noopener">Open Kyle’s booking form ↗</a><a href="https://sweetbabemusic.com/" target="_blank" rel="noopener">Visit Sweet Babe ↗</a></div>
+      <div class="sb-story-links"><a href="https://sweetbabemusic.com/#book" target="_blank" rel="noopener">Open Kyle’s booking form<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="https://sweetbabemusic.com/" target="_blank" rel="noopener">Visit Sweet Babe<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
     </div>
   </section>`;
 }
@@ -3377,14 +3377,14 @@ function playgroundHTML(){
     <div class="pg-intro"><h3>Try the tools.</h3></div>
 
     <div class="pg-tools">
-      <a class="pg-tool pg-golden" href="/light-loft/" data-pg-tool="light-loft"><div class="pg-tool-visual"><img src="/a/playground/light-loft.jpg" alt="The Light Loft, a 3D studio with a big window, a camera and a portrait on a stand" width="780" height="510" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">New: light a room</span><h4>The Light Loft</h4><p>Experiment with window sunlight, studio lamps and the camera in one room.</p><span class="pg-tool-open">Open the Light Loft <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-golden" href="/light-loft/" data-pg-tool="light-loft"><div class="pg-tool-visual"><img src="/a/playground/light-loft.jpg" alt="The Light Loft, a 3D studio with a big window, a camera and a portrait on a stand" width="780" height="510" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">New: light a room</span><h4>The Light Loft</h4><p>Experiment with window sunlight, studio lamps and the camera in one room.</p><span class="pg-tool-open">Open the Light Loft<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div></a>
 
 
-      <a class="pg-tool pg-story" href="/story-generator/" data-pg-tool="story-generator"><div class="pg-tool-visual"><img src="/a/playground/story-generator-v2.jpg" alt="The live Story Generator workbench with its premise, pin controls and next-roll options" width="1280" height="800" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Writing desk</span><h4>Story Generator</h4><p>Roll, pin and edit story ideas, then save or export a draft.</p><span class="pg-tool-open">Open Story Generator <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-story" href="/story-generator/" data-pg-tool="story-generator"><div class="pg-tool-visual"><img src="/a/playground/story-generator-v2.jpg" alt="The live Story Generator workbench with its premise, pin controls and next-roll options" width="1280" height="800" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Writing desk</span><h4>Story Generator</h4><p>Roll, pin and edit story ideas, then save or export a draft.</p><span class="pg-tool-open">Open Story Generator<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div></a>
 
-      <a class="pg-tool pg-weather" href="/droneweather.html" data-pg-tool="drone-weather"><div class="pg-tool-visual"><img src="/a/playground/drone-weather.jpg" alt="Drone Weather and Wind tool showing a live flight verdict, pixel-art sky scene, steady wind, gusts and 260 ft flow" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Flight kit · Live wind</span><h4>Drone Weather</h4><p>Can you fly right now? Check live wind, gusts, 260 ft flow and the next 12 hours before you launch.</p><span class="pg-tool-open">Open Drone Weather <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-weather" href="/droneweather.html" data-pg-tool="drone-weather"><div class="pg-tool-visual"><img src="/a/playground/drone-weather.jpg" alt="Drone Weather and Wind tool showing a live flight verdict, pixel-art sky scene, steady wind, gusts and 260 ft flow" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Flight kit · Live wind</span><h4>Drone Weather</h4><p>Can you fly right now? Check live wind, gusts, 260 ft flow and the next 12 hours before you launch.</p><span class="pg-tool-open">Open Drone Weather<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div></a>
 
-      <a class="pg-tool pg-guide" href="/skybound.html" data-pg-tool="drone-guide"><div class="pg-tool-visual"><img src="/a/playground/drone-guide.jpg" alt="Drone Guide and FAA Rules page showing pre-flight launch checks, Part 107 pocket limits, and FAA-checked regulations" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Flight kit · Rules &amp; gear</span><h4>Drone Guide</h4><p>Pre-flight checks and FAA rules checked against faa.gov, plus sims, gear and the Part 107 path.</p><span class="pg-tool-open">Open Drone Guide <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-guide" href="/skybound.html" data-pg-tool="drone-guide"><div class="pg-tool-visual"><img src="/a/playground/drone-guide.jpg" alt="Drone Guide and FAA Rules page showing pre-flight launch checks, Part 107 pocket limits, and FAA-checked regulations" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Flight kit · Rules &amp; gear</span><h4>Drone Guide</h4><p>Pre-flight checks and FAA rules checked against faa.gov, plus sims, gear and the Part 107 path.</p><span class="pg-tool-open">Open Drone Guide<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div></a>
 
       <a class="pg-tool pg-weather" href="/slate/" data-pg-tool="slate"><div class="pg-tool-visual"><img src="/a/playground/slate.jpg" alt="The Slate, a clapperboard reading scene 12, shot A, take 3, with a running clock and a list of logged takes" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">On set · Clap &amp; log</span><h4>Slate</h4><p>A film slate for your phone. Tap to clap, mark the good ones, and save the take sheet.</p><span class="pg-tool-open">Open the Slate <svg aria-hidden="true" width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3" style="flex:none"><path d="M1.5 13.5l12-12M7 1.5h6.5V8"/></svg></span></div></a>
     </div>
@@ -3396,14 +3396,14 @@ function playgroundHTML(){
       <svg class="pg-den-front" viewBox="0 0 160 82"><path d="M5 51 C17 65 46 69 80 69 C114 69 143 65 155 51 L153 64 C137 78 106 81 80 81 C54 81 23 78 7 64 Z" fill="url(#pg-den-fabric)" stroke="#8f7964" stroke-width="1.2"/><path d="M12 64 Q80 89 148 64" fill="none" stroke="#dfcbb0" stroke-width="1.2" stroke-dasharray="3 3" opacity=".92"/></svg>
       </div>
       <div class="pg-meet-meta"><span class="pg-resident-label">Little resident of the LaB.</span>
-      <div class="pg-coon-links"><button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog"><span class="pg-coon-cta">Meet LaBcoon <span aria-hidden="true">↗</span></span></button><button type="button" class="pg-coon-replay" data-coon-replay hidden>Replay</button></div>
+      <div class="pg-coon-links"><button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog"><span class="pg-coon-cta">Meet LaBcoon<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></button><button type="button" class="pg-coon-replay" data-coon-replay hidden>Replay</button></div>
       <p class="pg-resident-cue">Authored animation, not live activity.</p></div>
       <dialog class="pg-resident-dialog pg-meet-v2" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop">
       <div class="pg-pop-top"><div><span class="pg-model-kicker">Little resident of the LaB</span><h3 id="pg-resident-title">Meet LaBcoon.</h3></div><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div>
       <figure class="pg-model-figure"><div class="pg-model-studio"><img src="/a/playground/labcoon-meet-v2/portrait.webp" alt="LaBcoon V2 character concept, a curious fluffy raccoon with an amber-eyed smile and a ringed tail" width="386" height="440" loading="lazy" decoding="async"></div><figcaption><span>V2 · Character design</span><span>Animation study / 2D</span></figcaption></figure>
       <p class="pg-model-lead">An inquisitive little raccoon with a pond to explore, things to collect and a world of his own.</p>
       <p class="pg-model-distinction">The new character design is the basis for his Playground animations. A new 3D model and rig are still to come. The recorded world uses his original Blender character.</p>
-      <a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a><p class="pg-replay-mode">Replay only. This does not contact the live brain or start a conversation.</p></div></dialog>
+      <a class="pg-replay" href="explore.html?live=">Explore the recorded world<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><p class="pg-replay-mode">Replay only. This does not contact the live brain or start a conversation.</p></div></dialog>
     </section>
     <div class="pg-footer-actions"><button type="button" class="endcta" data-goto="say">Say hi →</button><button type="button" class="pg-inline-back">← Back to Viewfinder</button></div>
   </section>`;
@@ -4239,7 +4239,7 @@ function runAboutMap(){
   function cardHTML(p,waiting){
     return `<p class="k">${p.kind}</p><h4 id="pmapCardTitle">${p.title}</h4><p class="t">${p.text}</p>`+
       `<p class="w">${waiting?'Placeholder · ':''}${p.when?p.when+'<br>':''}${p.where}</p>`+
-      `${p.link?`<a class="l" href="${p.link[1]}" target="_blank" rel="noopener">${p.link[0]} ↗</a>`:''}`+
+      `${p.link?`<a class="l" href="${p.link[1]}" target="_blank" rel="noopener">${p.link[0]}<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>`:''}`+
       `<button type="button" class="x" aria-label="Close">×</button>`;
   }
   function placeCard(){
@@ -4606,7 +4606,7 @@ function paintProject(p){
     `${topShowcaseHTML(p)}`+
     `${p.show==='sb'?sweetBabeStoryHTML():''}`+
     `${p.k==='ab'?brassEndingHTML(p):p.k==='moz'?mozEndingHTML(p):p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
-    `${p.link&&p.k!=='ab'&&p.k!=='moz'?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
+    `${p.link&&p.k!=='ab'&&p.k!=='moz'?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]}<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
     `${p.k==='say'||p.k==='ab'||p.k==='moz'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Say hi →</button>'}`+
     (p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.show==='sw'?'<button type="button" class="sw-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
@@ -5058,7 +5058,7 @@ const loadHls=()=>hlsLib||(hlsLib=new Promise((ok,no)=>{
 
 function fpFail(f){
   fp.classList.remove('waiting');
-  fpMsg.innerHTML=f.yt?`This film won’t play here. <a href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">Watch it on YouTube ↗</a>`:'This film won’t play here right now.';
+  fpMsg.innerHTML=f.yt?`This film won’t play here. <a href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">Watch it on YouTube<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>`:'This film won’t play here right now.';
 }
 
 function fpPaint(){
