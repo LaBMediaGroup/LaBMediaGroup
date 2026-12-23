@@ -1,7 +1,7 @@
 // Stage: two raccoons, one camera angle. Left (or top) is V2, right (or bottom) is the current one.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { loadFur, makeFur } from './fur.js';
+import { loadFur, makeFur } from '/pond/labcoon/v2/fur.js?v=2';
 
 const $ = s => document.querySelector(s), phone = matchMedia('(max-width: 760px), (pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Q = new URLSearchParams(location.search);
@@ -56,7 +56,7 @@ const cam = new THREE.PerspectiveCamera(24, 1, .1, 20), view = { az: Q.has('az')
 // ---------- V2 ----------
 const actor = { clip: 'idle' };
 async function loadV2() {
-  const [gltf, fur] = await Promise.all([new GLTFLoader().loadAsync('./labcoon-v2.glb'), loadFur(phone && !Q.has('full') ? './fur-phone.bin' : './fur.bin')]);
+  const [gltf, fur] = await Promise.all([new GLTFLoader().loadAsync('/pond/labcoon/v2/labcoon-v2.glb?v=2'), loadFur(phone && !Q.has('full') ? '/pond/labcoon/v2/fur-phone.bin' : '/pond/labcoon/v2/fur.bin')]);
   const root = gltf.scene; A.scene.add(root); A.root = root; A.mesh = {}; root.traverse(o => { if (o.isMesh) { A.mesh[o.name] = o; o.castShadow = true; o.receiveShadow = o.name === 'Body' || o.name === 'Jaw'; o.frustumCulled = false; const m = o.material; if (m.name === 'Skin') { m.roughness = .72; m.envMapIntensity = .5; } if (m.name === 'Eye') { m.roughness = .12; m.envMapIntensity = .7; m.clearcoat = 0;
     m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `vec3 nE=normalize(vNormal), vE=normalize(vViewPosition); // big soft catchlight up left, small bounce low right
       float hi=smoothstep(.0135,.0085,distance(nE.xy-vE.xy*.5,vec2(-.20,.27))*.09), lo=smoothstep(.0062,.003,distance(nE.xy-vE.xy*.5,vec2(.17,-.20))*.05)*.35; float edge=smoothstep(.0,.55,dot(nE,vE));

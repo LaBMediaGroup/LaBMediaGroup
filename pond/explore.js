@@ -18,7 +18,10 @@ import {makeFind, fieldFinds} from './field-finds.js?v=5';
 import {field as fieldSound, sfx, coon as coonSound} from './explore-audio.js?v=5';
 import {fieldLitter} from './field-litter.js?v=2';
 import {takePhoto} from './photo-mode.js?v=1';
+import {loadBody, V2} from './labcoon/v2/body.js?v=1';
 
+// His body: V2 (Dec 2026). To go back to the original raccoon, make this null; ?coon=v1 shows him on one visit.
+let SHAPE = new URLSearchParams(location.search).get('coon') === 'v1' ? null : V2, body = null;
 const LAT = 42.67, LON = -83.03;
 const q = new URLSearchParams(location.search);
 const LIFE_SPEED = Math.min(8, Math.max(.25, +(q.get('speed') || 1)));
@@ -110,6 +113,10 @@ function updateFishing(now) {
   const f = new THREE.Vector3(Math.sin(coon.yaw), 0, Math.cos(coon.yaw)), side = new THREE.Vector3(f.z, 0, -f.x);
   const base = coon.pos.clone().addScaledVector(f, .06).addScaledVector(side, .14); base.y = ground(base.x, base.z) + .03;   // butt of the pole on the ground by his front paw
   const tip = base.clone().addScaledVector(f, .95); tip.y += .55;
+  if (SHAPE) {                                                             // V2 sits with the rod in both paws, butt in his lap
+    const rod = f.clone().multiplyScalar(.95).setY(.55); base.copy(coon.pos).addScaledVector(f, .116).addScaledVector(side, .02); base.y += .145;
+    base.addScaledVector(rod, -.06); tip.copy(base).add(rod);
+  }
   fishing.pole.position.copy(base); fishing.pole.lookAt(tip);
   const bob = coon.pos.clone().addScaledVector(f, 2.1); bob.y = Math.max(WATER_Y, ground(bob.x, bob.z)) + .006 + Math.sin(now * 2.3) * .006 + Math.max(0, Math.sin(now * .7)) ** 12 * -.02;
   fishing.bob.position.copy(bob);
@@ -182,6 +189,16 @@ function lightFromSky() {
 const MOON = new THREE.Color(.55, .66, .95), TMP2 = new THREE.Vector3();
 
 async function loadLabcoon() {
+  if (SHAPE) {
+    try {
+      const pm = new THREE.PMREMGenerator(W.renderer), env = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
+      body = await loadBody({coon, W, env, coarse, displayEncode}); coon.root = body.root; W.scene.add(body.root, hemi, sun, sun.target, cap); cap.visible = false;
+    } catch (err) { console.warn('Explore: V2 body unavailable, using the original.', err.message); SHAPE = null; body = null; coon.envMats.length = 0; coon.actions = {}; }
+  }
+  if (!SHAPE) await loadOriginal();
+  await settleIn();
+}
+async function loadOriginal() {
   const loader = new GLTFLoader();
   const ktx = new KTX2Loader().setTranscoderPath('/pond/vendor/three/addons/libs/basis/').detectSupport(W.renderer);
   loader.setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
@@ -210,6 +227,8 @@ async function loadLabcoon() {
   coon.mixer = new THREE.AnimationMixer(root);
   for (const clip of gltf.animations) coon.actions[clip.name.replace(/^Labcoon_/, '')] = coon.mixer.clipAction(clip);
   coon.bone = root.getObjectByName('interaction_target');
+}
+async function settleIn() {
   coon.mixer.addEventListener('finished', e => { if (coon.task?.clip === e.action) taskDone(); });
   coon.mixer.addEventListener('loop', e => { if (coon.task?.clip === e.action && coon.task.loops && ++coon.task.turns >= coon.task.loops) taskDone(); });
   buildRing();
@@ -368,7 +387,7 @@ function plan(e) {
     case 'wash': faceWater(); clip('wash'); break;
     case 'watch_fish': faceWater(); clip('look_back'); idle(4); break;
     case 'swat_at_fish': faceWater(); clip('fish'); break;
-    case 'fish_with_pole': faceWater(); T.push({type: 'pole', on: true}); clip('look_back'); idle(6); clip('look_back'); idle(5); T.push({type: 'pole', on: false}); break;
+    case 'fish_with_pole': faceWater(); T.push({type: 'pole', on: true}); if (SHAPE) clip('pole', {loops: 3}); else { clip('look_back'); idle(6); clip('look_back'); idle(5); } T.push({type: 'pole', on: false}); break;
     case 'journal_question': clip('draw'); idle(2); break;
     case 'inspect_computer': case 'look_up_question': {
       const [x,z]=PLACES.art_shed.at, desk=new THREE.Vector2(x-.20,z+.12);
@@ -382,6 +401,7 @@ function plan(e) {
     case 'draw': case 'hand_paint': faceAt('art_shed'); clip('draw'); break;
     case 'draw_in_mud': faceWater(); clip('wash'); clip('sniff'); break;                      // scratching at the mud with a stick
     case 'play_ocarina': case 'play_tin_whistle': case 'play_thumb_piano': case 'play_toy_xylophone': case 'play_harmonica':
+      if (SHAPE && e.move === 'play_ocarina') { clip('ocarina', {loops: 2}); break; }          // V2 has his own ocarina
       clip('beg'); idle(3); break;                                                             // sits up and plays
     case 'nap': clip('sleep', {loops: liveOn ? 1 : 3}); if (!liveOn) clip('wake'); break;
     case 'explore': for (let i = 0; i < 2; i++) T.push({type: 'wander'}); clip('sniff'); break;
@@ -502,9 +522,10 @@ function nextTask(now) {
 function taskDone() { const now = performance.now() / 1000; coon.task = null; nextTask(now); }
 function startTask(k, now) {
   k.turns = 0;
+  if (SHAPE && fishing.on && k.type !== 'pole' && k.name !== 'pole') setFishing(false);       // called away: the rod goes down first
   if (k.type === 'pole') { setFishing(k.on); taskDone(); return; }
   if (k.type === 'idle') { k.until = now + k.secs / LIFE_SPEED; play(coon.swimming ? 'swim' : 'idle'); }
-  else if (k.type === 'face') { k.target = k.yaw(); }
+  else if (k.type === 'face') { k.target = k.yaw(); if (SHAPE && !coon.swimming) play('turn'); }
   coon.asleep = k.type === 'clip' && /^(sleep|nap_|settle_)/.test(k.name);   // asleep while a sleep clip plays
   if (coon.hud) H?.set({...coon.hud, asleep: coon.asleep});
   if (k.type === 'clip') {
@@ -531,7 +552,7 @@ function startTask(k, now) {
 function findSomething(kind) {
   coon.findHeld = false; if (kind) { setHeld(kind); }
   const f = new THREE.Vector3(Math.sin(coon.yaw), 0, Math.cos(coon.yaw));
-  findSpot.copy(coon.pos).addScaledVector(f, .210); findSpot.y = ground(findSpot.x, findSpot.z) + .003;
+  findSpot.copy(coon.pos).addScaledVector(f, SHAPE?.find ?? .210); findSpot.y = ground(findSpot.x, findSpot.z) + .003;
   if (!kind) setHeld(coon.hud?.holding); cap.position.copy(findSpot); cap.rotation.set(0, coon.yaw, 0); cap.visible = true;
   play('pick_up', {once: true, fade: .35});
 }
@@ -541,6 +562,7 @@ function steer(dt, target, speed) {
   const turn = ((Math.atan2(dx, dz) - coon.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
   coon.yaw += THREE.MathUtils.clamp(turn, -2.4 * dt, 2.4 * dt);
   const step = Math.min(d, speed * dt * Math.max(0, Math.cos(turn)));
+  coon.pace = step / Math.max(dt, 1e-4);                                                    // how fast he is really moving, so his feet keep up with the ground
   coon.pos.x += Math.sin(coon.yaw) * step; coon.pos.z += Math.cos(coon.yaw) * step;
   return d < .08;
 }
@@ -553,7 +575,11 @@ function updateLabcoon(dt, now) {
     else {
       let left = 0, prev = new THREE.Vector2(coon.pos.x, coon.pos.z); for (const p of k.path) { left += prev.distanceTo(p); prev = p; }
       const swim = k.type === 'swim', trot = !swim && left > 5;
-      if (swim) play('swim'); else if (trot) play('trot', {rate: TROT_RATE}); else play('walk', {rate: WALK_SPEED / CLIP_SPEED});
+      if (swim) play('swim'); else if (SHAPE) {
+        const gait = trot ? 'trot' : 'walk', want = Math.min(1.15, (coon.pace ?? 0) / SHAPE[gait]);
+        coon.stepRate = (coon.stepRate ?? want) + (want - (coon.stepRate ?? want)) * Math.min(1, dt * 14);
+        if (coon.stepRate < .3) play('turn'); else play(gait, {rate: coon.stepRate});           // nearly on the spot: small turning steps
+      } else if (trot) play('trot', {rate: TROT_RATE}); else play('walk', {rate: WALK_SPEED / CLIP_SPEED});
       if (steer(dt, k.path[0], swim ? SWIM_SPEED : trot ? TROT_SPEED : WALK_SPEED)) {
         k.path.shift();
         if (!k.path.length) { if (k.out) coon.swimming = false; taskDone(); }
@@ -576,6 +602,10 @@ function updateLabcoon(dt, now) {
     coon.findHeld = true; cap.position.y = ground(cap.position.x, cap.position.z) + .003;
   }
   lightFromSky();
+  if (body) {
+    const night = W.uniforms.uNight.value, toCam = TMP2.copy(W.camera.position).sub(coon.pos).setY(0).normalize();
+    body.update(dt, {hemi, sun, night, facing: Math.max(0, toCam.x * Math.sin(coon.yaw) + toCam.z * Math.cos(coon.yaw))});
+  }
 }
 
 /* ---------------- input ---------------- */
@@ -634,7 +664,7 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function tapAt(x, y) {
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, W.camera);
   if (coon.root) {      // Labcoon is small: forgive the tap by 25 cm
-    const c = coon.pos.clone().setY(coon.pos.y + .16);
+    const c = coon.pos.clone().setY(coon.pos.y + (SHAPE?.tap ?? .16));
     if (ray.ray.distanceToPoint(c) < .28) { tapLabcoon(); return; }
   }
   const found = finds?.pick(ray);
@@ -684,7 +714,7 @@ function petHim() {
   if (liveOn) api('/pet', {}).catch(e => H?.sheet(e.message, false));
 }
 function hearts() {
-  const v = coon.pos.clone(); v.y += .35; v.project(W.camera);
+  const v = coon.pos.clone(); v.y += SHAPE ? SHAPE.head - .07 : .35; v.project(W.camera);
   const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
   for (let i = 0; i < 7; i++) {
     const h = document.createElement('i'); h.className = 'pet-heart'; h.textContent = '♥';
@@ -841,7 +871,7 @@ function update(dt, camera) {
       camPos.set(x,Math.max(ground(x,z)+.22,coon.pos.y+frameHeight+rise),z);
       if(clearShot(camPos))break;
     }
-    look.set(coon.pos.x, coon.pos.y + .17, coon.pos.z);
+    look.set(coon.pos.x, coon.pos.y + (SHAPE?.look ?? .17), coon.pos.z);
   }
   if (first || reduce) { camera.position.copy(camPos); first = false; }
   else camera.position.lerp(camPos, 1 - Math.pow(.0005, dt));
@@ -884,7 +914,7 @@ function update(dt, camera) {
     }
     if (bubbleUntil) {
       if (now > bubbleUntil) { H.bubble(null); bubbleUntil = 0; }
-      else { const v = coon.pos.clone(); v.y += .42; v.project(camera); H.bubble(undefined, (v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight - 8); }
+      else { const v = coon.pos.clone(); v.y += SHAPE?.head ?? .42; v.project(camera); H.bubble(undefined, (v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight - 8); }
     }
   }
   if (perf && frames.length > 30) {

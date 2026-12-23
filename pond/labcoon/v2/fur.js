@@ -13,7 +13,7 @@ const lighting = /* glsl */`
 uniform vec3 keyDir, keyCol, skyCol, gndCol, rimDir, rimCol;
 `;
 
-export function makeFur(fur, body, { segs = 4, width = 1 } = {}) {
+export function makeFur(fur, body, { segs = 4, width = 1, size = 1, encode = '' } = {}) {
   const sk = body.skeleton, remap = fur.bones.map(n => Math.max(0, sk.bones.findIndex(b => b.name === n)));
   const bytes = new Uint8Array(fur.data);                       // the file lists bones by name; point them at this skeleton
   if (!fur.mapped) { for (let i = 0; i < fur.count; i++) for (let k = 0; k < 4; k++) { const o = i * fur.stride + 28 + k; bytes[o] = remap[bytes[o]]; } fur.mapped = true; }
@@ -28,7 +28,7 @@ export function makeFur(fur, body, { segs = 4, width = 1 } = {}) {
   const m = new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     uniforms: {
-      bones: { value: nowTex }, bonesLag: { value: lagTex }, time: { value: 0 }, wScale: { value: width }, px: { value: .001 }, breeze: { value: 1 },
+      bones: { value: nowTex }, bonesLag: { value: lagTex }, time: { value: 0 }, wScale: { value: width }, px: { value: .001 }, sc: { value: size }, breeze: { value: 1 },
       keyDir: { value: new THREE.Vector3(-.5, .8, .7).normalize() }, keyCol: { value: new THREE.Color(1, 1, 1) }, skyCol: { value: new THREE.Color(1, 1, 1) }, gndCol: { value: new THREE.Color(.5, .5, .5) }, rimDir: { value: new THREE.Vector3(.6, .5, -.8).normalize() }, rimCol: { value: new THREE.Color(1, 1, 1) },
       shMap: { value: null }, shMat: { value: new THREE.Matrix4() }, shOn: { value: 0 }, shTexel: { value: 1 / 1024 },
     },
@@ -36,14 +36,14 @@ export function makeFur(fur, body, { segs = 4, width = 1 } = {}) {
 #include <common>
 #include <packing>
 attribute vec4 iP, iM, iT, iN, iK, iX, iC;
-uniform sampler2D bones, bonesLag, shMap; uniform mat4 shMat; uniform float time, wScale, px, breeze, shOn, shTexel;
+uniform sampler2D bones, bonesLag, shMap; uniform mat4 shMat; uniform float time, wScale, px, sc, breeze, shOn, shTexel;
 ${lighting}
 varying vec3 vC;
 mat4 bone(sampler2D t, float i){ int y=int(i+.5); return mat4(texelFetch(t,ivec2(0,y),0),texelFetch(t,ivec2(1,y),0),texelFetch(t,ivec2(2,y),0),texelFetch(t,ivec2(3,y),0)); }
-mat4 skin(sampler2D t){ mat4 m=bone(t,iK.x)*iX.x; if(iX.y>.004) m+=bone(t,iK.y)*iX.y; if(iX.z>.004) m+=bone(t,iK.z)*iX.z; if(iX.w>.004) m+=bone(t,iK.w)*iX.w; return m; }
+mat4 skin(sampler2D t){ mat4 m=bone(t,iK.x)*iX.x; if(iX.y>.004) m+=bone(t,iK.y)*iX.y; if(iX.z>.004) m+=bone(t,iK.z)*iX.z; if(iX.w>.004) m+=bone(t,iK.w)*iX.w; return m/m[3][3]; } // rounded weights never sum to exactly 1; far from the origin that would slide the coat off him
 float tap(vec3 c, vec2 o){ return step(c.z, unpackRGBAToDepth(textureLod(shMap,c.xy+o*shTexel,0.))); }
 void main(){
-  float t=position.x, side=position.y, L=iP.w*.15, kind=iM.w*3.2767, rnd=iT.w;
+  float t=position.x, side=position.y, L=iP.w*.15*sc, kind=iM.w*3.2767, rnd=iT.w;
   mat4 M=skin(bones); vec3 p=iP.xyz, w0=(M*vec4(p,1.)).xyz; mat3 R=mat3(M);
   vec3 a=R*(iM.xyz*.15), b=R*(iT.xyz*.15), n=normalize(R*iN.xyz);
   vec3 tipB=p+iT.xyz*.15, drag=(skin(bonesLag)*vec4(tipB,1.)).xyz-(M*vec4(tipB,1.)).xyz; // hair tips trail the body
@@ -52,25 +52,24 @@ void main(){
   a+=drag*.3;
   vec3 wp=w0+2.*t*(1.-t)*a+t*t*b, T=normalize(2.*(1.-2.*t)*a+2.*t*b+1e-6);
   vec3 V=normalize(cameraPosition-wp), S=normalize(cross(T,V)+1e-6);
-  float prof=t<.5?mix(1.,.86,t*2.):mix(.86,.0,(t-.5)*2.); float base=kind>1.5?.00062:.00060*clamp(L/.022,.60,1.35)*wScale*(.8+.5*rnd);
+  float prof=t<.5?mix(1.,.86,t*2.):mix(.86,.0,(t-.5)*2.); float base=sc*(kind>1.5?.00062:.00060*clamp(L/sc/.022,.60,1.35)*wScale*(.8+.5*rnd));
   float dist=distance(cameraPosition,wp), minw=px*dist*.50; float ww=max(base*prof,minw*(1.-t*t)); wp+=S*side*ww;
   vec3 Ns=normalize(n*.80+normalize(V-T*dot(V,T)+1e-5)*.22+T*.16*t);
-  float sh=1.; if(shOn>.5){ vec4 q=shMat*vec4(w0+n*(.012+.5*L)+keyDir*.010,1.); vec3 c=q.xyz/q.w; if(all(greaterThan(c.xy,vec2(0.)))&&all(lessThan(c.xy,vec2(1.)))){ sh=(tap(c,vec2(-1.2,-.5))+tap(c,vec2(.5,-1.2))+tap(c,vec2(1.2,.5))+tap(c,vec2(-.5,1.2))+tap(c,vec2(0.)))*.2; } }
-  float ao=mix(.42,1.,iC.a), root=mix(kind>.5?.62:mix(.95,.54,smoothstep(.005,.018,L)),1.08,smoothstep(0.,.75,t)); 
+  float sh=1.; if(shOn>.5){ vec4 q=shMat*vec4(w0+n*(.012*sc+.5*L)+keyDir*.010*sc,1.); vec3 c=q.xyz/q.w; if(all(greaterThan(c.xy,vec2(0.)))&&all(lessThan(c.xy,vec2(1.)))){ sh=(tap(c,vec2(-1.2,-.5))+tap(c,vec2(.5,-1.2))+tap(c,vec2(1.2,.5))+tap(c,vec2(-.5,1.2))+tap(c,vec2(0.)))*.2; } }
+  float ao=mix(.42,1.,iC.a), root=mix(kind>.5?.62:mix(.95,.54,smoothstep(.005,.018,L/sc)),1.08,smoothstep(0.,.75,t)); 
   float d=dot(Ns,keyDir), dif=smoothstep(-.35,1.,d)*(.35+.65*max(d,0.)+.12);
   vec3 col=pow(iC.rgb,vec3(2.2));
   vec3 lit=keyCol*dif*mix(.16,1.,sh)+mix(gndCol,skyCol,Ns.y*.5+.5)*ao;
   float tk=dot(T,normalize(keyDir+V)), spec=pow(max(0.,sqrt(max(0.,1.-tk*tk))),36.)*max(0.,d+.25)*sh;
   float ndv=max(0.,dot(n,V)), rim=pow(1.-ndv,2.6)*smoothstep(-.35,.6,dot(n,rimDir))*t;
   vC=col*lit*root*(.93+.14*rnd)+keyCol*spec*.045*t+rimCol*rim*(col*.75+.10);
-  if(kind>1.5) vC=vec3(.90,.84,.78)*(.72+.28*t);
+  if(kind>1.5) vC=vec3(.90,.84,.78)*(.72+.28*t)*min(vec3(1.),keyCol*.55+mix(gndCol,skyCol,.6));
   gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
 }`,
     fragmentShader: /* glsl */`
 varying vec3 vC;
 void main(){ gl_FragColor=vec4(vC,1.);
-#include <tonemapping_fragment>
-#include <colorspace_fragment>
+${encode || '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
 }`,
   });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.name = 'Fur';
@@ -80,6 +79,6 @@ void main(){ gl_FragColor=vec4(vC,1.);
     for (let i = 0; i < now.length; i++) lag[i] += (src[i] - lag[i]) * k; nowTex.needsUpdate = lagTex.needsUpdate = true; m.uniforms.time.value = time;
   };
   mesh.userData.snap = () => { primed = false; };
-  mesh.userData.setAmount = f => { g.instanceCount = Math.max(fur.special, Math.round(fur.count * f)); m.uniforms.wScale.value = width / Math.sqrt(f); };
+  mesh.userData.count = f => Math.max(fur.special, Math.round(fur.count * f)); mesh.userData.setAmount = f => { g.instanceCount = Math.max(fur.special, Math.round(fur.count * f)); m.uniforms.wScale.value = width / Math.sqrt(f); };
   return mesh;
 }
