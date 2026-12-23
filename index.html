@@ -1190,16 +1190,19 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
 .case-sw .showcase{position:relative;z-index:2;pointer-events:none}.case-sw .sw-replay{pointer-events:auto}
 .case-sw .sideways-stage{aspect-ratio:512/447;z-index:2;pointer-events:none}
 .case-sw .sideways-stage canvas{position:absolute;top:0;left:0;height:100%;max-width:none;pointer-events:none}
-/* the reel is a real button: one click opens it big, with sound */
-.sw-reel{position:absolute;left:1.172%;top:35.347%;width:97.656%;height:62.864%;padding:0;border:0;border-radius:1.4% / 2.4%;overflow:hidden;background:none;cursor:pointer;pointer-events:auto;color:#17181c}
-.sw-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease-out,transform .7s cubic-bezier(.2,.8,.2,1)}
-.reel-landed .sw-reel img{opacity:1}
-.sw-reel svg{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-46%,-50%) scale(.4);opacity:0;overflow:visible;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s}
-.reel-landed .sw-reel svg{opacity:1;transform:translate(-46%,-50%)}
+/* The reel plays right here, silent, from the frame the pencil lands on. The button over it opens it big, with sound. */
+.sw-reel,.sw-reel-slot{position:absolute;left:1.172%;top:35.347%;width:97.656%;height:62.919%;border-radius:1.2% / 2.133%;overflow:hidden}
+.sw-reel{padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;color:#17181c}
+.sw-reel-slot{pointer-events:none;background:#000;opacity:0;transition:opacity .12s linear}
+.sw-reel-slot iframe{display:block;width:100%;height:100%;border:0}
+.reel-live .sw-reel-slot{opacity:1;transition-delay:.12s}
+.sw-reel img{display:none}
+.reel-still .sw-reel img{display:block;width:100%;height:100%;object-fit:cover}
 .sw-reel path{fill:#f6b73c;stroke:#17181c;stroke-width:6;stroke-linejoin:round}
-.sw-reel span{position:absolute;left:0;right:0;bottom:0;padding:9px 14px 10px;background:#fff5e4;border-top:2.5px solid #17181c;font:700 clamp(14px,1.05vw,20px)/1.25 var(--sans);transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1) .12s}
-.reel-landed .sw-reel span{transform:none}
-@media(hover:hover){.reel-landed .sw-reel:hover img{transform:scale(1.03)}.reel-landed .sw-reel:hover svg{transform:translate(-46%,-50%) rotate(-5deg) scale(1.12)}}
+.sw-reel span{position:absolute;right:2.2%;bottom:3.6%;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff5e4;font:700 clamp(14px,1.05vw,20px)/1.25 var(--sans);opacity:0;transform:translateY(10px);transition:opacity .25s ease-out .5s,transform .45s cubic-bezier(.2,.8,.2,1) .5s}
+.sw-reel span svg{width:1.35em;height:1.35em;flex:none;overflow:visible;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.reel-landed .sw-reel span{opacity:1;transform:none}
+@media(hover:hover){.sw-reel:hover span{background:#f6b73c}.sw-reel:hover span path{fill:#fff5e4}.sw-reel:hover span svg{transform:rotate(-6deg) scale(1.15)}}
 .sw-reel:focus-visible,.cast-hit:focus-visible,.sw-replay:focus-visible{outline:3px solid #1689b2;outline-offset:3px}
 .cast-hit{position:absolute;top:1%;height:33%;width:24%;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .cast-hit[data-cast-actor=joe]{left:18%}.cast-hit[data-cast-actor=al]{left:58%}
@@ -1218,7 +1221,7 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
   68%{transform:translateX(-5%) scale(.94,1.05)}
   82%{transform:translateX(6%) scale(1.07,.95)}
 }
-/* Al and Joe's own characters, loose on the page. The pencil draws them a road and a river. */
+/* Al and Joe's own characters, loose on the page. The cyclist rides the road in and the river fills behind it. */
 .case-sw .in{position:relative}
 .sw-work{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .sw-lane{height:clamp(116px,10.6vw,236px);width:100%}
@@ -1239,7 +1242,6 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
 .sw-rocket .flg{transform-origin:60px 128px;transform:scaleY(var(--burn,0));opacity:min(1,calc(var(--burn,0)*4))}
 .sw-tag{position:absolute;left:0;top:0;z-index:6;padding:6px 11px;border-radius:7px;background:#17181c;color:#fff5e4;font:700 15px/1.2 var(--sans);white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
 .sw-tag.on{opacity:1}
-.sw-pen{position:absolute;z-index:5;left:0;top:0;width:25px;height:auto;transform-origin:20.6% 97.7%;opacity:0;pointer-events:none;will-change:transform}
 /* one project, up close */
 .sw-show{box-sizing:border-box;width:min(1120px,100vw - 28px);max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:3px solid #17181c;border-radius:14px;background:#fff5e4;color:#17181c;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 70px #17181c59}
 .sw-show::backdrop{background:#17181cb8}
@@ -1287,7 +1289,6 @@ body:has(.proj.case-sw.open) #pscrim{display:none!important}
  .case-sw .go{align-self:flex-start}
 }
 @media(min-width:1000px){
- .sw-pen{width:30px}
  .case-sw .in{--stage:min(41vw,calc((70svh - clamp(116px,10.6vw,236px))*1.145),1150px);position:relative;max-width:none;min-height:100%;box-sizing:border-box;padding-block:calc(14px + var(--sat)) calc(20px + var(--sab));display:flex;flex-direction:column;align-items:center}
  .case-sw .grab{margin-bottom:6px}
  .case-sw .ssa-case-sign{width:min(39vw,50svh,900px);max-width:none;margin-inline:auto}
@@ -2320,20 +2321,14 @@ function exitSideways(s,done){
   };
   castExit=requestAnimationFrame(frame);return true;
 }
-let pencilOutline;
-function reelPencilOutline(img){
-  if(pencilOutline)return pencilOutline;
-  const out=document.createElement('canvas');
-  const w=out.width=img.naturalWidth,h=out.height=img.naturalHeight;
-  const g=out.getContext('2d');
-  g.drawImage(img,0,0);
-  const orig=g.getImageData(0,0,w,h),mask=g.createImageData(w,h);
-  const solid=(x,y)=>x>=0&&x<w&&y>=0&&y<h&&orig.data[(y*w+x)*4+3]>145;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    if(!solid(x,y)||(solid(x-4,y)&&solid(x+4,y)&&solid(x,y-4)&&solid(x,y+4)))continue;
-    const i=(y*w+x)*4;mask.data.set([112,104,86,190],i);
-  }
-  g.putImageData(mask,0,0);return pencilOutline=out;
+// The reel opens on this drawing: a white line pencil on black, 41.6% across, 43% down, a quarter of the picture tall.
+const REEL_PENCIL={x:.416,y:.43,h:.25,box:[162,288],d:'M52 42 59 20Q65 0 84 5L143 24Q163 30 157 49L151 74ZM20 142 45 62 144 93 118 174M5 170Q13 183 23 181L54 177Q62 175 70 182L94 202Q99 209 113 205L42 281Q29 292 20 278L4 183Q3 177 5 170ZM38 282 98 207'};
+let reelPencilPath;
+function drawReelPencil(c,dock,h,lit){
+  const [bw,bh]=REEL_PENCIL.box,k=h/bh,mix=(a,b)=>Math.round(a+(b-a)*lit);
+  c.save();c.translate(dock[0]-bw*k/2,dock[1]-h/2);c.scale(k,k);
+  c.strokeStyle=`rgba(${mix(112,255)},${mix(104,255)},${mix(86,255)},${(.75+.25*lit).toFixed(2)})`;c.lineWidth=5;c.lineJoin=c.lineCap='round';
+  c.stroke(reelPencilPath||(reelPencilPath=new Path2D(REEL_PENCIL.d)));c.restore();
 }
 // Two walking drawings each: the long step, then the feet passing under them.
 function drawCastWalk(c,media,row,x,y,size,dist){
@@ -2368,13 +2363,14 @@ function paintSidewaysReel(c,media,t,reaction=null){
   const xj=197-(265+e.l)*(1-je),xa=403+(265+e.r)*(1-ae);
   const j=castPose([[0,4],[.24,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]],t);
   const a=castPose([[0,4],[.27,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]],t);
-  const x=50,sy=176,w=500,h=281, dock=[300,sy+h/2];
+  const x=50,sy=176,w=500,h=281.25, dock=[x+w*REEL_PENCIL.x,sy+h*REEL_PENCIL.y], lit=easeCast(unitCast((t-1.5)/.55));
   c.clearRect(-e.l-5,0,610+e.l+e.r,492);
   c.fillStyle='#17181c';c.beginPath();c.roundRect(x-4,sy-4,w+8,h+8,10);c.fill();
   c.fillStyle='#fffdf6';c.beginPath();c.roundRect(x,sy,w,h,6);c.fill();
-  // Use the prop's alpha contour so the final cel and target register.
-  const dockHeight=74, dockWidth=dockHeight*131/220;
-  c.drawImage(reelPencilOutline(pencil),dock[0]-dockWidth/2,dock[1]-dockHeight/2,dockWidth,dockHeight);
+  // Al winds up and the screen goes to the reel's opening black, with the pencil's place already drawn on it.
+  if(lit){c.fillStyle=`rgba(0,0,0,${lit.toFixed(3)})`;c.beginPath();c.roundRect(x,sy,w,h,6);c.fill()}
+  const dockHeight=h*REEL_PENCIL.h, dockWidth=dockHeight*REEL_PENCIL.box[0]/REEL_PENCIL.box[1];
+  drawReelPencil(c,dock,dockHeight,lit);
   c.fillStyle='rgba(26,28,23,.14)';for(const x of [xj,xa]){c.beginPath();c.ellipse(x,169,28,3,0,0,Math.PI*2);c.fill()}
   const landed=t>=2.70, hold=t<0;
   const pose=(row,x,who,i)=>{
@@ -2393,17 +2389,17 @@ function paintSidewaysReel(c,media,t,reaction=null){
   const ah=[[91,164],[48,124],[92,119],[45,233],[64,163],[32,67],[75,174],[53,158]];
   const hand=(origin,p)=>[origin+(p[0]-128)*size/256,y+p[1]*size/256];
   const arc=(p,q,f,lift)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f-4*f*(1-f)*lift];
-  let p,angle=-.36,ph=27;
-  if(t>2.70||(t<0&&carry===null))return;
+  let p,angle=-.36,ph=27,pw=27*131/220;
+  if(t<0&&carry===null)return;
   if(carry!==null)p=hand(xj,jh[carry]);
   else if(t<1.09)p=hand(xj,jh[j]||jh[0]);
   else if(t<1.55){const f=unitCast((t-1.09)/.46);p=arc(hand(xj,jh[2]),hand(xa,ah[1]),f,24);angle+=Math.PI*2*f}
   else if(t<2.08){p=hand(xa,ah[a]||ah[1]);angle=.15}
   else {
     const f=unitCast((t-2.08)/.62);p=arc(hand(xa,ah[5]),dock,f,16);
-    angle=(Math.PI*2+.15)*(1-easeCast(f));ph=27+(74-27)*easeCast(f);
+    angle=(Math.PI*2+.15)*(1-easeCast(f));ph+=(dockHeight-ph)*easeCast(f);pw+=(dockWidth-pw)*easeCast(f); // past 2.70 it stays right here, under the reel
   }
-  c.save();c.translate(...p);c.rotate(angle);c.drawImage(pencil,-ph*131/440,-ph/2,ph*131/220,ph);c.restore();
+  c.save();c.translate(...p);c.rotate(angle);c.drawImage(pencil,-pw/2,-ph/2,pw,ph);c.restore();
 }
 
 // Their projects. Facts come from sidewaysstudio.net and the videos themselves.
@@ -2497,13 +2493,12 @@ function runSidewaysWork(){
   show.addEventListener('close',()=>{closing=false;body.innerHTML='';if(!gone&&from?.isConnected)from.focus({preventScroll:true})});
   cleanups.push(()=>{gone=true;pin.removeEventListener('click',pick);if(show.open)show.close()});
 }
-// The pencil kicks out of the reel and draws the ground: a road that runs into a river. Then their characters use it.
+// The pencil belongs to the reel, so the cyclist lays the ground: a road under his wheels, and a river once he reaches the shore.
 function wireSidewaysInk(s){
   const work=pin.querySelector('.sw-work');if(!work)return;
   const lane=pin.querySelector('.sw-lane'),road=work.querySelector('.sw-road path'),river=work.querySelector('.sw-river'),wash=river.querySelector('.wash'),wave=river.querySelector('.wave'),tag=work.querySelector('.sw-tag');
   const box=pin.querySelector('.case-sw .in')||pin,show=pin.querySelector('.sw-show');
   const A={};work.querySelectorAll('.sw-one').forEach(el=>A[el.dataset.who]={el,img:el.firstElementChild,go:1,held:false,t:0,on:false});
-  const pen=new Image();pen.src='a/ssa-pencil-prop.webp';pen.alt='';pen.className='sw-pen';work.append(pen);
   let W=0,H=0,g=0,shore=0,k=1,raf=0,last=0,clock=0,drawn=reduce?1:0,draw=null,seen=true,over=null,tall=false;
   const land=x=>g+Math.sin(x*.011)*2.6+Math.sin(x*.029+1)*1.3;
   const water=(x,t)=>g+5*k+Math.sin(x*.034/k+t*1.7)*4.2*k+Math.sin(x*.013/k-t*.9)*2.4*k;
@@ -2583,20 +2578,19 @@ function wireSidewaysInk(s){
     }
   };
   const ground={rider:1,chicks:1,walker:1,floater:1,rocket:1};
-  function place(dt){for(const n in A){const a=A[n];if(!a.on&&ground[n]){const x={rider:60*k,chicks:W*.36,walker:W*.28,floater:shore+150*k,rocket:W*.055}[n];if(!draw&&drawn<1||!reach(x))continue;a.on=true;a.el.classList.add('is-on');if(!reduce&&(n==='chicks'||n==='walker'||n==='floater'||n==='rocket'))a.el.firstElementChild.animate([{translate:`0 ${18*k}px`,scale:'1 .2',opacity:0},{translate:`0 ${-10*k}px`,scale:'1 1.1',opacity:1,offset:.6},{translate:'0 0',scale:'1 1'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'})}
+  function place(dt){for(const n in A){const a=A[n];if(!a.on&&ground[n]){const x={rider:60*k,chicks:W*.36,walker:W*.28,floater:shore+150*k,rocket:W*.055}[n];if(n==='rider'?!(draw?draw.t>0:drawn>=1):!reach(x))continue;a.on=true;a.el.classList.add('is-on');if(!reduce&&(n==='chicks'||n==='walker'||n==='floater'||n==='rocket'))a.el.firstElementChild.animate([{translate:`0 ${18*k}px`,scale:'1 .2',opacity:0},{translate:`0 ${-10*k}px`,scale:'1 1.1',opacity:1,offset:.6},{translate:'0 0',scale:'1 1'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'})}
     a.go+=((a.held?0:1)-a.go)*Math.min(1,dt*9);a.t+=dt*a.go;move[n](a)}
     if(over){tag.style.transform=`translate(${Math.max(8,Math.min(W-tag.offsetWidth-8,over.x-tag.offsetWidth/2)).toFixed(1)}px,${Math.max(4,over.y-tag.offsetHeight-12).toFixed(1)}px)`}}
-  const penAt=(x,y,a)=>{pen.style.opacity=1;pen.style.transform=`translate(${(x-pen.offsetWidth*.206).toFixed(1)}px,${(y-pen.offsetHeight*.977).toFixed(1)}px) rotate(${a.toFixed(1)}deg)`};
-  const FLY=.95;
   const frame=now=>{
     raf=0;if(!work.isConnected||document.hidden||show?.open||!isOpen)return;
     const dt=Math.min(.05,(now-(last||now))/1000);last=now;clock+=dt;
     if(draw){
-      draw.t+=dt;const y0=land(0);
-      if(draw.t<FLY){const f=sm(draw.t/FLY);penAt(draw.x*(1-f)-4*f,draw.y+(y0-draw.y)*f-4*f*(1-f)*80*k,-360*(1-f))}
-      else{const len=Math.min(4.6,Math.max(2.4,W/420)),f=unitCast((draw.t-FLY)/len);drawn=f*.4+sm(f)*.6;const x=-10+(W+20)*drawn;penAt(Math.min(x,W-34*k),x<shore?land(x):water(x,clock),Math.sin(draw.t*15)*6);if(f>=1){draw=null;drawn=1}}
+      draw.t+=dt;const front=A.rider.on?A.rider.x+84*k:-10;
+      if(front>=shore)draw.river=Math.min(1,draw.river+dt/1.6);
+      drawn=Math.max(drawn,(Math.min(front,shore)+10+(W+10-shore)*sm(draw.river))/(W+20));
+      if(draw.river===1){draw=null;drawn=1}
       ink();
-    }else if(drawn>=1){ink();penAt(W-34*k,water(W-34*k,clock),0)}
+    }else if(drawn>=1)ink();
     place(dt);if(seen)raf=requestAnimationFrame(frame);
   };
   const wake=()=>{if(reduce||raf)return;last=0;raf=requestAnimationFrame(frame)};
@@ -2615,8 +2609,8 @@ function wireSidewaysInk(s){
   const sizer=new ResizeObserver(fit);sizer.observe(work);sizer.observe(lane);
   const eye=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)wake()},{root:proj});eye.observe(work);
   const back=()=>wake();document.addEventListener('visibilitychange',back);show?.addEventListener('close',back);wake();
-  s.ink=()=>{if(reduce)return;const b=work.getBoundingClientRect(),r=s.target.closest('.sideways-stage').getBoundingClientRect();draw={t:0,x:r.left+r.width/2-b.left,y:r.top+r.height*.6-b.top};wake()};
-  s.unink=()=>{draw=null;drawn=0;pen.style.opacity=0;for(const n in ground){A[n].on=false;A[n].el.classList.remove('is-on')}A.rider.t=0;ink()};
+  s.ink=()=>{if(reduce)return;draw={t:-.6,river:0};wake()};
+  s.unink=()=>{draw=null;drawn=0;for(const n in ground){A[n].on=false;A[n].el.classList.remove('is-on')}A.rider.t=0;ink()};
   s.stopInk=()=>{cancelAnimationFrame(raf);sizer.disconnect();eye.disconnect();document.removeEventListener('visibilitychange',back)};
 }
 function wireSidewaysReel(s){
@@ -2624,7 +2618,7 @@ function wireSidewaysReel(s){
   const status=box.querySelector('.cast-note'),turn={joe:0,al:0};
   const resetActors=()=>actors.forEach(b=>b.disabled=!s.landed);
   resetActors();
-  if(reduce)replay.hidden=true;
+  if(reduce){replay.hidden=true;box.classList.add('reel-still')}
   function gesture(actor){
     if(!s.landed||!s.visible||!s.media)return;
     cancelAnimationFrame(s.reactionRaf);let begin=null;
@@ -2647,15 +2641,48 @@ function wireSidewaysReel(s){
   }
   actors.forEach(b=>b.addEventListener('click',()=>gesture(b.dataset.castActor)));
   wireSidewaysInk(s);
+  // The real reel sits under the drawing and waits on its first frame, which is the same pencil. When Al's pencil lands
+  // it plays from there. It only shows once it's ready, so the drawn pencil holds the spot however long that takes,
+  // or for good if the phone won't autoplay.
+  const slot=box.querySelector('.sw-reel-slot'),show=pin.querySelector('.sw-show'),origin='https://player.vimeo.com';
+  let player=null,ready=false,rolling=false,over=false,cue='',cueTimer=0; // cue: '' cold, 'load' fetching the first frame, 'seek' going back to it, 'set' waiting on it
+  const say=(method,value)=>player?.contentWindow?.postMessage(value===undefined?{method}:{method,value},origin);
+  const live=on=>box.classList.toggle('reel-live',on);
+  const rewind=()=>{cue='seek';say('pause');say('setCurrentTime',0);clearTimeout(cueTimer);cueTimer=setTimeout(()=>{if(cue==='seek'){cue='';s.roll()}},900)};
+  const hear=e=>{
+    if(!player||e.origin!==origin||e.source!==player.contentWindow)return;
+    let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){return}}if(!d)return;
+    if(!ready&&(d.event==='ready'||d.method==='ping')){
+      ready=true;for(const v of ['timeupdate','seeked','ended'])say('addEventListener',v);
+      if(s.landed)s.roll();else{cue='load';say('play')}
+    }else if(d.event==='timeupdate'&&d.data?.seconds>0){if(rolling)live(true);else if(cue==='load')rewind();else if(cue!=='seek')say('pause')}
+    else if(d.event==='seeked'&&cue==='seek'){clearTimeout(cueTimer);cue='set';s.roll()}
+    else if(d.event==='ended'){over=true;live(false);s.roll()}
+  };
+  s.roll=()=>{
+    const go=!!(ready&&cue!=='seek'&&s.landed&&!over&&s.visible&&isOpen&&!document.hidden&&!show?.open);
+    if(go===rolling)return;rolling=go;say(go?'play':'pause');
+    if(go){if(cue==='set')live(true);cue=''}
+  };
+  const loadReel=()=>{
+    if(player||reduce)return;
+    player=document.createElement('iframe');player.title='Sideways Studio 2024 reel, silent preview';player.tabIndex=-1;player.allow='autoplay';player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src=origin+'/video/938684872?muted=1&controls=0&playsinline=1&dnt=1&title=0&byline=0&portrait=0';
+    player.addEventListener('load',()=>say('ping'));slot.append(player);
+  };
+  window.addEventListener('message',hear);
+  const watch=show&&new MutationObserver(()=>s.roll());watch?.observe(show,{attributes:true,attributeFilter:['open']});
+  s.stopReel=()=>{window.removeEventListener('message',hear);watch?.disconnect();clearTimeout(cueTimer);player?.remove();player=null;ready=false};
   replay.addEventListener('click',()=>{
     castEnd(s);s.landed=false;s.caught=false;s.played=false;resetActors();s.unink?.();
+    live(false);over=false;s.roll();if(ready)rewind();
     box.classList.remove('reel-landed');status.textContent='';
     if(!s.armed)s.arm();else runCast(s);
   });
   s.arm=()=>{
     if(s.armed)return;
-    s.armed=true;s.played=false;
-    s.land=()=>{if(s.landed)return;s.landed=true;box.classList.add('reel-landed');resetActors();s.ink?.()};
+    s.armed=true;s.played=false;loadReel();
+    s.land=()=>{if(s.landed)return;s.landed=true;box.classList.add('reel-landed');resetActors();s.roll();s.ink?.()};
     if(reduce)s.land();else runCast(s);
   };
   if(reduce)s.arm();
@@ -2667,9 +2694,10 @@ function castEnd(s){
   if(s&&s.idle){clearTimeout(s.idle);s.idle=0;if(s.wall)s.played=false}
 }
 function dropCast(s){
-  if(!s)return;castEnd(s);s.stopInk?.();s.sizer?.disconnect();if(s.fit)window.removeEventListener('resize',s.fit);castObserver.unobserve(s.target);tileScenes.delete(s.target);
+  if(!s)return;castEnd(s);s.stopInk?.();s.stopReel?.();s.sizer?.disconnect();if(s.fit)window.removeEventListener('resize',s.fit);castObserver.unobserve(s.target);tileScenes.delete(s.target);
 }
 function runCast(s){
+  s.roll?.();
   const canRun=()=>s.visible&&s.target.isConnected&&document.visibilityState==='visible'&&
     (s.wall?!isOpen:isOpen&&proj.classList.contains('open'));
   if(!canRun()){
@@ -3701,7 +3729,8 @@ function topShowcaseHTML(p){
       <figure class="sideways-mini" aria-label="Al and Joe bring a pencil to the Sideways Studio reel">
         <div class="sideways-stage">
           <canvas class="sideways-cast" width="1200" height="984" aria-hidden="true"></canvas>
-          <button type="button" class="sw-reel" data-sw-open="reel" aria-label="Play the 2024 reel with sound, 1 minute 35 seconds"><img src="a/ssa-reel-poster.webp" alt="" width="1280" height="720"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 Q20 12 36 20.5 L79 43 Q92 50 79 57 L36 79.5 Q20 88 20 70 Q27.5 50 20 30 Z"/></svg><span>Play the 2024 reel, sound on · 1:35</span></button>
+          <span class="sw-reel-slot" aria-hidden="true"></span>
+          <button type="button" class="sw-reel" data-sw-open="reel" aria-label="Play with sound: the 2024 reel, 1 minute 35 seconds"><img src="a/ssa-reel-poster.webp" alt="" width="1280" height="720" loading="lazy"><span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 Q20 12 36 20.5 L79 43 Q92 50 79 57 L36 79.5 Q20 88 20 70 Q27.5 50 20 30 Z"/></svg>Play with sound · 1:35</span></button>
           <button type="button" class="cast-hit" data-cast-actor="joe" aria-label="Poke Joe" disabled></button><button type="button" class="cast-hit" data-cast-actor="al" aria-label="Poke Al" disabled></button>
         </div>
         <button type="button" class="sw-replay" data-cast-replay>Replay the pencil toss</button>
