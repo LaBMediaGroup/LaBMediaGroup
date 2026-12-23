@@ -56,3 +56,6 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;to
 }
 @media(max-height:520px) and (orientation:landscape){.set{min-height:300px}.channels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:112px;overflow-x:auto;scrollbar-width:none;justify-content:start}.intro h1{font-size:44px}.intro p{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.garage{height:100svh}}
+
+/* A direct Workshop doorway, independent of the interactive room and stills mode. */
+.bar .workshop-link{border:1px solid #f3c04f9c;background:#101213bd;padding:0 12px;border-radius:4px;color:var(--gold);gap:3px;font-size:14px;white-space:nowrap;align-self:center}.bar .workshop-link svg{margin-left:4px}.bar .workshop-link:hover{background:var(--gold);color:#111;text-shadow:none}@media(max-width:375px){.bar .workshop-link{padding:0 8px;font-size:13px}}
