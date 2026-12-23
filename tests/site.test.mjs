@@ -441,7 +441,7 @@ test('every published page carries the shared nav and footer', () => {
       assert.doesNotMatch(html, /name="robots" content="noindex/);
       continue;
     }
-    if (['portfolio.html', 'sun.html'].includes(file)) {
+    if (['portfolio.html', 'sun.html', 'droneweather.html'].includes(file)) {
       assert.match(html, /<header\b/);
       assert.match(html, /<nav\b/);
       assert.match(html, /<footer\b/);

@@ -1,192 +1,508 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head><script src="/edition/forecast.js"></script>
+<head>
+  <script src="/edition/forecast.js"></script>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyBound : Weather &amp; Drone Flight Safety | LaB Media</title>
-  <meta name="description" content="Live drone weather, wind speeds, gusts, and flight safety status for aerial cinematographers in Metro Detroit and Shelby Township, Michigan.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#232721">
+  <title>Drone Weather &amp; Wind — LaB Media</title>
+  <meta name="description" content="Live drone weather, wind speeds, gusts, altitude wind, and flight readiness for aerial filmmaking in Metro Detroit and Michigan.">
   <link rel="canonical" href="https://labmedia.work/droneweather.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://labmedia.work/droneweather.html">
   <meta property="og:site_name" content="LaB Media">
-  <meta property="og:title" content="SkyBound : Weather &amp; Drone Flight Safety | LaB Media">
-  <meta property="og:description" content="Live Metro Detroit wind and weather guidance for safer aerial filmmaking.">
+  <meta property="og:title" content="Drone Weather &amp; Wind — LaB Media">
+  <meta property="og:description" content="Can you fly right now? Live wind, gusts, altitude flow, and 12-hour flight windows for aerial shoots.">
   <meta property="og:image" content="https://labmedia.work/images/og/skybound.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SkyBound : Weather &amp; Drone Flight Safety | LaB Media">
-  <meta name="twitter:description" content="Live Metro Detroit wind and weather guidance for safer aerial filmmaking.">
+  <meta name="twitter:title" content="Drone Weather &amp; Wind — LaB Media">
+  <meta name="twitter:description" content="Live wind, gusts, altitude flow, and 12-hour flight windows for safer aerial filmmaking.">
   <meta name="twitter:image" content="https://labmedia.work/images/og/skybound.jpg">
-
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232721'/%3E%3Cpath d='M7 11V7h4M25 11V7h-4M7 21v4h4M25 21v4h-4' stroke='%23d7ad52' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f6f2e8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="lab.css?v=20261004a">
-
-  <script>
-    (function(){
-      var root=document.documentElement, KEY='lab-theme-v2', OLD='lab-theme';
-      var MIGRATE={stone:'sepia', sepia:'timber'};
-      try{
-        var saved=localStorage.getItem(KEY);
-        if(saved===null){
-          var legacy=localStorage.getItem(OLD);
-          if(legacy){ saved=MIGRATE[legacy]||legacy; localStorage.setItem(KEY,saved); }
-        }
-        if(saved && saved!=='dark') root.setAttribute('data-theme',saved);
-      }catch(e){}
-    })();
-  </script>
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <style>
-    .pg-hero {
-      padding-block: clamp(44px, 6vw, var(--s-8)) clamp(36px, 5vw, var(--s-7));
-      /* This rule is the scene's ground. The canvas is pulled down so its
-         horizon lands exactly here, and the renderer tints the colour with
-         the current safety state, so the divider that separates the hero
-         from the readout below is the same line the drone is standing on. */
-      border-bottom: 1px solid var(--wx-ground, var(--line));
-      transition: border-color var(--slow) var(--ease);
-    }
-    .pg-hero h1 {
-      font-family: var(--f-display);
-      font-size: var(--t-3xl);
-      font-weight: 400;
-      line-height: .95;
-      letter-spacing: -.025em;
-      margin-top: var(--s-6);
-      max-width: 16ch;
-    }
-    .pg-hero h1 em, h2 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    /* Second line drops below and steps in, so the two halves read as a
-       title and its subject rather than one run-on sentence held together
-       by a pipe. The indent is em-based so it tracks the display size. */
-    .pg-hero h1 small {
-      display: block;
-      font-size: .66em;
-      font-weight: 400;
-      letter-spacing: -.015em;
-      /* Pulled back off 1.1em so the W doesn't sit directly under the
-         descender of the y in Sky. They were reading as one stacked column. */
-      margin-left: .68em;
-      margin-top: .04em;
-    }
-    @media (max-width: 520px) {
-      .pg-hero h1 small { margin-left: .32em; }
-    }
-    .pg-hero .lede {
-      color: var(--dim);
-      font-size: var(--t-lg);
-      line-height: 1.75;
-      max-width: 60ch;
-      margin-top: var(--s-5);
+    :root {
+      color-scheme: light;
+      /* New Playground warm studio palette (also feeds flight-checklist.js) */
+      --bg: #e9e4d8;
+      --paper: #f6f2e8;
+      --paper-2: #ede8dc;
+      --ink: #1e211c;
+      --dim: #464941;
+      --faint: #5e6157;
+      --line: #c7c3b7;
+      --line-2: #aeaa9c;
+      --deck: #232721;
+      --deck-2: #2d332a;
+      --deck-ink: #f6f2e8;
+      --deck-mute: #b9bea9;
+      --deck-line: #3f463c;
+      --accent: #9a6d17;
+      --accent-gold: #d7ad52;
+      --accent-dim: rgba(154, 109, 23, 0.45);
+      --accent-bg: rgba(215, 173, 82, 0.14);
+      --sky: #5f9eb8;
+      --good: #256842;
+      --good-bright: #79c39a;
+      --good-bg: #dbece1;
+      --warn: #8a5708;
+      --warn-bright: #e5ad48;
+      --warn-bg: #f4e6c7;
+      --bad: #962b1c;
+      --bad-bright: #e37158;
+      --bad-bg: #f5dcd5;
+      --f-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --f-body: "Hanken Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --f-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --radius: 8px;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
     }
 
-    .wx-card {
+    /* Scene tokens live on the dark studio deck so pixel art stays luminous */
+    #wxSceneStage {
+      --ink: #f3eee2;
+      --accent: #e0b354;
+      --sky: #7cb9d4;
+      --good: #79c39a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--f-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid #8c5623;
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .vh {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 99;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--deck);
+      color: var(--deck-ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---- Masthead (matches Story Generator / Playground) ---- */
+    .mast {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .mast-inner {
+      max-width: 1520px;
+      margin: auto;
+      padding: calc(10px + var(--sat)) clamp(16px, 2.5vw, 32px) 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .wordmark-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: background .18s var(--ease), border-color .18s var(--ease);
+    }
+    .wordmark:hover .wordmark-arrow {
+      background: var(--paper);
+      border-color: var(--ink);
+    }
+    .mast-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .loc-switch {
+      display: inline-flex;
+      align-items: center;
       background: var(--paper-2);
       border: 1px solid var(--line);
-      padding: clamp(20px, 4vw, 36px);
-      margin-block: var(--s-6);
-      border-radius: 8px;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
     }
-    .wx-status {
-      font-family: var(--f-mono);
-      font-size: 11px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 8px 16px;
-      background: rgba(121,195,154,.15);
-      color: var(--good);
-      border: 1px solid var(--good);
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 8px;
+    .loc-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--dim);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .18s var(--ease), color .18s var(--ease);
     }
-    .wx-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: var(--s-4);
-      margin-top: var(--s-6);
+    .loc-btn:hover { color: var(--ink); }
+    .loc-btn[aria-pressed="true"] {
+      background: var(--deck);
+      color: var(--deck-ink);
     }
-    .wx-metric {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: var(--s-4);
-      border-radius: 6px;
-    }
-    .wx-metric .k {
-      font-family: var(--f-mono);
-      font-size: 10px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+    .mast-note {
+      font-size: 13px;
       color: var(--faint);
-      margin-bottom: 4px;
+      white-space: nowrap;
     }
-    .wx-metric .v {
-      font-family: var(--f-display);
-      font-size: clamp(24px, 3vw, 34px);
+
+    /* ---- Main container ---- */
+    .shell {
+      max-width: 1520px;
+      margin: auto;
+      padding: clamp(20px, 2.8vw, 34px) clamp(16px, 2.5vw, 32px) calc(40px + var(--sab));
+    }
+
+    /* ---- Page title row ---- */
+    .title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 28px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(18px, 2.4vw, 26px);
+    }
+    .title-row h1 {
+      margin: 0;
+      font: 400 clamp(40px, 5vw, 70px)/.95 var(--f-display);
+      letter-spacing: -.045em;
+    }
+    .title-row h1 .mark { color: var(--accent); }
+    .title-row .lede {
+      margin: 10px 0 0;
+      max-width: 56ch;
+      color: var(--faint);
+      font-size: 15px;
+    }
+    .sub-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 6px 13px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--paper);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dim);
+      transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
+    }
+    .sub-nav a:hover {
+      background: #fffcf5;
+      border-color: var(--ink);
       color: var(--ink);
     }
-    .rules-list {
-      margin-top: var(--s-6);
+
+    /* ---- Band 1: Flight Verdict Deck (answers "Can I fly right now?") ---- */
+    .verdict-deck {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      background: var(--deck);
+      color: var(--deck-ink);
+      border: 1px solid #353b32;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(20, 24, 18, 0.14);
+    }
+    .verdict-deck::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      z-index: 3;
+      background: repeating-linear-gradient(125deg, rgba(215, 173, 82, 0.55) 0 10px, transparent 10px 19px);
+      pointer-events: none;
+    }
+    .verdict-deck button:focus-visible,
+    .verdict-deck a:focus-visible,
+    .verdict-deck summary:focus-visible,
+    .verdict-deck input:focus-visible {
+      outline-color: #f7e4ad;
+    }
+
+    .verdict-main {
+      padding: clamp(22px, 3vw, 38px) clamp(20px, 3vw, 40px);
       display: flex;
       flex-direction: column;
-      gap: var(--s-4);
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
     }
-    .rule-item {
-      border: 1px solid var(--line);
-      padding: var(--s-4);
-      background: var(--paper-2);
-      border-radius: 8px;
-    }
-    .rule-item h3 {
-      font-family: var(--f-body);
-      font-size: var(--t-base);
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .rule-item h3 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    .rule-item p {
-      font-size: var(--t-sm);
-      color: var(--dim);
-      line-height: 1.6;
-    }
-    .sec-c-weather {
-      padding-bottom: clamp(64px, 10vw, 120px);
-    }
-    .pg-hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(24px, 4vw, 48px);
+    .verdict-kicker-row {
+      display: flex;
       align-items: center;
-      margin-top: var(--s-4);
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    @media (max-width: 860px) {
-      .pg-hero-grid {
-        grid-template-columns: 1fr;
-      }
+    .verdict-loc {
+      font: 500 11px/1.3 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+    .solar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--deck-line);
+      background: rgba(255, 255, 255, 0.05);
+      font: 500 11px/1.2 var(--f-mono);
+      letter-spacing: .06em;
+      color: var(--deck-ink);
+    }
+    .solar-pill[data-strobe="required"] {
+      border-color: rgba(229, 173, 72, 0.6);
+      background: rgba(229, 173, 72, 0.14);
+      color: #f8dfa4;
+    }
+
+    .verdict-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex: none;
+      background: var(--good-bright);
+      box-shadow: 0 0 0 4px rgba(121, 195, 154, 0.22);
+    }
+    .status-dot.green {
+      background: var(--good-bright);
+      box-shadow: 0 0 0 4px rgba(121, 195, 154, 0.22);
+    }
+    .status-dot.yellow {
+      background: var(--warn-bright);
+      box-shadow: 0 0 0 4px rgba(229, 173, 72, 0.24);
+    }
+    .status-dot.red {
+      background: var(--bad-bright);
+      box-shadow: 0 0 0 4px rgba(227, 113, 88, 0.26);
+    }
+    .verdict-pill {
+      font: 700 11px/1 var(--f-mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: rgba(121, 195, 154, 0.16);
+      color: var(--good-bright);
+      border: 1px solid rgba(121, 195, 154, 0.4);
+    }
+    .verdict-deck[data-state="yellow"] .verdict-pill {
+      background: rgba(229, 173, 72, 0.18);
+      color: var(--warn-bright);
+      border-color: rgba(229, 173, 72, 0.45);
+    }
+    .verdict-deck[data-state="red"] .verdict-pill {
+      background: rgba(227, 113, 88, 0.2);
+      color: var(--bad-bright);
+      border-color: rgba(227, 113, 88, 0.5);
+    }
+    .verdict-state-sub {
+      font: 400 13px/1.3 var(--f-mono);
+      color: var(--deck-mute);
+    }
+    .verdict-state-sub em {
+      font-style: normal;
+      color: var(--deck-ink);
+      font-weight: 600;
+    }
+
+    .verdict-title {
+      margin: 0;
+      font: 400 clamp(32px, 3.8vw, 54px)/1.03 var(--f-display);
+      letter-spacing: -.03em;
+      color: var(--deck-ink);
+    }
+    .verdict-deck[data-state="green"] .verdict-title em { color: var(--good-bright); font-style: italic; }
+    .verdict-deck[data-state="yellow"] .verdict-title em { color: var(--warn-bright); font-style: italic; }
+    .verdict-deck[data-state="red"] .verdict-title em { color: var(--bad-bright); font-style: italic; }
+
+    .verdict-summary {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #e4e0d2;
+      max-width: 56ch;
+    }
+    .verdict-advisory {
+      font: 500 11px/1.45 var(--f-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+
+    .glance-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--deck-line);
+    }
+    .glance-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--deck-line);
+      border-radius: 7px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .glance-k {
+      font: 500 10px/1.2 var(--f-mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+    }
+    .glance-v {
+      margin-top: 4px;
+      font: 600 clamp(20px, 2vw, 26px)/1.1 var(--f-body);
+      font-variant-numeric: tabular-nums;
+      color: var(--deck-ink);
+    }
+    .glance-v small {
+      font-size: .56em;
+      font-weight: 500;
+      color: var(--deck-mute);
+    }
+
+    .verdict-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid #c79a3d;
+      background: var(--accent-gold);
+      color: #1f2018;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .16s var(--ease);
+    }
+    .btn-gold:hover { background: #e4be6c; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--deck-line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--deck-ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .16s var(--ease), border-color .16s var(--ease);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--deck-mute);
+    }
+    .loc-status {
+      font-size: 12px;
+      color: #f3d794;
+      margin: 0;
+    }
+
+    /* ---- Right side of deck: Live pixel-art field station ---- */
+    .scene-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: radial-gradient(ellipse at 65% 22%, #2f3831 0%, #232721 68%);
+      border-left: 1px solid var(--deck-line);
+      min-width: 0;
     }
     .weather-scene-stage {
       position: relative;
       width: 100%;
-      height: clamp(220px, 30vw, 320px);
-      background: transparent;
-      overflow: visible;
+      flex: 1 1 auto;
+      min-height: clamp(230px, 26vw, 340px);
       display: flex;
       align-items: flex-end;
-      justify-content: flex-end;
-      /* Cancel the hero's bottom padding so the canvas floor sits on the
-         section rule rather than hovering in a box above it. */
-      align-self: end;
-      margin-bottom: calc(-1 * clamp(36px, 5vw, 48px));
+      border-bottom: 2px solid var(--wx-ground, var(--good-bright));
+      transition: border-color .45s var(--ease);
+      overflow: hidden;
+      scroll-margin-top: 24px;
     }
     .weather-canvas {
       width: 100%;
@@ -194,264 +510,987 @@
       display: block;
       background: transparent;
     }
-    .wx-scene-test {
-      position: absolute; z-index: 3; top: 10px; right: 0; opacity: .34;
-      color: var(--faint); transition: opacity var(--fast);
+    #forecastWind {
+      position: absolute;
+      top: 33%;
+      left: 40%;
+      pointer-events: none;
+      color: #c4eaf2;
+      filter: drop-shadow(0 1px 3px #182730);
+      z-index: 2;
+      overflow: visible;
     }
-    .wx-scene-test:hover, .wx-scene-test:focus-within, .wx-scene-test[open] { opacity: .9; }
+    #forecastWind[hidden] { display: none; }
+
+    .wx-scene-test {
+      position: absolute;
+      z-index: 4;
+      top: 12px;
+      right: 12px;
+      color: var(--deck-mute);
+    }
     .wx-scene-test summary {
-      list-style: none; width: max-content; margin-left: auto; cursor: pointer;
-      font: 7px var(--f-mono); letter-spacing: .14em; text-transform: uppercase;
+      list-style: none;
+      width: max-content;
+      margin-left: auto;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(24, 28, 22, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--deck-ink);
     }
     .wx-scene-test summary::-webkit-details-marker { display: none; }
-    .wx-scene-test summary::after { content: " +"; color: var(--accent); }
+    .wx-scene-test summary::after { content: " +"; color: var(--accent-gold); }
     .wx-scene-test[open] summary::after { content: " −"; }
     .wx-scene-test-panel {
-      display: grid; grid-template-columns: minmax(120px, 1fr) auto; gap: 7px 9px;
-      width: min(250px, 66vw); margin-top: 7px; padding: 9px;
-      border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: grid;
+      grid-template-columns: minmax(130px, 1fr) auto;
+      gap: 8px 10px;
+      width: min(268px, calc(100vw - 56px));
+      margin-top: 8px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--deck-line);
+      background: rgba(28, 32, 26, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
     }
-    .wx-scene-test-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-    .wx-scene-test-head strong { font: 8px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-    .wx-scene-test-head span { font: 7px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); text-align: right; }
-    .wx-scene-slider { width: 100%; height: 6px; margin: 6px 0; accent-color: var(--accent); cursor: pointer; }
+    .wx-scene-test-head {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wx-scene-test-head strong {
+      font: 700 10px/1.2 var(--f-mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--deck-ink);
+    }
+    .wx-scene-test-head span {
+      font: 500 10px/1.2 var(--f-mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--deck-mute);
+      text-align: right;
+    }
+    .wx-scene-slider {
+      width: 100%;
+      height: 8px;
+      margin: 8px 0;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+    }
     .wx-scene-live {
-      min-height: 24px; padding: 0 8px; border: 1px solid var(--line); background: var(--paper-2);
-      color: var(--dim); cursor: pointer; font: 7px var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1px solid var(--deck-line);
+      background: var(--deck-2);
+      color: var(--deck-mute);
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
     }
-    .wx-scene-live:hover, .wx-scene-live:focus-visible, .wx-scene-live[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); outline: none; }
-    .wx-deepdive { border-top: 1px solid var(--line); }
-    .wx-deepdive:last-of-type { border-bottom: 1px solid var(--line); }
+    .wx-scene-live[aria-pressed="true"],
+    .wx-scene-live:hover {
+      color: var(--deck-ink);
+      border-color: var(--accent-gold);
+    }
+
+    .scene-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      padding: 11px 18px;
+      background: #1d211b;
+      font: 500 11px/1.4 var(--f-mono);
+      color: var(--deck-mute);
+    }
+    .scene-strip strong { color: var(--deck-ink); font-weight: 600; }
+
+    /* ---- Section Headings ---- */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 18px;
+      flex-wrap: wrap;
+      margin: clamp(28px, 3.6vw, 44px) 0 14px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font: 400 clamp(26px, 2.8vw, 36px)/1.08 var(--f-display);
+      letter-spacing: -.03em;
+    }
+    .sec-head h2 em { font-style: italic; color: var(--accent); }
+    .sec-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--faint);
+    }
+
+    /* ---- Band 2: Wind Compass + Telemetry Workbench ---- */
+    .wind-band {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.55fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: clamp(18px, 2.2vw, 26px);
+      min-width: 0;
+    }
+
+    /* Wind compass card */
+    .compass-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .compass-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .compass-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+    }
+    .compass-tag {
+      font: 600 11px/1.2 var(--f-mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .compass-body {
+      display: grid;
+      grid-template-columns: minmax(150px, 196px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .compass-svg {
+      width: 100%;
+      max-width: 196px;
+      aspect-ratio: 1;
+      display: block;
+      margin: auto;
+    }
+    .compass-ring { fill: var(--bg); stroke: var(--line-2); stroke-width: 1.2; }
+    .compass-inner-ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2.5 3.5; }
+    .compass-tick { stroke: var(--line-2); stroke-width: 1.2; }
+    .compass-label { font: 700 11px/1 var(--f-mono); fill: var(--dim); text-anchor: middle; }
+    .compass-label.sub { font-size: 9px; font-weight: 600; fill: var(--faint); }
+    .compass-hub { fill: var(--paper); stroke: var(--line-2); stroke-width: 1.2; }
+    .compass-speed { font: 700 22px/1 var(--f-body); fill: var(--ink); text-anchor: middle; }
+    .compass-unit { font: 600 9px/1 var(--f-mono); fill: var(--faint); text-anchor: middle; letter-spacing: .1em; text-transform: uppercase; }
+    #windVectorGroup {
+      transform-origin: 100px 100px;
+      transition: transform .55s var(--ease);
+    }
+    .wind-stream-dash {
+      stroke-dasharray: 6 6;
+      animation: windFlow 1.4s linear infinite;
+    }
+    @keyframes windFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -24; }
+    }
+
+    .compass-readout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .dir-headline {
+      font: 400 clamp(22px, 2.2vw, 28px)/1.1 var(--f-display);
+      letter-spacing: -.02em;
+      margin: 0;
+    }
+    .dir-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--faint);
+    }
+
+    /* Surface vs altitude bars */
+    .alt-stack {
+      display: grid;
+      gap: 9px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .alt-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 10px;
+      align-items: baseline;
+    }
+    .alt-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+    .alt-val {
+      font: 600 12px/1 var(--f-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .alt-track {
+      grid-column: 1 / -1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+    .alt-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--good);
+      transition: width .45s var(--ease), background-color .3s var(--ease);
+    }
+    .alt-fill.yellow { background: #c5841c; }
+    .alt-fill.red { background: #c24b36; }
+
+    /* Telemetry 6-card grid */
+    .wx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .wx-metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .wx-metric .k {
+      font: 600 10px/1.25 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .wx-metric .v {
+      font: 400 clamp(26px, 2.5vw, 36px)/1.05 var(--f-display);
+      letter-spacing: -.025em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .wx-metric .v small {
+      font-family: var(--f-body);
+      font-size: .46em;
+      font-weight: 500;
+      color: var(--faint);
+      letter-spacing: 0;
+    }
+    .wx-metric .note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--faint);
+    }
+    .wx-metric .v.time-val {
+      font-family: var(--f-body);
+      font-size: clamp(16px, 1.4vw, 20px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* ---- Band 3: 12-Hour Flight Window Timeline ---- */
+    .hourly-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: clamp(16px, 2vw, 24px);
+    }
+    .window-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .window-best {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .window-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--good);
+      flex: none;
+    }
+    .window-dot.yellow { background: #c5841c; }
+    .window-dot.red { background: #c24b36; }
+    .window-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font: 500 11px/1.2 var(--f-mono);
+      color: var(--faint);
+    }
+    .window-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .window-legend i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .hourly-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(74px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-color: var(--line-2) transparent;
+    }
+    .hour-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      text-align: center;
+      transition: border-color .16s var(--ease), background .16s var(--ease), transform .16s var(--ease);
+    }
+    .hour-btn:hover {
+      background: #fffdf7;
+      border-color: var(--ink);
+    }
+    .hour-btn[aria-pressed="true"] {
+      background: var(--deck);
+      border-color: var(--deck);
+      color: var(--deck-ink);
+    }
+    .hour-time {
+      font: 600 11px/1.1 var(--f-mono);
+      letter-spacing: .04em;
+    }
+    .hour-bars {
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      padding-top: 6px;
+    }
+    .hour-bar {
+      width: 10px;
+      min-height: 4px;
+      border-radius: 3px 3px 1px 1px;
+      background: var(--good);
+    }
+    .hour-bar.gust {
+      opacity: .42;
+    }
+    .hour-btn[data-level="yellow"] .hour-bar { background: #c5841c; }
+    .hour-btn[data-level="red"] .hour-bar { background: #c24b36; }
+    .hour-btn[aria-pressed="true"][data-level="green"] .hour-bar { background: var(--good-bright); }
+    .hour-btn[aria-pressed="true"][data-level="yellow"] .hour-bar { background: var(--warn-bright); }
+    .hour-btn[aria-pressed="true"][data-level="red"] .hour-bar { background: var(--bad-bright); }
+    .hour-nums {
+      font: 700 12px/1.1 var(--f-body);
+      font-variant-numeric: tabular-nums;
+    }
+    .hour-nums small {
+      display: block;
+      font-weight: 500;
+      font-size: 10px;
+      color: var(--faint);
+      margin-top: 2px;
+    }
+    .hour-btn[aria-pressed="true"] .hour-nums small { color: var(--deck-mute); }
+    .hour-pill {
+      font: 700 9px/1 var(--f-mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      padding: 4px 5px;
+      border-radius: 4px;
+      background: var(--good-bg);
+      color: var(--good);
+    }
+    .hour-btn[data-level="yellow"] .hour-pill { background: var(--warn-bg); color: var(--warn); }
+    .hour-btn[data-level="red"] .hour-pill { background: var(--bad-bg); color: var(--bad); }
+    .hour-btn[aria-pressed="true"] .hour-pill { background: rgba(255, 255, 255, 0.12); color: var(--deck-ink); }
+    .hour-detail {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .hour-detail strong { color: var(--ink); }
+
+    /* ---- Band 4: Threshold Rules + Collapsible Field Notes ---- */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .rule-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--line-2);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .rule-item[data-band="green"] { border-top-color: var(--good); }
+    .rule-item[data-band="yellow"] { border-top-color: #c5841c; }
+    .rule-item[data-band="red"] { border-top-color: #c24b36; }
+    .rule-item[data-active="true"] {
+      background: #fffdf7;
+      border-color: var(--ink);
+      box-shadow: 0 6px 20px rgba(25, 28, 22, 0.08);
+    }
+    .rule-tag {
+      display: inline-block;
+      font: 700 10px/1 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 8px;
+    }
+    .rule-item[data-active="true"] .rule-tag { color: var(--accent); }
+    .rule-item h3 {
+      margin: 0 0 8px;
+      font: 500 20px/1.2 var(--f-display);
+      letter-spacing: -.015em;
+      color: var(--ink);
+    }
+    .rule-item h3 em { font-style: italic; color: var(--accent); }
+    .rule-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--dim);
+    }
+
+    /* Deep-dive field notes (both collapsed by default) */
+    .notes-wrap {
+      margin-top: clamp(22px, 3vw, 34px);
+      border-top: 1px solid var(--line-2);
+    }
+    .wx-deepdive {
+      border-bottom: 1px solid var(--line-2);
+    }
     .wx-deepdive summary {
-      list-style: none; display: grid; grid-template-columns: 1fr auto; align-items: center;
-      gap: var(--s-4); padding: clamp(22px, 4vw, 38px) 0; cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(18px, 2.4vw, 26px) 4px;
+      cursor: pointer;
     }
     .wx-deepdive summary::-webkit-details-marker { display: none; }
-    .wx-deepdive summary h2 { margin: 0; font-family: var(--f-display); font-size: var(--t-2xl); font-weight: 400; }
-    .wx-deepdive summary span { font: 8px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .wx-deepdive summary h2 {
+      margin: 0;
+      font: 400 clamp(23px, 2.5vw, 32px)/1.1 var(--f-display);
+      letter-spacing: -.025em;
+    }
+    .wx-deepdive summary h2 em { font-style: italic; color: var(--accent); }
+    .wx-deepdive summary span {
+      font: 600 11px/1 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+    }
     .wx-deepdive summary span::after { content: " +"; color: var(--accent); }
     .wx-deepdive[open] summary span::after { content: " −"; }
-    .wx-deepdive .rules-list { padding-bottom: clamp(36px, 6vw, 64px); }
-    .wx-preflight-trigger {
-      display: inline-flex; align-items: center; gap: 10px; min-height: 36px;
-      margin-top: var(--s-4); padding: 0 12px; border: 1px solid var(--accent-dim);
-      background: var(--accent-bg); color: var(--ink); cursor: pointer;
-      font: 9px var(--f-mono); letter-spacing: .11em; text-transform: uppercase;
-      transition: border-color var(--fast), background var(--fast), color var(--fast);
+    .wx-deepdive .rules-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      padding: 0 0 26px;
     }
-    .wx-preflight-trigger::after { content: "→"; color: var(--accent); font-size: 13px; transition: transform var(--fast); }
-    .wx-preflight-trigger:hover, .wx-preflight-trigger:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent-bg) 72%, var(--paper-2)); outline: none; }
-    .wx-preflight-trigger:hover::after, .wx-preflight-trigger:focus-visible::after { transform: translateX(2px); }
-    @media (max-width: 620px) { .wx-scene-test { top: 0; right: 4px; opacity: .46; } }
+    .wx-deepdive .rule-item {
+      border-top-width: 1px;
+      border-top-color: var(--line);
+    }
 
-    /* ---- outbound reference links ---- */
+    /* ---- Band 5: Check before you fly ---- */
     .lnk-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
-      gap: var(--s-3); margin-top: var(--s-4);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
     .lnk {
-      display: block; padding: var(--s-4); text-decoration: none;
-      border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--paper-2); transition: all var(--fast) var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 18px;
+      text-decoration: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      transition: border-color .16s var(--ease), background .16s var(--ease), transform .16s var(--ease);
     }
-    .lnk:hover { border-color: var(--accent-dim); background: var(--accent-bg); transform: translateY(-2px); }
+    .lnk:hover {
+      background: #fffdf7;
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
     .lnk-name {
-      display: flex; align-items: baseline; gap: 7px;
-      font-size: var(--t-base); color: var(--ink); margin-bottom: 5px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
     }
     .lnk-name span {
-      font-family: var(--f-mono); font-size: 9px; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--faint);
+      font: 600 10px/1 var(--f-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--faint);
     }
-    .lnk p { margin: 0; font-size: var(--t-sm); color: var(--dim); line-height: 1.55; }
+    .lnk p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--dim);
+    }
+
+    /* ---- Footer ---- */
+    .foot {
+      margin-top: clamp(32px, 4vw, 52px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line-2);
+      display: grid;
+      gap: 14px;
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .foot-source {
+      font: 500 11px/1.5 var(--f-mono);
+      color: var(--dim);
+      margin: 0;
+    }
+    .foot-disclaimer { margin: 0; max-width: 90ch; }
+    .foot-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .foot-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px 18px;
+      flex-wrap: wrap;
+    }
+    .foot-nav a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+    .foot-nav a:hover { color: var(--ink); }
+
+    /* ---- Ultra-wide 2400px polish ---- */
+    @media (min-width: 1800px) {
+      .mast-inner, .shell { max-width: 1780px; }
+      .verdict-deck { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr); }
+      .weather-scene-stage { min-height: 360px; }
+      .wind-band { grid-template-columns: minmax(420px, 0.92fr) minmax(0, 1.6fr); gap: 22px; }
+      .wx-grid { gap: 14px; }
+      .lnk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+
+    /* ---- Tablet / Small Laptop ---- */
+    @media (max-width: 1080px) {
+      .verdict-deck { grid-template-columns: 1fr; }
+      .scene-column { border-left: 0; border-top: 1px solid var(--deck-line); }
+      .weather-scene-stage { min-height: 250px; }
+      .wind-band { grid-template-columns: 1fr; }
+      .wx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rules-grid { grid-template-columns: 1fr; }
+      .lnk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ---- Phone ---- */
+    @media (max-width: 680px) {
+      html { scrollbar-gutter: auto; }
+      .mast-note { display: none; }
+      .mast-right { width: 100%; }
+      .loc-switch { width: 100%; justify-content: space-between; }
+      .loc-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 12px; }
+      .title-row h1 { font-size: 42px; }
+      .verdict-main { padding: 20px 18px; gap: 16px; }
+      .verdict-title { font-size: 32px; }
+      .glance-strip { gap: 8px; }
+      .glance-cell { padding: 9px 10px; }
+      .weather-scene-stage { min-height: 215px; }
+      .compass-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .compass-readout { width: 100%; text-align: left; }
+      .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .wx-metric { padding: 14px; }
+      .lnk-grid { grid-template-columns: 1fr; }
+      .verdict-actions > * { flex: 1 1 auto; }
+    }
+
+    /* ---- Reduce Motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .lnk:hover { transform: none; }
+    }
   </style>
-<link rel="stylesheet" href="atmosphere.css?v=e2d65dc8247f"><link rel="stylesheet" href="page-motion.css?v=4"><script defer src="page-motion.js"></script><script defer src="brand-motion.js?v=4"></script><link rel="stylesheet" href="field-tools.css"><style>
-#wxSceneStage{scroll-margin-top:80px}
-#forecastWind{position:absolute;top:33%;left:40%;pointer-events:none;color:#c4eaf2;filter:drop-shadow(0 1px 3px #213742);z-index:1;overflow:visible}
-#forecastWind[hidden]{display:none}
-</style><link rel="stylesheet" href="tool-surface.css"><script defer src="tool-surface.js"></script><link rel="stylesheet" href="/edition/instruments.css"></head>
+</head>
 <body data-instrument="droneweather">
-<a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to flight readout</a>
 
-<header class="nav">
-  <div class="nav-in">
-    <a class="nav-brand" href="index.html" aria-label="LaB Media : home">
-      <img class="nav-logo is-mark" src="images/TheLaB-mark.png" alt="LaB Media : back to the LaB" width="61" height="26">
-    </a>
-    <nav class="nav-primary" aria-label="Primary"><ul class="nav-links" id="navLinks">
-      <li><a href="portfolio.html">Reel</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li class="nav-drop" data-current="true">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="/#playground">Playground</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="ideas.html">Story Generator</a>
-          <a href="sun.html">Golden Hour Helper</a>
-          <hr class="nav-sep" aria-hidden="true">
-          <a href="droneweather.html" aria-current="page">SkyBound : Weather</a>
-          <a href="skybound.html">SkyBound : Drone</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="wordmark" href="/#playground" aria-label="Back to LaB Media Playground">
+        <span class="wordmark-arrow" aria-hidden="true">←</span>
+        <span>LaB Media</span>
+      </a>
+      <div class="mast-right">
+        <div class="loc-switch" role="group" aria-label="Forecast location">
+          <button type="button" class="loc-btn" data-loc="shelby" aria-pressed="true">Shelby Twp</button>
+          <button type="button" class="loc-btn" data-loc="detroit" aria-pressed="false">Detroit</button>
+          <button type="button" class="loc-btn" data-loc="geo" aria-pressed="false">My location</button>
         </div>
-      </li>
-      <li class="nav-drop">
-        <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">About
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="contact.html">About LaB</a>
+        <span class="mast-note">Playground / Drone weather</span>
+      </div>
+    </div>
+  </header>
 
-          <hr class="nav-sep" aria-hidden="true">
+  <main id="main" class="shell">
+    <div class="title-row">
+      <div>
+        <h1>Drone Weather<span class="mark">.</span></h1>
+        <p class="lede">Can you fly right now? Live wind, gusts, altitude flow, and 12-hour flight windows calibrated for aerial shoots.</p>
+      </div>
+      <nav class="sub-nav" aria-label="Related flight tools">
+        <a href="skybound.html">Drone guide <span aria-hidden="true">↗</span></a>
+        <a href="sun.html">Golden Hour <span aria-hidden="true">↗</span></a>
+        <a href="/#playground">Playground</a>
+      </nav>
+    </div>
 
+    <!-- Band 1: Immediate Go / Marginal / Hold Verdict + Live Field Station -->
+    <section class="verdict-deck" id="wxDeck" data-state="green" aria-label="Current flight readiness">
+      <div class="verdict-main">
+        <div class="verdict-kicker-row">
+          <span class="verdict-loc" id="wxLocLabel">Live weather model · Shelby Township, MI</span>
+          <span class="solar-pill" id="wxSolarPill" data-strobe="no">Checking light…</span>
         </div>
-      </li>
-      </ul></nav>
-    <a class="crew-mark" href="https://crew.labmedia.work" aria-label="Crew access" title="Crew access"><i aria-hidden="true"></i><img src="assets/crew-mark.png" alt="" width="34" height="14"></a><div class="theme" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="dark"  aria-pressed="true"  title="Dark"><span class="sw sw-dark"></span><span class="vh">Dark</span></button>
-      <button type="button" data-theme-set="light" aria-pressed="false" title="Light"><span class="sw sw-light"></span><span class="vh">Light</span></button>
-      <button type="button" data-theme-set="sepia" aria-pressed="false" title="Sepia"><span class="sw sw-sepia"></span><span class="vh">Sepia</span></button>
-      <button type="button" data-theme-set="timber" aria-pressed="false" title="Timber"><span class="sw sw-timber"></span><span class="vh">Timber</span></button>
-      <button type="button" data-theme-set="forest" aria-pressed="false" title="Forest"><span class="sw sw-forest"></span><span class="vh">Forest</span></button>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
 
-<nav class="instrument-dock" aria-label="Switch tools"><a href="sun.html?light=golden#sunStage" class="sky" aria-label="Light planner"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M3 32h66M10 32Q34 -9 61 32" stroke-dasharray="2 4"/><path d="M5 35l17-5 11 3 16-7 18 7"/><circle cx="44" cy="13" r="5" fill="currentColor"/></svg><span>Light</span></a><a href="ideas.html#concept" class="story" aria-label="Story generator"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 30 21)"><rect x="16" y="5" width="30" height="30" rx="2"/></g><rect x="25" y="6" width="30" height="29" rx="2"/><path d="M30 14h16m-16 6h12"/></svg><span>Story</span></a><a href="droneweather.html#wxSceneStage" class="wind" aria-label="Drone weather" aria-current="page"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><g class="moving"><path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/></g></svg><span>Weather</span></a><a href="skybound.html#flight-path" class="route" aria-label="Drone guide"><svg viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M8 33C20 31 21 10 34 14s17 14 28-7" stroke-dasharray="2 3"/><circle cx="8" cy="33" r="3"/><g class="moving"><path d="m50 9 14-6-5 15-2-7z" fill="currentColor"/></g></svg><span>Guide</span></a></nav>
-<main id="main">
+        <div class="verdict-head">
+          <div class="status-badge-row">
+            <span id="wxDot" class="status-dot green" aria-hidden="true"></span>
+            <span class="verdict-pill" id="wxVerdictPill">CHECKING</span>
+            <span class="verdict-state-sub">Conditions: <em id="wxStateText">Loading</em></span>
+          </div>
+          <h2 class="verdict-title" id="wxVerdictTitle">Checking live <em>wind.</em></h2>
+          <p class="verdict-summary" id="wxSummary">Pulling current steady wind, gusts, visibility, and sky cover from Open-Meteo.</p>
+          <div id="wxAdvisoryLine" class="verdict-advisory">FETCHING CURRENT MODEL CONDITIONS</div>
+        </div>
 
-<section class="pg-hero wrap">
-  <div class="pg-hero-grid">
-    <div>
-      <h1><span style="color:var(--sky)">Sky</span><em>Bound</em><small>Weather &amp; Safety.</small></h1>
-      <p class="lede">Real-time local wind speeds, gusts, and flight safety status calibrated for quadcopters, FPV rigs, and cinematic aerial photography.</p>
+        <div class="glance-strip" aria-label="Key wind numbers">
+          <div class="glance-cell">
+            <div class="glance-k">Steady · 33 ft</div>
+            <div class="glance-v" id="wxGlanceWind">--<small> mph</small></div>
+          </div>
+          <div class="glance-cell">
+            <div class="glance-k">Peak gusts</div>
+            <div class="glance-v" id="wxGlanceGust">--<small> mph</small></div>
+          </div>
+          <div class="glance-cell">
+            <div class="glance-k">Cruise · 260 ft</div>
+            <div class="glance-v" id="wxGlanceAlt">--<small> mph</small></div>
+          </div>
+        </div>
+
+        <div class="verdict-actions">
+          <button class="btn-gold" type="button" data-open-flight-checklist aria-controls="lab-flight-checklist" aria-expanded="false">Pre-flight checklist</button>
+          <button class="btn-ghost" type="button" id="wxRefresh">Refresh reading</button>
+          <p class="loc-status" id="wxLocStatus" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <div class="scene-column">
+        <div class="weather-scene-stage" id="wxSceneStage">
+          <canvas id="wxCanvas" class="weather-canvas" aria-label="Animated pixel-art wind, drone, and local sky scene"></canvas>
+          <svg id="forecastWind" hidden aria-hidden="true" viewBox="0 0 72 40" width="65" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+            <path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/>
+          </svg>
+          <details class="wx-scene-test" id="wxSceneTest">
+            <summary>Preview light</summary>
+            <div class="wx-scene-test-panel" aria-label="Scene light preview">
+              <div class="wx-scene-test-head"><strong id="wxSceneClock">Now</strong><span id="wxScenePhase">Live solar position</span></div>
+              <label class="vh" for="wxTimeSlider">Preview a time of day</label>
+              <input class="wx-scene-slider" id="wxTimeSlider" type="range" min="0" max="1439" step="5" value="720">
+              <button class="wx-scene-live" type="button" data-wx-live aria-pressed="true">Live</button>
+            </div>
+          </details>
+        </div>
+        <div class="scene-strip">
+          <span id="wxSunSummary">Sunrise — · Sunset —</span>
+          <span id="wxTwilightSummary">Civil twilight —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Wind Compass & Full Telemetry -->
+    <div class="sec-head">
+      <h2>Wind &amp; <em>telemetry.</em></h2>
+      <p>Direction names where wind blows from. Watch the spread between steady air and gusts.</p>
     </div>
-    <div class="weather-scene-stage" id="wxSceneStage">
-      <canvas id="wxCanvas" class="weather-canvas" aria-label="Animated wind and weather scene"></canvas>
-      <svg id="forecastWind" hidden aria-hidden="true" viewBox="0 0 72 40" width="65" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
-        <path d="M7 12h34q9 0 8-6t-7-1M14 20h42q11 0 9-8M4 27h32q11 0 8 7t-9 0"/>
-      </svg>
-      <details class="wx-scene-test" id="wxSceneTest">
-        <summary>Preview light</summary>
-        <div class="wx-scene-test-panel" aria-label="Scene light preview">
-          <div class="wx-scene-test-head"><strong id="wxSceneClock">Now</strong><span id="wxScenePhase">Live solar position</span></div>
-          <label class="vh" for="wxTimeSlider">Preview a time of day</label>
-          <input class="wx-scene-slider" id="wxTimeSlider" type="range" min="0" max="1439" step="5" value="720">
-          <button class="wx-scene-live" type="button" data-wx-live aria-pressed="true">Live</button>
+
+    <section class="wind-band" aria-label="Wind compass and live telemetry">
+      <div class="card compass-card">
+        <div class="compass-head">
+          <h3>Wind vector &amp; altitude</h3>
+          <span class="compass-tag" id="wxChopTag">Waiting for read</span>
+        </div>
+
+        <div class="compass-body">
+          <svg class="compass-svg" viewBox="0 0 200 200" role="img" aria-label="Wind direction compass">
+            <circle class="compass-ring" cx="100" cy="100" r="84"/>
+            <circle class="compass-inner-ring" cx="100" cy="100" r="56"/>
+            <g class="compass-tick">
+              <line x1="100" y1="16" x2="100" y2="25"/>
+              <line x1="100" y1="175" x2="100" y2="184"/>
+              <line x1="16" y1="100" x2="25" y2="100"/>
+              <line x1="175" y1="100" x2="184" y2="100"/>
+            </g>
+            <text class="compass-label" x="100" y="12">N</text>
+            <text class="compass-label" x="191" y="104">E</text>
+            <text class="compass-label" x="100" y="197">S</text>
+            <text class="compass-label" x="9" y="104">W</text>
+            <text class="compass-label sub" x="160" y="45">NE</text>
+            <text class="compass-label sub" x="160" y="162">SE</text>
+            <text class="compass-label sub" x="40" y="162">SW</text>
+            <text class="compass-label sub" x="40" y="45">NW</text>
+
+            <!-- Rotated to meteorological wind_direction_10m (arrow comes FROM top, blows downward through center) -->
+            <g id="windVectorGroup" style="transform:rotate(0deg)">
+              <line class="wind-stream-dash" x1="100" y1="24" x2="100" y2="164" stroke="#9a6d17" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+              <circle cx="100" cy="24" r="5" fill="#232721" stroke="#d7ad52" stroke-width="2"/>
+              <path d="M100 174 L92 157 L100 161 L108 157 Z" fill="#232721"/>
+            </g>
+
+            <circle class="compass-hub" cx="100" cy="100" r="30"/>
+            <text class="compass-speed" id="compassSpeed" x="100" y="103">--</text>
+            <text class="compass-unit" x="100" y="117">MPH</text>
+          </svg>
+
+          <div class="compass-readout">
+            <div>
+              <p class="dir-headline" id="wxDirHeadline">Bearing —</p>
+              <p class="dir-sub" id="wxDirSub">Headwind direction will appear once the live model loads.</p>
+            </div>
+            <div class="alt-stack">
+              <div class="alt-row">
+                <span class="alt-label">Surface · 33 ft (10 m)</span>
+                <span class="alt-val" id="alt10Val">-- mph</span>
+                <div class="alt-track"><div class="alt-fill" id="alt10Bar"></div></div>
+              </div>
+              <div class="alt-row">
+                <span class="alt-label">Peak gusts</span>
+                <span class="alt-val" id="altGustVal">-- mph</span>
+                <div class="alt-track"><div class="alt-fill" id="altGustBar"></div></div>
+              </div>
+              <div class="alt-row">
+                <span class="alt-label">Cruise · 260 ft (80 m)</span>
+                <span class="alt-val" id="alt80Val">-- mph</span>
+                <div class="alt-track"><div class="alt-fill" id="alt80Bar"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wx-grid" aria-label="Current weather metrics">
+        <div class="wx-metric">
+          <div class="k">Wind speed</div>
+          <div class="v" id="wxWind">--<small> mph</small></div>
+          <p class="note" id="wxWindNote">Steady air at 10 m above ground.</p>
+        </div>
+        <div class="wx-metric">
+          <div class="k">Wind gusts</div>
+          <div class="v" id="wxGust">--<small> mph</small></div>
+          <p class="note" id="wxGustNote">Peak gusts drive motor draw and jitter.</p>
+        </div>
+        <div class="wx-metric">
+          <div class="k">Wind direction</div>
+          <div class="v" id="fieldBearing">—</div>
+          <p class="note" id="wxBearingNote">Plan return-to-home with a tailwind.</p>
+        </div>
+        <div class="wx-metric">
+          <div class="k">Visibility &amp; sky</div>
+          <div class="v" id="wxVis">--<small> mi</small></div>
+          <p class="note" id="wxPrecipNote">Part 107 minimum is 3 statute miles.</p>
+        </div>
+        <div class="wx-metric">
+          <div class="k">Temperature</div>
+          <div class="v" id="wxTemp">--<small>°F</small></div>
+          <p class="note" id="wxTempNote">Check LiPo battery warmth before launch.</p>
+        </div>
+        <div class="wx-metric">
+          <div class="k">Model time &amp; ceiling</div>
+          <div class="v time-val" id="fieldObservation">—</div>
+          <p class="note">Standard Part 107 ceiling: 400 ft AGL (lower in controlled airspace).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: 12-Hour Flight Window Timeline -->
+    <div class="sec-head" id="hourlyHead">
+      <h2>Next 12 hours <em>at a glance.</em></h2>
+      <p>Tap any hour to inspect steady wind, gusts, 260 ft flow, and precipitation chance.</p>
+    </div>
+
+    <section class="hourly-card" id="hourlySection" aria-label="12-hour flight window forecast">
+      <div class="window-banner">
+        <div class="window-best">
+          <span class="window-dot" id="bestWindowDot" aria-hidden="true"></span>
+          <span id="bestWindowText">Scanning the next 12 hours for calm windows…</span>
+        </div>
+        <div class="window-legend" aria-hidden="true">
+          <span><i style="background:var(--good)"></i>Go (&lt;12)</span>
+          <span><i style="background:#c5841c"></i>Marginal (12–17)</span>
+          <span><i style="background:#c24b36"></i>Hold (18+)</span>
+        </div>
+      </div>
+      <div class="hourly-strip" id="hourlyStrip" role="group" aria-label="Hourly wind forecast"></div>
+      <div class="hour-detail" id="hourDetail" aria-live="polite">Select an hour above to see its full flight breakdown.</div>
+    </section>
+
+    <!-- Band 4: Threshold Rules & Field Notes -->
+    <div class="sec-head">
+      <h2>Flight safety <em>threshold rules.</em></h2>
+      <p>Conservative LaB Media planning bands. Always follow your aircraft manufacturer&rsquo;s wind limit.</p>
+    </div>
+
+    <section class="rules-grid" aria-label="Wind speed safety thresholds">
+      <article class="rule-item" data-band="green">
+        <span class="rule-tag">Ideal window</span>
+        <h3>0–11 mph : <em>Smooth &amp; steady</em></h3>
+        <p>Minimal gimbal stress, stable tracking, and maximum battery life. Ideal for tight architectural passes and smooth speed-ramped shots.</p>
+      </article>
+      <article class="rule-item" data-band="yellow">
+        <span class="rule-tag">Active compensation</span>
+        <h3>12–17 mph : <em>Watch the gusts</em></h3>
+        <p>Expect more correction from the aircraft and gimbal. Wind buffeting may create slight micro-jitter on telephoto or lightweight sensors. Keep a generous battery buffer for return-to-home against headwind.</p>
+      </article>
+      <article class="rule-item" data-band="red">
+        <span class="rule-tag">Grounded / hold</span>
+        <h3>18+ mph : <em>Hold flight</em></h3>
+        <p>High motor draw and thermal strain. Risk of battery sag and runaway drift. Switch to handheld gimbal or indoor coverage until air settles.</p>
+      </article>
+    </section>
+
+    <div class="notes-wrap">
+      <details class="wx-deepdive">
+        <summary><h2>Reading the <em>gust number.</em></h2><span>Field note</span></summary>
+        <div class="rules-list">
+          <div class="rule-item">
+            <h3><em>Steady wind is the average. The gust is the peak.</em></h3>
+            <p>The aircraft trims itself for the average and then has to correct for everything above it. Every correction is motors spinning up asymmetrically, burning battery, with a gimbal making constant micro-adjustments that show up as jitter once you are on a long lens. Eight steady with gusts to twenty-two is a harder flight than a flat fifteen, which is why the peak gust is the number worth watching.</p>
+          </div>
+          <div class="rule-item">
+            <h3><em>The wind at 300 feet is not the wind at your feet.</em></h3>
+            <p>You are standing in the boundary layer, where friction against the ground slows the air down. Your aircraft is not. It is common to launch into what feels like a light breeze and find noticeably stronger, steadier wind at altitude. Send it up, hover, and watch how hard it has to lean to hold position before you commit to a shot.</p>
+          </div>
+          <div class="rule-item">
+            <h3><em>Obstacles make their own weather.</em></h3>
+            <p>Buildings, treelines and ridges turn smooth air into mechanical turbulence, and the rough patch extends well downwind of whatever caused it. A number that is perfectly safe in an open field can be genuinely unpleasant threading a gap between two structures. Give hard edges more room than the wind reading alone suggests.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="wx-deepdive">
+        <summary><h2>Flying <em>after dark.</em></h2><span>Safety note</span></summary>
+        <div class="rules-list">
+          <div class="rule-item">
+            <h3><em>Anti-collision lighting, visible for three statute miles.</em></h3>
+            <p>Night flying under Part&nbsp;107 no longer needs a waiver, but it does need a light: anti-collision lighting visible for at least three statute miles, flashing fast enough to be seen and avoided. The navigation LEDs your aircraft shipped with almost certainly do not clear that bar, so this means a dedicated strobe, mounted and switched on. The same requirement applies during civil twilight.</p>
+          </div>
+          <div class="rule-item">
+            <h3><em>The training is a separate requirement from the light.</em></h3>
+            <p>Certificated pilots need to have completed the updated recurrent training that covers night operations. Flying recreationally under the limited recreational exception does not exempt you from the lighting, and you still need to follow a community-based organisation&rsquo;s safety guidelines. Registered aircraft need to be broadcasting Remote&nbsp;ID either way.</p>
+          </div>
+          <div class="rule-item">
+            <h3><em>Orientation is the hazard, not the darkness.</em></h3>
+            <p>Visual line of sight still applies after dark and it is much harder to hold. A strobe tells you where the aircraft is but not reliably which way it is facing, and losing yaw orientation at distance is how night flights go wrong. Fly a site you already know in daylight, keep it closer than you would at noon, and set your return-to-home altitude above the tallest thing out there.</p>
+          </div>
+          <div class="rule-item">
+            <h3><em>Cold takes the battery before it takes you.</em></h3>
+            <p>Lithium packs lose usable capacity in the cold, and a night flight in October behaves nothing like the same flight in July. Warm the batteries before launch, expect the low-voltage warning sooner than the percentage suggests, and land on a number that leaves you a margin. Watch for dew and frost forming on props and the gimbal glass while you are set up.</p>
+          </div>
         </div>
       </details>
     </div>
-  </div>
-</section>
 
-<section class="wrap">
-  <div class="wx-card">
-    <div class="wx-card-header">
-      <span class="mono" style="font-size:10px;text-transform:uppercase;color:var(--faint);letter-spacing:.14em;">Live weather model · Metro Detroit</span>
-      <div class="wx-status-title-row">
-        <span id="wxDot" class="status-dot green"></span>
-        <h2 style="font-family:var(--f-display);font-size:clamp(30px, 4.2vw, 48px);font-weight:400;line-height:1;margin:0;letter-spacing:-.01em;">
-          Conditions <em id="wxStateText">Loading</em>
-        </h2>
-      </div>
-      <div id="wxAdvisoryLine" class="mono" style="font-size:11px;text-transform:uppercase;color:var(--faint);letter-spacing:.12em;margin-top:10px;">
-        FETCHING CURRENT MODEL CONDITIONS
-      </div>
-      <button class="wx-preflight-trigger" type="button" data-open-flight-checklist aria-controls="lab-flight-checklist" aria-expanded="false">Pre-flight checklist here</button>
+    <!-- Band 5: Check Before You Fly -->
+    <div class="sec-head">
+      <h2>Check <em>before you fly.</em></h2>
+      <p>One model reading is a starting point. For paid shoots, unfamiliar airspace, or weather on the edge, check these first.</p>
     </div>
 
-    <div class="wx-grid">
-      <div class="wx-metric">
-        <div class="k">Wind Speed</div>
-        <div class="v" id="wxWind">--<small> mph</small></div>
-      </div>
-      <div class="wx-metric">
-        <div class="k">Wind Gusts</div>
-        <div class="v" id="wxGust">--<small> mph</small></div>
-      </div><div class="wx-metric"><div class="k">Wind direction</div><div class="v" id="fieldBearing">—</div>
-      </div><div class="wx-metric"><div class="k">Model time</div><div class="v" id="fieldObservation">—</div>
-      </div>
-      <div class="wx-metric">
-        <div class="k">Temperature</div>
-        <div class="v" id="wxTemp">--<small>°F</small></div>
-      </div>
-      <div class="wx-metric">
-        <div class="k">Part 107 Standard Ceiling</div>
-        <div class="v">400<small> ft AGL</small></div>
-      </div>
-    </div>
-    <p class="mono" id="wxSourceLine" style="font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:12px 0 0;">Forecast model, not an on-site observation.</p>
-    <p style="font-size:11px;line-height:1.55;color:var(--faint);margin:8px 0 0;">400 ft AGL is the standard Part&nbsp;107 ceiling; controlled airspace can be lower, and the structure exception or an FAA waiver can change it. Weather flags below are conservative LaB planning guidance, not aircraft limits.</p>
-  </div>
-
-  <div class="sec-c">
-    <h2 style="font-family:var(--f-display);font-size:var(--t-2xl);font-weight:400;margin-bottom:var(--s-4);">Flight safety <em>threshold rules.</em></h2>
-    <div class="rules-list">
-      <div class="rule-item">
-        <h3>0–11 mph : <em>Ideal Flight Window</em></h3>
-        <p>Minimal gimbal stress, stable tracking, and maximum battery life. Ideal for tight architectural passes and smooth speed-ramped shots.</p>
-      </div>
-      <div class="rule-item">
-        <h3>12–17 mph : <em>Active Compensation</em></h3>
-        <p>Expect more correction from the aircraft and gimbal. Wind buffeting may create slight micro-jitter on telephoto or lightweight sensors. Maintain a generous battery buffer for return-to-home against headwind, and follow the aircraft manufacturer&rsquo;s wind limit.</p>
-      </div>
-      <div class="rule-item">
-        <h3>18+ mph : <em>Grounded / Hold</em></h3>
-        <p>High motor draw and thermal strain. Risk of battery sag and runaway drift. Switch to handheld gimbal or indoor set setup.</p>
-      </div>
-    </div>
-  </div>
-
-  <details class="wx-deepdive">
-    <summary><h2>Reading the <em>gust number.</em></h2><span>Field note</span></summary>
-    <div class="rules-list">
-      <div class="rule-item">
-        <h3><em>Steady wind is the average. The gust is the peak.</em></h3>
-        <p>The aircraft trims itself for the average and then has to correct for everything above it. Every correction is motors spinning up asymmetrically, burning battery, with a gimbal making constant micro-adjustments that show up as jitter once you are on a long lens. Eight steady with gusts to twenty-two is a harder flight than a flat fifteen, which is why the number on the right of these tiles is the one worth watching.</p>
-      </div>
-      <div class="rule-item">
-        <h3><em>The wind at 300 feet is not the wind at your feet.</em></h3>
-        <p>You are standing in the boundary layer, where friction against the ground slows the air down. Your aircraft is not. It is common to launch into what feels like a light breeze and find noticeably stronger, steadier wind at altitude. Send it up, hover, and watch how hard it has to lean to hold position before you commit to a shot.</p>
-      </div>
-      <div class="rule-item">
-        <h3><em>Obstacles make their own weather.</em></h3>
-        <p>Buildings, treelines and ridges turn smooth air into mechanical turbulence, and the rough patch extends well downwind of whatever caused it. A number that is perfectly safe in an open field can be genuinely unpleasant threading a gap between two structures. Give hard edges more room than the wind reading alone suggests.</p>
-      </div>
-    </div>
-  </details>
-
-  <details class="wx-deepdive">
-    <summary><h2>Flying <em>after dark.</em></h2><span>Safety note</span></summary>
-    <div class="rules-list">
-      <div class="rule-item">
-        <h3><em>Anti-collision lighting, visible for three statute miles.</em></h3>
-        <p>Night flying under Part&nbsp;107 no longer needs a waiver, but it does need a light: anti-collision lighting visible for at least three statute miles, flashing fast enough to be seen and avoided. The navigation LEDs your aircraft shipped with almost certainly do not clear that bar, so this means a dedicated strobe, mounted and switched on. The same requirement applies during civil twilight.</p>
-      </div>
-      <div class="rule-item">
-        <h3><em>The training is a separate requirement from the light.</em></h3>
-        <p>Certificated pilots need to have completed the updated recurrent training that covers night operations. Flying recreationally under the limited recreational exception does not exempt you from the lighting, and you still need to follow a community-based organisation&rsquo;s safety guidelines. Registered aircraft need to be broadcasting Remote&nbsp;ID either way.</p>
-      </div>
-      <div class="rule-item">
-        <h3><em>Orientation is the hazard, not the darkness.</em></h3>
-        <p>Visual line of sight still applies after dark and it is much harder to hold. A strobe tells you where the aircraft is but not reliably which way it is facing, and losing yaw orientation at distance is how night flights go wrong. Fly a site you already know in daylight, keep it closer than you would at noon, and set your return-to-home altitude above the tallest thing out there.</p>
-      </div>
-      <div class="rule-item">
-        <h3><em>Cold takes the battery before it takes you.</em></h3>
-        <p>Lithium packs lose usable capacity in the cold, and a night flight in October behaves nothing like the same flight in July. Warm the batteries before launch, expect the low-voltage warning sooner than the percentage suggests, and land on a number that leaves you a margin. Watch for dew and frost forming on props and the gimbal glass while you are set up.</p>
-      </div>
-    </div>
-  </details>
-
-  <div class="sec-c sec-c-weather">
-    <h2 style="font-family:var(--f-display);font-size:var(--t-2xl);font-weight:400;margin-bottom:var(--s-3);">Check <em>before you fly.</em></h2>
-    <p style="color:var(--dim);font-size:var(--t-sm);line-height:1.65;max-width:64ch;margin:0;">
-      The reading at the top of this page is one station and one moment. For anything that matters, whether a paid
-      shoot, unfamiliar airspace or weather on the edge, these are the places worth opening first.
-    </p>
     <div class="lnk-grid">
       <a class="lnk" href="https://www.uavforecast.com/" target="_blank" rel="noopener">
         <div class="lnk-name">UAV Forecast <span>Weather</span></div>
@@ -478,1052 +1517,1278 @@
         <p>The actual current text, including night operations and Remote ID. If anything on this page disagrees with this link, this link is right.</p>
       </a>
     </div>
-  </div>
 
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-top">
-      <div>
-        <img class="foot-mark" src="images/TheLaB-mark.png" alt="The LaB" width="122" height="52" loading="lazy" decoding="async">
-        <p class="foot-blurb">A small film studio and a public notebook, run out of Shelby Township, Michigan.</p>
+    <footer class="foot">
+      <p class="foot-source" id="wxSourceLine">Forecast model, not an on-site observation · cloud cover shapes the scene, not the safety verdict.</p>
+      <p class="foot-disclaimer">400 ft AGL is the standard Part&nbsp;107 ceiling; controlled airspace can be lower, and the structure exception or an FAA waiver can change it. Weather flags above are conservative LaB planning guidance, not aircraft limits.</p>
+      <div class="foot-bottom">
+        <span>Made in Shelby Twp, MI · © 2026 LaB Media</span>
+        <nav class="foot-nav" aria-label="Playground links">
+          <a href="/#playground">Playground</a>
+          <a href="skybound.html">Drone guide</a>
+          <a href="sun.html">Golden Hour</a>
+          <a href="room-light.html">Room Light</a>
+          <a href="/">LaB Viewfinder</a>
+        </nav>
       </div>
-      <div class="foot-col">
-        <h3>Resources</h3>
-        <ul>
-          <li><a href="resources.html">The Notebook</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Tools</h3>
-        <ul>
-          <li><a href="/#playground">Playground</a></li>
-          <li><a href="ideas.html">Story Generator</a></li>
-          <li><a href="sun.html">Golden Hour</a></li>
-          <li><a href="droneweather.html" aria-current="page">SkyBound : Weather</a></li>
-          <li><a href="skybound.html">SkyBound : Drone</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Studio</h3>
-        <ul>
-          <li><a href="portfolio.html">Reel</a></li>
-          <li><a href="contact.html">About LaB</a></li>
+    </footer>
+  </main>
 
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h3>Elsewhere</h3>
-        <ul>
-          <li><a href="https://www.youtube.com/@ThisIsLabMedia" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://instagram.com/thisislabmedia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/baldwinrobert" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bot">
-      <span class="made">Made in Shelby Twp, MI<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-      <span class="visits" id="visitCount" hidden></span>
-      <span class="made">© 2026 LaB Media<span class="hrt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-    </div>
-  </div>
-</footer>
+  <script src="forecast-arrival.js"></script>
+  <script src="sun-calc.js"></script>
+  <script>
+  (function(){
+    'use strict';
 
-<script src="forecast-arrival.js"></script>
-<script src="sun-calc.js"></script>
-<script>
-/* Theme switch : remembers choice, falls back to dark */
-(function(){
-  var root=document.documentElement, KEY='lab-theme-v2';
-  var btns=[].slice.call(document.querySelectorAll('[data-theme-set]'));
-  if(!btns.length)return;
+    var LOCATIONS = {
+      shelby:  { key: 'shelby',  name: 'Shelby Township, MI', lat: 42.67, lon: -83.03, zone: 'America/Detroit' },
+      detroit: { key: 'detroit', name: 'Detroit, MI',         lat: 42.33, lon: -83.05, zone: 'America/Detroit' }
+    };
+    var activeLoc = { key: 'shelby', name: LOCATIONS.shelby.name, lat: LOCATIONS.shelby.lat, lon: LOCATIONS.shelby.lon, zone: LOCATIONS.shelby.zone };
 
-  function apply(t,save){
-    if(t==='dark') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeSet===t))});
-    if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
-  }
+    var DIRS16 = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+    function compass16(deg){
+      var n = ((Number(deg) % 360) + 360) % 360;
+      return DIRS16[Math.round(n / 22.5) % 16];
+    }
+    function fmtHourLabel(iso){
+      var parts = String(iso || '').split('T');
+      if (parts.length < 2) return '--';
+      var h = parseInt(parts[1].slice(0, 2), 10);
+      if (!Number.isFinite(h)) return '--';
+      var ap = h >= 12 ? 'PM' : 'AM';
+      return ((h + 11) % 12 + 1) + ' ' + ap;
+    }
+    function fmtClock(date, zone){
+      if (!date) return '—';
+      try {
+        return new Intl.DateTimeFormat('en-US', { timeZone: zone || activeLoc.zone, hour: 'numeric', minute: '2-digit' }).format(date);
+      } catch (e) {
+        return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      }
+    }
 
-  var saved='dark';
-  try{saved=localStorage.getItem(KEY)||'dark'}catch(e){}
-  apply(saved,false);
+    function evaluateFlight(windMph, gustMph, visibilityMi, precip){
+      if (windMph >= 18 || gustMph >= 18 || (Number.isFinite(visibilityMi) && visibilityMi < 3) || precip >= 0.5) return 'red';
+      if (windMph >= 12 || gustMph >= 14 || (Number.isFinite(visibilityMi) && visibilityMi < 5) || precip > 0) return 'yellow';
+      return 'green';
+    }
 
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){apply(b.dataset.themeSet,true)});
-  });
-})();
+    function setBar(id, mph){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var pct = Math.max(4, Math.min(100, (mph / 28) * 100));
+      el.style.width = pct.toFixed(1) + '%';
+      el.className = 'alt-fill' + (mph >= 18 ? ' red' : mph >= 12 ? ' yellow' : '');
+    }
 
-(function(){
-  /* Header Dropdown Logic */
-  var t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
-  var desktop=function(){return window.innerWidth>760};
+    function highlightThresholdBand(level){
+      document.querySelectorAll('.rules-grid .rule-item[data-band]').forEach(function(item){
+        item.dataset.active = String(item.dataset.band === level);
+      });
+    }
 
-  if(t&&l){t.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=t.getAttribute('aria-expanded')==='true';
-    t.setAttribute('aria-expanded',String(!open));
-    l.setAttribute('data-open',String(!open));
-  });}
+    function updateSolarBadge(){
+      var pill = document.getElementById('wxSolarPill');
+      var sunEl = document.getElementById('wxSunSummary');
+      var twiEl = document.getElementById('wxTwilightSummary');
+      if (!window.LaBSun) return;
+      var now = new Date();
+      var zone = activeLoc.zone || 'America/Detroit';
+      var p = {};
+      try {
+        new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(now).forEach(function(part){ if (part.type !== 'literal') p[part.type] = part.value; });
+      } catch (e) {
+        p = { year: String(now.getFullYear()), month: String(now.getMonth() + 1).padStart(2, '0'), day: String(now.getDate()).padStart(2, '0') };
+      }
+      var iso = p.year + '-' + p.month + '-' + p.day;
+      var day = LaBSun.getDay(iso, activeLoc.lat, activeLoc.lon);
+      var phase = LaBSun.phaseAt(now, day);
+      var names = {
+        'night': 'Night · Strobe required',
+        'blue-dawn': 'Civil dawn · Strobe required',
+        'golden-morning': 'Morning golden hour',
+        'daylight': 'Daylight',
+        'golden-evening': 'Evening golden hour',
+        'blue-dusk': 'Civil dusk · Strobe required'
+      };
+      var needsStrobe = (phase === 'night' || phase === 'blue-dawn' || phase === 'blue-dusk');
+      if (pill) {
+        pill.textContent = names[phase] || 'Daylight';
+        pill.dataset.strobe = needsStrobe ? 'required' : 'no';
+      }
+      if (day) {
+        if (sunEl) sunEl.innerHTML = 'Sunrise <strong>' + fmtClock(day.sunrise, zone) + '</strong> · Sunset <strong>' + fmtClock(day.sunset, zone) + '</strong>';
+        if (twiEl) twiEl.innerHTML = 'Civil dawn <strong>' + fmtClock(day.civilDawn, zone) + '</strong> · Dusk <strong>' + fmtClock(day.civilDusk, zone) + '</strong>';
+      }
+    }
 
-  function setOpen(d,on){
-    d.setAttribute('data-open',String(on));
-    d.querySelector('.nav-drop-btn').setAttribute('aria-expanded',String(on));
-    if(!on) d.removeAttribute('data-pinned');
-  }
-  function closeAll(except){
-    document.querySelectorAll('.nav-drop').forEach(function(o){ if(o!==except) setOpen(o,false); });
-  }
+    function renderHourly(data){
+      var strip = document.getElementById('hourlyStrip');
+      var detail = document.getElementById('hourDetail');
+      var bestText = document.getElementById('bestWindowText');
+      var bestDot = document.getElementById('bestWindowDot');
+      var section = document.getElementById('hourlySection');
+      var head = document.getElementById('hourlyHead');
+      if (!strip) return;
 
-  document.querySelectorAll('.nav-drop').forEach(function(d){
-    var b=d.querySelector('.nav-drop-btn');
-    b.addEventListener('click',function(e){
-      e.stopPropagation();
-      var open=d.getAttribute('data-open')==='true';
-      var pinned=d.hasAttribute('data-pinned');
-      closeAll(d);
-      if(open&&pinned){ setOpen(d,false); }
-      else { setOpen(d,true); d.setAttribute('data-pinned','1'); }
-    });
-    d.addEventListener('mouseenter',function(){ if(desktop()){ closeAll(d); setOpen(d,true); } });
-    d.addEventListener('mouseleave',function(){
-      if(desktop() && !d.hasAttribute('data-pinned')) setOpen(d,false);
-    });
-  });
+      var h = data && data.hourly;
+      if (!h || !Array.isArray(h.time) || !h.time.length) {
+        if (section) section.hidden = true;
+        if (head) head.hidden = true;
+        return;
+      }
+      if (section) section.hidden = false;
+      if (head) head.hidden = false;
 
-  document.addEventListener('click',function(){ closeAll(null); });
-})();
+      var curTime = data.current && data.current.time ? data.current.time.slice(0, 13) : '';
+      var startIdx = 0;
+      if (curTime) {
+        for (var k = 0; k < h.time.length; k++) {
+          if (h.time[k].slice(0, 13) >= curTime) { startIdx = k; break; }
+        }
+      }
+      var items = [];
+      for (var i = startIdx; i < Math.min(h.time.length, startIdx + 12); i++) {
+        var ws = Math.round(Number(h.wind_speed_10m[i] || 0));
+        var wg = Math.round(Number(h.wind_gusts_10m[i] || ws));
+        var w80 = h.wind_speed_80m && Number.isFinite(Number(h.wind_speed_80m[i])) ? Math.round(Number(h.wind_speed_80m[i])) : null;
+        var wd = Math.round(Number(h.wind_direction_10m[i] || 0));
+        var vis = h.visibility && Number.isFinite(Number(h.visibility[i])) ? Number(h.visibility[i]) / 1609.344 : 10;
+        var pr = h.precipitation ? Number(h.precipitation[i] || 0) : 0;
+        var prProb = h.precipitation_probability ? Math.round(Number(h.precipitation_probability[i] || 0)) : 0;
+        var temp = h.temperature_2m ? Math.round(Number(h.temperature_2m[i] || 0)) : null;
+        var lvl = evaluateFlight(ws, wg, vis, pr);
+        items.push({
+          label: i === startIdx ? 'Now' : fmtHourLabel(h.time[i]),
+          fullLabel: fmtHourLabel(h.time[i]),
+          ws: ws, wg: wg, w80: w80, wd: wd, vis: vis, pr: pr, prProb: prProb, temp: temp, lvl: lvl
+        });
+      }
 
-(function(){
-  /* Live Weather Fetch */
-  try{var cloudPreview=new URL(location.href).searchParams.get('cloud');if(cloudPreview!==null&&Number.isFinite(Number(cloudPreview)))window.wxCloudOverride=Math.max(0,Math.min(100,Number(cloudPreview)))}catch(e){}
-  LaBFieldForecast.load()
-    .then(function(data){
-      if(!data || !data.current) throw new Error('Current conditions unavailable');
+      /* Find the longest contiguous green (or fallback yellow) run */
+      var bestRun = null, curRun = null;
+      function scanRun(target){
+        bestRun = null; curRun = null;
+        items.forEach(function(it, idx){
+          if (it.lvl === target) {
+            if (!curRun) curRun = { start: idx, end: idx, maxGust: it.wg };
+            else { curRun.end = idx; if (it.wg > curRun.maxGust) curRun.maxGust = it.wg; }
+            if (!bestRun || (curRun.end - curRun.start) > (bestRun.end - bestRun.start)) bestRun = { start: curRun.start, end: curRun.end, maxGust: curRun.maxGust };
+          } else {
+            curRun = null;
+          }
+        });
+      }
+      scanRun('green');
+      if (bestRun) {
+        var span = bestRun.start === bestRun.end
+          ? items[bestRun.start].fullLabel
+          : items[bestRun.start].fullLabel + ' – ' + items[bestRun.end].fullLabel;
+        if (bestText) bestText.textContent = 'Best window ahead: ' + span + ' · peak gusts to ' + bestRun.maxGust + ' mph';
+        if (bestDot) bestDot.className = 'window-dot';
+      } else {
+        scanRun('yellow');
+        if (bestRun) {
+          var ySpan = bestRun.start === bestRun.end
+            ? items[bestRun.start].fullLabel
+            : items[bestRun.start].fullLabel + ' – ' + items[bestRun.end].fullLabel;
+          if (bestText) bestText.textContent = 'Calmest marginal stretch: ' + ySpan + ' · gusts to ' + bestRun.maxGust + ' mph';
+          if (bestDot) bestDot.className = 'window-dot yellow';
+        } else {
+          if (bestText) bestText.textContent = 'No calm window in the next 12 hours — gusts or weather stay above hold limits.';
+          if (bestDot) bestDot.className = 'window-dot red';
+        }
+      }
+
+      /* Update 260 ft cruise wind from current hour if available */
+      var firstAlt = items[0] && items[0].w80 !== null ? items[0].w80 : null;
+      var elGlanceAlt = document.getElementById('wxGlanceAlt');
+      var elAlt80 = document.getElementById('alt80Val');
+      if (firstAlt !== null) {
+        if (elGlanceAlt) elGlanceAlt.innerHTML = firstAlt + '<small> mph</small>';
+        if (elAlt80) elAlt80.textContent = firstAlt + ' mph';
+        setBar('alt80Bar', firstAlt);
+      }
+
+      strip.innerHTML = '';
+      var lvlWord = { green: 'Go', yellow: 'Watch', red: 'Hold' };
+      function showDetail(idx){
+        var it = items[idx];
+        if (!it || !detail) return;
+        strip.querySelectorAll('.hour-btn').forEach(function(btn, bIdx){
+          btn.setAttribute('aria-pressed', String(bIdx === idx));
+        });
+        var altBit = it.w80 !== null ? ' · <strong>' + it.w80 + ' mph</strong> at 260 ft' : '';
+        var rainBit = it.prProb > 0 ? ' · ' + it.prProb + '% precip chance' : ' · Dry';
+        detail.innerHTML = '<span><strong>' + it.fullLabel + '</strong> (' + lvlWord[it.lvl] + '): ' +
+          it.ws + ' mph steady from ' + compass16(it.wd) + ' (' + it.wd + '°), gusts to <strong>' + it.wg + ' mph</strong>' + altBit + rainBit + '.</span>' +
+          '<span>' + (it.temp !== null ? it.temp + '°F · ' : '') + it.vis.toFixed(1) + ' mi visibility</span>';
+      }
+
+      items.forEach(function(it, idx){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hour-btn';
+        btn.dataset.level = it.lvl;
+        btn.setAttribute('aria-pressed', String(idx === 0));
+        var hSteady = Math.max(5, Math.min(46, Math.round((it.ws / 28) * 46)));
+        var hGust = Math.max(6, Math.min(48, Math.round((it.wg / 28) * 48)));
+        btn.innerHTML =
+          '<span class="hour-time">' + it.label + '</span>' +
+          '<span class="hour-bars" aria-hidden="true">' +
+            '<span class="hour-bar" style="height:' + hSteady + 'px"></span>' +
+            '<span class="hour-bar gust" style="height:' + hGust + 'px"></span>' +
+          '</span>' +
+          '<span class="hour-nums">' + it.ws + '/' + it.wg + '<small>mph</small></span>' +
+          '<span class="hour-pill">' + lvlWord[it.lvl] + '</span>';
+        btn.addEventListener('click', function(){ showDetail(idx); });
+        strip.appendChild(btn);
+      });
+      showDetail(0);
+    }
+
+    function applyForecast(data){
+      if (!data || !data.current) throw new Error('Current conditions unavailable');
       var w = data.current;
-      var staleField=data.stale;
-      var direction=document.getElementById('fieldBearing');
-      if(direction)direction.textContent=Math.round(w.wind_direction_10m)+'°';
-      var clock=document.getElementById('fieldObservation');
-      if(clock)clock.textContent=w.time.replace('T',' ')+' Michigan time';
-      window.dispatchEvent(new CustomEvent('lab:forecast-wind', { detail:w }));
+      var staleField = Boolean(data.stale);
+      if (data.timezone && activeLoc.key === 'geo') activeLoc.zone = data.timezone;
+
+      window.dispatchEvent(new CustomEvent('lab:forecast-wind', { detail: w }));
+
       var windMph = Math.round(w.wind_speed_10m);
       var gustMph = Math.round(w.wind_gusts_10m);
       var tempF = Math.round(w.temperature_2m);
-      var visibilityMi = Number(w.visibility||0) / 1609.344;
-      var precip = Number(w.precipitation||0);
-      var cloudRaw=Number(w.cloud_cover);
-      var cloudCover=Number.isFinite(cloudRaw)?Math.round(cloudRaw):(w.weather_code===3?100:(w.weather_code===2?75:(w.weather_code===1?35:0)));
-      window.wxCloudCover=Math.max(0,Math.min(100,cloudCover));
+      var bearing = Math.round(w.wind_direction_10m);
+      var fromDir = compass16(bearing);
+      var towardDir = compass16((bearing + 180) % 360);
+      var spread = Math.max(0, gustMph - windMph);
+      var visibilityMi = Number(w.visibility || 0) / 1609.344;
+      var precip = Number(w.precipitation || 0);
+      var cloudRaw = Number(w.cloud_cover);
+      var cloudCover = Number.isFinite(cloudRaw) ? Math.round(cloudRaw) : (w.weather_code === 3 ? 100 : (w.weather_code === 2 ? 75 : (w.weather_code === 1 ? 35 : 0)));
+      window.wxCloudCover = Math.max(0, Math.min(100, cloudCover));
 
-      var elW = document.getElementById('wxWind'); if(elW) elW.innerHTML = windMph + '<small> mph</small>';
-      var elG = document.getElementById('wxGust'); if(elG) elG.innerHTML = gustMph + '<small> mph</small>';
-      var elT = document.getElementById('wxTemp'); if(elT) elT.innerHTML = tempF + '<small>°F</small>';
+      /* Core telemetry */
+      var elW = document.getElementById('wxWind'); if (elW) elW.innerHTML = windMph + '<small> mph</small>';
+      var elG = document.getElementById('wxGust'); if (elG) elG.innerHTML = gustMph + '<small> mph</small>';
+      var elT = document.getElementById('wxTemp'); if (elT) elT.innerHTML = tempF + '<small>°F</small>';
+      var elB = document.getElementById('fieldBearing'); if (elB) elB.textContent = bearing + '° ' + fromDir;
+      var elClock = document.getElementById('fieldObservation');
+      if (elClock) elClock.textContent = w.time.replace('T', ' ') + (activeLoc.key === 'geo' ? ' local' : ' Michigan time');
 
+      /* Glance bar & compass */
+      var elGW = document.getElementById('wxGlanceWind'); if (elGW) elGW.innerHTML = windMph + '<small> mph</small>';
+      var elGG = document.getElementById('wxGlanceGust'); if (elGG) elGG.innerHTML = gustMph + '<small> mph</small>';
+      var elCS = document.getElementById('compassSpeed'); if (elCS) elCS.textContent = String(windMph);
+      var vec = document.getElementById('windVectorGroup');
+      if (vec) vec.style.transform = 'rotate(' + bearing + 'deg)';
+      var elDH = document.getElementById('wxDirHeadline');
+      if (elDH) elDH.textContent = 'From ' + fromDir + ' (' + bearing + '°)';
+      var elDS = document.getElementById('wxDirSub');
+      if (elDS) elDS.textContent = 'Blowing toward ' + towardDir + '. Launch into ' + fromDir + ' so your return-to-home has a tailwind.';
+
+      var chopTag = document.getElementById('wxChopTag');
+      if (chopTag) {
+        chopTag.textContent = spread >= 9 ? 'Gusty · +' + spread + ' mph spread'
+          : spread >= 5 ? 'Moderate chop · +' + spread + ' mph'
+          : 'Smooth air · +' + spread + ' mph';
+      }
+
+      var elA10 = document.getElementById('alt10Val'); if (elA10) elA10.textContent = windMph + ' mph';
+      var elAG = document.getElementById('altGustVal'); if (elAG) elAG.textContent = gustMph + ' mph';
+      setBar('alt10Bar', windMph);
+      setBar('altGustBar', gustMph);
+
+      /* Estimate 80m if hourly missing, will be replaced with exact Open-Meteo 80m in renderHourly */
+      var est80 = Math.round(windMph * 1.38);
+      var elGA = document.getElementById('wxGlanceAlt'); if (elGA) elGA.innerHTML = est80 + '<small> mph</small>';
+      var elA80 = document.getElementById('alt80Val'); if (elA80) elA80.textContent = '~' + est80 + ' mph';
+      setBar('alt80Bar', est80);
+
+      /* Extra metric notes */
+      var elVis = document.getElementById('wxVis');
+      if (elVis) elVis.innerHTML = visibilityMi.toFixed(1) + '<small> mi</small>';
+      var elPN = document.getElementById('wxPrecipNote');
+      if (elPN) elPN.textContent = (precip >= 0.5 ? 'Active rain · ' : precip > 0 ? 'Light mist/drizzle · ' : 'Dry · ') + Math.round(Number.isFinite(window.wxCloudOverride) ? window.wxCloudOverride : window.wxCloudCover) + '% cloud cover.';
+      var elGN = document.getElementById('wxGustNote');
+      if (elGN) elGN.textContent = spread > 0 ? '+' + spread + ' mph above steady wind.' : 'Steady flow with minimal gust spikes.';
+      var elWN = document.getElementById('wxWindNote');
+      if (elWN) elWN.textContent = windMph >= 18 ? 'Above 18 mph hold ceiling.' : windMph >= 12 ? 'Moderate push on gimbal and battery.' : 'Inside the 0–11 mph ideal band.';
+      var elTN = document.getElementById('wxTempNote');
+      if (elTN) {
+        elTN.textContent = tempF <= 32 ? 'Freezing — pre-warm packs and watch for prop icing.'
+          : tempF <= 48 ? 'Cool air — warm batteries and expect faster voltage drop.'
+          : tempF >= 90 ? 'Hot air — watch motor and battery temps between packs.'
+          : 'Comfortable LiPo operating range.';
+      }
+
+      /* Verdict state */
+      var deck = document.getElementById('wxDeck');
       var dot = document.getElementById('wxDot');
+      var pill = document.getElementById('wxVerdictPill');
+      var title = document.getElementById('wxVerdictTitle');
+      var summary = document.getElementById('wxSummary');
       var stateText = document.getElementById('wxStateText');
       var advisoryLine = document.getElementById('wxAdvisoryLine');
       var sourceLine = document.getElementById('wxSourceLine');
+      var locLabel = document.getElementById('wxLocLabel');
+      if (locLabel) locLabel.textContent = 'Live weather model · ' + activeLoc.name;
 
-      if (windMph >= 18 || gustMph >= 18 || visibilityMi < 3 || precip >= 0.5) {
-        if (stateText) stateText.textContent = 'Unfavorable';
+      var level = evaluateFlight(windMph, gustMph, visibilityMi, precip);
+      var shownCloud = Number.isFinite(window.wxCloudOverride) ? window.wxCloudOverride : window.wxCloudCover;
+
+      if (level === 'red') {
+        if (deck) deck.dataset.state = 'red';
         if (dot) dot.className = 'status-dot red';
+        if (pill) pill.textContent = 'HOLD FLIGHT';
+        if (stateText) stateText.textContent = 'Unfavorable';
+        if (title) title.innerHTML = 'Hold — <em>stay grounded.</em>';
+        if (summary) {
+          summary.textContent = visibilityMi < 3
+            ? 'Model visibility is below the 3-mile Part 107 minimum (' + visibilityMi.toFixed(1) + ' mi). Wait for clearer air.'
+            : precip >= 0.5
+              ? 'Active precipitation is in the model. Keep the airframe dry and re-check once the rain passes.'
+              : 'Wind is ' + windMph + ' mph steady from ' + fromDir + ' with gusts to ' + gustMph + ' mph — over our 18 mph hold ceiling.';
+        }
         if (advisoryLine) advisoryLine.textContent = visibilityMi < 3
-          ? 'MODEL VISIBILITY BELOW 3MI · HOLD FLIGHT · VERIFY ON SITE'
+          ? 'MODEL VISIBILITY BELOW 3 MI · HOLD FLIGHT · VERIFY ON SITE'
           : precip >= 0.5
             ? 'ACTIVE PRECIPITATION · HOLD FLIGHT · PROTECT AIRFRAME'
-            : 'GUSTS TO ' + gustMph + 'MPH · GROUND AIRCRAFT · CHECK AGAIN LATER';
-      } else if (windMph >= 12 || gustMph >= 14 || visibilityMi < 5 || precip > 0) {
-        if (stateText) stateText.textContent = 'Marginal';
+            : 'GUSTS TO ' + gustMph + ' MPH · GROUND AIRCRAFT · CHECK AGAIN LATER';
+      } else if (level === 'yellow') {
+        if (deck) deck.dataset.state = 'yellow';
         if (dot) dot.className = 'status-dot yellow';
-        if (advisoryLine) advisoryLine.textContent = 'GUSTS TO ' + gustMph + 'MPH · ' + visibilityMi.toFixed(1) + 'MI MODEL VISIBILITY · VERIFY ON SITE';
+        if (pill) pill.textContent = 'MARGINAL';
+        if (stateText) stateText.textContent = 'Marginal';
+        if (title) title.innerHTML = 'Flyable — <em>watch the gusts.</em>';
+        if (summary) {
+          summary.textContent = windMph + ' mph steady from ' + fromDir + ' with gusts to ' + gustMph + ' mph (' + visibilityMi.toFixed(1) + ' mi vis). Expect active gimbal correction and save battery for the trip back.';
+        }
+        if (advisoryLine) advisoryLine.textContent = 'GUSTS TO ' + gustMph + ' MPH · ' + visibilityMi.toFixed(1) + ' MI MODEL VISIBILITY · VERIFY ON SITE';
       } else {
-        if (stateText) stateText.textContent = 'Favorable';
+        if (deck) deck.dataset.state = 'green';
         if (dot) dot.className = 'status-dot green';
-        if (advisoryLine) advisoryLine.textContent = 'GUSTS TO ' + gustMph + 'MPH · ' + visibilityMi.toFixed(1) + 'MI MODEL VISIBILITY · NO MODEL ADVISORIES';
+        if (pill) pill.textContent = 'GO · FAVORABLE';
+        if (stateText) stateText.textContent = 'Favorable';
+        if (title) title.innerHTML = 'Yes — <em>good to fly.</em>';
+        if (summary) {
+          summary.textContent = windMph + ' mph steady from ' + fromDir + ' with gusts to ' + gustMph + ' mph and ' + visibilityMi.toFixed(1) + ' mi visibility. Clean air for smooth aerial moves.';
+        }
+        if (advisoryLine) advisoryLine.textContent = 'GUSTS TO ' + gustMph + ' MPH · ' + visibilityMi.toFixed(1) + ' MI MODEL VISIBILITY · NO MODEL ADVISORIES';
       }
-      var shownCloud=Number.isFinite(window.wxCloudOverride)?window.wxCloudOverride:window.wxCloudCover;
-      if(advisoryLine)advisoryLine.textContent+=' · '+Math.round(shownCloud)+'% CLOUD';
-      if(staleField){
-        if(stateText)stateText.textContent='Last available reading';
-        if(advisoryLine)advisoryLine.textContent='STALE MODEL DATA · VERIFY CURRENT CONDITIONS BEFORE FLIGHT';
-        if(dot)dot.className='status-dot yellow';
-      }
-      if(sourceLine) sourceLine.textContent = 'Open-Meteo forecast model · updated ' + new Date(w.time).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}) + ' · cloud cover shapes the scene, not the safety verdict · verify conditions and airspace on site.';
+      if (advisoryLine) advisoryLine.textContent += ' · ' + Math.round(shownCloud) + '% CLOUD';
 
-      /* WMO codes split into two intensities rather than one boolean. The
-         drizzle band (51/53/55), freezing drizzle (56/57) and the lightest
-         rain and showers read as a fine mist in the scene; everything from
-         moderate rain up gets the full downpour. Treating a 0.2 mm/h
-         drizzle and a thunderstorm as the same picture was overstating the
-         weather most of the time. */
+      if (staleField) {
+        if (deck) deck.dataset.state = 'yellow';
+        if (dot) dot.className = 'status-dot yellow';
+        if (pill) pill.textContent = 'STALE DATA';
+        if (stateText) stateText.textContent = 'Last available reading';
+        if (title) title.innerHTML = 'Stale read — <em>verify on site.</em>';
+        if (advisoryLine) advisoryLine.textContent = 'STALE MODEL DATA · VERIFY CURRENT CONDITIONS BEFORE FLIGHT';
+      }
+
+      highlightThresholdBand(level);
+
+      if (sourceLine) {
+        sourceLine.textContent = 'Open-Meteo forecast model (' + activeLoc.name + ') · updated ' +
+          new Date(w.time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) +
+          ' · cloud cover shapes the scene, not the safety verdict · verify conditions and airspace on site.';
+      }
+
+      /* WMO precipitation split: drizzle (1) vs rain (2) */
+      window.wxPrecip = 0;
+      window.isRainingLive = false;
       if (w.weather_code || precip > 0) {
         var DRIZZLE = [51,53,55,56,57,61,66,80];
         var RAIN    = [63,65,67,81,82,95,96,99];
         if (RAIN.indexOf(w.weather_code) !== -1 || precip >= 0.5) window.wxPrecip = 2;
         else if (DRIZZLE.indexOf(w.weather_code) !== -1 || precip > 0) window.wxPrecip = 1;
-        if (window.wxPrecip) window.isRainingLive = true;   // legacy flag
+        if (window.wxPrecip) window.isRainingLive = true;
       }
-      window.dispatchEvent(new Event('lab:weather-update'));
-    }).catch(function(){
-      var stateText=document.getElementById('wxStateText');
-      var advisoryLine=document.getElementById('wxAdvisoryLine');
-      if(stateText) stateText.textContent='Unavailable';
-      if(advisoryLine) advisoryLine.textContent='LIVE MODEL UNAVAILABLE · CHECK A SECOND WEATHER SOURCE BEFORE FLIGHT';
+
+      renderHourly(data);
+      updateSolarBadge();
+      window.dispatchEvent(new CustomEvent('lab:weather-update', { detail: activeLoc }));
+    }
+
+    function applyUnavailable(){
+      var deck = document.getElementById('wxDeck');
+      var dot = document.getElementById('wxDot');
+      var pill = document.getElementById('wxVerdictPill');
+      var title = document.getElementById('wxVerdictTitle');
+      var summary = document.getElementById('wxSummary');
+      var stateText = document.getElementById('wxStateText');
+      var advisoryLine = document.getElementById('wxAdvisoryLine');
+      var section = document.getElementById('hourlySection');
+      var head = document.getElementById('hourlyHead');
+      if (deck) deck.dataset.state = 'yellow';
+      if (dot) dot.className = 'status-dot yellow';
+      if (pill) pill.textContent = 'OFFLINE';
+      if (stateText) stateText.textContent = 'Unavailable';
+      if (title) title.innerHTML = 'Live model <em>unavailable.</em>';
+      if (summary) summary.textContent = 'Could not reach Open-Meteo right now. Check UAV Forecast, Windy, or NWS before launching.';
+      if (advisoryLine) advisoryLine.textContent = 'LIVE MODEL UNAVAILABLE · CHECK A SECOND WEATHER SOURCE BEFORE FLIGHT';
+      if (section) section.hidden = true;
+      if (head) head.hidden = true;
+      updateSolarBadge();
+    }
+
+    function fetchActive(force){
+      var isDefault = activeLoc.key === 'shelby' && !force;
+      var req = isDefault ? LaBFieldForecast.load() : LaBFieldForecast.load({ lat: activeLoc.lat, lon: activeLoc.lon, force: Boolean(force) });
+      return req.then(applyForecast).catch(applyUnavailable);
+    }
+
+    /* Cloud preview query param */
+    try {
+      var cloudPreview = new URL(location.href).searchParams.get('cloud');
+      if (cloudPreview !== null && Number.isFinite(Number(cloudPreview))) {
+        window.wxCloudOverride = Math.max(0, Math.min(100, Number(cloudPreview)));
+      }
+    } catch (e) {}
+
+    /* Location switcher + Refresh button */
+    var locStatus = document.getElementById('wxLocStatus');
+    function setLocMessage(msg){
+      if (!locStatus) return;
+      locStatus.textContent = msg || '';
+      locStatus.hidden = !msg;
+    }
+    function setPressedLoc(key){
+      document.querySelectorAll('.loc-btn').forEach(function(btn){
+        btn.setAttribute('aria-pressed', String(btn.dataset.loc === key));
+      });
+    }
+    document.querySelectorAll('.loc-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var target = btn.dataset.loc;
+        setLocMessage('');
+        if (target === 'shelby' || target === 'detroit') {
+          var preset = LOCATIONS[target];
+          activeLoc = { key: preset.key, name: preset.name, lat: preset.lat, lon: preset.lon, zone: preset.zone };
+          setPressedLoc(target);
+          fetchActive(false);
+          return;
+        }
+        if (target === 'geo') {
+          if (!navigator.geolocation) {
+            setLocMessage('Location access is not available in this browser.');
+            return;
+          }
+          setLocMessage('Asking browser for coordinates…');
+          navigator.geolocation.getCurrentPosition(function(pos){
+            var lat = Number(pos.coords.latitude.toFixed(3));
+            var lon = Number(pos.coords.longitude.toFixed(3));
+            var tz = 'America/Detroit';
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+            activeLoc = { key: 'geo', name: 'Your location (' + lat + '°, ' + lon + '°)', lat: lat, lon: lon, zone: tz };
+            setPressedLoc('geo');
+            setLocMessage('');
+            fetchActive(true);
+          }, function(){
+            setLocMessage('Location permission declined — staying on ' + activeLoc.name + '.');
+          }, { timeout: 8000 });
+        }
+      });
     });
-})();
 
-/* Field Station : procedural weather scene (100% client-side, no third-party calls)
-   Everything renders into a low-resolution buffer and is upscaled with
-   nearest-neighbour, so the whole scene stays on one honest pixel grid.
-   It reads the same numbers the card below it reports, and the same
-   green/amber/red thresholds, so the picture and the advisory can never
-   disagree. */
-(function(){
-  'use strict';
-  var cvs = document.getElementById('wxCanvas');
-  if (!cvs) return;
-  var ctx = cvs.getContext('2d');
+    var refreshBtn = document.getElementById('wxRefresh');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function(){
+        refreshBtn.textContent = 'Refreshing…';
+        fetchActive(true).finally(function(){ refreshBtn.textContent = 'Refresh reading'; });
+      });
+    }
 
-  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SCENE_ZONE='America/Detroit',SCENE_LAT=42.67,SCENE_LON=-83.03;
-  var sceneSlider=document.getElementById('wxTimeSlider');
-  var sceneClock=document.getElementById('wxSceneClock');
-  var scenePhaseEl=document.getElementById('wxScenePhase');
-  var sceneLiveBtn=document.querySelector('[data-wx-live]');
-  var sceneTest=document.getElementById('wxSceneTest');
-  var sceneLive=true,sceneMinute=720,sceneDay=null,sceneDate='',solarCacheKey='',solarCache=null;
+    window.__labActiveLoc = function(){ return activeLoc; };
+    updateSolarBadge();
+    fetchActive(false);
+  })();
 
-  function pad2(n){return String(n).padStart(2,'0')}
-  function sceneZoneParts(date){
-    var out={};
-    new Intl.DateTimeFormat('en-US',{timeZone:SCENE_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
-      .formatToParts(date).forEach(function(part){if(part.type!=='literal')out[part.type]=Number(part.value)});
-    return out;
-  }
-  function sceneISO(date){var p=sceneZoneParts(date);return p.year+'-'+pad2(p.month)+'-'+pad2(p.day)}
-  function minuteOf(date){var p=sceneZoneParts(date);return p.hour*60+p.minute}
-  function onSceneDate(value){
-    var p=sceneDate.split('-').map(Number),desired=Date.UTC(p[0],p[1]-1,p[2],Math.floor(value/60),value%60,0),stamp=desired;
-    for(var i=0;i<2;i++){var seen=sceneZoneParts(new Date(stamp));stamp+=desired-Date.UTC(seen.year,seen.month-1,seen.day,seen.hour,seen.minute,seen.second)}
-    return new Date(stamp);
-  }
-  function fmtMinute(value){var h=Math.floor(value/60),m=value%60,ap=h>=12?'PM':'AM';return ((h+11)%12+1)+':'+pad2(m)+' '+ap}
-  function syncSceneDay(){
-    var next=sceneISO(new Date());
-    if(next!==sceneDate){sceneDate=next;sceneDay=window.LaBSun&&LaBSun.getDay(sceneDate,SCENE_LAT,SCENE_LON);solarCacheKey=''}
-  }
-  function solarScene(){
+  /* Field Station : procedural weather scene (100% client-side, no third-party calls)
+     Everything renders into a low-resolution buffer and is upscaled with
+     nearest-neighbour, so the whole scene stays on one honest pixel grid.
+     It reads the same numbers the readout reports and the same green/amber/red
+     thresholds, so the picture and the advisory can never disagree. */
+  (function(){
+    'use strict';
+    var cvs = document.getElementById('wxCanvas');
+    if (!cvs) return;
+    var ctx = cvs.getContext('2d');
+    var stageEl = document.getElementById('wxSceneStage');
+
+    var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SCENE_ZONE = 'America/Detroit', SCENE_LAT = 42.67, SCENE_LON = -83.03;
+    var sceneSlider = document.getElementById('wxTimeSlider');
+    var sceneClock = document.getElementById('wxSceneClock');
+    var scenePhaseEl = document.getElementById('wxScenePhase');
+    var sceneLiveBtn = document.querySelector('[data-wx-live]');
+    var sceneTest = document.getElementById('wxSceneTest');
+    var sceneLive = true, sceneMinute = 720, sceneDay = null, sceneDate = '', solarCacheKey = '', solarCache = null;
+
+    function syncLocation(){
+      if (typeof window.__labActiveLoc === 'function') {
+        var loc = window.__labActiveLoc();
+        if (loc && (loc.lat !== SCENE_LAT || loc.lon !== SCENE_LON || loc.zone !== SCENE_ZONE)) {
+          SCENE_LAT = loc.lat;
+          SCENE_LON = loc.lon;
+          SCENE_ZONE = loc.zone || 'America/Detroit';
+          sceneDate = '';
+          solarCacheKey = '';
+        }
+      }
+    }
+
+    function pad2(n){ return String(n).padStart(2, '0'); }
+    function sceneZoneParts(date){
+      var out = {};
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: SCENE_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      }).formatToParts(date).forEach(function(part){
+        if (part.type !== 'literal') out[part.type] = Number(part.value);
+      });
+      return out;
+    }
+    function sceneISO(date){ var p = sceneZoneParts(date); return p.year + '-' + pad2(p.month) + '-' + pad2(p.day); }
+    function minuteOf(date){ var p = sceneZoneParts(date); return p.hour * 60 + p.minute; }
+    function onSceneDate(value){
+      var p = sceneDate.split('-').map(Number);
+      var desired = Date.UTC(p[0], p[1] - 1, p[2], Math.floor(value / 60), value % 60, 0);
+      var stamp = desired;
+      for (var i = 0; i < 2; i++) {
+        var seen = sceneZoneParts(new Date(stamp));
+        stamp += desired - Date.UTC(seen.year, seen.month - 1, seen.day, seen.hour, seen.minute, seen.second);
+      }
+      return new Date(stamp);
+    }
+    function fmtMinute(value){ var h = Math.floor(value / 60), m = value % 60, ap = h >= 12 ? 'PM' : 'AM'; return ((h + 11) % 12 + 1) + ':' + pad2(m) + ' ' + ap; }
+    function syncSceneDay(){
+      syncLocation();
+      var next = sceneISO(new Date());
+      if (next !== sceneDate) {
+        sceneDate = next;
+        sceneDay = window.LaBSun && LaBSun.getDay(sceneDate, SCENE_LAT, SCENE_LON);
+        solarCacheKey = '';
+      }
+    }
+    function solarScene(){
+      syncSceneDay();
+      var cacheKey = sceneDate + '|' + sceneMinute + '|' + SCENE_LAT + '|' + SCENE_LON;
+      if (solarCache && cacheKey === solarCacheKey) return solarCache;
+      var moment = onSceneDate(sceneMinute);
+      var pos = window.LaBSun ? LaBSun.position(moment, SCENE_LAT, SCENE_LON) : { elevation: 20, azimuth: 180 };
+      var phase = sceneDay && window.LaBSun ? LaBSun.phaseAt(moment, sceneDay) : (sceneMinute < 360 || sceneMinute > 1260 ? 'night' : 'daylight');
+      var moonInfo = window.LaBSun && LaBSun.moonPhase ? LaBSun.moonPhase(moment) : null;
+      var moonArc = moonInfo && sceneDay && LaBSun.moonArc ? LaBSun.moonArc(sceneMinute, minuteOf(sceneDay.solarNoon), moonInfo.fraction) : null;
+      var moonVisible = !!(moonInfo && moonArc && moonArc.aboveHorizon && moonInfo.illumination > 0.018);
+      var nightness = clamp((-pos.elevation + 1) / 8, 0, 1);
+      solarCacheKey = cacheKey;
+      solarCache = { moment: moment, pos: pos, phase: phase, nightness: nightness, moon: { info: moonInfo, arc: moonArc, visible: moonVisible } };
+      return solarCache;
+    }
+    function updateSceneControls(){
+      syncLocation();
+      if (sceneLive) sceneMinute = minuteOf(new Date());
+      if (sceneSlider) sceneSlider.value = String(sceneMinute);
+      var solar = solarScene();
+      var names = {
+        'night': 'Night', 'blue-dawn': 'Dawn blue', 'golden-morning': 'Morning gold',
+        'daylight': 'Daylight', 'golden-evening': 'Evening gold', 'blue-dusk': 'Dusk blue'
+      };
+      if (sceneClock) sceneClock.textContent = (sceneLive ? 'Now · ' : '') + fmtMinute(sceneMinute);
+      if (scenePhaseEl) scenePhaseEl.textContent = (names[solar.phase] || solar.phase) + ' · ' + cloudCharacter(cloudCover());
+      if (stageEl) {
+        stageEl.dataset.phase = solar.phase;
+        stageEl.dataset.sun = solar.pos.elevation >= -0.8 ? 'visible' : 'hidden';
+        stageEl.dataset.moon = solar.moon.visible ? 'visible' : 'hidden';
+        stageEl.dataset.moonPhase = solar.moon.info ? solar.moon.info.label.toLowerCase().replace(/\s+/g, '-') : 'unknown';
+        stageEl.dataset.moonIllumination = solar.moon.info ? String(Math.round(solar.moon.info.illumination * 100)) : '0';
+        stageEl.dataset.moonProgress = solar.moon.arc ? solar.moon.arc.progress.toFixed(3) : '0';
+        stageEl.dataset.cloud = cloudCharacter(cloudCover());
+        stageEl.dataset.cloudCover = String(Math.round(cloudCover()));
+        stageEl.dataset.cloudTransmission = cloudTransmission().toFixed(3);
+        stageEl.style.setProperty('--wx-nightness', solar.nightness.toFixed(3));
+      }
+      if (sceneLiveBtn) sceneLiveBtn.setAttribute('aria-pressed', String(sceneLive));
+      skyKey = '';
+      queueRender();
+    }
+    if (sceneSlider) sceneSlider.addEventListener('input', function(){ sceneLive = false; sceneMinute = Number(this.value); updateSceneControls(); });
+    if (sceneLiveBtn) sceneLiveBtn.addEventListener('click', function(){ sceneLive = true; updateSceneControls(); });
+    if (sceneTest) sceneTest.addEventListener('toggle', function(){ if (!this.open && !sceneLive) { sceneLive = true; updateSceneControls(); } });
+    window.labSceneSetTime = function(value){ sceneLive = false; sceneMinute = Math.max(0, Math.min(1439, Number(value) || 0)); updateSceneControls(); };
     syncSceneDay();
-    var cacheKey=sceneDate+'|'+sceneMinute;
-    if(solarCache&&cacheKey===solarCacheKey)return solarCache;
-    var moment=onSceneDate(sceneMinute);
-    var pos=window.LaBSun?LaBSun.position(moment,SCENE_LAT,SCENE_LON):{elevation:20,azimuth:180};
-    var phase=sceneDay&&window.LaBSun?LaBSun.phaseAt(moment,sceneDay):(sceneMinute<360||sceneMinute>1260?'night':'daylight');
-    var moonInfo=window.LaBSun&&LaBSun.moonPhase?LaBSun.moonPhase(moment):null;
-    var moonArc=moonInfo&&sceneDay&&LaBSun.moonArc?LaBSun.moonArc(sceneMinute,minuteOf(sceneDay.solarNoon),moonInfo.fraction):null;
-    var moonVisible=!!(moonInfo&&moonArc&&moonArc.aboveHorizon&&moonInfo.illumination>.018);
-    var nightness=clamp((-pos.elevation+1)/8,0,1);
-    solarCacheKey=cacheKey;solarCache={moment:moment,pos:pos,phase:phase,nightness:nightness,moon:{info:moonInfo,arc:moonArc,visible:moonVisible}};return solarCache;
-  }
-  function updateSceneControls(){
-    if(sceneLive)sceneMinute=minuteOf(new Date());
-    if(sceneSlider)sceneSlider.value=String(sceneMinute);
-    var solar=solarScene(),names={'night':'Night','blue-dawn':'Dawn blue','golden-morning':'Morning gold','daylight':'Daylight','golden-evening':'Evening gold','blue-dusk':'Dusk blue'};
-    if(sceneClock)sceneClock.textContent=(sceneLive?'Now · ':'')+fmtMinute(sceneMinute);
-    if(scenePhaseEl)scenePhaseEl.textContent=(names[solar.phase]||solar.phase)+' · '+cloudCharacter(cloudCover());
-    var stage=document.getElementById('wxSceneStage');if(stage){
-      stage.dataset.phase=solar.phase;
-      stage.dataset.sun=solar.pos.elevation>=-0.8?'visible':'hidden';
-      stage.dataset.moon=solar.moon.visible?'visible':'hidden';
-      stage.dataset.moonPhase=solar.moon.info?solar.moon.info.label.toLowerCase().replace(/\s+/g,'-'):'unknown';
-      stage.dataset.moonIllumination=solar.moon.info?String(Math.round(solar.moon.info.illumination*100)):'0';
-      stage.dataset.moonProgress=solar.moon.arc?solar.moon.arc.progress.toFixed(3):'0';
-      stage.dataset.cloud=cloudCharacter(cloudCover());
-      stage.dataset.cloudCover=String(Math.round(cloudCover()));
-      stage.dataset.cloudTransmission=cloudTransmission().toFixed(3);
-      stage.style.setProperty('--wx-nightness',solar.nightness.toFixed(3));
+    sceneMinute = minuteOf(new Date());
+
+    var windSpeed = 8, windGust = 11, tempF = 74;
+
+    function readCard(){
+      var w = document.getElementById('wxWind');
+      var g = document.getElementById('wxGust');
+      var t = document.getElementById('wxTemp');
+      if (w) { var pw = parseInt(w.textContent, 10); if (!isNaN(pw)) windSpeed = pw; }
+      if (g) { var pg = parseInt(g.textContent, 10); if (!isNaN(pg)) windGust = pg; }
+      if (t) { var pt = parseInt(t.textContent, 10); if (!isNaN(pt)) tempF = pt; }
     }
-    if(sceneLiveBtn)sceneLiveBtn.setAttribute('aria-pressed',String(sceneLive));
-    skyKey='';queueRender();
-  }
-  if(sceneSlider)sceneSlider.addEventListener('input',function(){sceneLive=false;sceneMinute=Number(this.value);updateSceneControls()});
-  if(sceneLiveBtn)sceneLiveBtn.addEventListener('click',function(){sceneLive=true;updateSceneControls()});
-  if(sceneTest)sceneTest.addEventListener('toggle',function(){if(!this.open&&!sceneLive){sceneLive=true;updateSceneControls()}});
-  window.labSceneSetTime=function(value){sceneLive=false;sceneMinute=Math.max(0,Math.min(1439,Number(value)||0));updateSceneControls()};
-  syncSceneDay();sceneMinute=minuteOf(new Date());
 
-  /* ---------------------------------------------------------------
-     Live values, read straight off the card so there is one source
-     of truth for the numbers.
-     --------------------------------------------------------------- */
-  var windSpeed = 8, windGust = 11, tempF = 74;
-
-  function readCard(){
-    var w = document.getElementById('wxWind');
-    var g = document.getElementById('wxGust');
-    var t = document.getElementById('wxTemp');
-    if (w){ var pw = parseInt(w.textContent, 10); if (!isNaN(pw)) windSpeed = pw; }
-    if (g){ var pg = parseInt(g.textContent, 10); if (!isNaN(pg)) windGust  = pg; }
-    if (t){ var pt = parseInt(t.textContent, 10); if (!isNaN(pt)) tempF     = pt; }
-  }
-
-  // 0 dry, 1 drizzle, 2 rain. window.wxPrecip is set by the live fetch above.
-  function precip(){
-    if (typeof window.wxPrecip === 'number') return window.wxPrecip;
-    return window.isRainingLive ? 2 : 0;          // legacy flag
-  }
-  function cloudCover(){return clamp(Number.isFinite(window.wxCloudOverride)?window.wxCloudOverride:(Number(window.wxCloudCover)||0),0,100)}
-  function cloudCharacter(value){
-    if(value>=85)return 'overcast';
-    if(value>=60)return 'heavily filtered';
-    if(value>=30)return 'broken cloud';
-    if(value>=12)return 'light cloud';
-    return 'clear';
-  }
-  function cloudTransmission(){return clamp(1-cloudCover()/100*.92,.08,1)}
-
-  // Same thresholds as the advisory card. Never diverge these.
-  function status(){
-    if (windSpeed >= 18 || windGust >= 18) return 'red';
-    if (windSpeed >= 12 || windGust >= 14) return 'yellow';
-    return 'green';
-  }
-
-  var toggleRainBtn = document.getElementById('toggleRainBtn');
-  if (toggleRainBtn){
-    var LABELS = ['<span>Simulate Rain &#127782;</span>',
-                  '<span>Heavier Rain &#127783;</span>',
-                  '<span>Sun Mode &#9728;&#65039;</span>'];
-    window.wxPrecip = precip();
-    toggleRainBtn.addEventListener('click', function(){
-      window.wxPrecip = (precip() + 1) % 3;
-      this.classList.toggle('active', window.wxPrecip > 0);
-      this.innerHTML = LABELS[window.wxPrecip];
-    });
-  }
-
-  function lerp(a, b, t){ return a + (b - a) * t; }
-  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
-
-  /* ---------------------------------------------------------------
-     Theme tokens. Resolved through a 1x1 scratch canvas so any CSS
-     colour form works, and flushed whenever the theme switches.
-     --------------------------------------------------------------- */
-  var probe = document.createElement('canvas'); probe.width = probe.height = 1;
-  var pctx = probe.getContext('2d', { willReadFrequently: true });
-  var tokens = {};
-
-  function rgb(name){
-    if (tokens[name]) return tokens[name];
-    var val = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
-    pctx.clearRect(0, 0, 1, 1);
-    pctx.fillStyle = '#000'; pctx.fillStyle = val;
-    pctx.fillRect(0, 0, 1, 1);
-    var d = pctx.getImageData(0, 0, 1, 1).data;
-    return (tokens[name] = [d[0], d[1], d[2]]);
-  }
-  function css(name, a){
-    var c = rgb(name);
-    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a === undefined ? 1 : a) + ')';
-  }
-  function mixRGB(a,b,t){return [Math.round(lerp(a[0],b[0],t)),Math.round(lerp(a[1],b[1],t)),Math.round(lerp(a[2],b[2],t))]}
-  function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
-  // The palette ships one warm accent, so amber and red are derived here.
-  function statusRGB(){
-    var s = status();
-    if (s === 'green') return rgb('--good');
-    if (s === 'yellow') return [224, 168, 71];
-    return [210, 96, 63];
-  }
-  function statusCSS(a){
-    var c = statusRGB();
-    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a === undefined ? 1 : a) + ')';
-  }
-
-  if (window.MutationObserver){
-    new MutationObserver(function(){ tokens = {}; skyKey = ''; })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  }
-
-  /* ---------------------------------------------------------------
-     Gust engine.
-     Real gusts arrive in bursts with genuine lulls between them. A
-     fixed interval reads as a machine, so the gap is re-rolled every
-     time: mostly ordinary, sometimes a long quiet stretch, sometimes
-     a quick second punch on the tail of the first.
-     --------------------------------------------------------------- */
-  var gustEnv = 0, gustClock = 0, gustNext = 4, gustWob = 0, gustFired = 0;
-
-  function updateGust(dt){
-    gustWob += dt;
-    var headroom = Math.max(0, windGust - windSpeed);
-    if (headroom < 1.5){ gustEnv *= 0.94; return; }
-
-    gustClock += dt;
-    if (gustClock > gustNext){
-      gustClock = 0;
-      var busy = clamp(headroom / 16, 0, 1);
-      var r = Math.random();
-      if (r < 0.20)      gustNext = lerp(11, 6, busy) + Math.random() * 5;   // lull
-      else if (r < 0.85) gustNext = lerp(6.5, 3, busy) + Math.random() * 3;  // ordinary
-      else               gustNext = 0.9 + Math.random() * 0.7;               // double punch
-      gustEnv = 0.7 + Math.random() * 0.3;
-      gustFired++;
+    function precip(){
+      if (typeof window.wxPrecip === 'number') return window.wxPrecip;
+      return window.isRainingLive ? 2 : 0;
     }
-    gustEnv *= 0.975;
-  }
+    function cloudCover(){ return clamp(Number.isFinite(window.wxCloudOverride) ? window.wxCloudOverride : (Number(window.wxCloudCover) || 0), 0, 100); }
+    function cloudCharacter(value){
+      if (value >= 85) return 'overcast';
+      if (value >= 60) return 'heavily filtered';
+      if (value >= 30) return 'broken cloud';
+      if (value >= 12) return 'light cloud';
+      return 'clear';
+    }
+    function cloudTransmission(){ return clamp(1 - cloudCover() / 100 * 0.92, 0.08, 1); }
 
-  function gustNow(){
-    var headroom = Math.max(0, windGust - windSpeed);
-    // buffeting wobble on the decay, so a gust shakes rather than ramps
-    var wob = 1 + 0.22 * Math.sin(gustWob * 9.3) * gustEnv;
-    return clamp(gustEnv * wob, 0, 1.2) * clamp(headroom / 12, 0, 1);
-  }
+    function status(){
+      if (windSpeed >= 18 || windGust >= 18) return 'red';
+      if (windSpeed >= 12 || windGust >= 14) return 'yellow';
+      return 'green';
+    }
 
-  /* ---------------------------------------------------------------
-     Buffers
-     --------------------------------------------------------------- */
-  var buf = document.createElement('canvas');
-  var b = buf.getContext('2d');
-  var sky = document.createElement('canvas');
-  var skyKey = '';
-  var BIT = 4, BW = 0, BH = 0, GROUND = 0, W = 0, H = 0, dpr = 1;
+    function lerp(a, b, t){ return a + (b - a) * t; }
+    function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
 
-  var BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+    /* Read scene tokens from #wxSceneStage so pixel art stays bright on the dark studio deck */
+    var probe = document.createElement('canvas'); probe.width = probe.height = 1;
+    var pctx = probe.getContext('2d', { willReadFrequently: true });
+    var tokens = {};
 
-  function px(x, y, w, h, style){
-    b.fillStyle = style;
-    b.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
-  }
+    function rgb(name){
+      if (tokens[name]) return tokens[name];
+      var host = stageEl || document.documentElement;
+      var val = getComputedStyle(host).getPropertyValue(name).trim() || '#f3eee2';
+      pctx.clearRect(0, 0, 1, 1);
+      pctx.fillStyle = '#000'; pctx.fillStyle = val;
+      pctx.fillRect(0, 0, 1, 1);
+      var d = pctx.getImageData(0, 0, 1, 1).data;
+      return (tokens[name] = [d[0], d[1], d[2]]);
+    }
+    function css(name, a){
+      var c = rgb(name);
+      return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a === undefined ? 1 : a) + ')';
+    }
+    function mixRGB(a, b, t){ return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))]; }
+    function rgba(c, a){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+    function statusRGB(){
+      var s = status();
+      if (s === 'green') return rgb('--good');
+      if (s === 'yellow') return [229, 173, 72];
+      return [227, 113, 88];
+    }
+    function statusCSS(a){
+      var c = statusRGB();
+      return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a === undefined ? 1 : a) + ')';
+    }
 
-  /* Dithered sky + ground tone. Static for a given state, so it is
-     built once and blitted, not recomputed per frame. */
-  function buildSky(){
-    var solar=solarScene(),phase=solar.phase,cloud=cloudCover()/100;
-    var key = status() + '|' + precip() + '|' + Math.round(cloudCover()) + '|' + phase + '|' + Math.round(solar.pos.elevation*2) + '|' + BW + 'x' + BH + '|' +
-              (document.documentElement.getAttribute('data-theme') || 'dark');
-    if (key === skyKey) return;
-    skyKey = key;
+    var gustEnv = 0, gustClock = 0, gustNext = 4, gustWob = 0;
 
-    var sc = sky.getContext('2d');
-    sc.clearRect(0, 0, BW, BH);
-    var img = sc.createImageData(BW, BH);
-    var d = img.data;
-    var wet = precip() > 0;
-    var tint = wet ? rgb('--sky') : statusRGB();
-    if(phase==='night')tint=rgb('--sky');
-    else if(phase==='blue-dawn'||phase==='blue-dusk')tint=rgb('--sky');
-    else if(phase==='golden-morning'||phase==='golden-evening')tint=rgb('--accent');
-    if(cloud>.35)tint=mixRGB(tint,[125,143,154],clamp((cloud-.35)/.65,0,1));
+    function updateGust(dt){
+      gustWob += dt;
+      var headroom = Math.max(0, windGust - windSpeed);
+      if (headroom < 1.5) { gustEnv *= 0.94; return; }
+      gustClock += dt;
+      if (gustClock > gustNext) {
+        gustClock = 0;
+        var busy = clamp(headroom / 16, 0, 1);
+        var r = Math.random();
+        if (r < 0.20)      gustNext = lerp(11, 6, busy) + Math.random() * 5;
+        else if (r < 0.85) gustNext = lerp(6.5, 3, busy) + Math.random() * 3;
+        else               gustNext = 0.9 + Math.random() * 0.7;
+        gustEnv = 0.7 + Math.random() * 0.3;
+      }
+      gustEnv *= 0.975;
+    }
 
-    for (var y = 0; y < BH; y++){
-      for (var x = 0; x < BW; x++){
-        var i = (y * BW + x) * 4;
-        if (y < GROUND){
-          var t = y / GROUND;
-          var dens = Math.pow(t, 4.5) * (wet ? 7 : 5);
-          // The floor matters: without it the zero-threshold cell of every
-          // 4x4 block lights even at density ~0, painting a regular lattice
-          // of dots across the whole sky.
-          if (dens > 0.9 && dens > BAYER[y & 3][x & 3]){
-            d[i] = tint[0]; d[i+1] = tint[1]; d[i+2] = tint[2];
-            d[i+3] = phase==='night'?34:(wet ? 30 : 24);
+    function gustNow(){
+      var headroom = Math.max(0, windGust - windSpeed);
+      var wob = 1 + 0.22 * Math.sin(gustWob * 9.3) * gustEnv;
+      return clamp(gustEnv * wob, 0, 1.2) * clamp(headroom / 12, 0, 1);
+    }
+
+    var buf = document.createElement('canvas');
+    var b = buf.getContext('2d');
+    var sky = document.createElement('canvas');
+    var skyKey = '';
+    var BIT = 4, BW = 0, BH = 0, GROUND = 0, W = 0, H = 0, dpr = 1;
+    var BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+
+    function px(x, y, w, h, style){
+      b.fillStyle = style;
+      b.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+    }
+
+    function buildSky(){
+      var solar = solarScene(), phase = solar.phase, cloud = cloudCover() / 100;
+      var key = status() + '|' + precip() + '|' + Math.round(cloudCover()) + '|' + phase + '|' + Math.round(solar.pos.elevation * 2) + '|' + BW + 'x' + BH;
+      if (key === skyKey) return;
+      skyKey = key;
+
+      var sc = sky.getContext('2d');
+      sc.clearRect(0, 0, BW, BH);
+      var img = sc.createImageData(BW, BH);
+      var d = img.data;
+      var wet = precip() > 0;
+      var tint = wet ? rgb('--sky') : statusRGB();
+      if (phase === 'night' || phase === 'blue-dawn' || phase === 'blue-dusk') tint = rgb('--sky');
+      else if (phase === 'golden-morning' || phase === 'golden-evening') tint = rgb('--accent');
+      if (cloud > 0.35) tint = mixRGB(tint, [125, 143, 154], clamp((cloud - 0.35) / 0.65, 0, 1));
+
+      for (var y = 0; y < BH; y++) {
+        for (var x = 0; x < BW; x++) {
+          var i = (y * BW + x) * 4;
+          if (y < GROUND) {
+            var t = y / GROUND;
+            var dens = Math.pow(t, 4.5) * (wet ? 7 : 5);
+            if (dens > 0.9 && dens > BAYER[y & 3][x & 3]) {
+              d[i] = tint[0]; d[i + 1] = tint[1]; d[i + 2] = tint[2];
+              d[i + 3] = phase === 'night' ? 34 : (wet ? 30 : 24);
+            }
+          }
+        }
+      }
+      sc.putImageData(img, 0, 0);
+
+      var top = [94, 151, 177], bottom = [178, 190, 176], topAlpha = 0.22, bottomAlpha = 0.12;
+      if (phase === 'golden-morning' || phase === 'golden-evening') {
+        top = [75, 112, 142]; bottom = [214, 132, 78]; topAlpha = 0.34; bottomAlpha = 0.28;
+      } else if (phase === 'blue-dawn' || phase === 'blue-dusk') {
+        top = [35, 62, 94]; bottom = [116, 91, 107]; topAlpha = 0.38 + solar.nightness * 0.24; bottomAlpha = 0.28 + solar.nightness * 0.18;
+      } else if (phase === 'night') {
+        top = [8, 19, 37]; bottom = [27, 43, 68]; topAlpha = 0.72; bottomAlpha = 0.52;
+      }
+      if (wet) {
+        top = mixRGB(top, rgb('--sky'), 0.58); bottom = mixRGB(bottom, rgb('--sky'), 0.62);
+        topAlpha = Math.min(0.78, topAlpha + 0.08); bottomAlpha = Math.min(0.64, bottomAlpha + 0.08);
+      }
+      if (cloud > 0) {
+        var cloudTop = phase === 'night' ? [15, 28, 46] : [78, 101, 118];
+        var cloudBottom = phase === 'night' ? [39, 52, 67] : [128, 143, 151];
+        top = mixRGB(top, cloudTop, cloud * 0.9); bottom = mixRGB(bottom, cloudBottom, cloud * 0.92);
+        topAlpha = Math.min(0.82, topAlpha + cloud * 0.2); bottomAlpha = Math.min(0.7, bottomAlpha + cloud * 0.18);
+      }
+      var skyWash = sc.createLinearGradient(0, 0, 0, GROUND);
+      skyWash.addColorStop(0, rgba(top, topAlpha));
+      skyWash.addColorStop(1, rgba(bottom, bottomAlpha));
+      sc.globalCompositeOperation = 'destination-over';
+      sc.fillStyle = skyWash;
+      sc.fillRect(0, 0, BW, GROUND);
+      sc.globalCompositeOperation = 'source-over';
+      if (cloud > 0.12 && cloud < 0.88) {
+        var veil = rgba(phase === 'night' ? [67, 82, 101] : [174, 187, 192], 0.06 + cloud * 0.11);
+        sc.fillStyle = veil;
+        [[0.22, 0.22, 0.27, 0.075], [0.68, 0.32, 0.34, 0.09], [0.48, 0.12, 0.23, 0.06]].forEach(function(bank){
+          sc.beginPath();
+          sc.ellipse(BW * bank[0], GROUND * bank[1], BW * bank[2], GROUND * bank[3], 0, 0, Math.PI * 2);
+          sc.fill();
+        });
+      }
+    }
+
+    var streaks = [], drops = [], birds = [];
+    var drone = { x: 0, y: 0, push: 0, vel: 0 };
+
+    function newStreak(spread){
+      return {
+        x: spread ? Math.random() * BW : -8 - Math.random() * 20,
+        y: 2 + Math.random() * (GROUND - 5),
+        sp: 0.55 + Math.random() * 0.75,
+        bright: Math.random(),
+        surge: 0
+      };
+    }
+
+    function seed(){
+      streaks.length = 0;
+      for (var i = 0; i < 46; i++) streaks.push(newStreak(true));
+      drops.length = 0;
+      for (var j = 0; j < 60; j++) drops.push({ x: Math.random() * BW, y: Math.random() * GROUND, v: 1.1 + Math.random() * 0.8 });
+      birds.length = 0;
+      for (var k = 0; k < 3; k++) birds.push({ x: Math.random() * BW, y: 6 + Math.random() * 14, ph: Math.random() * 6, sp: 0.22 + Math.random() * 0.14 });
+      drone.x = BW * 0.50; drone.y = GROUND * 0.42; drone.push = 0; drone.vel = 0;
+      critter = null; critterWait = 4;
+    }
+
+    function blit(sprite, x, y, flip, tone, dim){
+      for (var r = 0; r < sprite.length; r++) {
+        var row = sprite[r];
+        for (var c = 0; c < row.length; c++) {
+          var ch = row.charAt(c);
+          if (ch === '.') continue;
+          px(flip ? (x + row.length - 1 - c) : (x + c), y + r, 1, 1, ch === 'o' ? dim : tone);
+        }
+      }
+    }
+
+    var CRITTERS = {
+      deer: {
+        w: 14, h: 14, tone: 'ink', speed: 0.20, dwell: 4.4, stepRate: 4, idleRate: 0.6,
+        frames: [[
+          'X...X.........','.X.X.X........','..XXX.........','..XXX.........',
+          '.XXoX.........','XXXXX.........','..XXX.........','...XXX........',
+          '..XXXXXXXXXX..','.XXXXXXXXXXXX.','.XXXXXXXXXXXo.','..XXXXXXXXXX..',
+          '..X.X....X.X..','..X.X....X.X..'
+        ],[
+          'X...X.........','.X.X.X........','..XXX.........','..XXX.........',
+          '.XXoX.........','XXXXX.........','..XXX.........','...XXX........',
+          '..XXXXXXXXXX..','.XXXXXXXXXXXX.','.XXXXXXXXXXXo.','..XXXXXXXXXX..',
+          '..XX......XX..','.X..X....X..X.'
+        ]]
+      },
+      squirrel: {
+        w: 11, h: 10, tone: 'ink', speed: 0.40, dwell: 3.2, stepRate: 9, idleRate: 2.0,
+        frames: [[
+          '.....XXXX..','....XXXXXX.','..X..XXXXX.','.XXX..XXXX.','XoXXX..XXXX',
+          'XXXXXX.XXXX','XXXXXXXXXX.','.XXXXXXXX..','.XX..XX....','.X....X....'
+        ],[
+          '......XXXX.','.....XXXXXX','..X..XXXXXX','.XXX..XXXXX','XoXXX..XXXX',
+          'XXXXXX.XXX.','XXXXXXXXXX.','.XXXXXXXX..','..XX.XX....','..X...X....'
+        ]]
+      },
+      rabbit: {
+        w: 10, h: 9, tone: 'ink', speed: 0.34, dwell: 2.8, stepRate: 7, idleRate: 1.4, hop: true,
+        frames: [[
+          '.X..X.....','.X..X.....','.X..X.....','.XXXX.....','XoXXXX....',
+          '.XXXXXXXoo','XXXXXXXXoo','.XXXXXXXX.','.XX..XX...'
+        ],[
+          '..X.X.....','.X..X.....','.X..X.....','.XXXX.....','XoXXXX....',
+          '.XXXXXXXoo','XXXXXXXXoo','.XXXXXXXX.','..XX.XX...'
+        ]]
+      },
+      raccoon: {
+        w: 12, h: 9, tone: 'ink', speed: 0.24, dwell: 4.0, stepRate: 7, idleRate: 1.1,
+        frames: [[
+          '.XX.........','XooX....XXX.','XXXXX..XoXoX','.XXXXXXXXXXX',
+          '.XXXXXXXXXXX','..XXXXXXXXX.','..XXXXXXXX..','..X.X..X.X..',
+          '..X.X..X.X..'
+        ],[
+          '.XX.........','XooX....XXX.','XXXXX..XoXoX','.XXXXXXXXXXX',
+          '.XXXXXXXXXXX','..XXXXXXXXX.','..XXXXXXXX..','..XX....XX..',
+          '.X..X..X..X.'
+        ]]
+      },
+      opossum: {
+        w: 13, h: 8, tone: 'ink', speed: 0.17, dwell: 4.6, stepRate: 5, idleRate: 0.8,
+        frames: [[
+          '.X...........','XXXX.....XXXX','XoXXXXXXXXXX.','.XXXXXXXXXX..',
+          '.XXXXXXXXXX..','..XXXXXXXX...','..X.X..X.X...','..X.X..X.X...'
+        ],[
+          '.X...........','XXXX.....XXXX','XoXXXXXXXXXX.','.XXXXXXXXXX..',
+          '.XXXXXXXXXX..','..XXXXXXXX...','..XX....XX...','.X..X..X..X..'
+        ]]
+      },
+      fox: {
+        w: 14, h: 10, tone: 'accent', speed: 0.36, dwell: 3.4, stepRate: 8, idleRate: 1.6,
+        frames: [[
+          'X..X..........','XXXX.......XX.','XoXXX.....XXXX','XXXXX....XXXXX',
+          '.XXXX...XXXXX.','..XXXXXXXXXX..','.XXXXXXXXXXX..','..XXXXXXXXX...',
+          '..X.X...X.X...','..X.X...X.X...'
+        ],[
+          'X..X..........','XXXX......XXX.','XoXXX....XXXXX','XXXXX...XXXXX.',
+          '.XXXX..XXXXX..','..XXXXXXXXXX..','.XXXXXXXXXXX..','..XXXXXXXXX...',
+          '..XX.....XX...','.X..X...X..X..'
+        ]]
+      }
+    };
+
+    var critter = null, critterWait = 4;
+
+    function critterPool(){
+      if (status() === 'red') return [];
+      var night = solarScene().phase === 'night';
+      if (night) {
+        if (precip() === 2) return ['opossum'];
+        var dark = ['raccoon', 'opossum', 'raccoon'];
+        if (windSpeed < 14) dark.push('fox');
+        if (windSpeed < 10) dark.push('deer');
+        return dark;
+      }
+      if (precip() === 2) return ['squirrel', 'rabbit'];
+      var pool = ['squirrel', 'rabbit', 'squirrel'];
+      if (windSpeed < 14) pool.push('fox');
+      if (windSpeed < 10) pool.push('deer', 'deer');
+      return pool;
+    }
+
+    function spawnCritter(){
+      var pool = critterPool();
+      if (!pool.length) return false;
+      var d = CRITTERS[pool[(Math.random() * pool.length) | 0]];
+      var dir = Math.random() < 0.5 ? 1 : -1;
+      critter = {
+        def: d, dir: dir,
+        x: dir === 1 ? -d.w - 2 : BW + 2,
+        stop: BW * (0.20 + Math.random() * 0.38),
+        phase: 'in', t: 0, frame: 0, startle: 0
+      };
+      return true;
+    }
+
+    function updateCritter(dt, gust){
+      if (!critter) {
+        critterWait -= dt;
+        if (critterWait <= 0) critterWait = spawnCritter() ? (10 + Math.random() * 13) : 3;
+        return;
+      }
+      var c = critter, d = c.def;
+      if (status() === 'red' && c.phase !== 'out') { c.phase = 'out'; c.startle = 1; }
+      if (gust > 0.55 && c.phase === 'dwell' && Math.random() < 0.04) { c.phase = 'out'; c.startle = 1; }
+      c.startle *= 0.95;
+
+      c.t += dt;
+      c.frame = Math.floor(c.t * (c.phase === 'dwell' ? d.idleRate : d.stepRate * (1 + c.startle))) & 1;
+
+      var sp = d.speed * (precip() === 2 ? 1.5 : 1) * (1 + c.startle * 2.2);
+      if (c.phase === 'in') {
+        c.x += sp * c.dir;
+        if (c.dir === 1 ? c.x >= c.stop : c.x <= c.stop) { c.phase = 'dwell'; c.t = 0; }
+      } else if (c.phase === 'dwell') {
+        if (c.t > d.dwell) c.phase = 'out';
+      } else {
+        c.x += sp * c.dir;
+        if (c.x > BW + 4 || c.x < -d.w - 4) { critter = null; critterWait = 10 + Math.random() * 13; }
+      }
+    }
+
+    function drawCritter(){
+      if (!critter) return;
+      var c = critter, d = c.def;
+      var hop = (d.hop && c.phase !== 'dwell') ? -Math.round(Math.abs(Math.sin(c.t * 9)) * 2) : 0;
+      var tone = d.tone === 'accent' ? css('--accent', 0.88) : css('--ink', 0.78);
+      var dim  = d.tone === 'accent' ? css('--accent', 0.42) : css('--ink', 0.36);
+      px(c.x + 1, GROUND, d.w - 2, 1, css('--ink', hop ? 0.22 : 0.40));
+      blit(d.frames[c.frame], Math.round(c.x), GROUND - d.h + hop, c.dir === 1, tone, dim);
+    }
+
+    var TIER_TOP  = [0.00, 0.26, 0.55];
+    var TIER_BASE = [0.40, 0.71, 1.00];
+    var TIER_HALF = [0.44, 0.74, 1.00];
+
+    function drawTree(bend, t){
+      var tx = Math.round(BW * 0.80);
+      var baseY = GROUND;
+      var trunkH = Math.max(3, Math.round(BH * 0.07));
+      var treeH = Math.max(12, Math.round(BH * 0.44));
+      var maxHalf = Math.max(4, Math.round(BW * 0.075));
+      var apexY = baseY - trunkH - treeH;
+      var lit = css('--ink', 0.62), shade = css('--ink', 0.32);
+
+      function shearAt(y){
+        var hA = (baseY - y) / (trunkH + treeH);
+        return Math.round(bend * hA * hA * 9 * (0.75 + 0.25 * Math.sin(t * 2.1 + hA * 2)));
+      }
+
+      px(tx, baseY - trunkH, 2, trunkH, shade);
+
+      for (var y = apexY; y <= baseY - trunkH; y++) {
+        var f = (y - apexY) / treeH, half = 0;
+        for (var k = 0; k < 3; k++) {
+          if (f >= TIER_TOP[k] && f <= TIER_BASE[k]) {
+            var g = (f - TIER_TOP[k]) / (TIER_BASE[k] - TIER_TOP[k]);
+            var hw = Math.round(maxHalf * TIER_HALF[k] * g);
+            if (hw > half) half = hw;
+          }
+        }
+        var sx = shearAt(y);
+        if (half <= 0) { px(tx + sx, y, 1, 1, lit); continue; }
+        px(tx - half + sx, y, half * 2 + 1, 1, ((y - apexY) % 4 === 0) ? shade : lit);
+      }
+    }
+
+    function drawDrone(t, gust, bend){
+      var st = status();
+      var wantX = BW * 0.48, wantY;
+
+      if (st === 'red') {
+        wantY = GROUND - 6;
+      } else if (critter) {
+        var orbit = Math.sin(t * 0.55) * (BW * 0.075);
+        wantX = clamp(critter.x + critter.def.w / 2 + orbit, BW * 0.10, BW * 0.66);
+        wantY = GROUND * (0.58 + 0.06 * Math.sin(t * 1.6));
+      } else {
+        wantY = GROUND * (0.36 + 0.04 * Math.sin(t * 1.1));
+      }
+
+      drone.x += (wantX - drone.x) * 0.02;
+      drone.y += (wantY - drone.y) * 0.045;
+
+      drone.vel += (-gust * 3.2 - drone.push * 0.16) - drone.vel * 0.18;
+      drone.push += drone.vel * 0.22;
+      var dx = Math.round(drone.x + drone.push);
+      var dy = Math.round(drone.y);
+
+      var tilt = st === 'red' ? 0 : Math.round(clamp(bend * 2.4, 0, 2));
+      var ink = css('--ink', 0.94), shade = css('--ink', 0.48);
+      var acc = css('--accent', 1), accD = css('--accent', 0.35);
+
+      var alt = clamp((GROUND - dy) / (GROUND * 0.6), 0, 1);
+      var shW = Math.round(4 + (1 - alt) * 5);
+      px(dx - shW, GROUND, shW * 2 + 1, 1, css('--ink', 0.30 + (1 - alt) * 0.30));
+
+      var L = dy + tilt, R = dy - tilt;
+      px(dx - 8, L, 6, 1, shade);
+      px(dx + 3, R, 6, 1, shade);
+      px(dx - 7, L - 2, 1, 2, shade);
+      px(dx + 7, R - 2, 1, 2, shade);
+      px(dx - 3, dy - 1, 7, 3, ink);
+      px(dx - 1, dy + 2, 3, 1, shade);
+      px(dx, dy, 1, 1, statusCSS(0.65 + 0.35 * Math.sin(t * 5)));
+
+      var blur = st === 'red' ? (Math.floor(t * 4) & 1) : (Math.floor(t * 26) & 1);
+      var pw = st === 'red' ? 3 : 5;
+      px(dx - 9 - (pw > 3 ? 0 : 1), L - 3, pw, 1, blur ? acc : accD);
+      px(dx + 5 + (pw > 3 ? 0 : 1), R - 3, pw, 1, blur ? accD : acc);
+
+      if (solarScene().phase === 'night' && st !== 'red') {
+        px(dx - 8, L, 1, 1, 'rgba(255,74,60,.95)');
+        px(dx + 8, R, 1, 1, 'rgba(96,240,140,.95)');
+        if ((t % 1.15) < 0.11) px(dx - 1, dy + 2, 3, 1, 'rgba(255,255,255,.98)');
+      }
+    }
+
+    function drawBirds(t, bend){
+      if (precip() > 0 || windSpeed >= 20 || solarScene().phase === 'night') return;
+      var c = css('--ink', 0.58);
+      for (var i = 0; i < birds.length; i++) {
+        var bd = birds[i];
+        bd.x += bd.sp + bend * 1.6;
+        if (bd.x > BW + 4) { bd.x = -4; bd.y = 5 + Math.random() * 16; }
+        var flap = Math.sin(t * 6 + bd.ph) > 0 ? 1 : 0;
+        var x = Math.round(bd.x), y = Math.round(bd.y);
+        px(x - 1, y - flap, 1, 1, c);
+        px(x,     y + flap, 1, 1, c);
+        px(x + 1, y - flap, 1, 1, c);
+      }
+    }
+
+    var SUN_ARMS = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+
+    function drawSun(t){
+      if (precip() > 0) return;
+      var solar = solarScene(), pos = solar.pos;
+      if (pos.elevation < -0.8) return;
+      var heat = clamp((tempF - 35) / 60, 0, 1);
+      var cx = Math.round(BW * clamp((pos.azimuth - 70) / 220, 0.08, 0.92));
+      var top = 4, bottom = GROUND - 3, maxElev = Math.max(18, sceneDay ? sceneDay.maxElevation : 65);
+      var cy = Math.round(pos.elevation >= 0 ? bottom - clamp(pos.elevation / maxElev, 0, 1) * (bottom - top) : bottom + clamp(-pos.elevation / 0.8, 0, 1) * 3);
+      var R = Math.max(2, Math.round(BW * (0.022 + heat * 0.016)));
+      var sunFade = clamp((pos.elevation + 0.8) / 0.8, 0, 1) * cloudTransmission();
+
+      var golden = solar.phase.indexOf('golden') === 0 || solar.phase.indexOf('blue') === 0;
+      var warm = golden ? css('--accent', 0.88 * sunFade) : css('--ink', (0.64 + heat * 0.20) * sunFade);
+      for (var y = -R; y <= R; y++) {
+        var half = Math.floor(Math.sqrt(R * R - y * y));
+        px(cx - half, cy + y, half * 2 + 1, 1, warm);
+      }
+
+      var rays = golden ? 8 : (heat < 0.35 ? 4 : 8);
+      var pulse = 1 + Math.round(Math.sin(t * 1.3) * (0.6 + heat));
+      var reach = R + 2 + Math.round(heat * 2);
+      for (var a = 0; a < rays; a++) {
+        px(cx + SUN_ARMS[a][0] * reach, cy + SUN_ARMS[a][1] * reach,
+           pulse, pulse, css('--accent', (0.20 + heat * 0.28) * sunFade));
+      }
+
+      if (heat > 0.72 || golden) {
+        var bloomR = R + 3 + Math.round((heat - 0.72) * 10);
+        var bloom = css('--accent', 0.16 * sunFade);
+        for (var by = -bloomR; by <= bloomR; by++) {
+          for (var bx = -bloomR; bx <= bloomR; bx++) {
+            var dist = Math.sqrt(bx * bx + by * by);
+            if (dist <= R + 1 || dist > bloomR) continue;
+            var fall = 1 - (dist - R) / (bloomR - R);
+            if (fall * 13 > BAYER[(cy + by) & 3][(cx + bx) & 3]) px(cx + bx, cy + by, 1, 1, bloom);
           }
         }
       }
     }
-    sc.putImageData(img, 0, 0);
 
-    /* The page still shows through, but local solar elevation now gives the
-       weather field a real daylight, twilight or night atmosphere. Filling
-       behind the pixel dither preserves its crisp texture and the existing
-       feathered, borderless composition. */
-    var top=[94,151,177],bottom=[178,190,176],topAlpha=.15,bottomAlpha=.08;
-    if(phase==='golden-morning'||phase==='golden-evening'){
-      top=[75,112,142];bottom=[214,132,78];topAlpha=.29;bottomAlpha=.25;
-    }else if(phase==='blue-dawn'||phase==='blue-dusk'){
-      top=[35,62,94];bottom=[116,91,107];topAlpha=.34+solar.nightness*.24;bottomAlpha=.25+solar.nightness*.18;
-    }else if(phase==='night'){
-      top=[8,19,37];bottom=[27,43,68];topAlpha=.72;bottomAlpha=.52;
-    }
-    if(wet){top=mixRGB(top,rgb('--sky'),.58);bottom=mixRGB(bottom,rgb('--sky'),.62);topAlpha=Math.min(.78,topAlpha+.08);bottomAlpha=Math.min(.64,bottomAlpha+.08)}
-    if(cloud>0){
-      var cloudTop=phase==='night'?[15,28,46]:[78,101,118];
-      var cloudBottom=phase==='night'?[39,52,67]:[128,143,151];
-      top=mixRGB(top,cloudTop,cloud*.9);bottom=mixRGB(bottom,cloudBottom,cloud*.92);
-      topAlpha=Math.min(.82,topAlpha+cloud*.2);bottomAlpha=Math.min(.7,bottomAlpha+cloud*.18);
-    }
-    var skyWash=sc.createLinearGradient(0,0,0,GROUND);
-    skyWash.addColorStop(0,rgba(top,topAlpha));skyWash.addColorStop(1,rgba(bottom,bottomAlpha));
-    sc.globalCompositeOperation='destination-over';sc.fillStyle=skyWash;sc.fillRect(0,0,BW,GROUND);sc.globalCompositeOperation='source-over';
-    if(cloud>.12&&cloud<.88){
-      var veil=rgba(phase==='night'?[67,82,101]:[174,187,192],.06+cloud*.11);
-      sc.fillStyle=veil;
-      [[.22,.22,.27,.075],[.68,.32,.34,.09],[.48,.12,.23,.06]].forEach(function(bank){
-        sc.beginPath();sc.ellipse(BW*bank[0],GROUND*bank[1],BW*bank[2],GROUND*bank[3],0,0,Math.PI*2);sc.fill();
-      });
-    }
-  }
-
-  /* ---------------------------------------------------------------
-     Entities
-     --------------------------------------------------------------- */
-  var streaks = [], drops = [], birds = [];
-  var drone = { x: 0, y: 0, push: 0, vel: 0 };
-
-  function newStreak(spread){
-    return {
-      x: spread ? Math.random() * BW : -8 - Math.random() * 20,
-      y: 2 + Math.random() * (GROUND - 5),
-      sp: 0.55 + Math.random() * 0.75,
-      bright: Math.random(),
-      surge: 0
-    };
-  }
-
-  function seed(){
-    streaks.length = 0;
-    for (var i = 0; i < 46; i++) streaks.push(newStreak(true));
-    drops.length = 0;
-    for (var j = 0; j < 60; j++){
-      drops.push({ x: Math.random() * BW, y: Math.random() * GROUND, v: 1.1 + Math.random() * 0.8 });
-    }
-    birds.length = 0;
-    for (var k = 0; k < 3; k++){
-      birds.push({ x: Math.random() * BW, y: 6 + Math.random() * 14, ph: Math.random() * 6, sp: 0.22 + Math.random() * 0.14 });
-    }
-    drone.x = BW * 0.52; drone.y = GROUND * 0.42; drone.push = 0; drone.vel = 0;
-    critter = null; critterWait = 4;
-  }
-
-  /* ---------------------------------------------------------------
-     Forest critters
-     Sprites are character maps: '.' transparent, 'X' body, 'o' shade.
-     All face LEFT; walking right mirrors the blit. Sized so the
-     silhouette survives the bit grid. Below about ten bits across a
-     tail or an ear is one pixel and simply disappears.
-     --------------------------------------------------------------- */
-  function blit(sprite, x, y, flip, tone, dim){
-    for (var r = 0; r < sprite.length; r++){
-      var row = sprite[r];
-      for (var c = 0; c < row.length; c++){
-        var ch = row.charAt(c);
-        if (ch === '.') continue;
-        px(flip ? (x + row.length - 1 - c) : (x + c), y + r, 1, 1, ch === 'o' ? dim : tone);
+    function drawMoon(t){
+      var solar = solarScene(), lunar = solar.moon;
+      if (!lunar.visible || precip() === 2) return;
+      var progress = lunar.arc.progress, info = lunar.info, opacity = lunar.arc.edgeOpacity * cloudTransmission();
+      var cx = Math.round(BW * lerp(0.14, 0.90, progress));
+      var cy = Math.round(GROUND * 0.84 - Math.sin(progress * Math.PI) * GROUND * 0.68);
+      var R = Math.max(2, Math.round(BW * 0.019)), angle = info.fraction * Math.PI * 2, sunX = Math.sin(angle);
+      var moon = css('--ink', 0.78 * opacity), shade = 'rgba(22,38,63,' + (0.62 * opacity) + ')';
+      function litAt(x, y){
+        var nx = x / R, ny = y / R, rr = nx * nx + ny * ny;
+        if (rr > 1) return null;
+        return nx * sunX - Math.sqrt(Math.max(0, 1 - rr)) * Math.cos(angle) > 0;
       }
-    }
-  }
-
-  var CRITTERS = {
-    deer: {
-      w: 14, h: 14, tone: 'ink', speed: 0.20, dwell: 4.4, stepRate: 4, idleRate: 0.6,
-      frames: [[
-        'X...X.........','.X.X.X........','..XXX.........','..XXX.........',
-        '.XXoX.........','XXXXX.........','..XXX.........','...XXX........',
-        '..XXXXXXXXXX..','.XXXXXXXXXXXX.','.XXXXXXXXXXXo.','..XXXXXXXXXX..',
-        '..X.X....X.X..','..X.X....X.X..'
-      ],[
-        'X...X.........','.X.X.X........','..XXX.........','..XXX.........',
-        '.XXoX.........','XXXXX.........','..XXX.........','...XXX........',
-        '..XXXXXXXXXX..','.XXXXXXXXXXXX.','.XXXXXXXXXXXo.','..XXXXXXXXXX..',
-        '..XX......XX..','.X..X....X..X.'
-      ]]
-    },
-    squirrel: {
-      w: 11, h: 10, tone: 'ink', speed: 0.40, dwell: 3.2, stepRate: 9, idleRate: 2.0,
-      frames: [[
-        '.....XXXX..','....XXXXXX.','..X..XXXXX.','.XXX..XXXX.','XoXXX..XXXX',
-        'XXXXXX.XXXX','XXXXXXXXXX.','.XXXXXXXX..','.XX..XX....','.X....X....'
-      ],[
-        '......XXXX.','.....XXXXXX','..X..XXXXXX','.XXX..XXXXX','XoXXX..XXXX',
-        'XXXXXX.XXX.','XXXXXXXXXX.','.XXXXXXXX..','..XX.XX....','..X...X....'
-      ]]
-    },
-    rabbit: {
-      w: 10, h: 9, tone: 'ink', speed: 0.34, dwell: 2.8, stepRate: 7, idleRate: 1.4, hop: true,
-      frames: [[
-        '.X..X.....','.X..X.....','.X..X.....','.XXXX.....','XoXXXX....',
-        '.XXXXXXXoo','XXXXXXXXoo','.XXXXXXXX.','.XX..XX...'
-      ],[
-        '..X.X.....','.X..X.....','.X..X.....','.XXXX.....','XoXXXX....',
-        '.XXXXXXXoo','XXXXXXXXoo','.XXXXXXXX.','..XX.XX...'
-      ]]
-    },
-    /* The night shift. A raccoon reads by its mask and its ringed tail, so
-       both get the shade tone rather than the body tone; below this size the
-       mask is the only thing that says raccoon at all. */
-    raccoon: {
-      w: 12, h: 9, tone: 'ink', speed: 0.24, dwell: 4.0, stepRate: 7, idleRate: 1.1,
-      frames: [[
-        '.XX.........','XooX....XXX.','XXXXX..XoXoX','.XXXXXXXXXXX',
-        '.XXXXXXXXXXX','..XXXXXXXXX.','..XXXXXXXX..','..X.X..X.X..',
-        '..X.X..X.X..'
-      ],[
-        '.XX.........','XooX....XXX.','XXXXX..XoXoX','.XXXXXXXXXXX',
-        '.XXXXXXXXXXX','..XXXXXXXXX.','..XXXXXXXX..','..XX....XX..',
-        '.X..X..X..X.'
-      ]]
-    },
-    /* The opossum is slower than everything else out there and its tail is
-       bare, so it stays one pixel wide instead of taking the body tone. */
-    opossum: {
-      w: 13, h: 8, tone: 'ink', speed: 0.17, dwell: 4.6, stepRate: 5, idleRate: 0.8,
-      frames: [[
-        '.X...........','XXXX.....XXXX','XoXXXXXXXXXX.','.XXXXXXXXXX..',
-        '.XXXXXXXXXX..','..XXXXXXXX...','..X.X..X.X...','..X.X..X.X...'
-      ],[
-        '.X...........','XXXX.....XXXX','XoXXXXXXXXXX.','.XXXXXXXXXX..',
-        '.XXXXXXXXXX..','..XXXXXXXX...','..XX....XX...','.X..X..X..X..'
-      ]]
-    },
-    fox: {
-      w: 14, h: 10, tone: 'accent', speed: 0.36, dwell: 3.4, stepRate: 8, idleRate: 1.6,
-      frames: [[
-        'X..X..........','XXXX.......XX.','XoXXX.....XXXX','XXXXX....XXXXX',
-        '.XXXX...XXXXX.','..XXXXXXXXXX..','.XXXXXXXXXXX..','..XXXXXXXXX...',
-        '..X.X...X.X...','..X.X...X.X...'
-      ],[
-        'X..X..........','XXXX......XXX.','XoXXX....XXXXX','XXXXX...XXXXX.',
-        '.XXXX..XXXXX..','..XXXXXXXXXX..','.XXXXXXXXXXX..','..XXXXXXXXX...',
-        '..XX.....XX...','.X..X...X..X..'
-      ]]
-    }
-  };
-
-  var critter = null, critterWait = 4;
-
-  /* Who is out is itself a weather readout: deer only in genuine calm,
-     fox up to a stiff breeze, and when it is unsafe to fly nobody
-     comes out at all. It is also a clock. After dark the day shift goes
-     home and the raccoons and opossums take over, with the fox working
-     both, because a fox genuinely does. */
-  function critterPool(){
-    if (status() === 'red') return [];
-    var night = solarScene().phase === 'night';
-    if (night){
-      if (precip() === 2) return ['opossum'];
-      var dark = ['raccoon', 'opossum', 'raccoon'];
-      if (windSpeed < 14) dark.push('fox');
-      if (windSpeed < 10) dark.push('deer');
-      return dark;
-    }
-    if (precip() === 2) return ['squirrel', 'rabbit'];
-    var pool = ['squirrel', 'rabbit', 'squirrel'];
-    if (windSpeed < 14) pool.push('fox');
-    if (windSpeed < 10) pool.push('deer', 'deer');
-    return pool;
-  }
-
-  function spawnCritter(){
-    var pool = critterPool();
-    if (!pool.length) return false;
-    var d = CRITTERS[pool[(Math.random() * pool.length) | 0]];
-    var dir = Math.random() < 0.5 ? 1 : -1;
-    critter = {
-      def: d, dir: dir,
-      x: dir === 1 ? -d.w - 2 : BW + 2,
-      stop: BW * (0.24 + Math.random() * 0.34),      // clear of the left feather
-      phase: 'in', t: 0, frame: 0, startle: 0
-    };
-    return true;
-  }
-
-  function updateCritter(dt, gust){
-    if (!critter){
-      critterWait -= dt;
-      if (critterWait <= 0) critterWait = spawnCritter() ? (10 + Math.random() * 13) : 3;
-      return;
-    }
-    var c = critter, d = c.def;
-    if (status() === 'red' && c.phase !== 'out'){ c.phase = 'out'; c.startle = 1; }
-    if (gust > 0.55 && c.phase === 'dwell' && Math.random() < 0.04){ c.phase = 'out'; c.startle = 1; }
-    c.startle *= 0.95;
-
-    c.t += dt;
-    c.frame = Math.floor(c.t * (c.phase === 'dwell' ? d.idleRate : d.stepRate * (1 + c.startle))) & 1;
-
-    var sp = d.speed * (precip() === 2 ? 1.5 : 1) * (1 + c.startle * 2.2);
-    if (c.phase === 'in'){
-      c.x += sp * c.dir;
-      if (c.dir === 1 ? c.x >= c.stop : c.x <= c.stop){ c.phase = 'dwell'; c.t = 0; }
-    } else if (c.phase === 'dwell'){
-      if (c.t > d.dwell) c.phase = 'out';
-    } else {
-      c.x += sp * c.dir;
-      if (c.x > BW + 4 || c.x < -d.w - 4){ critter = null; critterWait = 10 + Math.random() * 13; }
-    }
-  }
-
-  function drawCritter(){
-    if (!critter) return;
-    var c = critter, d = c.def;
-    var hop = (d.hop && c.phase !== 'dwell') ? -Math.round(Math.abs(Math.sin(c.t * 9)) * 2) : 0;
-    var tone = d.tone === 'accent' ? css('--accent', 0.85) : css('--ink', 0.72);
-    var dim  = d.tone === 'accent' ? css('--accent', 0.40) : css('--ink', 0.34);
-    px(c.x + 1, GROUND, d.w - 2, 1, css('--ink', hop ? 0.22 : 0.40));
-    blit(d.frames[c.frame], Math.round(c.x), GROUND - d.h + hop, c.dir === 1, tone, dim);
-  }
-
-  /* ---------------------------------------------------------------
-     Scenery
-     --------------------------------------------------------------- */
-  var TIER_TOP  = [0.00, 0.26, 0.55];
-  var TIER_BASE = [0.40, 0.71, 1.00];
-  var TIER_HALF = [0.44, 0.74, 1.00];
-
-  /* Three overlapping triangles, widest at the bottom. Taking the
-     widest at each row is what produces the sawtooth edge; stacking
-     solid tiers just builds a wedding cake. */
-  function drawTree(bend, t){
-    var tx = Math.round(BW * 0.80);
-    var baseY = GROUND;
-    var trunkH = Math.max(3, Math.round(BH * 0.07));
-    var treeH = Math.max(12, Math.round(BH * 0.44));
-    var maxHalf = Math.max(4, Math.round(BW * 0.075));
-    var apexY = baseY - trunkH - treeH;
-    var lit = css('--ink', 0.60), shade = css('--ink', 0.30);
-
-    function shearAt(y){
-      var hA = (baseY - y) / (trunkH + treeH);
-      return Math.round(bend * hA * hA * 9 * (0.75 + 0.25 * Math.sin(t * 2.1 + hA * 2)));
-    }
-
-    px(tx, baseY - trunkH, 2, trunkH, shade);
-
-    for (var y = apexY; y <= baseY - trunkH; y++){
-      var f = (y - apexY) / treeH, half = 0;
-      for (var k = 0; k < 3; k++){
-        if (f >= TIER_TOP[k] && f <= TIER_BASE[k]){
-          var g = (f - TIER_TOP[k]) / (TIER_BASE[k] - TIER_TOP[k]);
-          var hw = Math.round(maxHalf * TIER_HALF[k] * g);
-          if (hw > half) half = hw;
+      for (var y = -R; y <= R; y++) {
+        for (var x = -R; x <= R; x++) {
+          var lit = litAt(x, y);
+          if (lit === null) continue;
+          px(cx + x, cy + y, 1, 1, lit ? moon : shade);
         }
       }
-      var sx = shearAt(y);
-      if (half <= 0){ px(tx + sx, y, 1, 1, lit); continue; }
-      px(tx - half + sx, y, half * 2 + 1, 1, ((y - apexY) % 4 === 0) ? shade : lit);
-    }
-  }
-
-  function drawDrone(t, gust, bend){
-    var st = status();
-    var wantX = BW * 0.52, wantY;
-
-    if (st === 'red'){
-      wantY = GROUND - 6;
-    } else if (critter){
-      /* Something wandered in, so go and shoot it. The drone slides over,
-         drops to a lower framing height and orbits slowly around the
-         subject. The easing is deliberately slack, because lagging behind the
-         animal is what makes it read as a camera following something
-         rather than an object snapping to a coordinate. */
-      var orbit = Math.sin(t * 0.55) * (BW * 0.075);
-      wantX = clamp(critter.x + critter.def.w / 2 + orbit, BW * 0.10, BW * 0.66);
-      wantY = GROUND * (0.58 + 0.06 * Math.sin(t * 1.6));
-    } else {
-      wantY = GROUND * (0.36 + 0.04 * Math.sin(t * 1.1));
+      if (litAt(-Math.max(1, Math.round(R * 0.3)), -Math.max(1, Math.round(R * 0.25))) === true) {
+        px(cx - Math.max(1, Math.round(R * 0.3)), cy - Math.max(1, Math.round(R * 0.25)), 1, 1, css('--sky', 0.32 * opacity));
+      }
+      if (!REDUCED && Math.sin(t * 0.7) > 0.92) px(cx - R - 2, cy, 1, 1, css('--ink', 0.2 * opacity));
     }
 
-    drone.x += (wantX - drone.x) * 0.02;
-    drone.y += (wantY - drone.y) * 0.045;
-
-    drone.vel += (-gust * 3.2 - drone.push * 0.16) - drone.vel * 0.18;
-    drone.push += drone.vel * 0.22;
-    var dx = Math.round(drone.x + drone.push);
-    var dy = Math.round(drone.y);
-
-    // pixel art cannot rotate, so tilting into the wind raises one side a bit
-    var tilt = st === 'red' ? 0 : Math.round(clamp(bend * 2.4, 0, 2));
-    var ink = css('--ink', 0.92), shade = css('--ink', 0.45);
-    var acc = css('--accent', 1), accD = css('--accent', 0.35);
-
-    // Contact shadow is painted onto the ground row itself now, darkening
-    // the line under the aircraft rather than sitting below it.
-    var alt = clamp((GROUND - dy) / (GROUND * 0.6), 0, 1);
-    var shW = Math.round(4 + (1 - alt) * 5);
-    px(dx - shW, GROUND, shW * 2 + 1, 1, css('--ink', 0.30 + (1 - alt) * 0.30));
-
-    var L = dy + tilt, R = dy - tilt;
-    px(dx - 8, L, 6, 1, shade);
-    px(dx + 3, R, 6, 1, shade);
-    px(dx - 7, L - 2, 1, 2, shade);
-    px(dx + 7, R - 2, 1, 2, shade);
-    px(dx - 3, dy - 1, 7, 3, ink);
-    px(dx - 1, dy + 2, 3, 1, shade);
-    px(dx, dy, 1, 1, statusCSS(0.65 + 0.35 * Math.sin(t * 5)));
-
-    // alternating bits per frame is what sells prop blur in pixel art
-    var blur = st === 'red' ? (Math.floor(t * 4) & 1) : (Math.floor(t * 26) & 1);
-    var pw = st === 'red' ? 3 : 5;
-    px(dx - 9 - (pw > 3 ? 0 : 1), L - 3, pw, 1, blur ? acc : accD);
-    px(dx + 5 + (pw > 3 ? 0 : 1), R - 3, pw, 1, blur ? accD : acc);
-
-    /* After dark the aircraft lights up, which is the rule the note further
-       down the page is about: position lights burning steady, red to port and
-       green to starboard, and an anti-collision strobe that is off far more
-       of the second than it is on. A drone parked on the ground is not
-       flying, so it keeps them off. */
-    if (solarScene().phase === 'night' && st !== 'red'){
-      px(dx - 8, L, 1, 1, 'rgba(255,74,60,.95)');
-      px(dx + 8, R, 1, 1, 'rgba(96,240,140,.95)');
-      if ((t % 1.15) < 0.11) px(dx - 1, dy + 2, 3, 1, 'rgba(255,255,255,.98)');
-    }
-  }
-
-  function drawBirds(t, bend){
-    if (precip() > 0 || windSpeed >= 20 || solarScene().phase==='night') return;
-    var c = css('--ink', 0.55);
-    for (var i = 0; i < birds.length; i++){
-      var bd = birds[i];
-      bd.x += bd.sp + bend * 1.6;
-      if (bd.x > BW + 4){ bd.x = -4; bd.y = 5 + Math.random() * 16; }
-      var flap = Math.sin(t * 6 + bd.ph) > 0 ? 1 : 0;
-      var x = Math.round(bd.x), y = Math.round(bd.y);
-      px(x - 1, y - flap, 1, 1, c);
-      px(x,     y + flap, 1, 1, c);
-      px(x + 1, y - flap, 1, 1, c);
-    }
-  }
-
-  /* The solar calculator owns the clock; temperature only changes the
-     character of a sun that is actually above the Shelby Township horizon. */
-  var SUN_ARMS = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-
-  function drawSun(t){
-    if (precip() > 0) return;
-    var solar=solarScene(),pos=solar.pos;
-    if(pos.elevation < -0.8)return;
-    var heat = clamp((tempF - 35) / 60, 0, 1);
-    var cx = Math.round(BW * clamp((pos.azimuth-70)/220,0.08,0.92));
-    var top=4,bottom=GROUND-3,maxElev=Math.max(18,sceneDay?sceneDay.maxElevation:65);
-    var cy = Math.round(pos.elevation>=0?bottom-clamp(pos.elevation/maxElev,0,1)*(bottom-top):bottom+clamp(-pos.elevation/.8,0,1)*3);
-    var R  = Math.max(2, Math.round(BW * (0.022 + heat * 0.016)));
-    var sunFade=clamp((pos.elevation+.8)/.8,0,1)*cloudTransmission();
-
-    var golden=solar.phase.indexOf('golden')===0||solar.phase.indexOf('blue')===0;
-    var warm = golden?css('--accent',0.88*sunFade):css('--ink',(0.62+heat*0.20)*sunFade);
-    for (var y = -R; y <= R; y++){
-      var half = Math.floor(Math.sqrt(R * R - y * y));
-      px(cx - half, cy + y, half * 2 + 1, 1, warm);
+    function coolSceneAtNight(){
+      var amount = solarScene().nightness;
+      if (amount <= 0.02) return;
+      b.save();
+      b.globalCompositeOperation = 'source-atop';
+      b.fillStyle = 'rgba(8,27,55,' + (amount * 0.24) + ')';
+      b.fillRect(0, 0, BW, GROUND);
+      b.restore();
     }
 
-    var rays = golden?8:(heat < 0.35 ? 4 : 8);
-    var pulse = 1 + Math.round(Math.sin(t * 1.3) * (0.6 + heat));
-    var reach = R + 2 + Math.round(heat * 2);
-    for (var a = 0; a < rays; a++){
-      px(cx + SUN_ARMS[a][0] * reach, cy + SUN_ARMS[a][1] * reach,
-         pulse, pulse, css('--accent', (0.20 + heat * 0.28)*sunFade));
-    }
+    function drawPrecip(bend){
+      var lvl = precip();
+      if (!lvl) return;
+      var light = lvl === 1;
+      var count = light ? Math.round(drops.length * 0.42) : drops.length;
+      var col = css('--sky', light ? 0.30 : 0.56);
+      var len = light ? 1 : 2;
+      var fall = light ? 1.15 : 2.4;
+      var drift = light ? 2.0 : 3.4;
 
-    if (heat > 0.72 || golden){
-      var bloomR = R + 3 + Math.round((heat - 0.72) * 10);
-      var bloom = css('--accent', 0.16*sunFade);
-      for (var by = -bloomR; by <= bloomR; by++){
-        for (var bx = -bloomR; bx <= bloomR; bx++){
-          var dist = Math.sqrt(bx * bx + by * by);
-          if (dist <= R + 1 || dist > bloomR) continue;
-          var fall = 1 - (dist - R) / (bloomR - R);
-          if (fall * 13 > BAYER[(cy + by) & 3][(cx + bx) & 3]) px(cx + bx, cy + by, 1, 1, bloom);
+      for (var i = 0; i < count; i++) {
+        var d = drops[i];
+        d.y += d.v * fall;
+        d.x += bend * drift;
+        if (d.y > GROUND) {
+          d.y = -2; d.x = Math.random() * BW;
+          if (!light) px(d.x, GROUND - 1, 1, 1, css('--sky', 0.38));
         }
+        if (d.x > BW) d.x -= BW;
+        px(d.x, d.y, 1, len, col);
       }
     }
-  }
 
-  function drawMoon(t){
-    var solar=solarScene(),lunar=solar.moon;if(!lunar.visible||precip()===2)return;
-    var progress=lunar.arc.progress,info=lunar.info,opacity=lunar.arc.edgeOpacity*cloudTransmission();
-    /* Stay inside the scene's soft side masks: the edge opacity still gives
-       moonrise and moonset a gentle entrance without hiding the first beat. */
-    var cx=Math.round(BW*lerp(.14,.90,progress));
-    var cy=Math.round(GROUND*.84-Math.sin(progress*Math.PI)*GROUND*.68);
-    var R=Math.max(2,Math.round(BW*.019)),angle=info.fraction*Math.PI*2,sunX=Math.sin(angle);
-    var moon=css('--ink',.76*opacity),shade='rgba(22,38,63,'+(.62*opacity)+')';
-    function litAt(x,y){
-      var nx=x/R,ny=y/R,rr=nx*nx+ny*ny;if(rr>1)return null;
-      return nx*sunX-Math.sqrt(Math.max(0,1-rr))*Math.cos(angle)>0;
+    function featherEdges(){
+      ctx.globalCompositeOperation = 'destination-out';
+      var fadeL = W * 0.10, fadeR = W * 0.06, fadeT = H * 0.08, g;
+
+      g = ctx.createLinearGradient(0, 0, fadeL, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, fadeL, H);
+
+      g = ctx.createLinearGradient(W, 0, W - fadeR, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0.7)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(W - fadeR, 0, fadeR, H);
+
+      g = ctx.createLinearGradient(0, 0, 0, fadeT);
+      g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, fadeT);
+
+      ctx.globalCompositeOperation = 'source-over';
     }
-    for(var y=-R;y<=R;y++)for(var x=-R;x<=R;x++){
-      var lit=litAt(x,y);if(lit===null)continue;px(cx+x,cy+y,1,1,lit?moon:shade);
+
+    function resize(){
+      var r = cvs.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.round(r.width); H = Math.round(r.height);
+      cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      BIT = W < 420 ? 3 : 4;
+      BW = Math.max(40, Math.round(W / BIT));
+      BH = Math.max(30, Math.round(H / BIT));
+      buf.width = BW; buf.height = BH;
+      sky.width = BW; sky.height = BH;
+      GROUND = BH - 1;
+      skyKey = '';
+      seed();
+      if (REDUCED) queueRender();
     }
-    if(litAt(-Math.max(1,Math.round(R*.3)),-Math.max(1,Math.round(R*.25)))===true)px(cx-Math.max(1,Math.round(R*.3)),cy-Math.max(1,Math.round(R*.25)),1,1,css('--sky',.32*opacity));
-    if(!REDUCED&&Math.sin(t*.7)>0.92)px(cx-R-2,cy,1,1,css('--ink',.2*opacity));
-  }
 
-  function coolSceneAtNight(){
-    var amount=solarScene().nightness;if(amount<=.02)return;
-    b.save();b.globalCompositeOperation='source-atop';b.fillStyle='rgba(8,27,55,'+(amount*.24)+')';b.fillRect(0,0,BW,GROUND);b.restore();
-  }
+    var time = 0, visible = true, raf = null, lastStatus = '';
 
-  /* Drizzle is not thin rain. It is fewer, shorter, slower drops that
-     barely land. Scaling one set of parameters down reads as a bug, so
-     count, length, speed, opacity and splash are all stepped. */
-  function drawPrecip(bend){
-    var lvl = precip();
-    if (!lvl) return;
-    var light = lvl === 1;
-    var count = light ? Math.round(drops.length * 0.42) : drops.length;
-    var col = css('--sky', light ? 0.26 : 0.5);
-    var len = light ? 1 : 2;
-    var fall = light ? 1.15 : 2.4;
-    var drift = light ? 2.0 : 3.4;
+    function queueRender(){
+      if (visible && !raf) raf = requestAnimationFrame(render);
+    }
 
-    for (var i = 0; i < count; i++){
-      var d = drops[i];
-      d.y += d.v * fall;
-      d.x += bend * drift;
-      if (d.y > GROUND){
-        d.y = -2; d.x = Math.random() * BW;
-        if (!light) px(d.x, GROUND - 1, 1, 1, css('--sky', 0.35));
+    function render(){
+      raf = null;
+      time += REDUCED ? 0 : 0.0167;
+      if (!W || !H) { queueRender(); return; }
+
+      readCard();
+      if (!REDUCED) updateGust(0.0167);
+
+      var st = status();
+      if (st !== lastStatus) {
+        lastStatus = st;
+        document.documentElement.style.setProperty('--wx-ground', statusCSS(0.75));
       }
-      if (d.x > BW) d.x -= BW;
-      px(d.x, d.y, 1, len, col);
-    }
-  }
 
-  /* ---------------------------------------------------------------
-     Edge feathering
-     The stage sits inside the hero, not in a card, so the scene has to
-     dissolve into the page rather than stop at a rectangle. Masking at
-     full resolution after the upscale keeps the pixels hard-edged
-     while the boundary itself stays soft.
-     --------------------------------------------------------------- */
-  function featherEdges(){
-    // No bottom fade: that edge is the horizon meeting the section rule and
-    // is meant to be crisp. Only the three open sides dissolve into the page.
-    ctx.globalCompositeOperation = 'destination-out';
-    var fadeL = W * 0.18, fadeR = W * 0.11, fadeT = H * 0.13, g;
+      var gust = REDUCED ? 0.25 : gustNow();
+      var norm = clamp(windSpeed / 26, 0, 1);
+      var bend = norm + gust * 0.7;
 
-    g = ctx.createLinearGradient(0, 0, fadeL, 0);
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, fadeL, H);
+      buildSky();
+      b.clearRect(0, 0, BW, BH);
+      b.drawImage(sky, 0, 0);
 
-    g = ctx.createLinearGradient(W, 0, W - fadeR, 0);
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(W - fadeR, 0, fadeR, H);
+      drawSun(time);
+      drawMoon(time);
+      drawBirds(time, bend);
 
-    g = ctx.createLinearGradient(0, 0, 0, fadeT);
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, fadeT);
+      var active = Math.round(lerp(2, streaks.length, Math.pow(norm, 0.75)));
+      var baseSpeed = lerp(0.35, 3.4, norm) + gust * 3.2;
+      for (var i = 0; i < active; i++) {
+        var s = streaks[i];
+        if (gust > 0.45 && Math.random() < 0.05) s.surge = 1;
+        s.surge *= 0.94;
+        s.x += (s.sp * baseSpeed) * (1 + s.surge * 1.6);
+        if (s.x > BW + 10) { streaks[i] = newStreak(false); continue; }
+        var len = Math.round(lerp(1, 7, norm) * (0.6 + s.bright * 0.8) + s.surge * 5);
+        var alpha = 0.20 + s.bright * 0.30 + s.surge * 0.40;
+        px(s.x, s.y, len, 1, s.surge > 0.35 ? statusCSS(alpha) : css('--ink', alpha));
+      }
 
-    ctx.globalCompositeOperation = 'source-over';
-  }
+      px(0, GROUND, BW, 1, statusCSS(0.88));
 
-  /* ---------------------------------------------------------------
-     Plumbing
-     --------------------------------------------------------------- */
-  function resize(){
-    var r = cvs.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.round(r.width); H = Math.round(r.height);
-    cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawTree(bend, time);
+      if (!REDUCED) updateCritter(0.0167, gust);
+      drawCritter();
+      drawDrone(time, gust, bend);
+      drawPrecip(bend);
+      coolSceneAtNight();
 
-    BIT = W < 420 ? 3 : 4;                 // keep enough bits on a phone
-    BW = Math.max(40, Math.round(W / BIT));
-    BH = Math.max(30, Math.round(H / BIT));
-    buf.width = BW; buf.height = BH;
-    sky.width = BW; sky.height = BH;
-    // The floor is the last row of the buffer, because the canvas bottom is
-    // now flush with the hero's rule. Nothing renders below the horizon any
-    // more. The page itself is what is under the ground.
-    GROUND = BH - 1;
-    skyKey = '';
-    seed();
-    if (REDUCED) queueRender();
-  }
+      ctx.clearRect(0, 0, W, H);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(buf, 0, 0, BW, BH, 0, 0, BW * BIT, BH * BIT);
+      featherEdges();
 
-  var time = 0, visible = true, raf = null, lastStatus = '';
-
-  function queueRender(){
-    if (visible && !raf) raf = requestAnimationFrame(render);
-  }
-
-  function render(){
-    raf = null;
-    time += REDUCED ? 0 : 0.0167;
-    if (!W || !H){ queueRender(); return; }
-
-    readCard();
-    if (!REDUCED) updateGust(0.0167);
-
-    // Hand the horizon colour to the page so the hero's bottom rule carries
-    // the scene's ground line out past the canvas, full width.
-    var st = status();
-    if (st !== lastStatus){
-      lastStatus = st;
-      document.documentElement.style.setProperty('--wx-ground', statusCSS(0.55));
+      raf = visible && !REDUCED ? requestAnimationFrame(render) : null;
     }
 
-    var gust = REDUCED ? 0.25 : gustNow();
-    var norm = clamp(windSpeed / 26, 0, 1);
-    var bend = norm + gust * 0.7;
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(cvs);
+    window.addEventListener('resize', resize);
 
-    buildSky();
-    b.clearRect(0, 0, BW, BH);
-    b.drawImage(sky, 0, 0);
-
-    drawSun(time);
-    drawMoon(time);
-    drawBirds(time, bend);
-
-    // Wind streaks: count, length and speed all scale off the number,
-    // which is what makes 3 mph and 22 mph look like different weather.
-    var active = Math.round(lerp(2, streaks.length, Math.pow(norm, 0.75)));
-    var baseSpeed = lerp(0.35, 3.4, norm) + gust * 3.2;
-    for (var i = 0; i < active; i++){
-      var s = streaks[i];
-      if (gust > 0.45 && Math.random() < 0.05) s.surge = 1;
-      s.surge *= 0.94;
-      s.x += (s.sp * baseSpeed) * (1 + s.surge * 1.6);
-      if (s.x > BW + 10){ streaks[i] = newStreak(false); continue; }
-      var len = Math.round(lerp(1, 7, norm) * (0.6 + s.bright * 0.8) + s.surge * 5);
-      var alpha = 0.18 + s.bright * 0.30 + s.surge * 0.4;
-      px(s.x, s.y, len, 1, s.surge > 0.35 ? statusCSS(alpha) : css('--ink', alpha));
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+        queueRender();
+      }, { threshold: 0 }).observe(cvs);
     }
 
-    // Ground first, so everything standing on it can darken it where it
-    // touches. Drawn last it just painted over every contact shadow.
-    px(0, GROUND, BW, 1, statusCSS(0.85));
+    window.addEventListener('lab:weather-update', function(){ skyKey = ''; updateSceneControls(); });
 
-    drawTree(bend, time);
-    if (!REDUCED) updateCritter(0.0167, gust);
-    drawCritter();
-    drawDrone(time, gust, bend);
-    drawPrecip(bend);
-    coolSceneAtNight();
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(buf, 0, 0, BW, BH, 0, 0, BW * BIT, BH * BIT);
-    featherEdges();
-
-    raf = visible && !REDUCED ? requestAnimationFrame(render) : null;
-  }
-
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(cvs);
-  window.addEventListener('resize', resize);
-
-  if (window.IntersectionObserver){
-    new IntersectionObserver(function(entries){
-      visible = entries[0].isIntersecting;
-      queueRender();
-    }, { threshold: 0 }).observe(cvs);
-  }
-
-  window.addEventListener('lab:weather-update',function(){skyKey='';updateSceneControls()});
-
-  resize();
-  window.labSceneSetCloud=function(value){window.wxCloudOverride=clamp(Number(value)||0,0,100);skyKey='';updateSceneControls()};
-  updateSceneControls();
-  setInterval(function(){if(sceneLive)updateSceneControls()},60000);
-  queueRender();
-})();
-</script>
-<script src="flight-checklist.js"></script>
-<script src="atmosphere.js?v=d82dc5117c63"></script></body>
+    resize();
+    window.labSceneSetCloud = function(value){ window.wxCloudOverride = clamp(Number(value) || 0, 0, 100); skyKey = ''; updateSceneControls(); };
+    updateSceneControls();
+    setInterval(function(){ if (sceneLive) updateSceneControls(); }, 60000);
+    queueRender();
+  })();
+  </script>
+  <script src="flight-checklist.js"></script>
+</body>
 </html>
