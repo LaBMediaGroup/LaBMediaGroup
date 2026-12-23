@@ -1344,6 +1344,52 @@ body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.lab
 .art-phase-nav{position:absolute;right:max(22px,calc((100vw - 1296px)/2));bottom:max(18px,env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:2px;padding:2px 4px;border-radius:999px;background:#122a25ef;color:#fff6e0;box-shadow:0 4px 16px #0d221e42}.art-phase-nav button{width:44px;height:44px;min-height:44px;background:transparent;border:0;color:inherit;font:600 22px/1 var(--sans);padding:0;border-radius:50%;cursor:pointer}.art-phase-nav button:hover:not(:disabled){background:#fff6dc21}.art-phase-nav button:focus-visible{outline:2px solid #ffe8a7;outline-offset:1px}.art-phase-nav button:disabled{opacity:.35;cursor:default}.art-phase-count{font:600 11px/1 var(--mono);min-width:35px;text-align:center;white-space:nowrap;letter-spacing:.025em}.art-phase-nav:focus-within{box-shadow:0 0 0 1px #e7dcb888}.art-source-label{max-width:calc(100% - 186px)}
 @media(max-width:849px){.case-ab .brass-journey{margin-top:-18px}.art-entry-decor{top:-38px;height:350px}.art-entry-leaf{width:clamp(86px,26vw,130px)!important;right:0;transform:translate3d(calc(-5vw + 22vw * var(--art-entry)),calc(10vh * var(--art-entry)),0) rotate(calc(5deg - 10deg * var(--art-entry)))}.art-entry-butterfly{width:clamp(45px,12vw,65px)!important;left:1%}.art-phase-nav{right:12px;bottom:max(15px,env(safe-area-inset-bottom))}.art-phase-nav button{width:44px;height:44px}.art-source-label{left:12px;bottom:max(24px,env(safe-area-inset-bottom));max-width:calc(100% - 164px);font-size:9.5px;line-height:1.3;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.art-entry-decor{display:none!important}.case-ab .brass-journey{margin-top:0}.art-phase-nav{position:sticky;top:calc(64px + env(safe-area-inset-top));bottom:auto;right:auto;left:auto;width:max-content;margin:8px 12px -56px auto}.art-tree:first-of-type{--scene-clip:inset(0)}.art-source-label{max-width:calc(100% - 44px)}}
+
+/* MOZ — an architectural film-led editorial, scoped to this one project. */
+.proj.case-moz{--pbg:#ebe7df!important;--pfg:#292a23!important;background:#ebe7df}
+.proj.case-moz .in{max-width:1800px;padding:calc(55px + var(--sat)) clamp(22px,5vw,80px) calc(60px + var(--sab));overflow:visible}
+.case-moz .case-moz-title{font:400 clamp(64px,10.5vw,154px)/.84 var(--serif);letter-spacing:-.07em;max-width:none}
+.case-moz .meta{margin-top:28px;letter-spacing:.06em}
+.case-moz .line{font-size:clamp(20px,1.9vw,29px);line-height:1.38;max-width:49ch}
+.case-moz .moz-editorial{margin-top:clamp(28px,5vw,65px);display:flex;flex-direction:column;gap:clamp(46px,8vw,100px);opacity:1;transform:none}
+.case-moz .moz-opening{margin:0;position:relative}
+.case-moz .moz-opening .player{width:100%;border-radius:0;aspect-ratio:16/9;box-shadow:none}
+.case-moz .moz-opening .player img{width:100%;height:100%;object-fit:cover}
+.case-moz .moz-opening .player .pl{position:absolute;top:18px;bottom:auto;left:18px;right:auto;background:#ede8df;color:#292a23;border-radius:0;padding:13px 22px;letter-spacing:.01em}
+.case-moz .moz-opening .player .pl i{border-left-color:#292a23}
+.moz-caption{display:flex;justify-content:space-between;gap:20px;font:12px/1.5 var(--mono);color:#51544b;padding-top:12px;border-top:1px solid #a89f90;margin-top:14px}
+.moz-space{position:relative;width:100%;margin:0;isolation:isolate;overflow:hidden;min-height:460px;aspect-ratio:2/1;background:#343a31}
+.moz-space img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transform:scale(calc(1.045 + var(--moz-progress,0)*.055));transform-origin:center}
+.moz-space:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#252b20b5,transparent 66%);pointer-events:none}
+.moz-space-copy{position:absolute;z-index:2;left:clamp(20px,4.5vw,67px);bottom:clamp(22px,4vw,62px);width:min(460px,58%);color:#f5eee1}
+.moz-space-copy h3,.moz-threshold h3,.moz-materials h3,.moz-lejuice h3{font:400 clamp(42px,5.5vw,82px)/.95 var(--serif);letter-spacing:-.045em;margin:0}
+.moz-space-copy p,.moz-threshold p,.moz-materials p,.moz-lejuice p{font:400 clamp(16px,1.45vw,21px)/1.5 var(--sans);margin-top:14px;max-width:36ch}
+.moz-rail{position:absolute;z-index:1;inset:0 auto 0 73%;width:27%;background:url(a/moz-lattice.jpg) center/cover no-repeat;box-shadow:-12px 0 40px #26291d55;pointer-events:none;transform:translateX(calc(var(--moz-progress,0)*32vw));opacity:1}
+.moz-threshold{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:clamp(22px,6vw,84px);margin:0}
+.moz-threshold figure{margin:0;position:relative}
+.moz-threshold img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% center}
+.moz-threshold-copy{padding-block:20px}
+.moz-threshold .moz-art-credit{font:12px/1.5 var(--mono);color:#67695d}
+.moz-materials{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.moz-materials h3{grid-column:1/7;margin-bottom:10px}.moz-materials>p{grid-column:8/-1;margin:0 0 22px}
+.moz-materials figure{margin:0;overflow:hidden}
+.moz-materials img{width:100%;display:block;height:100%;object-fit:cover}
+.moz-materials .moz-detail-large{grid-column:1/8;aspect-ratio:4/3}
+.moz-materials .moz-detail-small{grid-column:8/-1;aspect-ratio:4/3;margin-top:clamp(15px,8vw,110px)}
+.moz-materials .moz-detail-full{grid-column:3/11;aspect-ratio:2/1;margin-top:-1.5vw}
+.moz-lejuice{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,5vw,76px);padding:clamp(24px,4vw,54px);background:#c5ceba;margin:0}
+.moz-lejuice-visual{position:relative;aspect-ratio:16/9;overflow:hidden;background:#364c3c}
+.moz-lejuice-visual img,.moz-lejuice-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moz-lejuice-visual video:not(.moz-playing){opacity:0}
+.moz-lejuice button,.moz-back{min-height:44px;padding:10px 18px;border:1px solid #565d4c;color:#303a2a;background:transparent;border-radius:0;font:600 14px var(--sans);cursor:pointer;margin-top:16px}
+.moz-lejuice label{font:12px var(--mono);color:#465143}
+.case-moz .facts,.case-moz .go{margin-top:36px}
+.case-moz .endcta,.moz-back{max-width:640px;margin-inline:auto;display:block}
+.moz-threshold .moz-back{margin-inline:0}.moz-back:focus-visible,.moz-lejuice button:focus-visible{outline:3px solid #793e27;outline-offset:4px}
+@media(min-width:850px){.case-moz .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start;column-gap:35px}.case-moz .grab,.case-moz .case-moz-title,.case-moz .moz-editorial,.case-moz .facts,.case-moz .go,.case-moz .endcta,.case-moz .moz-back{grid-column:1/-1}.case-moz .line{margin:22px 0 0}.case-moz .meta{margin-top:25px}}
+@media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-space{aspect-ratio:4/5;min-height:400px}.moz-space img{object-position:46% 50%}.moz-space-copy{bottom:25px}.moz-threshold,.moz-lejuice{grid-template-columns:minmax(0,1fr);gap:22px}.moz-threshold img{aspect-ratio:4/3}.moz-materials{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.moz-materials h3,.moz-materials>p,.moz-materials .moz-detail-full{grid-column:1/-1}.moz-materials .moz-detail-large{grid-column:1;aspect-ratio:1}.moz-materials .moz-detail-small{grid-column:2;aspect-ratio:1;margin-top:25px}.moz-materials .moz-detail-full{margin-top:0;aspect-ratio:16/9}.moz-caption{font-size:11px;display:grid;gap:5px}.moz-lejuice{padding:20px}.moz-threshold-copy{padding:0}}
+@media(prefers-reduced-motion:reduce){.moz-space img,.moz-rail{transform:none!important}}
+
 </style>
 <!-- First-entry LaB macro-logo intro. Former directory art is unchanged. -->
 <style>
@@ -2804,6 +2850,51 @@ function runBrassArt(){
  const queue=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(render)};const move=delta=>{const index=Math.max(0,Math.min(scenes.length-1,(wanted??current)+delta));if(index===(wanted??current))return;wanted=index;clearTimeout(wantedTimer);wantedTimer=setTimeout(()=>wanted=null,1200);const v=proj.getBoundingClientRect(),h=journey.getBoundingClientRect(),staticMode=motion.matches||reduce,span=Math.max(1,journey.offsetHeight-stage.offsetHeight);const top=staticMode?proj.scrollTop+scenes[index].getBoundingClientRect().top-v.top-8:proj.scrollTop+h.top-v.top+span*((index+.4)/scenes.length);proj.scrollTo({top,behavior:staticMode?'auto':'smooth'})};const back=()=>move(-1),forward=()=>move(1),onKeys=e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}};prev.addEventListener('click',back);next.addEventListener('click',forward);nav.addEventListener('keydown',onKeys);
  const obs=new IntersectionObserver(entries=>{for(const entry of entries){let el=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.6&&!played.has(el)&&!document.hidden&&!motion.matches&&!reduce){played.add(el);el.muted=true;el.play().catch(()=>{});setTimeout(()=>{if(active)el.pause()},4500)}else if(!entry.isIntersecting)el.pause()}},{root:proj,threshold:[0,.6]});videos.forEach(el=>obs.observe(el));const stop=()=>{if(document.hidden||motion.matches)videos.forEach(el=>el.pause());queue()};proj.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});document.addEventListener('visibilitychange',stop);motion.addEventListener('change',stop);queue();cleanups.push(()=>{active=false;clearTimeout(wantedTimer);cancelAnimationFrame(raf);obs.disconnect();videos.forEach(el=>el.pause());prev.removeEventListener('click',back);next.removeEventListener('click',forward);nav.removeEventListener('keydown',onKeys);proj.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);document.removeEventListener('visibilitychange',stop);motion.removeEventListener('change',stop)});
 }
+
+function mozEditorialHTML(p,f){
+  return `<div class="showcase moz-editorial" aria-label="MOZ Interiors film showcase">
+    <figure class="moz-opening">
+      ${filmCard(p.film,p.img,`Watch the film · ${f.dur}`)}
+      <figcaption class="moz-caption"><span>MOZ Interiors · Film by LaB Media</span><span>July 2024 · 6:02</span></figcaption>
+    </figure>
+    <section class="moz-space" aria-label="A view across the living space">
+      <img src="a/moz-room.jpg" width="1280" height="720" loading="lazy" alt="Marble kitchen, suspended fireplace, green sculptural sofa and arched dining nook">
+      <span class="moz-rail" aria-hidden="true"></span>
+      <div class="moz-space-copy"><h3>Vintage<br>&amp; modern.</h3><p>Lyzz Hope brings together vintage furnishings, sculptural forms and modern spaces.</p></div>
+    </section>
+    <section class="moz-threshold" aria-label="Artwork at the entry">
+      <figure><img src="a/moz-door.jpg" width="1280" height="720" alt="Lyzz Hope entering the loft beside a framed botanical painting by Anthony Brass" loading="lazy"><figcaption class="moz-caption">Opening scene · 0:04</figcaption></figure>
+      <div class="moz-threshold-copy"><h3>At the threshold.</h3><p>Anthony Brass’s botanical painting greets Lyzz as she enters the space. A quiet connection between two LaB Media films.</p><p class="moz-art-credit">Painting by Anthony Brass · filmed in situ.</p><button type="button" class="moz-back" data-goto="ab">Meet Anthony Brass ↗</button></div>
+    </section>
+    <section class="moz-materials" aria-label="Detail studies from the film">
+      <h3>Material &amp; proportion.</h3><p>Veined marble, warm timber and the spiral stair. The camera traces the details, not just the room.</p>
+      <figure class="moz-detail-large"><img src="a/moz-stair.jpg" width="1280" height="720" alt="Sculptural white spiral staircase in front of timber and marble" loading="lazy"></figure>
+      <figure class="moz-detail-small"><img src="a/moz-stone.jpg" width="1280" height="720" alt="Veined marble kitchen detail" loading="lazy"></figure>
+      <figure class="moz-detail-full"><img src="a/moz-partition.jpg" width="1280" height="720" alt="A wooden lattice partition creates an opening to the living space" loading="lazy"></figure>
+    </section>
+    <section class="moz-lejuice" aria-label="Related MOZ commercial interior project LéJuice">
+      <div class="moz-lejuice-visual"><img src="a/moz-lejuice.jpg" width="960" height="540" alt="Green framed cabinetry and warm café accents at LéJuice" loading="lazy">${reduce?'':`<video muted playsinline loop preload="none" data-moz-src="a/moz-lejuice-detail.mp4" aria-label="Silent design excerpt of LéJuice"></video>`}</div>
+      <div><label>Interior design by MOZ · 2026</label><h3>LéJuice</h3><p>Color, patterned materials and softly curved seating in a commercial interior. A short silent excerpt from the separate LaB Media footage. Film by LaB Media.</p>${reduce?'':`<button type="button" data-moz-preview aria-pressed="false">Play 12-second preview</button>`}</div>
+    </section>
+  </div>`;
+}
+function runMozEditorial(){
+  const scene=pin.querySelector('.moz-space'),v=pin.querySelector('[data-moz-src]'),btn=pin.querySelector('[data-moz-preview]');
+  if(!scene)return;
+  let raf=0;
+  const draw=()=>{raf=0;const r=scene.getBoundingClientRect(),h=proj.clientHeight;const f=Math.max(0,Math.min(1,(h-r.top)/(h+r.height)));scene.style.setProperty('--moz-progress',f.toFixed(4))};
+  const tick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  if(!reduce){proj.addEventListener('scroll',tick,{passive:true});tick();cleanups.push(()=>{proj.removeEventListener('scroll',tick);cancelAnimationFrame(raf)})}
+  if(v&&btn){
+    let playing=false;
+    const pause=()=>{v.pause();btn.setAttribute('aria-pressed','false');btn.textContent='Play 12-second preview';playing=false};
+    btn.addEventListener('click',()=>{if(playing){pause();return}if(!v.src)v.src=v.dataset.mozSrc;v.play().then(()=>{playing=true;v.classList.add('moz-playing');btn.setAttribute('aria-pressed','true');btn.textContent='Pause preview'}).catch(pause)});
+    const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)pause()},{root:proj,threshold:.05});io.observe(v);
+    cleanups.push(()=>{io.disconnect();pause()});
+  }
+  pin.querySelector('.moz-inline-back')?.addEventListener('click',()=>closeProject());
+}
+
 function topShowcaseHTML(p){
   if(p.show==='playground')return playgroundHTML();
   if(p.show==='sb'){
@@ -2851,6 +2942,7 @@ function topShowcaseHTML(p){
   if(p.show==='film'){
     const f=FILMS[p.film];
     if(p.k==='ab')return brassEditorialHTML(p,f);
+    if(p.k==='moz')return mozEditorialHTML(p,f);
     const brass=p.k==='ab'?`<figure class="brass-highlight"><video controls playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Anthony Brass painting and artwork highlights"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>On Anthony’s easel: brushwork, pigments, and living color. A silent cut from the film.</figcaption></figure>`:'';
     return `<div class="showcase">
       ${p.k==='ab'?brassForestFilm(p,f):filmCard(p.film,p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
@@ -3355,6 +3447,7 @@ function startShow(p,origin){
   if(p.show==='sw')runSidewaysCasePen();
   if(p.show==='sw')runSidewaysCaseInk();
   if(p.k==='ab'){runBrassArt();pin.querySelector('.brass-inline-back')?.addEventListener('click',()=>closeProject())}
+  if(p.k==='moz')runMozEditorial();
   if(p.show==='film'){
     const img=pin.querySelector('.edit-frame-img'),label=pin.querySelector('.edit-frame-number'),buttons=[...pin.querySelectorAll('[data-edit-frame]')];
     buttons.forEach((button,i)=>button.addEventListener('click',()=>{
@@ -3632,12 +3725,12 @@ function paintProject(p){
   proj.classList.toggle('case-sb',p.show==='sb');
   proj.classList.toggle('case-sw',p.show==='sw');
   proj.classList.toggle('case-ab',p.k==='ab');backb.hidden=p.k==='ab';
-  proj.classList.toggle('case-moz',p.k==='moz');
+  proj.classList.toggle('case-moz',p.k==='moz');if(p.k==='moz')backb.hidden=true;
   proj.classList.toggle('case-3d',p.show==='3d');
   proj.classList.toggle('case-playground',p.show==='playground');
-  if(p.show==='playground')backb.hidden=true;pscrim.hidden=p.show==='playground';
-  const bg=p.show==='sb'?'#12110d':p.show==='sw'?'#fbf3e2':p.show==='3d'?'#13141a':p.k==='ab'?'#245f52':p.c;
-  const fg=p.show==='sb'?'#efe5bd':p.show==='3d'?'#f0edf9':p.k==='ab'?'#f6eedc':'#14120e';
+  if(p.show==='playground')backb.hidden=true;pscrim.hidden=p.show==='playground'||p.k==='moz';
+  const bg=p.show==='sb'?'#12110d':p.show==='sw'?'#fbf3e2':p.show==='3d'?'#13141a':p.k==='ab'?'#245f52':p.k==='moz'?'#ebe7df':p.c;
+  const fg=p.show==='sb'?'#efe5bd':p.show==='3d'?'#f0edf9':p.k==='ab'?'#f6eedc':p.k==='moz'?'#292a23':'#14120e';
   proj.style.setProperty('--pbg',bg);
   proj.style.setProperty('--pfg',fg);
   backb.style.setProperty('--pbg',bg);
@@ -3660,7 +3753,7 @@ function paintProject(p){
     `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
     `${p.k==='say'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`+
-    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='playground'?'<button type="button" class="pg-inline-back">← Back to Viewfinder</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':'');
+    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='playground'?'<button type="button" class="pg-inline-back">← Back to Viewfinder</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':'');
   if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
   cta.classList.toggle('away',p.k==='say');
