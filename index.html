@@ -209,7 +209,7 @@ body.wide #view{cursor:default}
 .pg-comparison a:focus-visible{outline:3px solid #006bb3;outline-offset:3px}
 @media(max-width:600px){.pg-workshop .pg-tool.pg-story{display:flex}.pg-workshop .pg-tool.pg-story img{height:auto;aspect-ratio:16/10}.pg-comparison{gap:0 14px}}
 /* Small-screen breathing room gives the same visitor a clear, unboxed walkway outside photographs. */
-@media(max-width:920px){.pg-workshop .pg-tools{margin-top:39px;gap:72px}.pg-workshop .pg-comparison{margin-top:9px}}
+@media(max-width:920px){.pg-workshop .pg-tools{margin-top:58px;gap:72px}.pg-workshop .pg-comparison{margin-top:9px}}
 .pg-workshop .pg-roamer{position:absolute;left:0;top:0;z-index:4;width:156px;height:136px;pointer-events:none!important;transform-origin:0 0;contain:layout paint;will-change:transform}
 .pg-resident.pg-resident-v22{max-width:none;width:100%;min-height:96px;display:flex;justify-content:flex-end;align-items:flex-end;gap:12px;padding:12px 0 0;border:0;margin:0;position:relative}
 .pg-resident-v22 .pg-meet-meta{display:grid;gap:3px;justify-items:end;text-align:right}.pg-resident-v22 .pg-coon-links{display:flex;gap:8px;align-items:center;justify-content:flex-end}
@@ -222,6 +222,18 @@ body.wide #view{cursor:default}
 .pg-workshop [hidden]{display:none!important}
 @media(max-width:600px){.pg-resident.pg-resident-v22{min-height:92px;gap:6px}.pg-resident-v22 .pg-resident-cue{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.pg-workshop .pg-roamer,.pg-resident-v22 .pg-coon-replay{display:none!important}}
+
+/* V2.4 — the resident has one little bed, aligned with the real Splitbone study. */
+.pg-resident.pg-resident-v24{display:grid;grid-template-columns:minmax(134px,.77fr) minmax(0,1.23fr);gap:15px;align-items:end;justify-content:stretch;min-height:166px;margin:0;padding:6px 0 0;border:0}
+.pg-resident-v24 .pg-meet-meta{justify-items:start;text-align:left}
+.pg-resident-v24 .pg-coon-links{justify-content:flex-start}
+.pg-resident-v24 .pg-resident-cue{text-align:left;justify-self:start}
+.pg-resident-v24 .pg-den{position:relative;justify-self:center;width:min(100%,142px);aspect-ratio:160/82;pointer-events:none}
+.pg-resident-v24 .pg-den svg{display:block;width:100%;height:100%;overflow:visible}
+.pg-resident-v24 .pg-den-front{position:absolute;inset:0;z-index:5;pointer-events:none}
+.pg-resident-v24 .pg-coon-still{left:50%;bottom:12%;height:89%;width:auto;transform:translateX(-50%);z-index:3;pointer-events:none}
+@media(max-width:920px){.pg-resident.pg-resident-v24{min-height:124px;gap:11px}.pg-resident-v24 .pg-den{width:min(100%,116px)}}
+@media(max-width:360px){.pg-resident.pg-resident-v24{grid-template-columns:minmax(105px,.77fr) minmax(0,1.23fr);gap:8px}.pg-resident-v24 .pg-coon-links{gap:3px}}
 
 .photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
 .photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
@@ -2558,12 +2570,16 @@ function playgroundHTML(){
     <section class="pg-examples" aria-label="Additional 3D study"><h3>A little more to explore.</h3>
       <figure class="pg-split-example"><video controls playsinline preload="none" poster="a/3d/splitbone-room.webp" aria-label="Original Splitbone studio virtual camera study"><source src="a/3d/splitbone-room.mp4" type="video/mp4"></video><figcaption><h4>Splitbone Studios</h4><p>A 3D camera study for an independent, speculative recording-studio redesign. Not a commissioned project.</p></figcaption></figure>
     </section>
-    <section class="pg-resident pg-resident-v22" aria-label="LaBcoon project">
-      <img class="pg-coon-still" src="/a/playground/labcoon-v22/still.webp" alt="" width="214" height="240" loading="lazy" decoding="async">
+    <section class="pg-resident pg-resident-v22 pg-resident-v24" aria-label="LaBcoon project">
+      <div class="pg-den" aria-hidden="true">
+      <svg class="pg-den-back" viewBox="0 0 160 82"><defs><linearGradient id="pg-den-fabric" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c3b4a1"/><stop offset="1" stop-color="#97836f"/></linearGradient><linearGradient id="pg-den-cushion" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e2d4bd"/><stop offset="1" stop-color="#baa489"/></linearGradient></defs><ellipse cx="80" cy="75" rx="65" ry="5" fill="#6d5a4426"/><ellipse cx="80" cy="48" rx="75" ry="28" fill="url(#pg-den-fabric)" stroke="#8e7964" stroke-width="1.4"/><ellipse cx="80" cy="31" rx="68" ry="26" fill="url(#pg-den-fabric)" stroke="#8f7b67" stroke-width="1.2"/><ellipse cx="80" cy="44" rx="58" ry="19" fill="url(#pg-den-cushion)" stroke="#9d8975" stroke-width="1"/><path d="M23 39 Q80 14 137 39" fill="none" stroke="#e0cdb4" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/></svg>
+      <img class="pg-coon-still" src="/a/playground/labcoon-v24/sleepy.webp" alt="" loading="lazy" decoding="async">
+      <svg class="pg-den-front" viewBox="0 0 160 82"><path d="M5 51 C17 65 46 69 80 69 C114 69 143 65 155 51 L153 64 C137 78 106 81 80 81 C54 81 23 78 7 64 Z" fill="url(#pg-den-fabric)" stroke="#8f7964" stroke-width="1.2"/><path d="M12 64 Q80 89 148 64" fill="none" stroke="#dfcbb0" stroke-width="1.2" stroke-dasharray="3 3" opacity=".92"/></svg>
+      </div>
       <div class="pg-meet-meta"><span class="pg-resident-label">Little resident of the LaB.</span>
       <div class="pg-coon-links"><button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog"><span class="pg-coon-cta">Meet LaBcoon <span aria-hidden="true">↗</span></span></button><button type="button" class="pg-coon-replay" data-coon-replay hidden>Replay</button></div>
       <p class="pg-resident-cue">Authored animation, not live activity.</p></div>
-      <dialog class="pg-resident-dialog" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop"><div class="pg-pop-top"><h3 id="pg-resident-title">LaBcoon</h3><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div><img src="/a/playground/labcoon-model.jpg" alt="Original LaBcoon Blender model: gray raccoon with dark eye mask and ringed tail" width="780" height="510" loading="lazy"><p>LaBcoon lives by a modeled pond with needs, moods and places to discover. I built his Blender character, custom rig and locomotion, then a browser 3D field with weather, a clock and a needs-driven brain.</p><p>The mailbox by the lane is part of that field. His little Playground wander and bottle-cap discovery are hand-authored visitor animations, not live brain events.</p><p class="pg-replay-mode">Replay mode only: explore an existing recorded simulation. This does not contact the live brain or start a conversation.</p><a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a></div></dialog>
+      <dialog class="pg-resident-dialog" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop"><div class="pg-pop-top"><h3 id="pg-resident-title">LaBcoon</h3><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div><img src="/a/playground/labcoon-model.jpg" alt="Original LaBcoon Blender model: gray raccoon with dark eye mask and ringed tail" width="780" height="510" loading="lazy"><p>LaBcoon lives by a modeled pond with needs, moods and places to discover. I built his Blender character, custom rig and locomotion, then a browser 3D field with weather, a clock and a needs-driven brain.</p><p>The mailbox by the lane is part of that field. His little Playground wander and cozy bed are hand-authored visitor animations, not live brain events.</p><p class="pg-replay-mode">Replay mode only: explore an existing recorded simulation. This does not contact the live brain or start a conversation.</p><a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a></div></dialog>
     </section>
   </section>`;
 }
@@ -2577,7 +2593,7 @@ function startPlayground(){
   dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dialog.close();return}if(e.key==='Tab'){const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];if(!controls.length)return;const i=controls.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===controls.length-1)){e.preventDefault();controls[0].focus()}}});
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('close',()=>{if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
-  import('/a/playground/labcoon-v23/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
+  import('/a/playground/labcoon-v24/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 function brassArtHTML(){
