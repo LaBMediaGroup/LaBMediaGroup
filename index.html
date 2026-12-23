@@ -758,23 +758,8 @@ body.wide .hint{opacity:0}
 .browser .vp .loopv,.phone .scr .loopv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tile.cast-tile{background:#f3e9d3}
 .tile .sideways-cast{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
-.sideways-mini{margin:0;background:#f6efdf;border:1px solid #252923;border-radius:10px;overflow:hidden}
-.sideways-mini canvas{display:block;width:100%;height:auto;aspect-ratio:600/492;background:url('a/ssa-hero-loop.jpg') center/cover}
-.sideways-mini + .browser{margin-top:18px}
+.sideways-mini{margin:0}
 .sideways-stage{position:relative}
-.sw-reel-slot{
-  position:absolute;left:18.333333%;top:48.373984%;width:63.333333%;height:43.445122%;
-  pointer-events:none;visibility:hidden;overflow:hidden;border-radius:6px;background:#161917;
-}
-.sw-reel-slot iframe{display:block;border:0;width:100%;height:100%}
-.reel-player-ready .sw-reel-slot,.reel-fallback .sw-reel-slot{visibility:visible;pointer-events:auto}
-.sw-reel-preview{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#171917}
-.sw-reel-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sw-reel-preview span{position:relative;background:#ffcf58;padding:8px 12px;border-radius:99px;font:700 12px var(--sans)}
-.sw-reel-slot .sw-reel-preview,.reel-fallback .sw-reel-slot iframe,.reel-player-ready .sw-reel-preview{display:none}
-.reel-fallback:not(.reel-player-ready) .sw-reel-preview{display:grid}
-.sideways-mini .sw-reel-actions{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:0 14px 12px;color:#292e2d}
-.sw-reel-actions a{font:600 13px/1.4 var(--sans);color:inherit;text-underline-offset:3px}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* facts rows that link out */
@@ -1178,7 +1163,7 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
 .proj.case-sw{background-color:#fff5e4}
 .case-sw .in{max-width:1180px;padding-inline:clamp(21px,5vw,72px)}
 .case-sw .grab{margin-bottom:clamp(38px,5vw,65px)}
-.case-sw .showcase,.case-sw .facts{max-width:800px}
+.case-sw .showcase{max-width:800px;margin-inline:auto}
 .case-sw .line{font-size:clamp(19px,2.3vw,26px);max-width:39ch}
 .ssa-case-name{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .ssa-case-sign{display:block;width:100%;max-width:1050px;padding-bottom:clamp(2px,1vw,10px)}
@@ -1198,21 +1183,25 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
 .ssa-case-scribble svg{display:block;width:100%;height:auto;overflow:visible}
 .ssa-case-pen{opacity:0;filter:drop-shadow(0 3px 0 #17181c32)}
 .ssa-case-scribble .pen-ready .ssa-case-pen{opacity:1}
-.case-sw .sideways-mini{border:0;border-radius:0;background:none;overflow:visible;display:flex;flex-direction:column;justify-content:space-between}
-.case-sw .sideways-stage{aspect-ratio:520/452;z-index:0}
-.case-sw .sideways-stage canvas{position:absolute;top:0;left:0;height:100%;max-width:none;aspect-ratio:auto;background:none;pointer-events:none}
-.case-sw .sw-reel-slot{left:13.4615%;top:50.4425%;width:73.0769%;height:47.2898%}
-.case-sw .cast-hit-actions{padding:0 5% 1%}
-.case-sw .meta,.case-sw .line,.case-sw .facts,.case-sw .go,.case-sw .sw-reel-actions{position:relative;z-index:1}
-.case-sw .sideways-mini .sw-reel-actions{padding:18px 0 0}
-.case-sw .sw-reel-actions a,.case-sw [data-cast-replay]{border:2px solid #17181c;border-radius:999px;background:#fff5e4;padding:10px 13px;min-height:44px;text-decoration:none;box-shadow:0 3px #17181c;color:#17181c;font:700 13px/1.4 var(--sans)}
-.case-sw [data-cast-replay]{background:#f6b73c;cursor:pointer}
-.cast-hit-actions{position:absolute;inset:0 0 53%;pointer-events:none;display:flex;justify-content:space-around;align-items:stretch;padding:0 10% 1%}
-.cast-hit{pointer-events:auto;cursor:pointer;min-height:44px;flex:0 0 46%;display:flex;justify-content:center;align-items:flex-start;padding:5px 0;background:none;border:0;border-radius:7px;color:#17181c;font:700 12px var(--sans);opacity:1}.cast-hit span{border:1.5px solid #17181c;border-radius:99px;background:#fff5e4;padding:3px 8px;box-shadow:0 1px #17181c}.cast-hit:hover span,.cast-hit:focus-visible span{background:#f6b73c}
-.cast-hit:disabled{visibility:hidden;pointer-events:none}
-.cast-hit:focus-visible,.case-sw [data-cast-replay]:focus-visible{outline:3px solid #1689b2;outline-offset:2px}
-.cast-note{font:500 13px/1.5 var(--sans);flex-basis:100%;color:#575044;margin:0}
-@media(prefers-reduced-motion:reduce){.cast-hit-actions{display:none}}
+.case-sw .sideways-stage{aspect-ratio:512/447;z-index:2;pointer-events:none}
+.case-sw .sideways-stage canvas{position:absolute;top:0;left:0;height:100%;max-width:none;pointer-events:none}
+/* the reel is a real button: one click opens it big, with sound */
+.sw-reel{position:absolute;left:1.172%;top:35.347%;width:97.656%;height:62.864%;padding:0;border:0;border-radius:1.4% / 2.4%;overflow:hidden;background:none;cursor:pointer;pointer-events:auto;color:#17181c}
+.sw-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease-out,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reel-landed .sw-reel img{opacity:1}
+.sw-reel svg{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-46%,-50%) scale(.4);opacity:0;overflow:visible;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+.reel-landed .sw-reel svg{opacity:1;transform:translate(-46%,-50%)}
+.sw-reel path{fill:#f6b73c;stroke:#17181c;stroke-width:6;stroke-linejoin:round}
+.sw-reel span{position:absolute;left:0;right:0;bottom:0;padding:9px 14px 10px;background:#fff5e4;border-top:2.5px solid #17181c;font:700 clamp(14px,1.05vw,20px)/1.25 var(--sans);transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1) .12s}
+.reel-landed .sw-reel span{transform:none}
+@media(hover:hover){.reel-landed .sw-reel:hover img{transform:scale(1.03)}.reel-landed .sw-reel:hover svg{transform:translate(-46%,-50%) rotate(-5deg) scale(1.12)}}
+.sw-reel:focus-visible,.cast-hit:focus-visible,.sw-replay:focus-visible{outline:3px solid #1689b2;outline-offset:3px}
+.cast-hit{position:absolute;top:1%;height:33%;width:24%;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.cast-hit[data-cast-actor=joe]{left:18%}.cast-hit[data-cast-actor=al]{left:58%}
+.cast-hit:disabled{pointer-events:none}
+.cast-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sw-replay{display:block;margin:10px auto 0;min-height:44px;padding:6px 12px;border:0;background:none;color:#575044;font:600 14px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer}
+.sw-replay:hover{color:#17181c}.sw-replay[hidden]{display:none}
 
 @keyframes ssa-ref-land{
   0%{opacity:0;transform:translateY(clamp(-46px,-7vw,-22px)) rotate(-11deg) scale(.89)}
@@ -1224,37 +1213,90 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
   68%{transform:translateX(-5%) scale(.94,1.05)}
   82%{transform:translateX(6%) scale(1.07,.95)}
 }
-/* Al and Joe's own pencil rules the list once it lands. */
-.case-sw .facts{position:relative;border-top:0}
-.case-sw .facts>div{position:relative;border-bottom-color:#17181c26}
-.case-sw .facts>div:first-child:before{content:"";position:absolute;inset:0 0 auto;border-top:1px solid #17181c26}
-.sw-rule{position:absolute;left:0;bottom:-4px;width:100%;height:7px;overflow:visible;clip-path:inset(-3px 100% -3px 0);pointer-events:none}
-.sw-rule path{fill:none;stroke:#17181c;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sw-pen{position:absolute;z-index:4;left:0;top:0;width:22px;height:auto;transform-origin:20.6% 97.7%;opacity:0;pointer-events:none;will-change:transform}
-.case-sw .facts b{transition:color .15s}
-@media(hover:hover){.case-sw .facts>div:hover b{color:#c23b20}}
+/* Their work, floating round the reel. Every piece opens its own story. */
+.sw-work{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 14px;align-items:center;margin-top:34px}
+.sw-bit{position:relative;display:block;padding:0;border:0;background:none;color:#17181c;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;grid-column:var(--gc);animation:sw-drift var(--dt,9s) ease-in-out var(--dd,0s) infinite alternate}
+.sw-bit>span{display:block;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.9,.25,1.2)}
+.sw-film{position:relative;display:block;aspect-ratio:16/9;border-radius:5px;background:#fffdf6}
+.sw-film video,.sw-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;display:block}
+.sw-ink{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);overflow:visible;pointer-events:none}
+.sw-ink path{fill:none;stroke:#17181c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sw-bit b{display:block;margin-top:13px;font:700 clamp(14px,1.02vw,19px)/1.2 var(--sans);letter-spacing:-.01em}
+.sw-cut b{text-align:center;margin-top:9px}
+.sw-cut img{display:block;width:100%;height:auto}
+@media(hover:hover){.sw-bit:hover{animation-play-state:paused}.sw-bit:hover>span{transform:rotate(0) scale(1.06)}.sw-bit:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+.sw-bit:focus-visible{outline:3px solid #1689b2;outline-offset:12px;border-radius:4px}
+.sw-bit:active>span{transform:rotate(0) scale(.97)}
+@keyframes sw-drift{from{translate:0 0}to{translate:var(--dx,6px) var(--dy,-14px)}}
+.sw-chicks{display:flex;align-items:flex-end}
+.sw-chicks img{width:54%;transform-origin:50% 100%;animation:sw-hop 1.15s cubic-bezier(.3,0,.4,1) infinite}
+.sw-chicks img+img{margin-left:-8%;animation-delay:-.52s}
+@keyframes sw-hop{0%,100%{transform:scale(1.05,.94)}18%{transform:none}48%{transform:translateY(-17%) scale(.98,1.03)}80%{transform:none}}
+.sw-ride{display:block;padding:9% 0 6%}
+.sw-ride img{transform-origin:47% 60%;animation:sw-ride 2.6s ease-in-out infinite alternate}
+@keyframes sw-ride{from{transform:rotate(36deg)}to{transform:rotate(52deg)}}
+.sw-rocket img{animation:sw-shake .9s linear infinite}
+@keyframes sw-shake{0%,100%{transform:none}25%{transform:translate(1px,-2px) rotate(.7deg)}50%{transform:translate(-1px,-3px)}75%{transform:translate(1px,-1px) rotate(-.7deg)}}
+.sw-pen{position:absolute;z-index:5;left:0;top:0;width:25px;height:auto;transform-origin:20.6% 97.7%;opacity:0;pointer-events:none;will-change:transform}
+/* one project, up close */
+.sw-show{box-sizing:border-box;width:min(1120px,100vw - 28px);max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:3px solid #17181c;border-radius:14px;background:#fff5e4;color:#17181c;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 70px #17181c59}
+.sw-show::backdrop{background:#17181cb8}
+.sw-show[open]{animation:sw-open .42s cubic-bezier(.2,.9,.25,1.08)}
+.sw-show[open]::backdrop{animation:sw-dim .3s ease-out}
+@keyframes sw-open{from{opacity:0;transform:translate(var(--fx,0),var(--fy,40px)) scale(var(--fs,.7)) rotate(-3deg)}40%{opacity:1}}
+@keyframes sw-dim{from{opacity:0}}
+.sw-show-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px 9px clamp(18px,3vw,40px);background:#fff5e4;border-bottom:3px solid #17181c}
+.sw-show-x{flex:none;width:46px;height:46px;padding:0;border:2.5px solid #17181c;border-radius:50%;background:#f6b73c;color:#17181c;cursor:pointer;display:grid;place-items:center}
+.sw-show-x svg{width:18px;height:18px}
+.sw-show-screen{position:relative;background:#17181c;aspect-ratio:16/9;max-height:min(62dvh,630px);width:100%}
+.sw-show-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sw-show-text{padding:clamp(18px,2.4vw,32px) clamp(18px,3vw,40px) clamp(22px,3vw,38px)}
+.sw-show h3{margin:0;font:700 clamp(21px,2.3vw,34px)/1.1 var(--sans);letter-spacing:-.03em}
+.sw-show-kind{margin:0;font:600 15px/1.4 var(--sans);color:#5d5546}
+.sw-show-story{margin:10px 0 0;max-width:62ch;font:500 clamp(17px,1.35vw,20px)/1.5 var(--sans)}
+.sw-show-eps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sw-show-eps button{min-height:44px;padding:8px 16px;border:2px solid #17181c;border-radius:999px;background:none;color:#17181c;font:700 15px/1.2 var(--sans);cursor:pointer}
+.sw-show-eps button[aria-pressed=true]{background:#17181c;color:#fff5e4}
+.sw-show-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,24px);margin-top:26px}
+.sw-show-pair figure{margin:0;min-width:0}
+.sw-show-pair video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid #17181c;border-radius:5px;box-sizing:border-box;background:#fffdf6}
+.sw-show-pair figcaption{margin-top:7px;font:600 14px/1.35 var(--sans)}
+.sw-show-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:26px}
+.sw-show-foot a{font:600 15px/1.4 var(--sans);color:inherit;text-underline-offset:4px;padding:10px 0}
+.sw-show-next{margin-left:auto;min-height:48px;padding:10px 20px;border:2.5px solid #17181c;border-radius:999px;background:#f6b73c;color:#17181c;font:700 16px/1.2 var(--sans);cursor:pointer}
+.sw-show button:focus-visible,.sw-show a:focus-visible{outline:3px solid #1689b2;outline-offset:3px}
+@media(min-width:760px){
+ .sw-show.is-tall{width:min(980px,100vw - 28px)}
+ .sw-show.is-tall .sw-show-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .sw-show.is-tall .sw-show-screen{aspect-ratio:9/16;width:auto;height:min(700px,100dvh - 104px);max-height:none}
+}
+@media(max-width:759px){.sw-show.is-tall .sw-show-screen{aspect-ratio:9/16;max-height:62dvh}}
+@media(prefers-reduced-motion:reduce){.sw-bit,.sw-bit img,.sw-show[open],.sw-show[open]::backdrop{animation:none!important}.sw-bit>span,.sw-reel *{transition:none!important}}
 .sw-inline-back{display:block;margin:20px auto 0;min-height:48px;padding:12px 24px;background:transparent;color:#17181c;border:2px solid #17181c;border-radius:999px;font:700 15px/1.3 var(--sans);cursor:pointer}
 .sw-inline-back:focus-visible{outline:3px solid #1689b2;outline-offset:3px}
 body:has(.proj.case-sw.open) #backb{visibility:hidden!important;pointer-events:none!important}
 body:has(.proj.case-sw.open) #pscrim{display:none!important}
 .case-sw .in{padding-bottom:calc(48px + var(--sab))}
+/* phones: the clips scatter down the page under the reel */
+@media(max-width:999px){
+ .case-sw .in{display:flex;flex-direction:column}
+ .case-sw .in>*{flex:none}
+ .case-sw .showcase{order:1;width:100%;margin-top:14px}.case-sw .meta{order:2}.case-sw .line{order:2}.case-sw .sw-work{order:3}.case-sw .go,.case-sw .endcta,.case-sw .sw-inline-back{order:4}
+ .case-sw .go{align-self:flex-start}
+}
 @media(min-width:1000px){
- .sw-pen{width:29px}
- .case-sw .in{--col:min(max(725px,25vw),62svh,(100vw - 144px - clamp(44px,4.6vw,130px))/2);max-width:none;padding-block:calc(18px + var(--sat)) calc(20px + var(--sab));display:grid;grid-template-columns:var(--col) var(--col);column-gap:clamp(44px,4.6vw,130px);justify-content:center;grid-template-rows:auto auto auto auto 1fr auto auto auto}
- .case-sw .grab,.case-sw .case-sw-title,.case-sw .endcta,.case-sw .sw-inline-back{grid-column:1/-1}
- .case-sw .grab{margin-bottom:10px}
- .case-sw .ssa-case-sign{width:min(max(1050px,36vw),80svh,100%);max-width:none;margin-inline:auto}
- .case-sw .showcase{grid-column:1;grid-row:3/7;margin:12px 0 0;max-width:none}
- .case-sw .sideways-mini{height:100%;box-sizing:border-box}
- .case-sw .meta{grid-column:2;grid-row:3;margin:12px 0 0}
- .case-sw .line{grid-column:2;grid-row:4;margin-top:14px;max-width:none;font-size:clamp(20px,calc(var(--col)*.0385),34px);line-height:1.3;text-wrap:balance}
- .case-sw .facts{grid-column:2;grid-row:5;max-width:none;margin-top:18px;display:flex;flex-direction:column}
- .case-sw .facts>div{flex:1;align-items:center;padding:8px 0}
- .case-sw .facts b{font-size:clamp(17px,calc(var(--col)*.029),25px)}
- .case-sw .facts span{font-size:clamp(12px,calc(var(--col)*.0185),16px);max-width:none}
- .case-sw .go{grid-column:2;grid-row:6;justify-self:start;margin:20px 0 4px;font-size:clamp(16px,calc(var(--col)*.0255),21px)}
- .case-sw .endcta{grid-row:7;width:min(100%,650px);justify-self:center;margin-top:26px}
- .case-sw .sw-inline-back{grid-row:8;margin-top:14px}
+ .sw-pen{width:30px}
+ .case-sw .in{--stage:min(41vw,calc((100svh - 440px)*1.145),1150px);position:relative;max-width:none;min-height:100%;box-sizing:border-box;padding-block:calc(14px + var(--sat)) calc(20px + var(--sab));display:flex;flex-direction:column;align-items:center}
+ .case-sw .grab{margin-bottom:6px}
+ .case-sw .ssa-case-sign{width:min(39vw,56svh,900px);max-width:none;margin-inline:auto}
+ .case-sw .showcase{order:1;width:max(380px,var(--stage));max-width:none;margin:2px 0 0}
+ .case-sw .line{order:2;margin:14px 0 0;width:max(400px,var(--stage));max-width:none;font-size:clamp(17px,1.32vw,28px);line-height:1.38;text-align:center;text-wrap:balance}
+ .case-sw .go{order:3;margin:12px 0 0;font-size:clamp(16px,1.15vw,22px)}
+ .case-sw .endcta{order:4;width:auto;min-width:min(340px,40vw);margin-top:20px}
+ .case-sw .sw-inline-back{order:5;margin-top:12px}
+ .case-sw .meta{display:none}
+ .sw-work{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
+ .sw-bit{position:absolute;left:var(--l,auto);right:var(--rr,auto);top:var(--t);width:var(--w);pointer-events:auto}
 }
 /* Anthony Brass: woodland foreground, actual painted leaves from LaB Media's
    film still. No separate artwork selector, controls or invented illustrations. */
@@ -1805,15 +1847,9 @@ const P=[
     cast:true,
     exp:{iso:320,f:3.2,sh:60,lv:.86}, // bright warm studio paper
     meta:['Website · redesign preview','Animation studio','Metro Detroit'],
-    line:'I built a custom website for Al and Joe’s animation studio. I wanted the site to move like their work does, so you get a feel for their style before you even open a project.',
+    line:'I built a custom website for Al and Joe’s animation studio, and I wanted it to move the way their work does. Everything floating around here is theirs. Pick one and they’ll show you.',
     show:'sw',
-    facts:[
-      ['32 projects','Filters by kind of work'],
-      ['The 2024 reel','1:35'],
-      ['Pencil to picture','Drag to wipe board to final'],
-      ['A name that plays their work','Tap a letter to open it'],
-      ['A contact form you fill like a sentence','Goes to Joe']
-    ],
+    facts:[],
     link:['ssa.labmedia.work','https://ssa.labmedia.work/']
   },
   {
@@ -2238,7 +2274,6 @@ function exitSideways(s,done){
   };
   castExit=requestAnimationFrame(frame);return true;
 }
-const reelOrigin='https://player.vimeo.com';
 let pencilOutline;
 function reelPencilOutline(img){
   if(pencilOutline)return pencilOutline;
@@ -2254,150 +2289,230 @@ function reelPencilOutline(img){
   }
   g.putImageData(mask,0,0);return pencilOutline=out;
 }
+// Two walking drawings each: the long step, then the feet passing under them.
+function drawCastWalk(c,media,row,x,y,size,dist){
+  const step=dist/31,pass=Math.floor(step)%2===1,cell=pass?(row?0:7):4,lift=pass?3:0;
+  c.drawImage(media[0],cell*256,row,256,256,x-size/2,y-lift,size,size);
+  return cell;
+}
+// What they do when you poke them. [at, sheet, cell, jump]: sheet 0 the toss, 2 the waiting poses, 3 the travel hops.
+const CAST_ACTS={
+  joe:[
+    {say:'Joe did not see that coming.',joe:[[0,2,9],[.75,2,8],[1.25,2,10],[2.3,2,0]],al:[[.3,2,1],[.7,2,2],[1.7,2,0]]},
+    {say:'Joe crosses his arms and waits you out.',joe:[[0,2,6],[.35,2,7],[2,2,5],[2.4,2,0]]},
+    {say:'Joe jumps, then points at the reel.',joe:[[0,3,0],[.2,3,1,1],[.62,3,2],[.84,3,3],[2.1,2,0]],al:[[.62,2,9],[1.3,2,5],[2.1,2,0]]},
+    {say:'Joe takes a bow.',joe:[[0,2,1],[.3,2,2],[.8,2,3],[1.8,2,0]]},
+    {say:'Joe pitches you an idea.',joe:[[0,0,7],[.5,0,2],[1.1,0,6],[1.6,2,10],[2.5,2,0]],al:[[.7,2,7],[2.2,2,0]]}
+  ],
+  al:[
+    {say:'Al nearly loses his hat.',al:[[0,2,9],[.85,2,8],[1.3,2,6],[1.7,2,0]],joe:[[.3,2,10],[1.5,2,0]]},
+    {say:'Al fixes his glasses. Thumbs up.',al:[[0,2,1],[.3,2,2],[.75,2,3],[1.8,2,0]]},
+    {say:'Al presents: Joe.',al:[[0,2,7],[.4,2,10],[2,2,0]],joe:[[.7,2,10],[2,2,0]]},
+    {say:'Al hops, one hand on the hat.',al:[[0,3,0],[.2,3,1,1],[.62,3,2],[.84,3,3],[2,2,0]],joe:[[.62,2,9],[1.2,2,7],[2,2,0]]},
+    {say:'Al thinks it over.',al:[[0,2,5],[.4,2,7],[1.5,0,5],[2.1,2,0]]}
+  ]
+};
+const ACT_LEN=2.7;
 function paintSidewaysReel(c,media,t,reaction=null){
-  const [sheet,pencil,waiting]=media, size=186, y=226-size*250/256;
-  // They come in from the edges of the window, then plant their feet on the screen.
-  const e=c.canvas.ext||{l:0,r:0,x:0,y:0,h:492,dj:.6,da:.6};
-  const je=reduce?1:easeCast((t+.58+e.dj)/e.dj),ae=reduce?1:easeCast((t+.32+e.da)/e.da);
-  const xj=165-(265+e.l)*(1-je),xa=435+(265+e.r)*(1-ae);
-  const stride=(v,d)=>{const n=Math.max(1,Math.round(d/.6)),q=v*n,k=Math.min(n-1,Math.floor(q));return k===n-1?q-k:.2+.63*(q-k)};
+  const [sheet,pencil,waiting]=media, size=142, y=167-size*250/256;
+  // They stroll in from the edges of the window, in front of everything, and stop on top of the screen.
+  const e=c.canvas.ext||{l:0,r:0,dj:1.5,da:1.5};
+  const pace=v=>{v=unitCast(v);return v<.85?v/.925:1-(1-v)*(1-v)/.15/1.85};
+  const je=reduce?1:pace((t+.58+e.dj)/e.dj),ae=reduce?1:pace((t+.32+e.da)/e.da);
+  const xj=197-(265+e.l)*(1-je),xa=403+(265+e.r)*(1-ae);
   const j=castPose([[0,4],[.24,0],[.67,5],[.82,1],[.99,6],[1.09,2],[1.41,7],[1.63,3],[1.98,8],[2.34,9]],t);
   const a=castPose([[0,4],[.27,0],[1.05,1],[1.30,5],[1.55,1],[1.68,2],[1.97,1],[2.06,5],[2.23,1],[2.38,6],[2.52,3],[2.66,8],[2.80,9]],t);
-  const x=110,sy=238,w=380,h=213.75, dock=[x+w*.418,sy+h*.43];
+  const x=50,sy=176,w=500,h=281, dock=[300,sy+h/2];
   c.clearRect(-e.l-5,0,610+e.l+e.r,492);
-  c.fillStyle='#252923';c.beginPath();c.roundRect(x-5,sy-5,w+10,h+10,12);c.fill();
-  c.fillStyle='#fdf8e9';c.beginPath();c.roundRect(x,sy,w,h,7);c.fill();
+  c.fillStyle='#17181c';c.beginPath();c.roundRect(x-4,sy-4,w+8,h+8,10);c.fill();
+  c.fillStyle='#fffdf6';c.beginPath();c.roundRect(x,sy,w,h,6);c.fill();
   // Use the prop's alpha contour so the final cel and target register.
-  const dockHeight=57, dockWidth=dockHeight*131/220;
+  const dockHeight=74, dockWidth=dockHeight*131/220;
   c.drawImage(reelPencilOutline(pencil),dock[0]-dockWidth/2,dock[1]-dockHeight/2,dockWidth,dockHeight);
-  c.fillStyle='#50584b';c.font='600 13px ui-monospace,monospace';c.textAlign='center';
-  c.fillText('SIDEWAYS STUDIO / 2024 REEL',300,sy+h-20);
-  c.fillStyle='rgba(26,28,23,.14)';for(const x of [xj,xa]){c.beginPath();c.ellipse(x,228,36,4,0,0,Math.PI*2);c.fill()}
-  const landed=t>=2.70;
-  const hold=t<0;
-  // Authored registered poses. Acknowledge first, hold the gesture, settle to the planted shoes.
-  const jReact=landed&&reaction?.actor==='joe'?castPose([[0,0],[.12,1],[.36,2],[.94,3],[1.34,0]],reaction.t):0;
-  const aReact=landed&&reaction?.actor==='al'?castPose([[0,0],[.14,1],[.38,2],[.72,3],[1.33,0]],reaction.t):0;
-  if(je<1)drawCastTravel(c,media,0,xj,y,size,stride(je,e.dj),false);
-  else c.drawImage(landed||hold?waiting:sheet,(landed?jReact:hold?5:j)*256,0,256,256,xj-size/2,y,size,size);
-  if(ae<1)drawCastTravel(c,media,256,xa,y,size,stride(ae,e.da),false);
-  else c.drawImage(landed||hold?waiting:sheet,(landed?aReact:hold?5:a)*256,256,256,256,xa-size/2,y,size,size);
-  if(t<0||t>2.70)return;
+  c.fillStyle='rgba(26,28,23,.14)';for(const x of [xj,xa]){c.beginPath();c.ellipse(x,169,28,3,0,0,Math.PI*2);c.fill()}
+  const landed=t>=2.70, hold=t<0;
+  const pose=(row,x,who,i)=>{
+    const cues=landed&&reaction?.act[who];
+    if(cues){
+      let cue=[0,2,0],end=9;for(let k=0;k<cues.length;k++){if(reaction.t<cues[k][0])break;cue=cues[k];end=cues[k+1]?.[0]??9}
+      const f=cue[3]?unitCast((reaction.t-cue[0])/(end-cue[0])):0;
+      c.drawImage(media[cue[1]],cue[2]*256,row,256,256,x-size/2,y-4*f*(1-f)*15,size,size);return;
+    }
+    c.drawImage(landed||hold?waiting:sheet,(landed?0:hold?5:i)*256,row,256,256,x-size/2,y,size,size);
+  };
+  let carry=null;
+  if(je<1)carry=drawCastWalk(c,media,0,xj,y,size,(265+e.l)*je);else pose(0,xj,'joe',j);
+  if(ae<1)drawCastWalk(c,media,256,xa,y,size,(265+e.r)*ae);else pose(256,xa,'al',a);
   const jh=[[170,108],[45,193],[229,48],[150,180],[207,107],[69,198],[213,152],[212,109]];
   const ah=[[91,164],[48,124],[92,119],[45,233],[64,163],[32,67],[75,174],[53,158]];
   const hand=(origin,p)=>[origin+(p[0]-128)*size/256,y+p[1]*size/256];
   const arc=(p,q,f,lift)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f-4*f*(1-f)*lift];
-  let p,angle=-.36,ph=34;
-  if(t<1.09)p=hand(xj,jh[j]||jh[0]);
-  else if(t<1.55){const f=unitCast((t-1.09)/.46);p=arc(hand(xj,jh[2]),hand(xa,ah[1]),f,39);angle+=Math.PI*2*f}
+  let p,angle=-.36,ph=27;
+  if(t>2.70||(t<0&&carry===null))return;
+  if(carry!==null)p=hand(xj,jh[carry]);
+  else if(t<1.09)p=hand(xj,jh[j]||jh[0]);
+  else if(t<1.55){const f=unitCast((t-1.09)/.46);p=arc(hand(xj,jh[2]),hand(xa,ah[1]),f,24);angle+=Math.PI*2*f}
   else if(t<2.08){p=hand(xa,ah[a]||ah[1]);angle=.15}
   else {
-    const f=unitCast((t-2.08)/.62);p=arc(hand(xa,ah[5]),dock,f,13);
-    angle=(Math.PI*2+.15)*(1-easeCast(f));ph=34+(57-34)*easeCast(f);
+    const f=unitCast((t-2.08)/.62);p=arc(hand(xa,ah[5]),dock,f,16);
+    angle=(Math.PI*2+.15)*(1-easeCast(f));ph=27+(74-27)*easeCast(f);
   }
   c.save();c.translate(...p);c.rotate(angle);c.drawImage(pencil,-ph*131/440,-ph/2,ph*131/220,ph);c.restore();
 }
-// The pencil that lands in the reel leaves the stage and rules the list, one line there, one line back.
-function wireSidewaysList(s,gesture){
-  const list=pin.querySelector('.case-sw .facts')||pin.querySelector('.facts');if(!list)return;
-  const rows=[...list.children];
-  rows.forEach((r,k)=>r.insertAdjacentHTML('beforeend',`<svg class="sw-rule" viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><path d="${['M2 4C180 1 320 6 520 3S860 5 998 3','M2 3C240 6 380 1 610 4S900 2 998 4','M2 4C120 5 360 2 480 4S820 1 998 3'][k%3]}"/></svg>`));
-  const rules=rows.map(r=>r.lastElementChild),cut=(k,f)=>rules[k].style.clipPath=k%2?`inset(-3px 0 -3px ${(100-f*100).toFixed(1)}%)`:`inset(-3px ${(100-f*100).toFixed(1)}% -3px 0)`;
-  if(reduce){rules.forEach((_,k)=>cut(k,1));return}
-  const pen=new Image();pen.src='a/ssa-pencil-prop.webp';pen.alt='';pen.className='sw-pen';list.append(pen);
-  const RULE=.3,TURN=.1,FLY=.5;let raf=0,seen=false,due=false,rest=-1;
-  const y=k=>rows[k].offsetTop+rows[k].offsetHeight,W=()=>list.clientWidth,end=k=>k%2?0:W();
-  const put=(x,y,a)=>{pen.style.opacity=1;pen.style.transform=`translate(${(x-pen.offsetWidth*.206).toFixed(1)}px,${(y-pen.offsetHeight*.977).toFixed(1)}px) rotate(${a.toFixed(1)}deg)`};
-  const line=(k,f)=>{cut(k,f);put(k%2?W()*(1-f):W()*f,y(k)+Math.sin(f*17)*1.4,Math.sin(f*26)*5)};
-  const run=(length,paint,done)=>{cancelAnimationFrame(raf);let from=null;const step=n=>{raf=0;if(!pen.isConnected)return;if(from===null)from=n;const t=Math.min(length,(n-from)/1000);paint(t);if(t<length)raf=requestAnimationFrame(step);else done?.()};raf=requestAnimationFrame(step)};
-  const settle=k=>{rest=k;const out=proj.clientWidth<1000?3:17;put(k%2?-out:W()+out,y(k),0)};
-  const start=()=>{
-    if(!due||!seen)return;due=false;
-    const a=list.getBoundingClientRect(),b=s.target.closest('.sideways-stage').getBoundingClientRect(),dock=[b.left+b.width*.44-a.left,b.top+b.height*.708-a.top],near=b.bottom>0&&b.right<a.left+4,from=near?dock:[-30,-70];
-    run(FLY+rows.length*(RULE+TURN),t=>{
-      if(t<FLY){const f=easeCast(t/FLY);put(from[0]*(1-f),from[1]+(y(0)-from[1])*f-4*f*(1-f)*70,near?-360*(1-f):-40*(1-f));return}
-      const q=(t-FLY)/(RULE+TURN),k=Math.min(rows.length-1,Math.floor(q)),f=(q-k)*(RULE+TURN);
-      for(let i=0;i<k;i++)cut(i,1);
-      if(f<=RULE)line(k,easeCast(f/RULE));
-      else if(k<rows.length-1){cut(k,1);const g=(f-RULE)/TURN;put(end(k),y(k)+(y(k+1)-y(k))*g,8*Math.sin(g*Math.PI))}
-      else line(k,1);
-    },()=>settle(rows.length-1))};
-  s.rule=()=>{due=true;start()};
-  s.unrule=()=>{cancelAnimationFrame(raf);due=false;rest=-1;pen.style.opacity=0;rules.forEach((_,k)=>cut(k,0))};
-  // point at a line: the pencil goes over it again and one of them reacts
-  const again=k=>{if(rest<0)return;const [px,py]=[end(rest),y(rest)],sx=k%2?W():0;gesture(/Joe/.test(rows[k].textContent)||k%2===0?'joe':'al');
-    run(.16+RULE,t=>{if(t<.16){const f=t/.16;put(px+(sx-px)*f,py+(y(k)-py)*f-10*Math.sin(f*Math.PI),0)}else line(k,easeCast((t-.16)/RULE))},()=>settle(k))};
-  rows.forEach((r,k)=>{r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')again(k)});r.addEventListener('click',e=>{if(!e.target.closest('a'))again(k)})});
-  const eye=new IntersectionObserver(es=>{seen=es[0].isIntersecting;start()},{root:proj,threshold:.35});eye.observe(list);
-  const fit=()=>{if(rest>=0&&!raf)settle(rest)};window.addEventListener('resize',fit,{passive:true});
-  s.stopRule=()=>{cancelAnimationFrame(raf);eye.disconnect();window.removeEventListener('resize',fit)};
+
+// Their projects. Facts come from sidewaysstudio.net and the videos themselves.
+const SW_WORK=[
+  {id:'chinatown',name:'Detroit Chinatown',kind:'Animated documentary short',css:'--l:2.6%;--t:9%;--w:23vw;--r:-3deg;--gc:1/8;--dt:10s;--dx:9px',clip:'chinatown',
+   story:'Detroit had a Chinatown, and this short goes back to the 1800s to tell you about it. Al and Joe drew the storyboards by hand, then designed and animated the shots to the same timing. Watch the two play together below.',
+   videos:[['y','nr4sEztBOCs']],pair:[['chinatown-boards','The storyboard'],['chinatown','The finished animation']]},
+  {id:'pals',name:'Emotional Support Pals',kind:'Three vertical shorts for Relatable',css:'--l:15.6%;--t:43%;--w:12.5vw;--r:3deg;--gc:8/13;--dt:8s;--dy:-9px;--dd:-3s',art:'<span class="sw-chicks"><img src="a/sideways/chick-a.webp" alt="" width="360" height="308"><img src="a/sideways/chick-b.webp" alt="" width="360" height="280"></span>',
+   story:'Relatable makes a line of plush called Emotional Support Pals. Al and Joe brought them to life in a series of short vertical videos: one for the chicks, one for the dumplings, one for the fries.',tall:true,
+   videos:[['v','1074392277','Chicks'],['v','1074400662','Dumplings'],['v','1074408708','Fries']]},
+  {id:'pleneri',name:'Pleneri',kind:'App explainer · 2:09',css:'--l:4.4%;--t:66%;--w:20vw;--r:2.5deg;--gc:1/7;--dt:11s;--dx:-6px;--dd:-5s',clip:'pleneri',
+   story:'Pleneri asked for an explainer to show off its new app. Al and Joe designed it and animated it, starting with rough boards and a main character of its own.',
+   videos:[['v','1049490376']],pair:[['pleneri-boards','The storyboard'],['pleneri','The finished animation']]},
+  {id:'jokes',name:'Joke’s On Who',kind:'How-to-play video for Relatable · 2:19',css:'--rr:3%;--t:8%;--w:21.5vw;--r:3deg;--gc:7/13;--dt:9.5s;--dx:-8px;--dd:-2s',clip:'jokes',
+   story:'Relatable had a new board game and needed a video to teach people how to play it, with two weeks to make it. Al and Joe designed the pieces in Illustrator and Photoshop, then put them together and animated them in After Effects.',
+   videos:[['v','987221498']]},
+  {id:'gci',name:'GCI',kind:'Two brand spots',css:'--rr:11%;--t:39%;--w:11.5vw;--r:-2deg;--gc:1/6;--dt:8.5s;--dy:-10px;--dd:-4s',art:'<span class="sw-ride"><img src="a/sideways/cyclist.webp" alt="" width="440" height="365"></span>',
+   story:'Two spots for GCI, called River and Bike. The rider here is from Bike.',
+   videos:[['y','9dAu0r1a2ZI','Bike'],['y','ndyNF9m7Ckw','River']]},
+  {id:'ghost',name:'Ghost Drive',kind:'Animation',css:'--rr:2.6%;--t:62%;--w:22vw;--r:-2.5deg;--gc:6/13;--dt:10.5s;--dx:7px;--dd:-6s',clip:'ghost',
+   story:'Every one of those pages was drawn as a small pencil box first. The storyboard and the finished shot run to the same timing, so you can see how close they stayed to the plan.',
+   videos:[['y','d9UHZsjhF9M']],pair:[['ghost-boards','The storyboard'],['ghost','The finished animation']]},
+  {id:'rocket',name:'Rocket Lobby',kind:'30-second promo',css:'--l:4%;--t:40%;--w:8.4vw;--r:-4deg;--gc:4/9;--dt:7.5s;--dy:-12px;--dd:-1s',art:'<span class="sw-rocket"><img src="a/sideways/rocket.webp" alt="" width="400" height="425"></span>',
+   story:'A 30-second promo for rocketlobby.com, produced with Unknown Media and CateComm.',
+   videos:[['v','949232499']]}
+];
+const SW_REEL={id:'reel',name:'The 2024 reel',kind:'1:35, sound on',story:'A minute and a half of what Al and Joe do.',videos:[['v','938684872']]};
+// hand-ruled frames, one wobble per clip
+const SW_INK=['M6 7C90 2 210 6 395 4C399 60 394 150 397 221C300 226 120 219 5 223C2 150 8 80 4 2','M3 5C120 8 280 1 397 6C393 80 400 160 394 223C260 219 110 226 6 221C9 140 1 70 6 3','M5 3C140 7 250 3 396 3C400 90 393 140 398 222C270 225 140 220 3 224C5 160 3 60 5 -1','M4 6C100 3 300 8 398 3C395 70 398 170 395 224C290 221 90 225 4 220C1 130 7 90 3 1'];
+function sidewaysWorkHTML(){
+  let n=0;
+  return `<section class="sw-work" aria-label="Al and Joe’s projects">${SW_WORK.map(w=>`<button type="button" class="sw-bit${w.clip?'':' sw-cut'}" data-sw-open="${w.id}" style="${w.css}" aria-haspopup="dialog"><span>${w.clip?`<span class="sw-film">${reduce?`<img src="a/sideways/${w.clip}.webp" alt="">`:`<video muted loop playsinline preload="none" poster="a/sideways/${w.clip}.webp" data-src="a/sideways/${w.clip}.mp4" aria-hidden="true"></video>`}<svg class="sw-ink" viewBox="0 0 400 225" preserveAspectRatio="none" aria-hidden="true"><path d="${SW_INK[n++%4]}"/></svg></span>`:w.art}<b>${w.name}</b></span></button>`).join('')}</section>
+  <dialog class="sw-show" aria-labelledby="swShowName"><div class="sw-show-top"><h3 id="swShowName"></h3><button type="button" class="sw-show-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3C7 7 11 12 16 16M15 2C11 7 7 11 2 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div><div class="sw-show-body"></div></dialog>`;
+}
+function runSidewaysWork(){
+  const show=pin.querySelector('.sw-show'),body=show.querySelector('.sw-show-body');let from=null,closing=false,gone=false;
+  const src=([k,id])=>k==='v'?`https://player.vimeo.com/video/${id}?autoplay=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0`:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+  const page=([k,id])=>k==='v'?`https://vimeo.com/${id}`:`https://www.youtube.com/watch?v=${id}`;
+  const clips=[...pin.querySelectorAll('.sw-bit video')],seen=new Set();
+  const roll=()=>clips.forEach(v=>{if(seen.has(v)&&!show.open&&!document.hidden){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()});
+  const eye=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));roll()},{root:proj,rootMargin:'80px'});
+  clips.forEach(v=>eye.observe(v));document.addEventListener('visibilitychange',roll);
+  const fill=w=>{
+    const one=k=>{
+      const v=w.videos[k];
+      body.querySelector('.sw-show-screen').innerHTML=`<iframe src="${src(v)}" title="${w.name}${v[2]?': '+v[2]:''}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      const a=body.querySelector('.sw-show-foot a');a.href=page(v);a.textContent=`Watch it on ${v[0]==='v'?'Vimeo':'YouTube'} ↗`;
+      body.querySelectorAll('.sw-show-eps button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+    };
+    const next=w.id==='reel'?SW_WORK[0]:SW_WORK[(SW_WORK.indexOf(w)+1)%SW_WORK.length];
+    show.classList.toggle('is-tall',!!w.tall);show.querySelector('h3').textContent=w.name;
+    body.innerHTML=`<div class="sw-show-screen"></div><div class="sw-show-text"><p class="sw-show-kind">${w.kind}</p><p class="sw-show-story">${w.story}</p>
+      ${w.videos.length>1?`<div class="sw-show-eps" role="group" aria-label="Pick a video">${w.videos.map(v=>`<button type="button">${v[2]}</button>`).join('')}</div>`:''}
+      ${w.pair?`<div class="sw-show-pair">${w.pair.map(([f,t])=>`<figure><video muted loop playsinline ${reduce?'controls preload="none"':'preload="auto"'} poster="a/sideways/${f}.webp" src="a/sideways/${f}.mp4" aria-label="${t}"></video><figcaption>${t}</figcaption></figure>`).join('')}</div>`:''}
+      <div class="sw-show-foot"><a target="_blank" rel="noopener"></a><button type="button" class="sw-show-next">Next: ${next.name}</button></div></div>`;
+    one(0);show.scrollTop=0;
+    body.querySelectorAll('.sw-show-eps button').forEach((b,i)=>b.addEventListener('click',()=>one(i)));
+    body.querySelector('.sw-show-next').addEventListener('click',()=>{fill(next);show.querySelector('.sw-show-x').focus({preventScroll:true})});
+    const pair=[...body.querySelectorAll('.sw-show-pair video')];
+    if(pair.length&&!reduce){
+      // same timing, so keep the drawing and the finished shot on the same frame
+      const [a,b]=pair;a.addEventListener('timeupdate',()=>{if(b.readyState>1&&Math.abs(a.currentTime-b.currentTime)>.09)b.currentTime=a.currentTime});
+      pair.forEach(v=>v.play().catch(()=>{}));
+    }
+  };
+  const open=(id,el,push=true)=>{
+    const w=id==='reel'?SW_REEL:SW_WORK.find(x=>x.id===id);if(!w||show.open)return;
+    from=el||pin.querySelector(`[data-sw-open="${id}"]`);closing=false;
+    if(push&&history.state?.labProject){try{history.pushState({...history.state,swShow:id},'')}catch(_){}}
+    const r=from.getBoundingClientRect();
+    show.style.setProperty('--fx',Math.round(r.left+r.width/2-innerWidth/2)+'px');show.style.setProperty('--fy',Math.round(r.top+r.height/2-innerHeight/2)+'px');show.style.setProperty('--fs',Math.max(.12,Math.min(.8,r.width/Math.min(1120,innerWidth))).toFixed(2));
+    fill(w);show.showModal();roll();show.querySelector('.sw-show-x').focus({preventScroll:true});
+  };
+  const dismiss=()=>{if(!show.open||closing)return;closing=true;if(history.state?.swShow){try{history.back();return}catch(_){}}show.close()};
+  const pick=e=>{const b=e.target.closest('[data-sw-open]');if(!b||e.metaKey||e.ctrlKey)return;e.preventDefault();open(b.dataset.swOpen,b)};
+  pin.addEventListener('click',pick);
+  show.addEventListener('sw-restore',e=>open(e.detail,null,false));
+  show.querySelector('.sw-show-x').addEventListener('click',dismiss);
+  show.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+  show.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dismiss()}});
+  show.addEventListener('click',e=>{if(e.target===show)dismiss()});
+  for(const k of ['touchstart','touchmove','touchend'])show.addEventListener(k,e=>e.stopPropagation(),{passive:true});
+  show.addEventListener('close',()=>{closing=false;body.innerHTML='';roll();if(!gone&&from?.isConnected)from.focus({preventScroll:true})});
+  cleanups.push(()=>{gone=true;eye.disconnect();document.removeEventListener('visibilitychange',roll);pin.removeEventListener('click',pick);if(show.open)show.close()});
+}
+// The pencil kicks out of the reel and goes round their clips, ruling a frame on each one by hand.
+function wireSidewaysInk(s){
+  const work=pin.querySelector('.sw-work');if(!work||reduce)return;
+  const cards=[...work.querySelectorAll('.sw-film')].map(el=>{const path=el.querySelector('path'),len=path.getTotalLength();path.style.strokeDasharray=`${len+2} ${len+2}`;path.style.strokeDashoffset=len+2;return {el,path,len,svg:path.ownerSVGElement,seen:false,done:false}});
+  // round the page: down the left, then up the right
+  const order=[0,1,3,2].map(i=>cards[i]).filter(Boolean);
+  const pen=new Image();pen.src='a/ssa-pencil-prop.webp';pen.alt='';pen.className='sw-pen';work.append(pen);
+  let raf=0,due=false,at=null;
+  const put=(x,y,a)=>{at=[x,y];pen.style.opacity=1;pen.style.transform=`translate(${(x-pen.offsetWidth*.206).toFixed(1)}px,${(y-pen.offsetHeight*.977).toFixed(1)}px) rotate(${a.toFixed(1)}deg)`};
+  const spot=(k,d)=>{const p=k.path.getPointAtLength(d),m=k.path.getScreenCTM(),b=work.getBoundingClientRect();return [m.a*p.x+m.c*p.y+m.e-b.left,m.b*p.x+m.d*p.y+m.f-b.top]};
+  const run=(ms,paint,done)=>{let from=null;const step=n=>{raf=0;if(!pen.isConnected)return;if(from===null)from=n;const f=Math.min(1,(n-from)/ms);paint(f);if(f<1)raf=requestAnimationFrame(step);else done()};raf=requestAnimationFrame(step)};
+  const go=()=>{
+    if(raf||!due)return;
+    const k=order.find(k=>k.seen&&!k.done);if(!k)return;
+    const first=!at;
+    if(first){const b=work.getBoundingClientRect(),r=s.target.closest('.sideways-stage').getBoundingClientRect();at=[r.left+r.width/2-b.left,r.top+r.height*.6-b.top]}
+    const a=at,q=spot(k,0),far=Math.hypot(q[0]-a[0],q[1]-a[1]);
+    // the kick: it flips once on the way out, then just carries on to the next one
+    run(Math.min(1150,520+far*.55),f=>{const g=easeCast(f),z=spot(k,0);put(a[0]+(z[0]-a[0])*g,a[1]+(z[1]-a[1])*g-4*g*(1-g)*(first?90:34),first?-360*(1-g):-10*Math.sin(g*Math.PI))},()=>
+      run(1250,f=>{const g=easeCast(f)*.35+f*.65,d=k.len*g;k.path.style.strokeDashoffset=k.len+2-d;put(...spot(k,d),Math.sin(f*34)*5)},()=>{k.path.style.strokeDashoffset=0;k.done=true;go();if(!raf)rest(k)}));
+  };
+  // leaning on the last frame it drew, and it keeps up with the drift
+  const rest=k=>{const step=()=>{raf=0;if(!pen.isConnected||k!==last)return;put(...spot(k,0),0);if(order.some(o=>o.seen&&!o.done)){last=null;go();return}if(k.seen)hold=requestAnimationFrame(step)};last=k;step()};
+  let last=null,hold=0;
+  const eye=new IntersectionObserver(es=>{es.forEach(e=>{const k=cards.find(k=>k.el===e.target);k.seen=e.isIntersecting});if(last&&!raf){cancelAnimationFrame(hold);const k=last;rest(k)}else go()},{root:proj,threshold:.45});
+  cards.forEach(k=>eye.observe(k.el));
+  s.ink=()=>{due=true;go()};
+  s.unink=()=>{cancelAnimationFrame(raf);cancelAnimationFrame(hold);raf=0;last=null;due=false;at=null;pen.style.opacity=0;cards.forEach(k=>{k.done=false;k.path.style.strokeDashoffset=k.len+2})};
+  s.stopInk=()=>{cancelAnimationFrame(raf);cancelAnimationFrame(hold);last=null;eye.disconnect()};
 }
 function wireSidewaysReel(s){
-  const box=s.target.closest('.sideways-mini');
-  const slot=box.querySelector('.sw-reel-slot');
-  const replay=box.querySelector('[data-cast-replay]'), actors=[...box.querySelectorAll('[data-cast-actor]')];
-  const status=box.querySelector('.cast-note');
-  const resetActors=()=>actors.forEach(b=>b.disabled=!s.landed||reduce);
+  const box=s.target.closest('.sideways-mini'),replay=box.querySelector('[data-cast-replay]'),actors=[...box.querySelectorAll('[data-cast-actor]')];
+  const status=box.querySelector('.cast-note'),turn={joe:0,al:0};
+  const resetActors=()=>actors.forEach(b=>b.disabled=!s.landed);
   resetActors();
-  if(reduce)replay.textContent='Show reel';
+  if(reduce)replay.hidden=true;
   function gesture(actor){
-    if(reduce||!s.landed||!s.visible||!s.media)return;
+    if(!s.landed||!s.visible||!s.media)return;
     cancelAnimationFrame(s.reactionRaf);let begin=null;
-    status.textContent=actor==='joe'?'Joe gives you a little acknowledgment.':'Al adjusts his glasses, then gives a thumbs-up.';
+    const act=CAST_ACTS[actor][turn[actor]++%CAST_ACTS[actor].length];status.textContent=act.say;
+    if(reduce){
+      // no hopping about: one still pose, then back
+      const cues=act[actor],best=cues.slice(0,-1).reduce((m,q,i)=>cues[i+1][0]-q[0]>m[0]?[cues[i+1][0]-q[0],q]:m,[0,cues[0]])[1];
+      paintSidewaysReel(s.inks[0],s.media,3.4,{act:{[actor]:[[0,best[1],best[2]]]},t:0});
+      clearTimeout(s.poseTimer);s.poseTimer=setTimeout(()=>{if(s.target.isConnected)paintSidewaysReel(s.inks[0],s.media,3.4)},1800);return;
+    }
     const frame=now=>{
       s.reactionRaf=0;
       if(!s.target.isConnected||!s.visible||!isOpen||!s.landed||document.hidden)return;
       if(begin===null)begin=now;
-      const t=Math.min(1.6,(now-begin)/1000);
-      paintSidewaysReel(s.inks[0],s.media,3.4,{actor,t});
-      if(t<1.6)s.reactionRaf=requestAnimationFrame(frame);
+      const t=Math.min(ACT_LEN,(now-begin)/1000);
+      paintSidewaysReel(s.inks[0],s.media,3.4,{act,t});
+      if(t<ACT_LEN)s.reactionRaf=requestAnimationFrame(frame);
     };
     s.reactionRaf=requestAnimationFrame(frame);
   }
   actors.forEach(b=>b.addEventListener('click',()=>gesture(b.dataset.castActor)));
-  wireSidewaysList(s,gesture);
+  wireSidewaysInk(s);
   replay.addEventListener('click',()=>{
-    if(!s.armed){s.arm();return}
-    if(reduce){s.land();return}
-    castEnd(s);clearTimeout(s.fallbackTimer);
-    s.landed=false;s.caught=false;s.played=false;resetActors();s.unrule?.();
-    box.classList.remove('reel-landed','reel-fallback','reel-player-ready');
-    if(s.player){s.player.tabIndex=-1;s.player.contentWindow?.postMessage({method:'pause'},reelOrigin)}
-    status.textContent='Watch Joe bring Al the pencil.';
-    runCast(s);
+    castEnd(s);s.landed=false;s.caught=false;s.played=false;resetActors();s.unink?.();
+    box.classList.remove('reel-landed');status.textContent='';
+    if(!s.armed)s.arm();else runCast(s);
   });
   s.arm=()=>{
     if(s.armed)return;
     s.armed=true;s.played=false;
-    const player=document.createElement('iframe');
-    player.title='Sideways Studio 2024 Animation Reel';player.allow='autoplay; fullscreen; picture-in-picture';player.allowFullscreen=true;
-    player.tabIndex=-1;
-    player.src=reelOrigin+'/video/938684872?muted=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0';
-    s.player=player;
-    const showPlayer=()=>{
-      clearTimeout(s.fallbackTimer);box.classList.remove('reel-fallback');
-      box.classList.add('reel-player-ready');player.tabIndex=0;
-      if(s.visible)player.contentWindow?.postMessage({method:'play'},reelOrigin);
-    };
-    s.onMessage=e=>{
-      if(e.origin!==reelOrigin||e.source!==player.contentWindow)return;
-      let data=e.data;try{if(typeof data==='string')data=JSON.parse(data)}catch{return}
-      if(data?.event==='ready'||data?.method==='ping'){
-        s.ready=true;
-        if(s.landed)showPlayer();
-      }
-    };
-    window.addEventListener('message',s.onMessage);
-    player.addEventListener('load',()=>player.contentWindow?.postMessage({method:'ping'},reelOrigin));
-    slot.append(player);
-    s.land=()=>{
-      if(s.landed)return;
-      s.landed=true;box.classList.add('reel-landed');resetActors();s.rule?.();status.textContent=reduce?'The reel is ready.':'They made it. Tap Joe or Al for a reaction, or replay the pencil toss.';
-      if(s.ready)showPlayer();
-      else s.fallbackTimer=setTimeout(()=>{if(!s.ready&&box.isConnected)box.classList.add('reel-fallback')},950);
-    };
+    s.land=()=>{if(s.landed)return;s.landed=true;box.classList.add('reel-landed');resetActors();s.ink?.()};
     if(reduce)s.land();else runCast(s);
   };
+  if(reduce)s.arm();
 }
 
 function castEnd(s){
@@ -2406,16 +2521,13 @@ function castEnd(s){
   if(s&&s.idle){clearTimeout(s.idle);s.idle=0;if(s.wall)s.played=false}
 }
 function dropCast(s){
-  if(!s)return;castEnd(s);s.stopRule?.();s.sizer?.disconnect();if(s.fit)window.removeEventListener('resize',s.fit);clearTimeout(s.fallbackTimer);castObserver.unobserve(s.target);tileScenes.delete(s.target);
-  if(s.onMessage)window.removeEventListener('message',s.onMessage);
-  if(s.player)s.player.remove();
+  if(!s)return;castEnd(s);s.stopInk?.();s.sizer?.disconnect();if(s.fit)window.removeEventListener('resize',s.fit);castObserver.unobserve(s.target);tileScenes.delete(s.target);
 }
 function runCast(s){
   const canRun=()=>s.visible&&s.target.isConnected&&document.visibilityState==='visible'&&
     (s.wall?!isOpen:isOpen&&proj.classList.contains('open'));
   if(!canRun()){
     castEnd(s);
-    if(s.landed)s.player?.contentWindow?.postMessage({method:'pause'},reelOrigin);
     return;
   }
   if(!s.wall&&!reduce&&!s.armed){s.arm();return}
@@ -2463,12 +2575,12 @@ function watchCast(canvas,wall){
   const s={target,canvas,wall,inks:canvas.map(el=>el.getContext('2d')),visible:false,raf:0,played:false,loading:false};
   // On the page the paper is the stage: the canvas runs the full width of the window behind the words.
   if(!wall){
-    const box=target.closest('.sideways-stage'),view={x:40,y:10,w:520,h:452};
+    const box=target.closest('.sideways-stage'),view={x:44,y:18,w:512,h:447};
     s.fit=()=>{
       const r=box.getBoundingClientRect(),full=proj.clientWidth,k=r.width/view.w,left=r.left-proj.getBoundingClientRect().left;if(!k)return;
-      const px=k*Math.min(2,devicePixelRatio||1),l=left/k-view.x,rr=(full-left-r.width)/k-(600-view.x-view.w),time=d=>Math.min(1.2,Math.max(.6,(265+d)/900));
+      const px=k*Math.min(2,devicePixelRatio||1),l=left/k-view.x,rr=(full-left-r.width)/k-(600-view.x-view.w),time=d=>Math.min(3.6,Math.max(1.5,(265+d)/165));
       target.style.left=-left+'px';target.style.width=full+'px';target.width=Math.round(full/k*px);target.height=Math.round(view.h*px);
-      target.ext={l,r:rr,dj:time(l),da:time(rr)};s.lead=Math.max(1.18,.58+target.ext.dj,.32+target.ext.da);
+      target.ext={l,r:rr,dj:time(l),da:time(rr)};s.lead=Math.max(.58+target.ext.dj,.32+target.ext.da);
       s.inks[0].setTransform(px,0,0,px,left/k*px-view.x*px,-view.y*px);
       if(s.media&&!s.raf)paintSidewaysReel(s.inks[0],s.media,s.landed?3.4:-.1);
     };
@@ -3347,19 +3459,16 @@ function topShowcaseHTML(p){
   }
   if(p.show==='sw'){
     return `<div class="showcase">
-      <figure class="sideways-mini" aria-label="Al and Joe’s pencil toss into the Sideways Studio reel">
+      <figure class="sideways-mini" aria-label="Al and Joe bring a pencil to the Sideways Studio reel">
         <div class="sideways-stage">
           <canvas class="sideways-cast" width="1200" height="984" aria-hidden="true"></canvas>
-          <div class="cast-hit-actions"><button type="button" class="cast-hit" data-cast-actor="joe" aria-label="Ask Joe for a reaction" disabled><span>Joe</span></button><button type="button" class="cast-hit" data-cast-actor="al" aria-label="Ask Al for a reaction" disabled><span>Al</span></button></div>
-          <div class="sw-reel-slot"><a class="sw-reel-preview" href="https://vimeo.com/938684872" target="_blank" rel="noopener"><img src="a/ssa-reel-poster.webp" alt=""><span>Watch reel on Vimeo ↗</span></a></div>
+          <button type="button" class="sw-reel" data-sw-open="reel" aria-label="Play the 2024 reel with sound, 1 minute 35 seconds"><img src="a/ssa-reel-poster.webp" alt="" width="1280" height="720"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 Q20 12 36 20.5 L79 43 Q92 50 79 57 L36 79.5 Q20 88 20 70 Q27.5 50 20 30 Z"/></svg><span>Play the 2024 reel, sound on · 1:35</span></button>
+          <button type="button" class="cast-hit" data-cast-actor="joe" aria-label="Poke Joe" disabled></button><button type="button" class="cast-hit" data-cast-actor="al" aria-label="Poke Al" disabled></button>
         </div>
-        <figcaption class="sw-reel-actions">
-          <button type="button" data-cast-replay><span aria-hidden="true">↻</span> Replay the pencil toss</button>
-          <a href="https://vimeo.com/938684872" target="_blank" rel="noopener">Watch the 2024 reel on Vimeo ↗</a>
-          <p class="cast-note" role="status">Watch Joe bring Al the pencil.</p>
-        </figcaption>
+        <button type="button" class="sw-replay" data-cast-replay>Replay the pencil toss</button>
+        <p class="cast-note" role="status"></p>
       </figure>
-    </div>`;
+    </div>${sidewaysWorkHTML()}`;
   }
   if(p.show==='film'){
     const f=FILMS[p.film];
@@ -3866,6 +3975,7 @@ function startShow(p,origin){
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
   if(p.show==='sw')runSidewaysCasePen();
   if(p.show==='sw')runSidewaysCaseInk();
+  if(p.show==='sw')runSidewaysWork();
   if(p.k==='ab'){runBrassColor();runBrassArt();runBrassEnding();pin.querySelector('.brass-inline-back')?.addEventListener('click',()=>closeProject())}
   if(p.k==='moz')runMozEditorial();
   if(p.show==='film'){
@@ -4050,7 +4160,7 @@ function sidewaysCaseMark(heading){
         <use href="#lm3-ssa-letters" fill="#17181c"></use>
       </svg>
       ${reduce?'':'<canvas class="ssa-case-ink" width="960" height="229" aria-hidden="true"></canvas><span class="ssa-case-source" aria-hidden="true"><video muted loop playsinline preload="metadata" src="a/ssa-case-ink.mp4"></video></span>'}
-      <a class="ssa-case-play" href="https://vimeo.com/938684872" target="_blank" rel="noopener" aria-label="Play the Sideways Studio reel on Vimeo"><span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 Q20 12 36 20.5 L79 43 Q92 50 79 57 L36 79.5 Q20 88 20 70 Q27.5 50 20 30 Z"/></svg></span></a>
+      <a class="ssa-case-play" data-sw-open="reel" href="https://vimeo.com/938684872" target="_blank" rel="noopener" aria-label="Play the Sideways Studio reel"><span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 Q20 12 36 20.5 L79 43 Q92 50 79 57 L36 79.5 Q20 88 20 70 Q27.5 50 20 30 Z"/></svg></span></a>
     </span>
     <span class="ssa-case-scribble" aria-hidden="true">
       <svg viewBox="0 35 430 170" focusable="false">
@@ -4559,6 +4669,11 @@ addEventListener('popstate',e=>{
   if(isOpen&&q?.key==='photo'&&meet&&(meet.open||e.state?.labcoonMeet)){
     if(e.state?.labcoonMeet)meet.dispatchEvent(new Event('labcoon-restore'));
     else if(meet.open)meet.close();
+    return;
+  }
+  const swShow=pin.querySelector('.sw-show');
+  if(isOpen&&q?.key==='sw'&&swShow&&(swShow.open||e.state?.swShow)){
+    if(e.state?.swShow)swShow.dispatchEvent(new CustomEvent('sw-restore',{detail:e.state.swShow}));else swShow.close();
     return;
   }
   if(q&&Number.isInteger(q.idx)&&ORDER[q.idx]&&byK(q.key)){
