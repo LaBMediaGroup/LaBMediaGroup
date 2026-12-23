@@ -199,6 +199,20 @@ body.wide #view{cursor:default}
 @media(max-width:600px){.pg{gap:18px}.pg-tools{grid-template-columns:1fr;gap:10px}.pg-tool.pg-golden{grid-column:auto;display:flex}.pg-golden .pg-tool-visual{min-height:0;height:auto}.pg-golden img{height:auto;aspect-ratio:16/10}.pg-tool-copy{padding:15px;gap:8px}.pg-tool h4{font-size:29px}.pg-tool p{font-size:14px}.pg-split-example{grid-template-columns:minmax(100px,.85fr) minmax(0,1.15fr);gap:11px}.pg-split-example h4{font-size:15px}.pg-split-example p{font-size:12px}.pg-resident{max-width:324px}.pg-pop{padding:15px}}
 @media(prefers-reduced-motion:reduce){.pg-letters i,.pg-tool,.pg-tool img,.pg-coon-tail,.pg-coon-head,.pg-coon-ear,.pg-coon-paw,.pg-coon-spine,.pg-coon-eye,.pg-resident *{animation:none!important;transition:none!important}.pg-tool:hover img,.pg-tool:focus-visible img{transform:none}.pg-resident[data-pose] .pg-coon-head{transform:none!important}}
 
+/* LaBcoon V2.1: authored finite visitor, beside the real project link. */
+.pg-resident.pg-resident-v21{max-width:490px;width:100%;padding:12px 0 0;margin-top:8px;gap:5px}
+.pg-resident-v21 .pg-coon-stage{position:relative;height:clamp(96px,16vw,130px);isolation:isolate;overflow:hidden;border-bottom:1px solid #b3ad9f}
+.pg-resident-v21 .pg-coon-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.pg-resident-v21 .pg-coon-still{position:absolute;right:clamp(98px,24%,128px);bottom:0;height:min(90%,108px);width:auto;z-index:1;pointer-events:none}
+.pg-resident-v21 .pg-resident-button{position:absolute;right:0;bottom:0;z-index:2;width:clamp(94px,25%,128px);height:82%;min-height:58px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;background:#f3eee2;border:1px solid #b7b2a3;border-bottom:0;border-radius:8px 8px 0 0;padding:10px;text-decoration:none;box-shadow:-2px 0 6px #594d3111;color:#26372c;text-align:left}
+.pg-resident-v21 .pg-resident-button:hover,.pg-resident-v21 .pg-resident-button:focus-visible{background:#fffaf0;border-color:#806d4c}
+.pg-resident-v21 .pg-coon-cta{white-space:normal;align-self:auto;margin:0}
+.pg-resident-v21 .pg-coon-sub{font:500 10px/1.1 var(--sans);color:#655d45}
+.pg-resident-v21 .pg-resident-cue{min-height:0;max-width:none}
+.pg-resident-v21 [hidden]{display:none!important}
+@media(max-width:600px){.pg-resident.pg-resident-v21{max-width:100%}.pg-resident-v21 .pg-coon-stage{height:104px}}
+@media(prefers-reduced-motion:reduce){.pg-resident-v21 canvas{display:none!important}}
+
 .photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
 .photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
 
@@ -2532,34 +2546,28 @@ function playgroundHTML(){
     <section class="pg-examples" aria-label="Additional 3D study"><h3>A little more to explore.</h3>
       <figure class="pg-split-example"><video controls playsinline preload="none" poster="a/3d/splitbone-room.webp" aria-label="Original Splitbone studio virtual camera study"><source src="a/3d/splitbone-room.mp4" type="video/mp4"></video><figcaption><h4>Splitbone Studios</h4><p>A 3D camera study for an independent, speculative recording-studio redesign. Not a commissioned project.</p></figcaption></figure>
     </section>
-    <section class="pg-resident" aria-label="LaBcoon visitor animation">
+    <section class="pg-resident pg-resident-v21" aria-label="LaBcoon visitor animation">
       <span class="pg-resident-label">Little resident of the LaB.</span>
-      <button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog">${playgroundCharacterSVG()}<span class="pg-coon-cta">Meet LaBcoon <span aria-hidden="true">↗</span></span></button>
-      <div class="pg-props" aria-label="Try a little authored interaction"><button type="button" class="pg-prop" data-pg-cue="cap" aria-pressed="false">Bottle cap</button><button type="button" class="pg-prop" data-pg-cue="mail" aria-pressed="false">Mailbox</button></div>
-      <p class="pg-resident-cue" role="status" aria-live="polite">A little authored vignette, not live activity.</p>
-      <dialog class="pg-resident-dialog" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop"><div class="pg-pop-top"><h3 id="pg-resident-title">LaBcoon</h3><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div><img src="/a/playground/labcoon-model.jpg" alt="Original LaBcoon Blender model: gray raccoon with dark eye mask and ringed tail" width="780" height="510" loading="lazy"><p>LaBcoon lives by a modeled pond with needs, moods and places to discover. I built his Blender character, custom rig and locomotion, then a browser 3D field with weather, a clock and a needs-driven brain.</p><p>The mailbox by the lane is part of that field. The little bottle-cap and mailbox gestures here are hand-authored visitor animations, not new brain events.</p><p class="pg-replay-mode">Replay mode only: explore an existing recorded simulation. This does not contact the live brain or start a conversation.</p><a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a></div></dialog>
+      <div class="pg-coon-stage"><img class="pg-coon-still" src="/a/playground/labcoon-v21/still.webp" alt="" loading="lazy" decoding="async" width="214" height="240"><canvas aria-hidden="true" hidden></canvas>
+      <button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog"><span class="pg-coon-sub">A small world</span><span class="pg-coon-cta">Meet LaBcoon <span aria-hidden="true">↗</span></span></button></div>
+      <div class="pg-props" aria-label="Animation controls"><button type="button" class="pg-prop" data-coon-replay hidden>Replay</button><button type="button" class="pg-prop" data-coon-pause hidden>Pause</button></div>
+      <p class="pg-resident-cue" role="status" aria-live="polite">Authored animation, not live activity.</p>
+      <dialog class="pg-resident-dialog" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop"><div class="pg-pop-top"><h3 id="pg-resident-title">LaBcoon</h3><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div><img src="/a/playground/labcoon-model.jpg" alt="Original LaBcoon Blender model: gray raccoon with dark eye mask and ringed tail" width="780" height="510" loading="lazy"><p>LaBcoon lives by a modeled pond with needs, moods and places to discover. I built his Blender character, custom rig and locomotion, then a browser 3D field with weather, a clock and a needs-driven brain.</p><p>The mailbox by the lane is part of that field. The bottle-cap discovery here is a hand-authored visitor animation, not a new brain event.</p><p class="pg-replay-mode">Replay mode only: explore an existing recorded simulation. This does not contact the live brain or start a conversation.</p><a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a></div></dialog>
     </section>
   </section>`;
 }
 function startPlayground(){
-  const resident=pin.querySelector('.pg-resident');if(!resident)return;
-  const coon=resident.querySelector('.pg-resident-button'),dialog=resident.querySelector('dialog'),close=dialog.querySelector('.pg-pop-close'),status=resident.querySelector('.pg-resident-cue'),props=[...resident.querySelectorAll('[data-pg-cue]')];
-  const idle='A little authored vignette, not live activity.';let settle=0,closing=false;
-  const reset=()=>{clearTimeout(settle);delete resident.dataset.pose;props.forEach(p=>p.setAttribute('aria-pressed','false'));status.textContent=idle};
-  const pose=(name)=>{clearTimeout(settle);resident.removeAttribute('data-pose');void resident.offsetWidth;resident.dataset.pose=name;props.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.pgCue===name)));
-    status.textContent=name==='cap'?'He sniffs the little shiny cap. Authored animation.':name==='mail'?'He notices the mailbox by the lane. Authored animation.':idle;
-    settle=setTimeout(reset,name==='mail'?1650:name==='cap'?1550:800);
-  };
-  let io=null;if('IntersectionObserver' in window){io=new IntersectionObserver(([e])=>{resident.classList.toggle('pg-in-view',e.isIntersecting&&e.intersectionRatio>=.12);if(!e.isIntersecting)reset()},{root:proj,threshold:[0,.12]});io.observe(resident)}
-  props.forEach(p=>p.addEventListener('click',()=>pose(p.dataset.pgCue)));
-  coon.addEventListener('pointerdown',()=>pose('hello'));
-  coon.addEventListener('click',()=>{if(dialog.open)return;reset();if(typeof dialog.showModal==='function'){dialog.showModal();close.focus({preventScroll:true})}else{dialog.setAttribute('open','');close.focus({preventScroll:true})}});
+  const resident=pin.querySelector('.pg-resident-v21');if(!resident)return;
+  const coon=resident.querySelector('.pg-resident-button'),dialog=resident.querySelector('dialog'),close=dialog.querySelector('.pg-pop-close');
+  let closing=false,disposeActor=null;
+  coon.addEventListener('click',()=>{if(dialog.open)return;if(typeof dialog.showModal==='function'){dialog.showModal();close.focus({preventScroll:true})}else{dialog.setAttribute('open','');close.focus({preventScroll:true})}});
   close.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close()});
   dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dialog.close();return}if(e.key==='Tab'){const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];if(!controls.length)return;const i=controls.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===controls.length-1)){e.preventDefault();controls[0].focus()}}});
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('close',()=>{if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
-  cleanups.push(()=>{closing=true;reset();io?.disconnect();resident.classList.remove('pg-in-view');if(dialog.open)dialog.close()});
+  import('/a/playground/labcoon-v21/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
+  cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 function brassArtHTML(){
   const first="a/brass-art-highlights.jpg";
