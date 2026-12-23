@@ -1110,8 +1110,8 @@ test('production viewfinder keeps old tool and project bookmarks working', async
   try {
     await page.goto(baseURL+'/#tools');
     await page.getByRole('heading',{name:'Playground',exact:true}).waitFor();
-    assert.equal(await page.locator('#proj .pg-tools .pg-tool').count(),3);
-    assert.equal(await page.locator('#proj .pg-shelf a').count(),3);
+    assert.equal(await page.locator('#proj .pg-tools .pg-tool').count(),4);
+    assert.equal(await page.locator('#proj .pg-shelf a').count(),2);
     await page.goto(baseURL+'/index.html#site-index');
     assert.equal(await page.locator('body.wide #wf .tile').count(),8);
     assert.equal(await page.locator('#shelbyCredit .mitten-heart').count(),1);

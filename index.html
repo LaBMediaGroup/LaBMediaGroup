@@ -294,8 +294,8 @@ body.wide #view{cursor:default}
 .proj.case-playground .in{max-width:1640px;padding-bottom:calc(38px + var(--sab))}
 .pg-workshop{gap:25px}
 .pg-workshop .pg-tools{margin-top:0;gap:20px}
-.pg-workshop .pg-tool.pg-weather .pg-tool-visual{background:#e9e4d8}
-.pg-workshop .pg-tool.pg-weather img{object-fit:contain;object-position:center;background:#e9e4d8}
+.pg-workshop .pg-tool.pg-weather .pg-tool-visual,.pg-workshop .pg-tool.pg-guide .pg-tool-visual{background:#e9e4d8}
+.pg-workshop .pg-tool.pg-weather img,.pg-workshop .pg-tool.pg-guide img{object-fit:contain;object-position:center;background:#e9e4d8}
 .pg-workshop .pg-resident.pg-resident-v24{grid-template-columns:minmax(0,1fr) minmax(0,116px);gap:16px;min-height:105px;align-items:end;padding:6px 0 0}
 .pg-workshop .pg-resident-v24 .pg-den{grid-row:1;grid-column:2;width:116px}
 .pg-workshop .pg-resident-v24 .pg-meet-meta{grid-row:1;grid-column:1;justify-self:end}
@@ -306,13 +306,10 @@ body.wide #view{cursor:default}
  .pg-workshop{--pg-lane:0px;gap:28px;margin-top:32px}
  .pg-workshop>.pg-intro,.pg-workshop>.pg-tools{width:100%}
  .pg-workshop>.pg-tools{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px;align-items:stretch}
- .pg-workshop .pg-tool.pg-golden,.pg-workshop .pg-tool.pg-story{display:flex;flex-direction:column;grid-column:auto;width:100%;min-height:0;justify-self:stretch;border-radius:12px}
- .pg-workshop .pg-tool.pg-weather{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);width:100%;min-height:0;justify-self:stretch;border-radius:12px}
- .pg-workshop .pg-tool.pg-weather .pg-tool-visual{height:clamp(300px,28vw,430px);min-height:0;background:#e9e4d8}
- .pg-workshop .pg-tool.pg-weather img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
- .pg-workshop .pg-tool.pg-golden .pg-tool-visual,.pg-workshop .pg-tool.pg-story .pg-tool-visual{height:clamp(300px,27vw,402px);min-height:0;order:0;flex:none}
- .pg-workshop .pg-tool.pg-golden img,.pg-workshop .pg-tool.pg-story img{width:100%;height:100%;aspect-ratio:auto}
- .pg-workshop .pg-tool.pg-golden img{object-fit:cover}.pg-workshop .pg-tool.pg-story img{object-fit:contain}
+ .pg-workshop .pg-tool.pg-golden,.pg-workshop .pg-tool.pg-story,.pg-workshop .pg-tool.pg-weather,.pg-workshop .pg-tool.pg-guide{display:flex;flex-direction:column;grid-column:auto;width:100%;min-height:0;justify-self:stretch;border-radius:12px}
+ .pg-workshop .pg-tool.pg-golden .pg-tool-visual,.pg-workshop .pg-tool.pg-story .pg-tool-visual,.pg-workshop .pg-tool.pg-weather .pg-tool-visual,.pg-workshop .pg-tool.pg-guide .pg-tool-visual{height:clamp(300px,27vw,402px);min-height:0;order:0;flex:none}
+ .pg-workshop .pg-tool.pg-golden img,.pg-workshop .pg-tool.pg-story img,.pg-workshop .pg-tool.pg-weather img,.pg-workshop .pg-tool.pg-guide img{width:100%;height:100%;aspect-ratio:auto}
+ .pg-workshop .pg-tool.pg-golden img{object-fit:cover}.pg-workshop .pg-tool.pg-story img,.pg-workshop .pg-tool.pg-weather img,.pg-workshop .pg-tool.pg-guide img{object-fit:contain}
  .pg-workshop .pg-tool-copy{padding:22px 26px;gap:10px;min-height:173px;justify-content:flex-start}
  .pg-workshop .pg-tool h4,.pg-workshop .pg-story h4{font-size:clamp(30px,3.1vw,41px)}
  .pg-workshop .pg-tool p{font-size:16px;max-width:46ch}
@@ -1936,7 +1933,7 @@ const P=[
     txt:'<span class="pg-wall" aria-hidden="true"><span class="pg-letters"><i>p</i><i>l</i><i>a</i><i>y</i></span><strong>ground</strong><small>Things I built to explore</small></span>', cls:'t-photo',
     exp:{iso:200,f:4.5,sh:250,lv:.72},
     meta:['Playable experiments','Built at LaB Media'],
-    line:'Three tools and one little resident.',
+    line:'Four tools and one little resident.',
     show:'playground', facts:[]
   },
   {
@@ -3320,9 +3317,11 @@ function playgroundHTML(){
 
       <a class="pg-tool pg-story" href="/story-generator/" data-pg-tool="story-generator"><div class="pg-tool-visual"><img src="/a/playground/story-generator-v2.jpg" alt="The live Story Generator workbench with its premise, pin controls and next-roll options" width="1280" height="800" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Writing desk</span><h4>Story Generator</h4><p>Roll, pin and edit story ideas, then save or export a draft.</p><span class="pg-tool-open">Open Story Generator <span aria-hidden="true">↗</span></span></div></a>
 
-      <a class="pg-tool pg-weather" href="/droneweather.html" data-pg-tool="drone-weather"><div class="pg-tool-visual"><img src="/a/playground/drone-weather.jpg" alt="Drone Weather and Wind tool showing a live flight verdict, pixel-art sky scene, steady wind, gusts and 260 ft flow" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Live wind &amp; flight read</span><h4>Drone Weather</h4><p>Can you fly right now? Check live wind, gusts, 260 ft flow and the next 12 hours before you launch.</p><span class="pg-tool-open">Open Drone Weather <span aria-hidden="true">↗</span></span></div></a>
+      <a class="pg-tool pg-weather" href="/droneweather.html" data-pg-tool="drone-weather"><div class="pg-tool-visual"><img src="/a/playground/drone-weather.jpg" alt="Drone Weather and Wind tool showing a live flight verdict, pixel-art sky scene, steady wind, gusts and 260 ft flow" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Flight kit · Live wind</span><h4>Drone Weather</h4><p>Can you fly right now? Check live wind, gusts, 260 ft flow and the next 12 hours before you launch.</p><span class="pg-tool-open">Open Drone Weather <span aria-hidden="true">↗</span></span></div></a>
+
+      <a class="pg-tool pg-guide" href="/skybound.html" data-pg-tool="drone-guide"><div class="pg-tool-visual"><img src="/a/playground/drone-guide.jpg" alt="Drone Guide and FAA Rules page showing pre-flight launch checks, Part 107 pocket limits, and FAA-checked regulations" width="1280" height="740" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">Flight kit · Rules &amp; gear</span><h4>Drone Guide</h4><p>Pre-flight checks and FAA rules checked against faa.gov, plus sims, gear and the Part 107 path.</p><span class="pg-tool-open">Open Drone Guide <span aria-hidden="true">↗</span></span></div></a>
     </div>
-    <nav class="pg-shelf" aria-label="More tools"><a href="/skybound.html">Drone guide</a><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a></nav>
+    <nav class="pg-shelf" aria-label="More tools"><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a></nav>
     <section class="pg-resident pg-resident-v22 pg-resident-v24" aria-label="LaBcoon project">
       <div class="pg-den" aria-hidden="true">
       <svg class="pg-den-back" viewBox="0 0 160 82"><defs><linearGradient id="pg-den-fabric" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c3b4a1"/><stop offset="1" stop-color="#97836f"/></linearGradient><linearGradient id="pg-den-cushion" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e2d4bd"/><stop offset="1" stop-color="#baa489"/></linearGradient></defs><ellipse cx="80" cy="75" rx="65" ry="5" fill="#6d5a4426"/><ellipse cx="80" cy="48" rx="75" ry="28" fill="url(#pg-den-fabric)" stroke="#8e7964" stroke-width="1.4"/><ellipse cx="80" cy="31" rx="68" ry="26" fill="url(#pg-den-fabric)" stroke="#8f7b67" stroke-width="1.2"/><ellipse cx="80" cy="44" rx="58" ry="19" fill="url(#pg-den-cushion)" stroke="#9d8975" stroke-width="1"/><path d="M23 39 Q80 14 137 39" fill="none" stroke="#e0cdb4" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/></svg>
