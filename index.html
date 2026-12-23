@@ -1446,6 +1446,68 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 @media(max-width:849px){.case-moz .in{padding-inline:20px}.case-moz .moz-opening .player .pl{left:10px;top:10px;bottom:auto;padding:10px 14px}.moz-space{aspect-ratio:4/5;min-height:400px}.moz-space img{object-position:46% 50%}.moz-space-copy{bottom:25px}.moz-threshold,.moz-lejuice{grid-template-columns:minmax(0,1fr);gap:22px}.moz-threshold img{aspect-ratio:4/3}.moz-materials{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.moz-materials h3,.moz-materials>p,.moz-materials .moz-detail-full{grid-column:1/-1}.moz-materials .moz-detail-large{grid-column:1;aspect-ratio:1}.moz-materials .moz-detail-small{grid-column:2;aspect-ratio:1;margin-top:25px}.moz-materials .moz-detail-full{margin-top:0;aspect-ratio:16/9}.moz-caption{font-size:11px;display:grid;gap:5px}.moz-lejuice{padding:20px}.moz-threshold-copy{padding:0}}
 @media(prefers-reduced-motion:reduce){.moz-space img,.moz-rail{transform:none!important}}
 
+
+/* Anthony: six chapters; authentic process imagery inhabits its own art moment, not a media appendix. */
+.case-ab .art-gate-leaf{position:absolute;z-index:7;pointer-events:none;width:clamp(180px,36vw,620px);height:auto;max-width:none;left:0;top:7%;opacity:var(--gate-on,0);transform:translate3d(calc(-25vw + 117vw * var(--gate,0)),calc(4vh * var(--gate,0)),0) rotate(calc(-12deg + 23deg * var(--gate,0)))}
+.case-ab .art-scene{transform:translate3d(var(--scene-x,0%),var(--scene-y,100%),0)}
+.case-ab .art-tree,.case-ab .art-birds,.case-ab .art-falls{background:#193d35}
+.case-ab .art-process-panel{position:absolute;z-index:4;inset:0 0 0 62%;display:flex;flex-direction:column;justify-content:center;gap:15px;padding:clamp(24px,3.5vw,64px);margin:0!important;background:#193d35;transform:translate3d(calc((1 - var(--chapter,0))*100%),0,0);opacity:var(--chapter,0);pointer-events:none}
+.case-ab .art-process-panel video,.case-ab .art-process-panel img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;background:#122a25;box-shadow:none}
+.case-ab .art-process-panel figcaption{color:#f6eedc;font:500 14px/1.4 var(--sans);margin:0;max-width:35ch}
+.case-ab .art-tree .art-world{clip-path:inset(0 calc(38% * var(--chapter,0)) 0 0);transform:translate3d(calc(-8vw * var(--chapter,0)),0,0) scale(calc(1.03 + .06 * var(--movement)))}
+.case-ab .art-birds .art-bird-world{clip-path:inset(0 0 0 calc(38% * var(--chapter,0)));transform:translate3d(calc(8vw * var(--chapter,0)),0,0) scale(calc(1 + .05 * var(--movement)))}
+.case-ab .art-birds .art-process-panel{inset:0 62% 0 0;transform:translate3d(calc((var(--chapter,0) - 1)*100%),0,0)}
+.case-ab .art-birds .art-bird-near{z-index:3;opacity:calc(1 - var(--chapter,0))}
+.case-ab .art-falls:before{display:none}.case-ab .art-falls .art-falls-world{left:calc(50% - 17%*var(--chapter,0));top:0;width:clamp(300px,25vw,480px);height:auto;object-fit:contain;transform:translate3d(-50%,calc(-44%*var(--movement)),0)}.case-ab .art-falls .art-falls-leaf.west{left:-12%;height:100%;bottom:-12%;transform:translate3d(calc(-4vw * var(--movement)),0,0)}.case-ab .art-falls .art-falls-leaf.east{display:none}
+.case-ab .art-falls .art-process-panel{inset:0 0 0 64%;z-index:4}
+.case-ab .art-falls .art-falls-leaf.east{transform:translate3d(calc(34vw * var(--chapter,0)),0,0) scaleX(-1)}
+.case-ab .art-water{background:#193f39;background-image:none}
+.case-ab .art-water .art-water-quote{z-index:2;top:35%;left:43%;max-width:17ch;font-size:clamp(42px,4.7vw,78px);text-shadow:none;color:#f6eedc;clip-path:inset(0 0 0 calc(100%*(1 - var(--quote,0))));transform:translate3d(0,calc(13px*(1 - var(--quote,0))),0);opacity:var(--quote,0)}
+.case-ab .art-water .art-water-quote cite{text-shadow:none;color:#e8ddc0}
+.case-ab .art-water .art-fish-distant{z-index:1;top:5%;left:65%;width:clamp(220px,36vw,660px);transform:translate3d(calc(-35vw * var(--movement)),calc(-2vh * var(--movement)),0) scale(.93);filter:none}
+.case-ab .art-water .art-fish-near{z-index:3;left:74%;top:39%;width:clamp(330px,61vw,1100px);transform:translate3d(calc(-104vw * var(--movement)),calc(29vh * var(--movement)),0);filter:none}
+.case-ab .art-colors .art-chromatic{--panel:clamp(0,calc(var(--arrival,0)*3),1);transform:translate3d(0,calc((1 - var(--panel))*101%),0)}
+.case-ab .art-colors .art-chromatic.olive{--panel:clamp(0,calc(var(--arrival,0)*3 - .62),1)}
+.case-ab .art-colors .art-chromatic.mint{--panel:clamp(0,calc(var(--arrival,0)*3 - 1.24),1)}
+.case-ab .art-colors{background:transparent}.case-ab .art-colors .art-source-label{opacity:clamp(0,calc((var(--arrival,0) - .7)*3.34),1)}
+.case-ab .brass-art-credits{margin-top:0}
+@media(max-width:849px){
+ .case-ab .art-tree .art-world,.case-ab .art-birds .art-bird-world{clip-path:inset(0 0 calc(44% * var(--chapter,0)) 0);transform:translate3d(0,calc(-14vh * var(--chapter,0)),0) scale(1.06)}
+ .case-ab .art-process-panel,.case-ab .art-birds .art-process-panel,.case-ab .art-falls .art-process-panel{inset:53% 0 0;justify-content:flex-start;padding:18px 22px 72px;gap:8px;transform:translate3d(0,calc((1 - var(--chapter,0))*100%),0)}
+ .case-ab .art-process-panel figcaption{font-size:12px}.case-ab .art-process-panel video,.case-ab .art-process-panel img{aspect-ratio:16/9;max-height:24svh;object-fit:contain}
+ .case-ab .art-birds .art-bird-near{transform:translate3d(calc(48vw * var(--movement)),0,0);z-index:3}
+ .case-ab .art-falls .art-falls-world{left:50%;top:0;width:78%;max-width:362px;height:auto;transform:translate3d(-50%,calc(-44%*var(--movement)),0)}.case-ab .art-gate-leaf{width:55vw;top:12%}
+ .case-ab .art-falls .art-falls-leaf.east{transform:translate3d(calc(22vw * var(--chapter,0)),0,0) scaleX(-1)}
+ .case-ab .art-water .art-water-quote{left:8%;top:29%;max-width:15ch;font-size:clamp(30px,8.9vw,48px)}
+ .case-ab .art-water .art-fish-distant{top:9%;left:47%;width:73vw;transform:translate3d(calc(-45vw * var(--movement)),0,0)}
+ .case-ab .art-water .art-fish-near{top:33%;left:66%;width:110vw;transform:translate3d(calc(-112vw * var(--movement)),calc(40vh * var(--movement)),0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .case-ab .art-gate-leaf{display:none}.case-ab .art-scene{--chapter:1!important;--quote:1!important;--arrival:1!important;min-height:560px}
+ .case-ab .art-scene .art-process-panel{transform:none!important;opacity:1}.case-ab .art-tree .art-world{clip-path:inset(0 38% 0 0);transform:translateX(-8%)!important}.case-ab .art-birds .art-bird-world{clip-path:inset(0 0 0 38%);transform:translateX(8%)!important}
+ .case-ab .art-falls .art-falls-world{left:32%;width:auto;height:100%;transform:translateX(-50%)!important}.case-ab .art-water .art-water-quote{clip-path:none;opacity:1;transform:none!important}.case-ab .art-water .art-fish-distant{left:32%;top:5%}.case-ab .art-water .art-fish-near{left:-9%;top:70%}.case-ab .art-colors .art-chromatic{transform:none!important}
+ @media(max-width:849px){.case-ab .art-tree .art-world,.case-ab .art-birds .art-bird-world{clip-path:inset(0 0 44% 0);transform:none!important}.case-ab .art-falls .art-falls-world{left:50%;height:53%;width:auto;transform:translateX(-50%)!important}.case-ab .art-water .art-fish-near{left:-36%;top:69%}}
+}
+
+/* About only: a portrait and the existing map share one editorial spread. */
+body:has(.proj.case-hi.open) #backb{visibility:hidden!important;pointer-events:none!important}
+body:has(.proj.case-hi.open) #pscrim{display:none!important}
+.case-hi .about-inline-back{grid-column:1/-1;display:block;margin:20px auto 0;min-height:48px;padding:12px 24px;background:transparent;color:#14120e;border:1px solid currentColor;border-radius:999px;font:700 15px/1.3 var(--sans);cursor:pointer}
+.case-hi .about-inline-back:focus-visible{outline:3px solid #006bb3;outline-offset:4px}
+.case-hi .pmap-stage.pmap-flying .pmap-o{opacity:0;visibility:hidden;pointer-events:none}
+.case-hi .pmap-stage.pmap-flying .pmap-pin{pointer-events:none}
+.case-hi .pmap-stage .pmap-pin:focus-visible{outline-offset:-3px}
+@media(min-width:1000px){
+ .proj.case-hi .in{max-width:1260px;padding-inline:clamp(36px,4vw,68px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 clamp(38px,5vw,76px);align-content:start;align-items:start}
+ .case-hi .grab,.case-hi #ptitle{grid-column:1/-1}
+ .case-hi .meta,.case-hi .line,.case-hi .onset-card{grid-column:1}
+ .case-hi .meta{grid-row:3;margin-top:20px}.case-hi .line{grid-row:4;max-width:44ch}
+ .proj.case-hi .onset-card{grid-row:5;margin:23px 0 0}.case-hi .onset-card img{aspect-ratio:4/3;object-fit:cover}
+ .case-hi .pmap{grid-column:2;grid-row:3/7;margin:20px 0 0;border-top:1px solid currentColor}
+ .case-hi .pmap-stage{aspect-ratio:1.34/1}
+ .case-hi .endcta{grid-column:1/-1;width:min(100%,650px);justify-self:center;margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){.case-hi .pmap-pin.pop i{animation:none}}
 </style>
 <!-- First-entry LaB macro-logo intro. Former directory art is unchanged. -->
 <style>
@@ -2903,25 +2965,35 @@ function brassEditorialHTML(p,f){return `<div class="showcase brass-editorial">
   <section class="brass-journey" aria-label="A journey through Anthony Brass’s artwork">
     <div class="brass-journey-stage">
       <nav class="art-phase-nav" aria-label="Artwork scenes"><button type="button" class="art-prev" aria-label="Previous artwork scene" disabled>←</button><output class="art-phase-count" aria-live="polite" aria-atomic="true">1 / 6</output><button type="button" class="art-next" aria-label="Next artwork scene">→</button></nav>
-      <section class="art-scene art-tree" aria-label="InsideOutside" data-art-scene><img class="art-world" src="a/brass-art/insideoutside.webp" alt="InsideOutside, a scarlet tree among brilliant autumn foliage"><span class="art-source-label">InsideOutside · Anthony Brass</span></section>
+      <img class="art-gate-leaf" src="a/brass-art/birdhaus-red-leaf.webp" alt="" aria-hidden="true">
+      <section class="art-scene art-tree" aria-label="InsideOutside" data-art-scene><img class="art-world" src="a/brass-art/insideoutside.webp" alt="InsideOutside, a scarlet tree among brilliant autumn foliage"><figure class="brass-process brass-ambient art-process-panel"><video muted playsinline preload="none" poster="a/brass-sketch-poster.webp" aria-label="Silent footage of Anthony Brass sketching"><source src="a/brass-sketch-preview.mp4" type="video/mp4"></video><figcaption>From the film · pencil on paper.</figcaption></figure><span class="art-source-label">InsideOutside · Anthony Brass</span></section>
       <section class="art-scene art-forest" aria-label="The Source" data-art-scene><img class="art-world" src="a/brass-art/source.webp" alt="The Source, moss-covered tree arches, insects and tiny human explorer"><img class="art-butterfly" src="a/brass-art/source-butterfly.webp" alt="" aria-hidden="true"><img class="art-red-sweep" src="a/brass-art/birdhaus-red-leaf.webp" alt="" aria-hidden="true"><blockquote class="art-quote">“Getting closer to nature and bringing it into your home.”<cite>Anthony Brass · interview, 3:03</cite></blockquote><span class="art-source-label">The Source · Anthony Brass</span></section>
-      <section class="art-scene art-birds" aria-label="Bird Haus" data-art-scene><img class="art-bird-world" src="a/brass-art/birdhaus.webp" alt="Bird Haus, red birds and intricate foliage"><img class="art-bird-near" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><span class="art-source-label">Bird Haus · Anthony Brass</span></section>
-      <section class="art-scene art-falls" aria-label="The Falls" data-art-scene><img class="art-falls-world" src="a/brass-art/falls.webp" alt="The Falls, a lush forest waterfall flowing down into a pool"><img class="art-falls-leaf west" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><img class="art-falls-leaf east" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><span class="art-source-label">The Falls · Anthony Brass</span></section>
-      <section class="art-scene art-water" aria-label="Little Fish and Pink Pike" data-art-scene><img class="art-fish art-fish-distant" src="a/brass-art/littlefish-cut.webp" alt="Little Fish, a finely painted pink and silver fish"><img class="art-fish art-fish-near" src="a/brass-art/pinkpike-cut.webp" alt="Pink Pike, a long coral and black fish"><span class="art-source-label">Little Fish / Pink Pike · Anthony Brass</span></section>
+      <section class="art-scene art-birds" aria-label="Bird Haus" data-art-scene><img class="art-bird-world" src="a/brass-art/birdhaus.webp" alt="Bird Haus, red birds and intricate foliage"><img class="art-bird-near" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><figure class="brass-highlight brass-ambient art-process-panel"><video muted playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Silent footage of Anthony Brass painting"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>From the film · pigments and brushwork.</figcaption></figure><span class="art-source-label">Bird Haus · Anthony Brass</span></section>
+      <section class="art-scene art-falls" aria-label="The Falls" data-art-scene><img class="art-falls-world" src="a/brass-art/falls.webp" alt="The Falls, a lush forest waterfall flowing down into a pool"><img class="art-falls-leaf west" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><img class="art-falls-leaf east" src="a/brass-art/birdhaus-cut.webp" alt="" aria-hidden="true"><figure class="brass-studio-still art-process-panel"><img src="${p.still}" alt="Inside Anthony Brass’s Ferndale studio" loading="lazy"><figcaption>Filmed in Ferndale, Michigan · 2024.</figcaption></figure><span class="art-source-label">The Falls · Anthony Brass</span></section>
+      <section class="art-scene art-water" aria-label="Little Fish and Pink Pike" data-art-scene><img class="art-fish art-fish-distant" src="a/brass-art/littlefish-cut.webp" alt="Little Fish, a finely painted pink and silver fish"><img class="art-fish art-fish-near" src="a/brass-art/pinkpike-cut.webp" alt="Pink Pike, a long coral and black fish"><blockquote class="art-quote art-water-quote">“My aim with my artwork is to share the beauty I see in the world.”<cite>Anthony Brass · interview, 7:56</cite></blockquote><span class="art-source-label">Little Fish / Pink Pike · Anthony Brass</span></section>
       <section class="art-scene art-colors" aria-label="HOT PINK, OLIVE and MINT, 2025" data-art-scene><div class="art-chromatic pink"><img src="a/brass-art/hotpink.webp" alt="HOT PINK, 2025, a vertical composition of brilliantly colored birds"></div><div class="art-chromatic olive"><img src="a/brass-art/olive.webp" alt="OLIVE, 2025, tropical birds among deep green leaves"></div><div class="art-chromatic mint"><img src="a/brass-art/mint.webp" alt="MINT, 2025, vertical painted wildlife and foliage"></div><span class="art-source-label">HOT PINK / OLIVE / MINT · 2025 · Anthony Brass</span></section>
     </div>
     <div class="art-entry-decor" aria-hidden="true"><img class="art-entry-butterfly" src="a/brass-art/source-butterfly.webp" alt=""><img class="art-entry-leaf" src="a/brass-art/birdhaus-red-leaf.webp" alt=""></div>
   </section>
   <div class="brass-art-credits">Artwork © Anthony Brass · reproduced with permission. Motion composition by LaB Media. <a href="https://www.anthonybrass.com/product-page/insideoutside-1">InsideOutside</a> · <a href="https://www.anthonybrass.com/product-page/the-source-1">The Source</a> · <a href="https://www.anthonybrass.com/product-page/bird-haus-100">Bird Haus</a> · <a href="https://www.anthonybrass.com/product-page/the-falls-1">The Falls</a> · <a href="https://www.anthonybrass.com/product-page/little-fish-1">Little Fish</a> · <a href="https://www.anthonybrass.com/product-page/pink-pike-1">Pink Pike</a> · <a href="https://www.anthonybrass.com/product-page/hot-pink">HOT PINK</a> · <a href="https://www.anthonybrass.com/product-page/olive">OLIVE</a> · <a href="https://www.anthonybrass.com/product-page/mint">MINT</a></div>
-  <section class="brass-process-sequence" aria-label="The artist at work"><figure class="brass-process brass-ambient"><video muted playsinline preload="none" poster="a/brass-sketch-poster.webp" aria-label="Silent footage of Anthony Brass sketching"><source src="a/brass-sketch-preview.mp4" type="video/mp4"></video><figcaption>From the film · pencil on paper.</figcaption></figure><figure class="brass-highlight brass-ambient"><video muted playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Silent footage of Anthony Brass painting"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>From the film · pigments and brushwork.</figcaption></figure></section>
-  <section class="brass-close" aria-label="Inside Anthony’s studio"><blockquote class="brass-quote">“My aim with my artwork is to share the beauty I see in the world.”<cite>Anthony Brass · interview, 7:56</cite></blockquote><figure class="brass-studio-still"><img src="${p.still}" alt="Inside Anthony Brass’s Ferndale studio" loading="lazy"><figcaption>Filmed in Ferndale, Michigan · 2024.</figcaption></figure></section>
 </div>`}
 function runBrassArt(){
  const journey=pin.querySelector('.brass-journey');if(!journey)return;const motion=matchMedia('(prefers-reduced-motion: reduce)'),stage=journey.firstElementChild,scenes=[...stage.querySelectorAll('[data-art-scene]')],videos=[...pin.querySelectorAll('.brass-ambient video')],prev=stage.querySelector('.art-prev'),next=stage.querySelector('.art-next'),count=stage.querySelector('.art-phase-count'),nav=stage.querySelector('.art-phase-nav');let raf=0,active=true,current=0,wanted=null,wantedTimer=0;const played=new WeakSet();const clamp=t=>Math.max(0,Math.min(1,t));const ease=t=>t*t*(3-2*t);
  const setPhase=index=>{if(stage.dataset.phase!==String(index)){stage.dataset.phase=String(index);current=index;count.textContent=`${index+1} / ${scenes.length}`;count.setAttribute('aria-label',`Artwork ${index+1} of ${scenes.length}: ${scenes[index].getAttribute('aria-label')}`);prev.disabled=index===0;next.disabled=index===scenes.length-1;}if(wanted===index){wanted=null;clearTimeout(wantedTimer)}};
- const render=()=>{raf=0;if(!active||document.hidden)return;const v=proj.getBoundingClientRect(),h=journey.getBoundingClientRect();if(motion.matches||reduce){let ix=0,best=Infinity;for(let i=0;i<scenes.length;i++){const r=scenes[i].getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-(v.top+v.height*.5));if(d<best){best=d;ix=i}}setPhase(ix);return}const canopy=pin.querySelector('.brass-canopy');if(canopy)canopy.style.setProperty('--brass-drift',clamp(proj.scrollTop/(v.height*.7)).toFixed(4));const entry=clamp((v.bottom-h.top)/v.height),opening=ease(entry*entry);journey.style.setProperty('--art-entry',entry.toFixed(4));stage.dataset.entry=entry.toFixed(4);const span=Math.max(1,journey.offsetHeight-stage.offsetHeight),progress=clamp((v.top-h.top)/span),sp=progress*scenes.length,index=Math.min(scenes.length-1,Math.floor(sp)),frac=sp-index,turn=index<scenes.length-1?ease(clamp((frac-.72)/.28)):0;setPhase(index);stage.dataset.progress=progress.toFixed(4);for(let i=0;i<scenes.length;i++){const el=scenes[i],local=clamp(sp-i),incoming=i===index+1;let y=i===index?(-5*turn):incoming?((1-turn)*5):100;el.style.setProperty('--scene-y',y.toFixed(4)+'%');const rx=(110*turn).toFixed(3),ry=(130*turn).toFixed(3);const firstClip=index===0&&i===0&&entry<.999?`ellipse(${48+132*opening}% 110% at 50% ${110+4*(1-entry)}%)`:'inset(0)';el.style.setProperty('--scene-clip',i===index?firstClip:incoming?`ellipse(${rx}% ${ry}% at 50% 105%)`:'inset(100% 0 0)');el.style.setProperty('--local',local.toFixed(4));el.style.setProperty('--movement',ease(clamp(local/.75)).toFixed(4));}};
- const queue=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(render)};const move=delta=>{const index=Math.max(0,Math.min(scenes.length-1,(wanted??current)+delta));if(index===(wanted??current))return;wanted=index;clearTimeout(wantedTimer);wantedTimer=setTimeout(()=>wanted=null,1200);const v=proj.getBoundingClientRect(),h=journey.getBoundingClientRect(),staticMode=motion.matches||reduce,span=Math.max(1,journey.offsetHeight-stage.offsetHeight);const top=staticMode?proj.scrollTop+scenes[index].getBoundingClientRect().top-v.top-8:proj.scrollTop+h.top-v.top+span*((index+.4)/scenes.length);proj.scrollTo({top,behavior:staticMode?'auto':'smooth'})};const back=()=>move(-1),forward=()=>move(1),onKeys=e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}};prev.addEventListener('click',back);next.addEventListener('click',forward);nav.addEventListener('keydown',onKeys);
- const obs=new IntersectionObserver(entries=>{for(const entry of entries){let el=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.6&&!played.has(el)&&!document.hidden&&!motion.matches&&!reduce){played.add(el);el.muted=true;el.play().catch(()=>{});setTimeout(()=>{if(active)el.pause()},4500)}else if(!entry.isIntersecting)el.pause()}},{root:proj,threshold:[0,.6]});videos.forEach(el=>obs.observe(el));const stop=()=>{if(document.hidden||motion.matches)videos.forEach(el=>el.pause());queue()};proj.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});document.addEventListener('visibilitychange',stop);motion.addEventListener('change',stop);queue();cleanups.push(()=>{active=false;clearTimeout(wantedTimer);cancelAnimationFrame(raf);obs.disconnect();videos.forEach(el=>el.pause());prev.removeEventListener('click',back);next.removeEventListener('click',forward);nav.removeEventListener('keydown',onKeys);proj.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);document.removeEventListener('visibilitychange',stop);motion.removeEventListener('change',stop)});
+ const videoTimers=new Map();
+ const pauseClips=()=>videos.forEach(el=>el.pause());
+ const syncClips=(index,frac,activeView)=>{for(const el of videos){const relevant=activeView&&el.closest('[data-art-scene]')===scenes[index]&&frac>.31&&frac<.76&&!document.hidden&&!motion.matches&&!reduce;
+   if(relevant&&!played.has(el)){played.add(el);el.muted=true;el.play().catch(()=>{});videoTimers.set(el,setTimeout(()=>{el.pause();videoTimers.delete(el)},4400))}else if(!relevant)el.pause();}};
+ const render=()=>{raf=0;if(!active||document.hidden)return;const v=proj.getBoundingClientRect(),h=journey.getBoundingClientRect();if(motion.matches||reduce){let ix=0,best=Infinity;for(let i=0;i<scenes.length;i++){const r=scenes[i].getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-(v.top+v.height*.5));if(d<best){best=d;ix=i}}setPhase(ix);pauseClips();return}
+ const canopy=pin.querySelector('.brass-canopy');if(canopy)canopy.style.setProperty('--brass-drift',clamp(proj.scrollTop/(v.height*.7)).toFixed(4));const entry=clamp((v.bottom-h.top)/v.height),opening=ease(entry*entry);journey.style.setProperty('--art-entry',entry.toFixed(4));stage.dataset.entry=entry.toFixed(4);const span=Math.max(1,journey.offsetHeight-stage.offsetHeight),progress=clamp((v.top-h.top)/span),sp=progress*scenes.length,index=Math.min(scenes.length-1,Math.floor(sp)),frac=sp-index,turn=index<scenes.length-1?ease(clamp((frac-.76)/.24)):0;setPhase(index);stage.dataset.progress=progress.toFixed(4);stage.dataset.turn=turn.toFixed(4);stage.style.setProperty('--gate',index===0?turn.toFixed(4):'0');stage.style.setProperty('--gate-on',index===0?Math.sin(turn*Math.PI).toFixed(4):'0');
+ for(let i=0;i<scenes.length;i++){const el=scenes[i],local=clamp(sp-i),incoming=i===index+1;let x=0,y=0,clip='inset(100% 0 0)';const edge=(1-turn)*100;
+ if(i===index){clip=index===0&&entry<.999?`ellipse(${48+132*opening}% 110% at 50% ${110+4*(1-entry)}%)`:'inset(0)';if(index===1)x=-turn*13;if(index===2)x=turn*7;if(index===3)y=-turn*13;}
+ else if(incoming){switch(i){case 1:clip=`inset(0 ${edge}% 0 0)`;x=(1-turn)*-9;break;case 2:clip=`inset(0 0 0 ${edge}%)`;x=(1-turn)*14;break;case 3:clip=`inset(0 0 ${edge}% 0)`;y=(1-turn)*-10;break;case 4:clip=`inset(${edge}% 0 0 0)`;y=(1-turn)*8;break;case 5:clip='inset(0)';break;}}
+ el.style.setProperty('--scene-x',x.toFixed(4)+'%');el.style.setProperty('--scene-y',y.toFixed(4)+'%');el.style.setProperty('--scene-clip',clip);el.style.setProperty('--local',local.toFixed(4));el.style.setProperty('--movement',ease(clamp(local/.75)).toFixed(4));el.style.setProperty('--chapter',ease(clamp((local-.12)/.26)).toFixed(4));el.style.setProperty('--quote',ease(clamp((local-.25)/.31)).toFixed(4));el.style.setProperty('--arrival',(incoming?turn:i<=index?1:0).toFixed(4));
+ el.setAttribute('aria-hidden',i!==index?'true':'false');}
+ syncClips(index,frac,h.top<v.bottom&&h.bottom>v.top);};
+ const queue=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(render)};const move=delta=>{const index=Math.max(0,Math.min(scenes.length-1,(wanted??current)+delta));if(index===(wanted??current))return;wanted=index;clearTimeout(wantedTimer);wantedTimer=setTimeout(()=>wanted=null,1200);const v=proj.getBoundingClientRect(),h=journey.getBoundingClientRect(),staticMode=motion.matches||reduce,span=Math.max(1,journey.offsetHeight-stage.offsetHeight);const top=staticMode?proj.scrollTop+scenes[index].getBoundingClientRect().top-v.top-8:proj.scrollTop+h.top-v.top+span*((index+.66)/scenes.length);proj.scrollTo({top,behavior:staticMode?'auto':'smooth'})};const back=()=>move(-1),forward=()=>move(1),onKeys=e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}};prev.addEventListener('click',back);next.addEventListener('click',forward);nav.addEventListener('keydown',onKeys);
+ const stop=()=>{if(document.hidden||motion.matches)pauseClips();if(motion.matches)scenes.forEach(el=>el.removeAttribute('aria-hidden'));queue()};proj.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});document.addEventListener('visibilitychange',stop);motion.addEventListener('change',stop);queue();cleanups.push(()=>{active=false;clearTimeout(wantedTimer);cancelAnimationFrame(raf);videoTimers.forEach(t=>clearTimeout(t));pauseClips();prev.removeEventListener('click',back);next.removeEventListener('click',forward);nav.removeEventListener('keydown',onKeys);proj.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);document.removeEventListener('visibilitychange',stop);motion.removeEventListener('change',stop)});
 }
 
 function mozEditorialHTML(p,f){
@@ -3353,8 +3425,8 @@ function runAboutMap(){
   if(!stage)return;
   const svg=stage.querySelector('svg'),card=stage.querySelector('#pmapCard');
   const viewBtns=[...pin.querySelectorAll('.pmap-views button')];
-  let alive=true,vb=null,raf=0,view='mi',box=null,openId=null,opener=null;
-  cleanups.push(()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();removeEventListener('keydown',onKey,true)});
+  let alive=true,vb=null,raf=0,view='mi',box=null,openId=null,opener=null,introTimer=0,introDone=false;
+  cleanups.push(()=>{alive=false;clearTimeout(introTimer);cancelAnimationFrame(raf);ro.disconnect();io.disconnect();removeEventListener('keydown',onKey,true)});
 
   const xy=(lat,lon)=>{const p=mapData.proj;return [(lon-p.lon0)*p.c*p.k,(p.lat0-lat)*p.k]};
   const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;
@@ -3441,15 +3513,25 @@ function runAboutMap(){
     stage.dataset.view=view;
     viewBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   }
-  function go(k,instant,customBox){
+  function go(k,instant,customBox,tour=false){
+    clearTimeout(introTimer);introDone=true;stage.classList.remove('pmap-flying');
     view=k;box=customBox||boxFor(k);
     const to=fit(box),from=vb;
     layout(to);setVisible();
     if(openId&&pins.find(o=>o.p.id===openId)?.hidden)closeCard(true);
     cancelAnimationFrame(raf);
     if(instant||reduce||!from){vb=to;paint();return}
-    const t0=performance.now(),D=760,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
-    const step=t=>{if(!alive)return;const e=ease(Math.min(1,(t-t0)/D));vb=from.map((v,i)=>v+(to[i]-v)*e);paint();if(e<1)raf=requestAnimationFrame(step)};
+    const t0=performance.now(),D=tour?1250:760,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+    if(tour)stage.classList.add('pmap-flying');
+    const step=t=>{if(!alive)return;const raw=Math.min(1,(t-t0)/D),e=ease(raw);
+      if(tour){ // Geometric scale plus a smooth pan to the same existing Metro extent.
+        const w=from[2]*Math.pow(to[2]/from[2],e),h=from[3]*Math.pow(to[3]/from[3],e);
+        const cx=from[0]+from[2]/2+(to[0]+to[2]/2-from[0]-from[2]/2)*e;
+        const cy=from[1]+from[3]/2+(to[1]+to[3]/2-from[1]-from[3]/2)*e;
+        vb=[cx-w/2,cy-h/2,w,h];
+      }else vb=from.map((v,i)=>v+(to[i]-v)*e);
+      paint();if(raw<1)raf=requestAnimationFrame(step);else{vb=to;paint();stage.classList.remove('pmap-flying');if(tour)stage.querySelectorAll('.pmap-pin:not(.pmap-hide)').forEach(b=>b.classList.add('pop'));}
+    };
     raf=requestAnimationFrame(step);
   }
   // Zoom to a cluster: its members plus a margin, never tighter than about two miles across.
@@ -3498,13 +3580,17 @@ function runAboutMap(){
   function onKey(e){if(e.key==='Escape'&&openId){e.stopImmediatePropagation();e.preventDefault();closeCard()}}
   addEventListener('keydown',onKey,true);
 
-  const ro=new ResizeObserver(()=>{if(alive&&stage.clientWidth){cancelAnimationFrame(raf);vb=fit(box);layout(vb);setVisible();paint()}});
+  const ro=new ResizeObserver(()=>{if(alive&&stage.clientWidth){cancelAnimationFrame(raf);stage.classList.remove('pmap-flying');vb=fit(box);layout(vb);setVisible();paint()}});
   ro.observe(stage);
-  // Pins drop in the first time the map is seen.
+  // First visible view: one short statewide establishing shot, then a local arrival.
+  // A manual view/pin choice cancels the introduction; never take over again.
+  const stopIntro=()=>{clearTimeout(introTimer);introDone=true};
+  stage.addEventListener('pointerdown',stopIntro,{passive:true});
+  viewBtns.forEach(b=>b.addEventListener('focus',stopIntro));
   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();
-    if(!reduce)stage.querySelectorAll('.pmap-pin').forEach(b=>b.classList.add('pop'))}},{threshold:.35});
-  io.observe(stage);
-  go('mi',true);
+    if(!reduce&&!introDone)introTimer=setTimeout(()=>{if(alive&&!introDone&&!openId)go('metro',false,null,true)},350);
+  }},{root:proj,threshold:.28});
+  go(reduce?'metro':'mi',true);introDone=reduce;io.observe(stage);
 }
 function startAboutMap(){
   const ready=mapData?Promise.resolve():fetch('a/mi-map.json').then(r=>r.json()).then(d=>{mapData=d});
@@ -3513,7 +3599,7 @@ function startAboutMap(){
 
 function startShow(p,origin){
   stopShow();
-  if(p.show==='about')startAboutMap();
+  if(p.show==='about'){startAboutMap();pin.querySelector('.about-inline-back')?.addEventListener('click',()=>closeProject())}
   if(p.show==='playground')startPlayground();
   const projectVideo=[...pin.querySelectorAll('video')];
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
@@ -3797,11 +3883,12 @@ function paintProject(p){
   dropCast(projectCast);projectCast=null;
   proj.classList.toggle('case-sb',p.show==='sb');
   proj.classList.toggle('case-sw',p.show==='sw');
-  proj.classList.toggle('case-ab',p.k==='ab');backb.hidden=p.k==='ab';
+  proj.classList.toggle('case-ab',p.k==='ab');backb.hidden=p.k==='ab'||p.k==='hi';
+  proj.classList.toggle('case-hi',p.k==='hi');
   proj.classList.toggle('case-moz',p.k==='moz');if(p.k==='moz')backb.hidden=true;
   proj.classList.toggle('case-3d',p.show==='3d');
   proj.classList.toggle('case-playground',p.show==='playground');
-  if(p.show==='playground')backb.hidden=true;pscrim.hidden=p.show==='playground'||p.k==='moz';
+  if(p.show==='playground')backb.hidden=true;pscrim.hidden=p.show==='playground'||p.k==='moz'||p.k==='hi';
   const bg=p.show==='sb'?'#12110d':p.show==='sw'?'#fbf3e2':p.show==='3d'?'#13141a':p.k==='ab'?'#245f52':p.k==='moz'?'#ebe7df':p.c;
   const fg=p.show==='sb'?'#efe5bd':p.show==='3d'?'#f0edf9':p.k==='ab'?'#f6eedc':p.k==='moz'?'#292a23':'#14120e';
   proj.style.setProperty('--pbg',bg);
@@ -3826,7 +3913,7 @@ function paintProject(p){
     `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
     `${p.k==='say'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`+
-    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':'');
+    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
   if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
   cta.classList.toggle('away',p.k==='say');
@@ -3936,7 +4023,7 @@ const WALL_BEATS={
   tl:{dest:{sun:'.duo a:first-child img',room:'.duo a:last-child img'},ms:555,ease:'cubic-bezier(.19,.8,.2,1)'},
   moz:{dest:{picture:'.player img'},ms:600,ease:'cubic-bezier(.37,.1,.23,1)'},
   ab:{dest:{picture:'.player img'},ms:625,ease:'cubic-bezier(.48,.06,.22,1)'},
-  hi:{dest:{greeting:'.about-hi-glyph'},ms:480,ease:'cubic-bezier(.2,.85,.22,1)'},
+  hi:{dest:{greeting:'.about-hi-glyph'},ms:1000,ease:'linear'},
   say:{dest:{contact:'.say-hi-glyph'},ms:470,ease:'cubic-bezier(.27,.76,.28,1)'}
 };
 function wallBeatSource(idx,p,src){
@@ -3992,7 +4079,18 @@ function playWallBeat(p,origins){
     const tailClip=clip(end.left,end.top,end.right,end.bottom,rounded);
     const dur=beat.ms+(p.k==='tl'?i*70:0),opts={duration:dur,fill:'both',easing:beat.ease};
     const path=(x,y,sx,sy)=>'translate3d('+x+'px,'+y+'px,0) scale('+sx+','+sy+')';
-    const mover=travel.animate([{transform:path(a.x,a.y,1,1)},{transform:path(b.x,b.y,b.w/a.w,b.h/a.h)}],opts);
+    // The greeting itself leaves the tile, takes a little breath, swings along an arc,
+    // and tips back into the actual heading. Other handoffs remain unchanged.
+    const greeting=p.k==='hi';
+    const sx=b.w/a.w,sy=b.h/a.h,midX=a.x+(b.x-a.x)*.56,midY=a.y+(b.y-a.y)*.56;
+    const greetPath=(x,y,xs,ys,r)=>path(x,y,xs,ys)+' rotate('+r+'deg)';
+    const mover=travel.animate(greeting?[
+      {transform:greetPath(a.x,a.y,1,1,0),offset:0,easing:'cubic-bezier(.3,.05,.65,1)'},
+      {transform:greetPath(a.x+6,a.y+8,.96,1.035,4),offset:.13,easing:'cubic-bezier(.23,.78,.38,1)'},
+      {transform:greetPath(midX,Math.max(16,midY-58),(1+sx)*.58,(1+sy)*.48,-9),offset:.51,easing:'cubic-bezier(.22,.6,.35,1)'},
+      {transform:greetPath(b.x-3,b.y+4,sx*1.07,sy*.94,3),offset:.79,easing:'cubic-bezier(.3,.05,.5,1)'},
+      {transform:greetPath(b.x,b.y,sx,sy,0),offset:1}
+    ]:[{transform:path(a.x,a.y,1,1)},{transform:path(b.x,b.y,sx,sy)}],opts);
     const matte=picture?layer.animate([{clipPath:startClip},{clipPath:tailClip}],opts):null;
     const accent=p.k==='3d'?document.createElement('span'):null;
     let cleared=false;
