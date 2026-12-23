@@ -1739,6 +1739,54 @@ body:has(.proj.case-hi.open) #pscrim{display:none!important}
  .case-hi .endcta{grid-column:1/-1;width:min(100%,650px);justify-self:center;margin-top:40px}
 }
 @media(prefers-reduced-motion:reduce){.case-hi .pmap-pin.pop i{animation:none}}
+/* About: the on-set photos as a contact sheet. Phones swipe a strip, wide screens see every frame. */
+.os{margin:clamp(44px,8vw,72px) 0 0;border-top:2px solid currentColor;padding-top:16px}
+.os h3{margin:0;font:400 clamp(32px,7.4vw,46px)/.98 var(--serif);letter-spacing:-.04em}
+.os-sub{margin:10px 0 0;font:15px/1.45 var(--sans);opacity:.82}
+.os-set{margin-top:34px}
+.os-set h4{margin:0;font:700 19px/1.2 var(--sans);letter-spacing:-.02em}
+.os-note,.os-credit{margin:5px 0 0;font:14px/1.45 var(--sans);opacity:.86;max-width:44ch;text-wrap:pretty}
+.os-credit{font-size:13px}
+.os a{color:inherit;text-underline-offset:3px}
+.os-credit a{display:inline-block;padding:6px 0}
+.os-out{width:.66em;height:.66em;margin-left:.3em}
+.os-strip{display:flex;gap:8px;margin:14px -22px 0;padding:10px 22px 0;background:#14120e;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.os-strip::-webkit-scrollbar{display:none}
+.os-row{display:contents}
+.os-shot{flex:none;display:block;width:calc(var(--r)*208px);padding:0;border:0;background:none;color:#cfc6b4;font:11px/30px var(--mono);text-align:left;scroll-snap-align:start;cursor:zoom-in}
+.os-shot img{display:block;width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background-size:cover;background-position:50%;border-radius:2px}
+.os-shot span{display:block;padding-left:1px}
+.os-shot:focus-visible{outline:3px solid #ffd23a;outline-offset:-3px}
+.os-links{display:flex;flex-wrap:wrap;gap:4px 26px;margin:40px 0 0;padding:14px 0 0;border-top:1px solid currentColor;list-style:none}
+.os-links a{display:inline-flex;align-items:center;min-height:44px;font:600 16px/1.2 var(--sans);color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+.os :is(.os-links,.os-credit) a:focus-visible{outline:3px solid #006bb3;outline-offset:3px}
+@media(hover:hover){.os-shot img{transition:filter .25s ease}.os-strip:hover .os-shot:not(:hover) img{filter:brightness(.72)}}
+@media(min-width:1000px){
+ .case-hi .os{grid-column:1/-1;grid-row:7;border-top-width:1px}
+ .os-set{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 36px;align-items:start;margin-top:30px}
+ .os-strip{display:block;margin:0;padding:12px 12px 0;border-radius:6px;overflow:visible}
+ .os-row{display:flex;gap:10px}
+ .os-shot{flex:var(--r) 1 0;width:0;min-width:0}
+}
+.os-view{box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0a09;color:#efe9de;overflow:hidden}
+.os-view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.os-view::backdrop{background:#0b0a09}
+.os-track{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.os-track::-webkit-scrollbar{display:none}
+.os-track figure{flex:none;width:100%;height:100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;padding:calc(66px + var(--sat)) 0 0;box-sizing:border-box;container-type:size}
+.os-track img{display:block;width:min(100cqw,100cqh*var(--r));height:auto;aspect-ratio:var(--r);background-size:cover}
+.os-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:62px;padding:12px max(16px,var(--sar,0px)) calc(14px + var(--sab)) max(16px,var(--sal,0px));text-align:center}
+.os-bar p{margin:0;font:13px/1.45 var(--mono);text-wrap:balance}.os-bar p b{display:block;font:600 15px/1.35 var(--sans)}
+.os-view button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #efe9de66;border-radius:50%;background:#0b0a09;color:#efe9de;cursor:pointer}
+.os-view button:disabled{opacity:.28;cursor:default}
+.os-view button:focus-visible{outline:3px solid #ffd23a;outline-offset:2px}
+.os-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.os-view:focus{outline:none}
+.os-view svg{width:18px;height:18px}
+.os-view .os-x{position:absolute;z-index:1;top:calc(9px + var(--sat));right:max(14px,var(--sar,0px))}
+.os-n{position:absolute;z-index:1;top:calc(9px + var(--sat));left:18px;font:13px/48px var(--mono)}
+@media(max-height:480px){.os-track figure{padding-top:8px}.os-bar{min-height:0;padding-block:6px calc(6px + var(--sab))}.os-bar p b{display:inline;margin-right:.8em}}
+@media(prefers-reduced-motion:no-preference){.os-view[open]{animation:os-in .22s ease-out}@keyframes os-in{from{opacity:0}}}
 </style>
 <!-- First-entry LaB macro-logo intro. Former directory art is unchanged. -->
 <style>
@@ -3812,7 +3860,7 @@ function topShowcaseHTML(p){
     </div>`;
   }
   if(p.show==='form')return formHTML();
-  if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`+aboutMapHTML();
+  if(p.show==='about')return `<figure class="onset-card"><img src="a/bobby-on-set.webp" alt="Bobby at work on the set of The Hook" loading="lazy" decoding="async"><figcaption>On set: The Hook, 2026</figcaption></figure>`+aboutMapHTML()+onSetHTML();
   if(p.show==='3d'){
     const im=(f,a)=>`<img src="a/3d/${f}.webp" alt="${a}" loading="lazy">`;
     return `<div class="showcase">
@@ -4292,9 +4340,97 @@ function startAboutMap(){
   ready.then(()=>{if(isOpen)runAboutMap()}).catch(()=>{const s=pin.querySelector('#pmapStage');if(s)s.innerHTML='<p style="padding:16px;font:13px var(--mono)">The map didn’t load. Try again in a moment.</p>'});
 }
 
+// ---- About: on-set photos, moved here from the old contact.html (Dec 2026).
+// One row in `rows` is one line on a wide screen: [file in a/onset, width, height, caption, tiny preview].
+// To add a photo: file-s.webp (520 px tall) and file.webp (1600 px long side), with all location data taken out.
+const OS_OUT='<svg class="os-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+const ON_SET=[
+ {t:"The Hook",n:"Crewing on someone else’s set, March 2026",c:`Photographs by <a href="https://www.instagram.com/alkrak3/" target="_blank" rel="noopener">Al Krakosky${OS_OUT}</a>`,rows:[
+    [["hook-02",1600,1067,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoSAAwAPxFwsFAsJiSisAgBgCIJZQCsABp3KJxooAAA/rnkQpgud362fXsOjOB4SaaA9gRk9hYC70Bw06/mfcOEWgCvXGwA"],["hook-03",1600,1067,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoSAAwAPxFysFAsJqSisAgBgCIJYwCdAB9vkvoCV1LgAP7Cck8YWc7yKpyxlfrVOSsvSkS/vi68SPZyVDE8jC+1osuySr1KAAA="],["hook-01",1600,1094,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoSAAwAPxFysFAsJqSisAgBgCIJZwDA3Bhy1NSogAD+zKbETaCvcjL5H7kAmuipz1i0XUpANqFgKYtJGUb4rYgA"]],
+    [["hook-04",1600,991,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoTAAwAPxFysFAsJqSisAgBgCIJZACdMoACbl0B5ANwA0eNkAD+0l3fgGFhLE2nBGy2/51zUfTvcs0ZtlQdBFWZrRjzDxHarrBbPAi+xmdS0vOrvN4UMdljU/BNnMRpE46EHdXTAnAAAA=="],["hook-05",1600,966,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUAAwAPxFysFAsJqSisAgBgCIJYwCdMoM8qDGoH23QJ5JyFNyAAP5GuE9dGLkSWfXE28wxylS64FrjmASuaLLzIV2UIhcZWC6hrJjI/SU/9U7z/Vh5J5UYAS4AAA=="],["hook-06",1600,1346,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoOAAwABABoJZgCdADHjKK6LwAA/sIftvv3NLrkK7KYz9pzNF5moCd45ie5QOLzbV4u5nVTikqUK0YERcDBPB9NNoK3fu5gAAA="]],
+    [["hook-07",1600,1067,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoSAAwAPxFwsFAsJiSisAgBgCIJZQC7ABuXn+2wAAD+hu1bw23ma44ouCVsO2G7M8VpaMIDh0X8o2Fv0Mq9AAAA"],["hook-08",1600,1067,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoSAAwAPxFysFAsJqSisAgBgCIJaQAAKqZaU3qIo4GAAAD+q3Tw5roYkIgTVNjAogXsETa8gtEdnPLpAXYeRQ8C/lJm9NpPMqJFgSonBpBAAAAA"],["hook-09",1154,1600,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRkQAAABXRUJQVlA4IDgAAABwAQCdASoJAAwABABoJaQAAkbQAAD+h1f4TNFGAELsE1GuqN6rUOYqTLBFusfLumLU5tPeTAAAAA=="],["hook-10",1067,1600,"Day 2 · Mar 21 · 35mm ƒ/1.4 · 1/60 · ISO125","UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoIAAwABABoJZgCdAEf2gYDVwAA/ZADLxRnl40pkrcfhpuwbclBP1TMAD05z9k4USyl4DP0J/Q5Yk+AAAA="]],
+    [["hook-11",1067,1600,"Day 5 · Mar 28 · 85mm ƒ/1.8 · 1/2500 · ISO100","UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoIAAwABABoJagCdAD0o+jiqBAA/qMo1IiKMi0D565Jdsq8oaBMT3f6W8wbpwc+9qr016z7iXBYw4AA"],["hook-12",1600,1067,"Day 5 · Mar 28 · 85mm ƒ/1.8 · 1/2500 · ISO100","UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoSAAwAPxFysFAsJqSisAgBgCIJaAC7ABT8rjwD/mRLJpAA/mymAaSBxFqTm+JjycLu8T1yl4XiWFNV/aiBH610y9GXA6Zqd7fM/wVtCp9O2drFD2yrdFgtZ6wnnQVaRcjXJojAAAA="],["hook-13",1600,1016,"Day 5 · Mar 28 · 85mm ƒ/1.8 · 1/2500 · ISO100","UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoTAAwAPxFysFAsJqSisAgBgCIJYgCdAA97qi3r14CGAADLHrNz6TJAnxudldMeYr4z/WfjK5uVmsomciYLBNSh11uIAq+A3HYaGFiFa6lt/arHmV8RUhr/3yI8R3vzCXbw6Cv33f7YD3XiZiRWEElZDKAAAA=="],["hook-14",1600,1246,"Day 5 · Mar 28 · 85mm ƒ/1.8 · 1/2500 · ISO100","UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoPAAwABABoJZgCdIExEbhBNYvAAOJzetnIXxOn2X5z5TJBNzauC/FTaa9Qls7V0ExvDzaIEaoAAA=="]]]},
+ {t:"Scattered",n:"Forty-eight hours, a tunnel, a trail and a raccoon",c:`Photographs by Bobby, except the raccoon: <a href="https://www.instagram.com/alkrak3/" target="_blank" rel="noopener">Al Krakosky${OS_OUT}</a>`,rows:[
+    [["scattered-11",1600,1200,"Jul 25 · The tunnel · iPhone 17 Pro","UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQAAwABABoJYgCdAYvNalsjQKHIQAA/PK3TwVrnn1FrV06lDrmSaetNqdtIRFlJb1JYWp9relSIqtGrcbhPtndqch73+Pm0bqmUWeT20spdjAsnvbp+RI+AAA="],["scattered-12",1600,1200,"Jul 26 · The woods · iPhone 17 Pro","UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwABABoJaACdAEK3l/1roKwAP6jAtmPOiG4kMQLySiGZDw6lUHsYDgRJGjforXC+fivNcUttUiBZu02kfGM4J5N2aGhdVxAAA=="],["scattered-13",943,1600,"Jul 26 · Saving a raccoon · Photo by Al Krakosky","UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoIAAwABABoJQAAU04F4asAAP6+CKplbu6W2+uwNBLvs/Vv7E+TUrXVgqqD+fDMtnzBuO5hQAA="]]]},
+ {t:"It’s a Boy",n:"Thirteen people in a backyard, April 2026",c:`Taken on Bobby’s iPhone. <a href="/portfolio.html#itsaboy">More in the film’s own gallery</a>`,rows:[
+    [["boy-3357",1600,1200,"Apr 25 · Crew call in the backyard · iPhone","UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAwABABoJagCdAEWZgByrys0kQAA/Z0rdiQnJrpIrkSg7emKS8uOXStfrDLamy+nEVMPuYxdnS3Sg2Doydl9CRjTfmLfapIZem4cKeCM6AAA"],["boy-3360",1600,1200,"Apr 25 · Resetting between takes · iPhone","UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAwABABoJaACdAD8EVmbV7kkAAD+a/HSgUHB3Aajf9bdhJVIaxacNiqLqUtFevN1mq3OOlAwkopJm3k12/bivLvMztDI0hVvgG44RP4sGszWq40gAA=="],["boy-6786",1600,1200,"Apr 25 · At the monitor · iPhone","UklGRmAAAABXRUJQVlA4IFQAAABwAgCdASoQAAwABABoJZgCsAYuHyKLdrZSmg6QAP6w3df2ZlxC27maDRU9eIVWA8ir2zs7n7fysTzWMlNyaZig7bTc1m71xoc6yrMEyRQCiixMEAA="],["boy-6790",1600,1200,"Apr 25 · Marking the slate · iPhone","UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAwABABoJQBOkBshyZ46ZnqAAPfSmrzKiSNWjptdr8ayt8xBC150W/OpqSoalJYteTpvlhMxVGncTKZEpwjHAFaeYmgJkoWGP2aGDshakJgxUGU2Tag/gAA="]]]},
+ {t:"Anthony Brass",n:"The first shoot, March 2024",c:`Taken on Bobby’s iPhone. <a href="/portfolio.html#artist">More in the film’s own gallery</a>`,rows:[
+    [["brass-7679",1600,987,"Mar 4 · iPhone","UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoTAAwAPxFysFAsJqSisAgBgCIJbAC2yBBxeCa7dwgGQADx///nqT9K/hbWpC2TwWPfL7XYV89+G7nnKXioLG/5zwcTxWPfWLoXe6evPwePHewLmZ8Xnb+G9M3+uzNlxcmeTwZrL6gQBaiqTcLHvyqHgAA="],["brass-7686",1600,1200,"Mar 4 · iPhone","UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAwABABoJZQAAn+1NLywS/UAAPj8e/Durhx1n5gxTWJbR2tRHTlJqZ0pZneTrOS/C9htXcCsEkC36T5CV/aIfYdEpkYTQAA="],["brass-7691",1600,1200,"Mar 4 · iPhone","UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAwABABoJZwAL4AGAhmhoQAA+l/FaBAGECAa1IeENeQt4zZkqKrmpKL+CAgX7yVnwGJwPYSQQGINJoC+iCcVirkwQAAA"]]]},
+ {t:"With Larry",n:"Talking LaB stuff, January 2024",c:`Larry Asmar: B-cam on Anthony Brass and MOZ Interiors, and the connection that brought both those shoots in.`,rows:[
+    [["larry-0436",1600,1067,"Jan 13 · With Larry Asmar · iPhone","UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoSAAwAPxFysFAsJqSisAgBgCIJZgCsACMDrN5piSyDpCggQAD+3Iw0Pi7z420eXmj1Z6w90fl6jRJ5MElE5vItUm8665zDC8WHw/O37Y1e8u8BaHmtf/8lu1ubc477irrjXVOV3DktywmhLZdsRFWu7fAAAA=="],["larry-0441",1600,1067,"Jan 13 · With Larry Asmar · iPhone","UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoSAAwAPxFysFAsJqSisAgBgCIJZgCdL1yBV/SRU5efbSgA/oP7PFfoxK2NAawPREjOk/7P9sbVWeHzhZMkjpnkneRvU6w/SJenT5S6XyeeMqvQaoM92t8K6NzZGV1KsNQQpk2F28G8Mf9wAAA="]]]},
+ {t:"Cracked",n:"Mike Pickard’s Comedy Roll entry, April 2026",c:`Taken on Bobby’s iPhone. <em>Cracked</em> is Mike Pickard’s own project, not a LaB Media film.`,rows:[
+    [["cracked-3249",1600,1200,"Apr 18 · 9 Mile & Greenfield · iPhone","UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAwABABoJZACdACjmPrcbYAA/dEmSgath54B9IAzuON8HuuMV3pR/elLYzZC824ln+1cVjG4RbK/ev5vq4eseUzR9UQGuwt7fEf32l/Tti7E9qhtgAAA"],["cracked-3262",1600,1200,"Apr 18 · 9 Mile & Greenfield · iPhone","UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAwABABoJZACdADRXDxgaC4wgAD+xYGE9IqwKik2ErEu9k+KBjIHeA9oSPC7MwoLCMw9AuMNC9KQVvgtw9lQHt7InYY4SClB6AtnH/o3tOgA"],["cracked-3264",1600,1200,"Apr 18 · 9 Mile & Greenfield · iPhone","UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAwABABoJZACdADQ8oDKuzVAAP7FgYT40hgVFJwMUFfPmnmU9I948ukBI0EHlfpuxrbHqe7/ESpleSjFp1Dums1BGfyU3DzSU5bkAFnH/o3tOgAAAA=="]]]}
+];
+function onSetHTML(){
+  const pad=n=>String(n).padStart(2,'0');
+  return `<section class="os" aria-labelledby="osTitle">
+    <h3 id="osTitle">On set</h3>
+    <p class="os-sub">Tap a photo to see it full size.</p>
+    ${ON_SET.map((g,i)=>{let n=0;const all=g.rows.flat().length;return `<div class="os-set">
+      <div><h4>${g.t}</h4><p class="os-note">${g.n}</p><p class="os-credit">${g.c}</p></div>
+      <div class="os-strip" role="group" aria-label="${g.t}, ${all} photos">${g.rows.map(r=>`<div class="os-row">${r.map(([k,w,h,cap,tiny])=>`<button type="button" class="os-shot" style="--r:${(w/h).toFixed(4)}" data-os="${i}.${n}" aria-label="Open ${g.t} photo ${n+1} of ${all}"><img src="a/onset/${k}-s.webp" alt="" width="${Math.round(520*w/h)}" height="520" loading="lazy" decoding="async" style="background-image:url(data:image/webp;base64,${tiny})"><span aria-hidden="true">${pad(++n)}</span></button>`).join('')}</div>`).join('')}</div>
+    </div>`}).join('')}
+    <ul class="os-links" aria-label="Elsewhere">
+      <li><a href="mailto:${MAIL[0]}@${MAIL[1]}.${MAIL[2]}">Email me</a></li>
+      <li><a href="https://www.youtube.com/@ThisIsLabMedia" target="_blank" rel="noopener">YouTube${OS_OUT}</a></li>
+      <li><a href="https://instagram.com/thisislabmedia" target="_blank" rel="noopener">Instagram${OS_OUT}</a></li>
+      <li><a href="https://www.youtube.com/@BobtastiCFPV" target="_blank" rel="noopener">BobtastiC FPV${OS_OUT}</a></li>
+      <li><a href="https://www.linkedin.com/in/baldwinrobert" target="_blank" rel="noopener">LinkedIn${OS_OUT}</a></li>
+    </ul>
+    <dialog class="os-view" tabindex="-1" aria-label="On set photo">
+      <span class="os-n" aria-hidden="true"></span>
+      <button type="button" class="os-x" aria-label="Close photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <div class="os-track"></div>
+      <div class="os-bar"><button type="button" class="os-prev" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><p role="status" aria-live="polite"></p><button type="button" class="os-next" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+    </dialog>
+  </section>`;
+}
+function runOnSet(){
+  const os=pin.querySelector('.os'),view=os?.querySelector('.os-view');if(!view)return;
+  const track=view.querySelector('.os-track'),say=view.querySelector('.os-bar p'),num=view.querySelector('.os-n'),prev=view.querySelector('.os-prev'),next=view.querySelector('.os-next');
+  let g=0,at=0,shots=[],leaving=false,gone=false;
+  // Offscreen frames stay lazy until someone starts to swipe that strip, then the rest of it loads ahead.
+  const wake=e=>e.currentTarget.querySelectorAll('img[loading=lazy]').forEach(im=>{im.loading='eager'});
+  os.querySelectorAll('.os-strip').forEach(s=>{s.addEventListener('scroll',wake,{once:true,passive:true});s.addEventListener('touchstart',wake,{once:true,passive:true})});
+  const thumb=()=>os.querySelector(`[data-os="${g}.${at}"]`);
+  const paint=()=>{
+    const [,,,cap]=shots[at];num.textContent=`${at+1} / ${shots.length}`;
+    say.innerHTML=`<b>${ON_SET[g].t}</b>${cap.replace('&','&amp;')}<span class="os-vh"> photo ${at+1} of ${shots.length}</span>`;
+    prev.disabled=!at;next.disabled=at===shots.length-1;
+    for(const i of[at,at+1,at-1]){const im=track.children[i]?.firstElementChild;if(im&&!im.src)im.src=im.dataset.src}
+  };
+  const go=(i,smooth=true)=>{i=Math.max(0,Math.min(shots.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:smooth&&!reduce?'smooth':'instant'});if(i!==at){at=i;paint()}};
+  let raf=0,steer=0,wide=0;
+  track.addEventListener('scroll',()=>{if(performance.now()<steer||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(track.clientWidth!==wide||performance.now()<steer)return;const i=Math.round(track.scrollLeft/wide);if(view.open&&i!==at&&shots[i]){at=i;paint()}})},{passive:true});
+  const step=d=>{steer=performance.now()+600;const was=document.activeElement;go(at+d);if(was.disabled)(d>0?prev:next).focus()};
+  const open=(id,push=true)=>{
+    if(view.open)return;[g,at]=id.split('.').map(Number);shots=ON_SET[g]?.rows.flat()||[];if(!shots[at])return;leaving=false;
+    if(push&&history.state?.labProject){try{history.pushState({...history.state,osShot:id},'')}catch(_){}}
+    track.innerHTML=shots.map(([k,w,h])=>`<figure><img data-src="a/onset/${k}.webp" alt="" width="${w}" height="${h}" decoding="async" style="--r:${(w/h).toFixed(4)};background-image:url(a/onset/${k}-s.webp)"></figure>`).join('');
+    shots.forEach((_,i)=>{track.children[i].firstElementChild.alt=`${ON_SET[g].t}, photo ${i+1} of ${shots.length}: ${shots[i][3]}`});
+    view.showModal();wide=track.clientWidth;paint();go(at,false);view.focus({preventScroll:true});
+  };
+  const shut=()=>{if(view.open)view.close()};
+  const dismiss=()=>{if(!view.open||leaving)return;leaving=true;if(history.state?.osShot){try{history.back();return}catch(_){}}shut()};
+  const pick=e=>{const b=e.target.closest('[data-os]');if(b)open(b.dataset.os)};
+  os.addEventListener('click',pick);view.querySelector('.os-x').addEventListener('click',dismiss);
+  prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+  view.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+  view.addEventListener('os-restore',e=>open(e.detail,false));view.addEventListener('os-leave',shut);
+  view.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dismiss()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+  for(const k of['touchstart','touchmove','touchend'])view.addEventListener(k,e=>e.stopPropagation(),{passive:true});
+  // Turning the phone changes every photo's width: hold on to the same photo while the strip settles.
+  const settle=()=>{if(view.open&&!gone)track.scrollTo({left:at*track.clientWidth,behavior:'instant'})};
+  const ro=new ResizeObserver(()=>{if(!view.open||track.clientWidth===wide)return;wide=track.clientWidth;steer=performance.now()+320;settle();setTimeout(settle,130)});ro.observe(track);
+  view.addEventListener('close',()=>{leaving=false;if(gone)return;const t=thumb();track.innerHTML='';if(t){const s=t.closest('.os-strip');s.scrollTo({left:t.offsetLeft-s.offsetLeft-(s.clientWidth-t.offsetWidth)/2,behavior:'instant'});t.focus({preventScroll:true});
+    const r=t.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)t.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})}});
+  if(history.state?.osShot)try{const{osShot,...rest}=history.state;history.replaceState(rest,'')}catch(_){}
+  cleanups.push(()=>{gone=true;ro.disconnect();if(view.open)view.close()});
+}
+
 function startShow(p,origin){
   stopShow();
-  if(p.show==='about'){startAboutMap();pin.querySelector('.about-inline-back')?.addEventListener('click',()=>closeProject())}
+  if(p.show==='about'){startAboutMap();runOnSet();pin.querySelector('.about-inline-back')?.addEventListener('click',()=>closeProject())}
   if(p.show==='playground')startPlayground();
   const projectVideo=[...pin.querySelectorAll('video')];
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
@@ -5006,6 +5142,11 @@ addEventListener('popstate',e=>{
     mozPage.dispatchEvent(e.state?.mozPin?new CustomEvent('moz-restore',{detail:e.state.mozPin}):new Event('moz-leave'));
     return;
   }
+  const osView=pin.querySelector('.os-view');
+  if(isOpen&&q?.key==='hi'&&osView&&(osView.open||e.state?.osShot)){
+    osView.dispatchEvent(e.state?.osShot?new CustomEvent('os-restore',{detail:e.state.osShot}):new Event('os-leave'));
+    return;
+  }
   if(q&&Number.isInteger(q.idx)&&ORDER[q.idx]&&byK(q.key)){
     if(closingProject){pendingProject=q;return}
     if(isOpen){swapTo(q.key,true);return}
@@ -5016,7 +5157,7 @@ addEventListener('popstate',e=>{
 // swipe down from top of project sheet to dismiss (smooth damped drag, no bounce)
 let sy=null, dy=0;
 proj.addEventListener('touchstart',e=>{
-  if(e.target.closest('.sb-case-deck,#cmp,.ask,.pmap-stage,.pg-resident-dialog'))return;
+  if(e.target.closest('.sb-case-deck,#cmp,.ask,.pmap-stage,.pg-resident-dialog,.os-strip,.os-view'))return;
   if(proj.scrollTop<=0){
     sy=e.touches[0].clientY; dy=0;
     pin.style.transition='none';
