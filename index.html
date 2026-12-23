@@ -1059,6 +1059,28 @@ body.wide .hint{opacity:0}
 }
 .ssa-case-beat{margin:22px 0 0;padding:14px 0;border-top:1px solid #3333;font-size:16px}
 .ssa-case-beat b{background:#ffcb55;padding:1px 5px}
+.brass-art-study{margin:22px 0 25px;padding:clamp(14px,3vw,24px);background:#172e27;color:#f4e8d5;border:1px solid #244b39;border-radius:12px;overflow:hidden}
+.brass-art-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.brass-art-heading p{margin:0 0 5px;color:#c9d6b0;font:700 10px/1.4 var(--mono);letter-spacing:.11em}
+.brass-art-heading h3{font:500 clamp(25px,4.5vw,44px)/1.06 var(--serif);letter-spacing:-.035em}
+.brass-branch{flex:0 0 clamp(60px,13vw,100px);width:clamp(60px,13vw,100px);height:auto;color:#d1bb78;transform-origin:bottom left}
+.branch-running .brass-branch{animation:brass-branch-settle 1.3s ease-out both}
+@keyframes brass-branch-settle{0%{opacity:.3;transform:rotate(-6deg) translateY(5px)}55%{opacity:1;transform:rotate(3deg)}100%{opacity:1;transform:none}}
+.brass-art-figure{margin:0}.brass-art-frame{position:relative;aspect-ratio:16/9;background:#f4e8d5;overflow:hidden;border:4px solid #bbac86;border-radius:3px;isolation:isolate}
+.brass-art-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.brass-ink-pass{visibility:hidden}
+.brass-art-frame.brush-running .brass-art-original{visibility:hidden}
+.brass-art-frame.brush-running .brass-ink-pass{visibility:visible;animation:brass-ink-reveal .8s cubic-bezier(.21,.71,.25,1) both;animation-delay:calc(var(--stroke)*.13s)}
+@keyframes brass-ink-reveal{0%{clip-path:polygon(0 var(--y0),0 var(--y0),0 calc(var(--y0) + 4%),0 calc(var(--y1) - 7%),0 var(--y1),0 var(--y1))}100%{clip-path:polygon(0 var(--y0),107% var(--y0),103% calc(var(--y0) + 4%),106% calc(var(--y1) - 7%),103% var(--y1),0 var(--y1))}}
+.brass-art-caption{display:block;font:600 15px/1.4 var(--sans);margin:10px 0 4px}
+.brass-art-credit{display:block;color:#c9d6b0;font:500 11px/1.5 var(--sans)}
+.brass-art-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.brass-art-picks{display:flex;gap:6px;flex-wrap:wrap}
+.brass-art-actions button{min-height:44px;border:1px solid #a7bd9c;border-radius:8px;padding:8px 13px;background:transparent;color:#f4e8d5;font:650 13px/1.4 var(--sans);cursor:pointer}
+.brass-art-actions [aria-pressed=true]{background:#f4e8d5;color:#172e27}
+.brass-art-actions button:focus-visible{outline:3px solid #ffd23a;outline-offset:3px}
+.brass-art-status{color:#c9d6b0;font:500 12px/1.4 var(--sans);margin:4px 0 0}
+@media(prefers-reduced-motion:reduce){.brass-art-frame.brush-running .brass-art-original{visibility:visible}.brass-art-frame.brush-running .brass-ink-pass{visibility:hidden;animation:none}.branch-running .brass-branch{animation:none}}
 .brass-highlight{margin:24px 0 0}
 .brass-highlight video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#1b2621}
 .brass-highlight figcaption{margin:8px 0 0;font:600 13px/1.45 var(--sans)}
@@ -2539,6 +2561,38 @@ function startPlayground(){
   dialog.addEventListener('close',()=>{if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
   cleanups.push(()=>{closing=true;reset();io?.disconnect();resident.classList.remove('pg-in-view');if(dialog.open)dialog.close()});
 }
+function brassArtHTML(){
+  const first="a/brass-art-highlights.jpg";
+  return `<section class="brass-art-study" aria-labelledby="brassArtTitle">
+    <div class="brass-art-heading"><div><p>THE ART IN THE FILM</p><h3 id="brassArtTitle">Look a little closer.</h3></div>
+      <svg aria-hidden="true" class="brass-branch" viewBox="0 0 96 66"><path d="M6 62Q43 57 86 5M31 52L22 25M49 38L69 46M65 23L62 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="19" cy="24" rx="4" ry="12" transform="rotate(-27 19 24)"/><ellipse cx="69" cy="46" rx="12" ry="4" transform="rotate(-12 69 46)"/><ellipse cx="62" cy="10" rx="4" ry="10" transform="rotate(8 62 10)"/></g></svg>
+    </div>
+    <figure class="brass-art-figure">
+      <div class="brass-art-frame"><img class="brass-art-original" src="${first}" width="768" height="432" alt="Detail of Anthony Brass’s painting: a peacock among green leaves and tree trunks" loading="lazy">${Array.from({length:5},(_,i)=>`<img class="brass-ink-pass" src="${first}" alt="" aria-hidden="true" loading="lazy" style="--stroke:${i};--y0:${i*20-2}%;--y1:${i*20+23}%">`).join('')}</div>
+      <figcaption><span class="brass-art-caption">A peacock among trees, filmed in Anthony’s studio.</span><span class="brass-art-credit">Artwork by Anthony Brass · film imagery and website reveal by LaB Media.</span></figcaption>
+    </figure>
+    <div class="brass-art-actions"><div class="brass-art-picks" role="group" aria-label="Choose an existing artwork detail"><button type="button" data-brass-art="0" aria-pressed="true">Peacock</button><button type="button" data-brass-art="1" aria-pressed="false">Opossum</button></div><button type="button" data-brass-replay><span aria-hidden="true">↻</span> Brush reveal</button></div>
+    <p class="brass-art-status" role="status" aria-live="polite">The painting is unchanged; the reveal is a website effect.</p>
+  </section>`;
+}
+function runBrassArt(){
+  const section=pin.querySelector('.brass-art-study');if(!section)return;
+  const frame=section.querySelector('.brass-art-frame'),original=frame.querySelector('.brass-art-original'),passes=[...frame.querySelectorAll('.brass-ink-pass')],buttons=[...section.querySelectorAll('[data-brass-art]')],replay=section.querySelector('[data-brass-replay]'),caption=section.querySelector('.brass-art-caption'),status=section.querySelector('.brass-art-status');
+  const art=[['a/brass-art-highlights.jpg','Detail of Anthony Brass’s painting: a peacock among green leaves and tree trunks','A peacock among trees, filmed in Anthony’s studio.'],['a/brass.jpg','Detail of Anthony Brass’s painting: an opossum on a turquoise ground','An opossum detail from the artist’s film.']];
+  let visible=false,first=true,active=true,timer=0,epoch=0,io=null;
+  const settle=()=>{clearTimeout(timer);frame.classList.remove('brush-running');section.classList.remove('branch-running');status.textContent='The painting is unchanged; the reveal is a website effect.'};
+  const reveal=()=>{
+    const token=++epoch;settle();if(reduce||!visible||document.hidden)return;
+    const start=()=>{if(!active||token!==epoch||!visible||document.hidden)return;void frame.offsetWidth;frame.classList.add('brush-running');section.classList.add('branch-running');timer=setTimeout(settle,1530)};
+    if(original.complete&&original.naturalWidth)start();else if(original.decode)original.decode().then(start,()=>{});
+  };
+  const pick=i=>{const a=art[i];++epoch;settle();original.src=a[0];original.alt=a[1];passes.forEach(img=>img.src=a[0]);caption.textContent=a[2];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));reveal()};
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));replay.addEventListener('click',reveal);if(reduce)replay.hidden=true;
+  if('IntersectionObserver'in window){io=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.3;if(!visible){++epoch;settle();return}if(first){first=false;reveal()}},{root:proj,threshold:[0,.3]});io.observe(frame)}else{visible=true;first=false}
+  const hidden=()=>{if(document.hidden){++epoch;settle()}};
+  document.addEventListener('visibilitychange',hidden);
+  cleanups.push(()=>{active=false;++epoch;settle();io?.disconnect();document.removeEventListener('visibilitychange',hidden)});
+}
 function topShowcaseHTML(p){
   if(p.show==='playground')return playgroundHTML();
   if(p.show==='sb'){
@@ -2588,6 +2642,7 @@ function topShowcaseHTML(p){
     const brass=p.k==='ab'?`<figure class="brass-highlight"><video controls playsinline preload="none" poster="a/brass-art-highlights.jpg" aria-label="Anthony Brass painting and artwork highlights"><source src="a/brass-art-highlights.mp4" type="video/mp4"></video><figcaption>On Anthony’s easel: brushwork, pigments, and living color. A silent cut from the film.</figcaption></figure>`:'';
     return `<div class="showcase">
       ${filmCard(p.film,p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}
+      ${p.k==='ab'?brassArtHTML():''}
       ${brass}
       <figure class="edit-strip" aria-label="Choose a still from the film">
         <figcaption><span>FRAME STUDY</span><output class="edit-frame-number" aria-live="polite">01 / 02</output></figcaption>
@@ -3088,6 +3143,7 @@ function startShow(p,origin){
   if(projectVideo.length)cleanups.push(()=>projectVideo.forEach(v=>v.pause()));
   if(p.show==='sw')runSidewaysCasePen();
   if(p.show==='sw')runSidewaysCaseInk();
+  if(p.k==='ab')runBrassArt();
   if(p.show==='film'){
     const img=pin.querySelector('.edit-frame-img'),label=pin.querySelector('.edit-frame-number'),buttons=[...pin.querySelectorAll('[data-edit-frame]')];
     buttons.forEach((button,i)=>button.addEventListener('click',()=>{
