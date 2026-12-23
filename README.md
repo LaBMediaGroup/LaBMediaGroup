@@ -27,7 +27,7 @@ weekend. Nothing costs money and nothing asks for an email.
 | `droneweather.html` | Drone weather and flight-condition helper |
 | `sun.html` | Date/location-aware Golden Hour and sun-phase planner |
 | `assistant.html` | LaB's grounded site guide |
-| `contact.html` | About LaB and contact details |
+| `contact.html` | Legacy redirect to About me / Say hi |
 | `colophon.html` | Owner build notes (unlisted, noindex; direct URL still public) |
 | `404.html` | Not-found page |
 

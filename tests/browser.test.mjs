@@ -390,20 +390,27 @@ test('film gallery keeps production archives closed until requested',async()=>{
 
 test('contact form preserves messages on failure and confirms successful submission',async()=>{
  const page=await browser.newPage({reducedMotion:'reduce'});
- await page.route('**/*',r=>r.request().url().startsWith(baseURL)?r.continue():r.abort());
+ await page.route('**/*',r=>r.abort());
+ // Test the production-only form branch without any public network submission.
+ await page.route('https://labmedia.work/**',async r=>{const u=new URL(r.request().url());const response=await r.fetch({url:baseURL+u.pathname+u.search});await r.fulfill({response});});
  let fail=true;
- await page.route('https://sideways.labmedia.work/api/lab-contact',r=>r.fulfill({status:fail?502:200,contentType:'application/json',body:JSON.stringify(fail?{ok:false,error:'Please try again.'}:{ok:true})}));
- await page.goto(baseURL+'/contact.html');
+ await page.route('https://sideways.labmedia.work/api/lab-contact',r=>r.fulfill({status:r.request().method()==='OPTIONS'?204:fail?502:200,contentType:'application/json',headers:{'access-control-allow-origin':'https://labmedia.work','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'},body:r.request().method()==='OPTIONS'?'':JSON.stringify(fail?{ok:false,error:'Please try again.'}:{ok:true})}));
+ await page.goto('https://labmedia.work/contact.html');
+ await page.waitForSelector('#proj.case-hi.open');
+ assert.equal(await page.locator('.os-shot').count(),29);
+ await page.locator('.endcta').click();
+ await page.waitForSelector('#ask');
  assert.equal(await page.getByText('Fair Questions',{exact:true}).count(),0);
- await page.locator('#contactForm [name=name]').fill('Test visitor');
- await page.locator('#contactForm [name=email]').fill('test@example.com');
- await page.locator('#contactForm [name=message]').fill('A test message');
- await page.locator('#contactForm button[type=submit]').click();
- await page.waitForFunction(()=>document.querySelector('#contactForm [role=status]').textContent==='Please try again.');
- assert.equal(await page.locator('#contactForm textarea').inputValue(),'A test message');
- fail=false;await page.locator('#contactForm button[type=submit]').click();
- await page.waitForFunction(()=>document.querySelector('#contactForm [role=status]').textContent==='Message sent. Thank you.');
- assert.equal(await page.locator('#contactForm textarea').inputValue(),'');
+ await page.locator('#ask [name=name]').fill('Test visitor');
+ await page.locator('#ask [name=email]').fill('test@example.com');
+ await page.locator('#ask [name=message]').fill('A test message');
+ await page.locator('#ask button[type=submit]').click();
+ await page.waitForFunction(()=>document.querySelector('#askstat').textContent.includes('Please try again.'));
+ assert.equal(await page.locator('#ask textarea').inputValue(),'A test message');
+ fail=false;await page.locator('#ask button[type=submit]').click();
+ await page.waitForSelector('#sent');
+ await page.locator('#again').click();
+ assert.equal(await page.locator('#ask textarea').inputValue(),'');
  await page.close();
 });
 
