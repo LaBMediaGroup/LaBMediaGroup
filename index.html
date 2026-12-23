@@ -199,6 +199,31 @@ body.wide #view{cursor:default}
 @media(max-width:600px){.pg{gap:18px}.pg-tools{grid-template-columns:1fr;gap:10px}.pg-tool.pg-golden{grid-column:auto;display:flex}.pg-golden .pg-tool-visual{min-height:0;height:auto}.pg-golden img{height:auto;aspect-ratio:16/10}.pg-tool-copy{padding:15px;gap:8px}.pg-tool h4{font-size:29px}.pg-tool p{font-size:14px}.pg-split-example{grid-template-columns:minmax(100px,.85fr) minmax(0,1.15fr);gap:11px}.pg-split-example h4{font-size:15px}.pg-split-example p{font-size:12px}.pg-resident{max-width:324px}.pg-pop{padding:15px}}
 @media(prefers-reduced-motion:reduce){.pg-letters i,.pg-tool,.pg-tool img,.pg-coon-tail,.pg-coon-head,.pg-coon-ear,.pg-coon-paw,.pg-coon-spine,.pg-coon-eye,.pg-resident *{animation:none!important;transition:none!important}.pg-tool:hover img,.pg-tool:focus-visible img{transform:none}.pg-resident[data-pose] .pg-coon-head{transform:none!important}}
 
+
+/* Meet LaBcoon — the newly approved V2 concept, not the older world mesh. */
+.pg-resident-dialog.pg-meet-v2{width:min(calc(100% - 24px),500px);border-radius:17px}
+.pg-meet-v2 .pg-pop{padding:18px;gap:12px}
+.pg-meet-v2 .pg-pop-top{position:relative;align-items:center;gap:10px}
+.pg-meet-v2 .pg-pop-top h3{font-size:34px}
+.pg-meet-v2 .pg-pop-close{border-radius:50%;background:transparent;border-color:#b7b19f;flex:none}
+.pg-meet-v2 .pg-model-kicker{display:block;margin-bottom:4px;color:#5d6c58;font:700 10px/1.25 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.pg-meet-v2 .pg-model-figure{position:relative;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#e4ddc9;border-radius:12px;border:1px solid #b9b09e;isolation:isolate}
+.pg-meet-v2 .pg-model-studio{position:relative;min-height:190px;height:min(31vh,252px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#f7eddb 0%,#e4dbc6 56%,#cfc5af 100%)}
+.pg-meet-v2 .pg-model-studio:after{content:'';position:absolute;z-index:0;bottom:8%;left:26%;width:48%;height:9%;border-radius:50%;background:#53433233;filter:blur(7px)}
+.pg-meet-v2 .pg-model-studio img{z-index:1;position:absolute;inset:3% 0 4%;margin:auto;width:95%;height:93%;max-height:none;max-width:95%;object-fit:contain;background:none;border-radius:0;transform-origin:center bottom}
+.pg-meet-v2 .pg-model-figure figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 11px;background:#d9d1bf;color:#43483e;font:650 11px/1.35 var(--sans)}
+.pg-meet-v2 .pg-model-figure figcaption span:last-child{text-align:right;font:500 10px/1.35 var(--mono)}
+.pg-meet-v2 .pg-model-lead{font:650 15px/1.42 var(--sans)}
+.pg-meet-v2 .pg-model-distinction{font:400 13px/1.45 var(--sans);color:#4c554a}
+.pg-meet-v2 .pg-replay{border-radius:9px}
+.pg-meet-v2 .pg-replay-mode{padding:0;background:none;border:0;color:#4c554a;font:500 11px/1.4 var(--sans)!important}
+.pg-meet-v2[open]{animation:pgMeetEnter .32s cubic-bezier(.22,1,.36,1) both}
+.pg-meet-v2[open] .pg-model-studio img{animation:pgMeetHero .52s .07s cubic-bezier(.22,1,.36,1) both}
+@keyframes pgMeetEnter{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pgMeetHero{0%{opacity:0;transform:translateY(12px) scale(.97,1.02)}55%{opacity:1;transform:translateY(-1px) scale(1.008,.992)}100%{opacity:1;transform:none}}
+@media(max-width:360px){.pg-meet-v2 .pg-pop{padding:14px;gap:10px}.pg-meet-v2 .pg-pop-top h3{font-size:29px}.pg-meet-v2 .pg-model-studio{min-height:170px}}
+@media(prefers-reduced-motion:reduce){.pg-meet-v2[open],.pg-meet-v2[open] .pg-model-studio img{animation:none!important;transform:none!important;opacity:1!important}}
+
 /* LaBcoon V2.2 — one transparent actor in the actual Playground flow. */
 .pg-workshop{position:relative;isolation:isolate}
 .pg-workshop .pg-tool.pg-story{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -2598,7 +2623,12 @@ function playgroundHTML(){
       <div class="pg-meet-meta"><span class="pg-resident-label">Little resident of the LaB.</span>
       <div class="pg-coon-links"><button type="button" class="pg-resident-button" aria-label="Meet LaBcoon, open project details" aria-haspopup="dialog" aria-controls="pg-resident-dialog"><span class="pg-coon-cta">Meet LaBcoon <span aria-hidden="true">↗</span></span></button><button type="button" class="pg-coon-replay" data-coon-replay hidden>Replay</button></div>
       <p class="pg-resident-cue">Authored animation, not live activity.</p></div>
-      <dialog class="pg-resident-dialog" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop"><div class="pg-pop-top"><h3 id="pg-resident-title">LaBcoon</h3><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div><img src="/a/playground/labcoon-model.jpg" alt="Original LaBcoon Blender model: gray raccoon with dark eye mask and ringed tail" width="780" height="510" loading="lazy"><p>LaBcoon lives by a modeled pond with needs, moods and places to discover. I built his Blender character, custom rig and locomotion, then a browser 3D field with weather, a clock and a needs-driven brain.</p><p>The mailbox by the lane is part of that field. His little Playground wander and cozy bed are hand-authored visitor animations, not live brain events.</p><p class="pg-replay-mode">Replay mode only: explore an existing recorded simulation. This does not contact the live brain or start a conversation.</p><a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a></div></dialog>
+      <dialog class="pg-resident-dialog pg-meet-v2" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop">
+      <div class="pg-pop-top"><div><span class="pg-model-kicker">Little resident of the LaB</span><h3 id="pg-resident-title">Meet LaBcoon.</h3></div><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div>
+      <figure class="pg-model-figure"><div class="pg-model-studio"><img src="/a/playground/labcoon-meet-v2/portrait.webp" alt="LaBcoon V2 character concept, a curious fluffy raccoon with an amber-eyed smile and a ringed tail" width="386" height="440" loading="lazy" decoding="async"></div><figcaption><span>V2 · Character design</span><span>Animation study / 2D</span></figcaption></figure>
+      <p class="pg-model-lead">An inquisitive little raccoon with a pond to explore, things to collect and a world of his own.</p>
+      <p class="pg-model-distinction">The new character design is the basis for his Playground animations. A new 3D model and rig are still to come. The recorded world uses his original Blender character.</p>
+      <a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a><p class="pg-replay-mode">Replay only. This does not contact the live brain or start a conversation.</p></div></dialog>
     </section>
   </section>`;
 }
@@ -2606,12 +2636,16 @@ function startPlayground(){
   const resident=pin.querySelector('.pg-resident-v22');if(!resident)return;
   const coon=resident.querySelector('.pg-resident-button'),dialog=resident.querySelector('dialog'),close=dialog.querySelector('.pg-pop-close');
   let closing=false,disposeActor=null;
-  coon.addEventListener('click',()=>{if(dialog.open)return;if(typeof dialog.showModal==='function'){dialog.showModal();close.focus({preventScroll:true})}else{dialog.setAttribute('open','');close.focus({preventScroll:true})}});
-  close.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close()});
-  dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dialog.close();return}if(e.key==='Tab'){const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];if(!controls.length)return;const i=controls.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===controls.length-1)){e.preventDefault();controls[0].focus()}}});
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  const openMeet=(push=true)=>{if(dialog.open)return;if(push&&history.state?.labProject){try{history.pushState({...history.state,labcoonMeet:true},'')}catch(_){}}if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');close.focus({preventScroll:true})};
+  const dismissMeet=()=>{if(!dialog.open)return;if(history.state?.labcoonMeet){try{history.back();return}catch(_){}}dialog.close()};
+  coon.addEventListener('click',()=>openMeet());
+  dialog.addEventListener('labcoon-restore',()=>openMeet(false));
+  close.addEventListener('click',dismissMeet);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();dismissMeet()});
+  dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dismissMeet();return}if(e.key==='Tab'){const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];if(!controls.length)return;const i=controls.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===controls.length-1)){e.preventDefault();controls[0].focus()}}});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dismissMeet()});
   dialog.addEventListener('close',()=>{if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
+  if(history.state?.labcoonMeet)openMeet(false);
   import('/a/playground/labcoon-v24/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
@@ -3854,6 +3888,12 @@ backTop.addEventListener('click',closeProject);
 addEventListener('popstate',e=>{
   projectHistoryBack=false;
   const q=e.state?.labProject;
+  const meet=pin.querySelector('.pg-meet-v2');
+  if(isOpen&&q?.key==='photo'&&meet&&(meet.open||e.state?.labcoonMeet)){
+    if(e.state?.labcoonMeet)meet.dispatchEvent(new Event('labcoon-restore'));
+    else if(meet.open)meet.close();
+    return;
+  }
   if(q&&Number.isInteger(q.idx)&&ORDER[q.idx]&&byK(q.key)){
     if(closingProject){pendingProject=q;return}
     if(isOpen){swapTo(q.key,true);return}
