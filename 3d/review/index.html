@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D Model Review Bench · LaB Media</title>
+<meta name="description" content="Internal Before/After 3D model inspection bench for LaB Media readiness audits.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5efe4">
+<link rel="icon" href="/edition/beaker-arrival.svg">
+<script type="importmap">{"imports":{"three":"/pond/vendor/three/three.module.js","three/addons/":"/pond/vendor/three/addons/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f5efe4;
+  --card:#fffbf4;
+  --ink:#1e1924;
+  --muted:#5c5466;
+  --line:rgba(30,25,36,.14);
+  --accent:#e5a93c;
+  --accent-ink:#1e1924;
+  --pass-bg:#dcfce7;--pass-ink:#14532d;
+  --up-bg:#fef3c7;--up-ink:#78350f;
+  --prev-bg:#e0f2fe;--prev-ink:#0c4a6e;
+  --blk-bg:#fee2e2;--blk-ink:#7f1d1d;
+  --na-bg:#ede9e2;--na-ink:#4b4553;
+  --pad:clamp(14px,3vw,36px);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #304ffe;outline-offset:3px}
+[hidden]{display:none!important}
+.visually-hidden:where(:not(:focus-within,:active)){
+  position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;
+  width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;white-space:nowrap!important
+}
+.skip-link{position:fixed;top:8px;left:8px;z-index:50;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:10px;font-weight:650}
+
+header{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px var(--pad);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20
+}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand a{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-.03em;font-size:1.08rem;min-height:44px}
+.brand img{width:22px;height:22px;filter:brightness(.15)}
+.brand .sep{color:var(--muted);font-weight:400}
+.brand .sub{font-weight:600;letter-spacing:-.02em}
+.pill-unlisted{font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--up-bg);color:var(--up-ink);border:1px solid rgba(120,53,15,.18)}
+.hdr-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-links a,.hdr-links button{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);font-size:.86rem;font-weight:600
+}
+.hdr-links a:hover,.hdr-links button:hover{background:#ebe2d2}
+.icon{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+main{max-width:1480px;margin:0 auto;padding:18px var(--pad) 56px}
+
+.top-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top-bar h1{margin:0;font-size:clamp(1.35rem,2.4vw,1.95rem);letter-spacing:-.03em;line-height:1.15}
+.top-bar p{margin:4px 0 0;color:var(--muted);font-size:.92rem;max-width:64ch}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{
+  min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:.85rem;font-weight:650;transition:background .15s,color .15s
+}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+.bench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.9fr);gap:18px;align-items:start}
+@media (max-width:980px){.bench{grid-template-columns:1fr}}
+
+.stage-card,.info-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px -24px rgba(30,25,36,.25)}
+
+.stage-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:#faf5ec
+}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:rgba(30,25,36,.07);padding:3px;border-radius:12px}
+.seg button{
+  min-height:40px;padding:0 11px;border:0;border-radius:9px;background:transparent;
+  font-size:.82rem;font-weight:650;color:var(--muted);white-space:nowrap
+}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.seg button[disabled]{opacity:.38;cursor:not-allowed}
+
+.viewport{
+  position:relative;width:100%;aspect-ratio:4/3;min-height:320px;max-height:68vh;
+  background:radial-gradient(ellipse 78% 78% at 50% 40%,#443f52 0%,#24202e 100%);
+  overflow:hidden
+}
+@media (max-width:600px){.viewport{aspect-ratio:1/1;min-height:290px}}
+
+#gl-wrap{position:absolute;inset:0;touch-action:none;cursor:grab}
+#gl-wrap:active{cursor:grabbing}
+#gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.stage-hud{
+  position:absolute;left:12px;bottom:12px;right:12px;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;pointer-events:none;z-index:4
+}
+.hud-pill{
+  pointer-events:auto;background:rgba(20,17,26,.82);color:#fff9ef;backdrop-filter:blur(8px);
+  padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:600;border:1px solid rgba(255,255,255,.14);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.hud-btns{display:flex;gap:6px;pointer-events:auto;flex-shrink:0}
+.hud-btns button{
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(20,17,26,.82);color:#fff9ef;display:inline-flex;align-items:center;justify-content:center;font-weight:700
+}
+.hud-btns button:hover{background:rgba(40,35,50,.95)}
+#gl-status{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;
+  background:rgba(20,17,26,.88);color:#fff9ef;padding:10px 16px;border-radius:999px;
+  font-size:.86rem;font-weight:650;pointer-events:none
+}
+
+/* Before/After native range wipe slider (Modern Web Guidance compliant) */
+#compare-wrap{position:absolute;inset:0;background:radial-gradient(ellipse 78% 78% at 50% 40%,#383344 0%,#1e1b27 100%);display:flex;align-items:center;justify-content:center}
+.ba-frame{position:relative;width:100%;height:100%;overflow:hidden;user-select:none}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:transparent}
+.ba-after-clip{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,50%))}
+.ba-divider{
+  position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:#fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none;z-index:3
+}
+.ba-knob{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);border:2px solid #fff
+}
+.ba-tag{
+  position:absolute;top:12px;z-index:4;padding:5px 10px;border-radius:999px;
+  background:rgba(20,17,26,.82);color:#fff9ef;font-size:.76rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.16);pointer-events:none
+}
+.ba-tag.left{left:12px}.ba-tag.right{right:12px}
+.ba-controls{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);background:#faf5ec
+}
+.ba-controls label{font-size:.82rem;font-weight:700;white-space:nowrap}
+.ba-controls output{font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:700;min-width:3.5ch;text-align:right}
+.ba-slider{
+  --slider-track-size:8px;--slider-thumb-size:24px;--slider-track-color:#d8cfc1;--slider-fill-color:#1e1924;
+  --attr-min:0;--attr-max:100;--control-value:50;
+  --slider-progress:calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  appearance:none;-webkit-appearance:none;flex:1;min-width:100px;height:44px;margin:0;background:transparent;cursor:ew-resize
+}
+.ba-slider::-webkit-slider-runnable-track{
+  height:var(--slider-track-size);border-radius:999px;
+  background:linear-gradient(to right,var(--slider-fill-color) var(--slider-progress),var(--slider-track-color) var(--slider-progress))
+}
+.ba-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:var(--slider-thumb-size);height:var(--slider-thumb-size);
+  margin-top:calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border-radius:50%;background:var(--accent);border:2px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.22)
+}
+.ba-slider::-moz-range-track{height:var(--slider-track-size);border-radius:999px;background:var(--slider-track-color)}
+.ba-slider::-moz-range-progress{height:var(--slider-track-size);border-radius:999px;background:var(--slider-fill-color)}
+.ba-slider::-moz-range-thumb{width:var(--slider-thumb-size);height:var(--slider-thumb-size);border-radius:50%;background:var(--accent);border:2px solid var(--ink)}
+
+/* Still-only preview inside compare-wrap */
+.still-single{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#1a1720}
+.still-single img{width:100%;height:100%;object-fit:contain}
+
+/* Right inspection panel */
+.info-card{padding:18px}
+.id-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.id-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;font-weight:800;padding:4px 9px;border-radius:8px;background:var(--ink);color:var(--card)}
+.badge{font-size:.76rem;font-weight:750;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.badge.pass{background:var(--pass-bg);color:var(--pass-ink)}
+.badge.up{background:var(--up-bg);color:var(--up-ink)}
+.badge.prev{background:var(--prev-bg);color:var(--prev-ink)}
+.badge.blk{background:var(--blk-bg);color:var(--blk-ink)}
+.badge.na{background:var(--na-bg);color:var(--na-ink)}
+
+.info-card h2{margin:10px 0 4px;font-size:1.38rem;letter-spacing:-.025em;line-height:1.18}
+.info-sub{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media (max-width:420px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.metric .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.metric .v{font-size:.92rem;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+
+.block{margin-bottom:14px}
+.block h3{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.block ul{margin:0;padding-left:18px;font-size:.88rem}
+.block li{margin-bottom:4px}
+
+.gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px}
+@media (max-width:440px){.gates{grid-template-columns:1fr}}
+.gate{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-size:.8rem}
+.gate .gn{font-weight:650}
+
+.verdict-box{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.verdict-box h3{margin:0 0 8px;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.verdict-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.verdict-btns button{
+  min-height:40px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--paper);
+  font-size:.82rem;font-weight:650
+}
+.verdict-btns button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.verdict-note{
+  width:100%;min-height:56px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper);font-size:.86rem;resize:vertical
+}
+.verdict-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.copy-btn{
+  min-height:42px;padding:0 14px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);
+  font-size:.84rem;font-weight:750
+}
+.copy-msg{font-size:.8rem;color:var(--muted);font-weight:600}
+
+/* Catalog Grid */
+.catalog-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.catalog-head h2{margin:0;font-size:1.15rem;letter-spacing:-.02em}
+.catalog-head span{font-size:.84rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{
+  display:flex;flex-direction:column;text-align:left;padding:0;border-radius:14px;overflow:hidden;
+  border:1.5px solid var(--line);background:var(--card);transition:transform .14s,border-color .14s
+}
+.card:hover{transform:translateY(-2px);border-color:rgba(30,25,36,.38)}
+.card[aria-current="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.card-thumb{position:relative;aspect-ratio:4/3;background:#1a1720;overflow:hidden;width:100%}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-chips{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:4px;pointer-events:none}
+.card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;width:100%}
+.card-title{font-weight:750;font-size:.94rem;letter-spacing:-.015em}
+.card-meta{font-size:.78rem;color:var(--muted)}
+
+footer{
+  max-width:1480px;margin:0 auto;padding:18px var(--pad) 34px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted)
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link visually-hidden">Skip to review bench</a>
+<header>
+  <div class="brand">
+    <a href="/3d/" aria-label="Back to 3D Work">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>
+      <img src="/edition/beaker-arrival.svg" alt="">
+      LaB Media
+    </a>
+    <span class="sep" aria-hidden="true">|</span>
+    <span class="sub">3D Model Review Bench</span>
+    <span class="pill-unlisted">Unlisted Review · Noindex</span>
+  </div>
+  <nav class="hdr-links" aria-label="Related 3D pages">
+    <a href="/3d/workshop/">
+      3D Workshop
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <button type="button" id="copy-all-btn">Copy all notes</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="top-bar">
+    <div>
+      <h1>Before &amp; After 3D Review Bench</h1>
+      <p>Batches 1–3 audited (14 models). Orbit Before vs After GLBs at the exact same camera angle, scrub matched Cycles renders, and log verdicts locally before anything gets locked down for store release.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter models">
+      <button type="button" data-filter="all" aria-pressed="true">All (14)</button>
+      <button type="button" data-filter="upgraded" aria-pressed="false">Before / After (4)</button>
+      <button type="button" data-filter="orbit" aria-pressed="false">3D Baseline (3)</button>
+      <button type="button" data-filter="queue" aria-pressed="false">Look-Dev &amp; Queue (7)</button>
+    </div>
+  </div>
+
+  <section class="bench" aria-label="Active model inspection">
+    <div class="stage-card">
+      <div class="stage-toolbar">
+        <div class="seg" role="group" aria-label="Comparison view">
+          <button type="button" id="view-after" aria-pressed="true">3D After</button>
+          <button type="button" id="view-before" aria-pressed="false">3D Before</button>
+          <button type="button" id="view-compare" aria-pressed="false">Before / After</button>
+        </div>
+        <div class="seg" id="shader-seg" role="group" aria-label="3D shading mode">
+          <button type="button" data-shade="lit" aria-pressed="true">Material</button>
+          <button type="button" data-shade="clay" aria-pressed="false">Clay</button>
+          <button type="button" data-shade="wire" aria-pressed="false">Wire</button>
+        </div>
+      </div>
+
+      <div class="viewport">
+        <div id="gl-wrap" tabindex="0" role="group" aria-label="3D model viewer. Drag or use arrow keys to orbit, plus and minus to zoom.">
+          <canvas id="gl-canvas"></canvas>
+          <div id="gl-status" role="status" hidden>Loading 3D model…</div>
+          <div class="stage-hud">
+            <span class="hud-pill" id="hud-label">Drag to orbit · Scroll/pinch to zoom</span>
+            <div class="hud-btns">
+              <button type="button" id="btn-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button type="button" id="btn-out" aria-label="Zoom out" title="Zoom out">−</button>
+              <button type="button" id="btn-reset" aria-label="Reset camera" title="Reset camera">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="compare-wrap" hidden>
+          <div class="ba-frame" id="ba-frame">
+            <img id="ba-before-img" alt="">
+            <div class="ba-after-clip" id="ba-after-clip">
+              <img id="ba-after-img" alt="">
+            </div>
+            <div class="ba-divider" id="ba-divider" aria-hidden="true"><div class="ba-knob">↔</div></div>
+            <span class="ba-tag left" id="ba-left-tag">Before</span>
+            <span class="ba-tag right" id="ba-right-tag">After</span>
+          </div>
+          <div class="still-single" id="still-single" hidden>
+            <img id="still-single-img" alt="">
+            <span class="ba-tag left" id="still-tag">Baseline Preview</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-controls" id="ba-controls" hidden>
+        <label for="ba-range">Before / After</label>
+        <input id="ba-range" class="ba-slider" type="range" min="0" max="100" value="50" aria-valuetext="50% After revealed">
+        <output id="ba-out" for="ba-range">50%</output>
+      </div>
+    </div>
+
+    <aside class="info-card" aria-live="polite">
+      <div class="id-row">
+        <span class="id-code" id="m-id">W017</span>
+        <span class="badge up" id="m-status">Upgraded</span>
+      </div>
+      <h2 id="m-title">Jerry Can</h2>
+      <p class="info-sub" id="m-sub"></p>
+
+      <div class="metrics" id="m-metrics"></div>
+
+      <div class="block" id="m-better-wrap">
+        <h3>What got better in this pass</h3>
+        <ul id="m-better"></ul>
+      </div>
+
+      <div class="block">
+        <h3>Open items / next pass</h3>
+        <ul id="m-next"></ul>
+      </div>
+
+      <div class="block">
+        <h3>Readiness Gates (1–8)</h3>
+        <div class="gates" id="m-gates"></div>
+      </div>
+
+      <div class="verdict-box">
+        <h3>Bobby's Review Note (saved in this browser)</h3>
+        <div class="verdict-btns" role="group" aria-label="Review verdict">
+          <button type="button" data-verdict="Approved — move forward" aria-pressed="false">Approve</button>
+          <button type="button" data-verdict="Needs another pass" aria-pressed="false">Needs tweaks</button>
+          <button type="button" data-verdict="Keep preview only" aria-pressed="false">Preview only</button>
+        </div>
+        <label for="m-note" class="visually-hidden">Notes for this model</label>
+        <textarea id="m-note" class="verdict-note" placeholder="Add quick feedback on materials, shape, scale, or what to upgrade next…"></textarea>
+        <div class="verdict-foot">
+          <button type="button" class="copy-btn" id="copy-one-btn">Copy verdict for chat</button>
+          <span class="copy-msg" id="copy-msg" role="status"></span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="catalog-head">
+    <h2>Audited Models (Batches 1–3)</h2>
+    <span id="grid-count">Showing 14 models</span>
+  </div>
+  <div class="grid" id="model-grid"></div>
+</main>
+
+<footer>
+  <span>Bobby Baldwin / LaB Media · Internal Review Bench (noindex, nofollow)</span>
+  <span>Review GLBs are compressed WebP derivatives — swap to locked/video turntables before any store launch.</span>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const MODELS = [
+  {
+    id:'W017', group:'upgraded', name:'Jerry Can (20 L NATO)', cat:'Utility props',
+    status:'Upgraded · Visual Patina Pass', statusClass:'up',
+    sub:'100% LaB-authored procedural build. Upgraded from flat red plastic + live fonts + 0 UVs to weathered painted steel with edge chipping, 31/31 UVs, and baked PBR maps.',
+    beforeGlb:'assets/models/w017-before.glb', afterGlb:'assets/models/w017-after.glb',
+    beforeImg:'assets/img/w017-before.jpg', afterImg:'assets/img/w017-after.jpg',
+    thumb:'assets/img/w017-after.jpg',
+    metrics:[['Tris','29,896'],['UVs','31 / 31 (was 0)'],['GLB Size','1.0 MB'],['Fonts','0 live (mesh)'],['Provenance','100% LaB'],['Scale','0.35×0.16×0.43 m']],
+    better:[
+      'Converted live GASOLINE & 20 L FONT objects to clean embossed mesh.',
+      'Smart-UV unwrapped all 31 parts (was 0/29 can meshes) and applied BEVEL/EDGE_SPLIT.',
+      'Added weathered red enamel patina: metallic edge-chipping on seams/handles/X-ribs + subtle crease grime, baked into portable PBR maps for the GLB.',
+      'Raised backdrop contrast so the black ribbed spout reads clearly.'
+    ],
+    next:[
+      'If approved: bake full 2K map set across hardware parts too (spout/brass/gasket) and pack LICENSE.txt + README.md.',
+      'Confirm whether GASOLINE / 20 L embossed text stays as-is (generic, zero trademarks).'
+    ],
+    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Waiting','up']]
+  },
+  {
+    id:'W023', group:'upgraded', name:'LaB 70s Analog Deck', cat:'Audio instrument',
+    status:'Upgraded · First Portable GLB', statusClass:'up',
+    sub:'Cleanest LaBApp hero mesh (0 non-manifold, 64/64 UVs). Normalized from 0.01 cm scene to 1.0 m real-world scale, 27 bevels applied, VU dial packed, and exported to its first interactive GLB.',
+    beforeGlb:'assets/models/w023-before.glb', afterGlb:'assets/models/w023-after.glb',
+    beforeImg:'assets/img/w023-before.jpg', afterImg:'assets/img/w023-after.jpg',
+    thumb:'assets/img/w023-after.jpg',
+    metrics:[['Tris','17,340'],['UVs','63 / 63'],['GLB Size','806 KB'],['Scale','0.15×0.10×0.05 m'],['Non-Manifold','0'],['Provenance','LaB Original']],
+    better:[
+      'Normalized 0.01 cm Blender scene cleanly to real-world 1.0 m scale (15 × 9.7 × 5.4 cm) and upright glTF +Y orientation.',
+      'Applied all 27 BEVEL modifiers and triangulated 68 n-gons.',
+      'Packed external vu_meter_face.png, converted the VU dial card from Blender Generated coords to explicit [0,1] UVs so dual meters render right-side-up in WebGL/glTF, and tuned glass/filament PBR.',
+      'Rendered crisp neutral meter-scale hero still + verified blank-project GLB reimport.'
+    ],
+    next:[
+      'Confirm font/artwork provenance for vu_meter_face.png and decide LaB • ANALOG 70 vs optional generic dial.',
+      'Bake remaining 5 procedural TEX_NOISE micro-roughness shaders to 2K PNGs for StemCell packaging.'
+    ],
+    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Dial Check','up'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Waiting','up']]
+  },
+  {
+    id:'P008', group:'upgraded', name:'C Stand With Flag', cat:'Studio Grip',
+    status:'Upgraded · Near Ready for Owner Review', statusClass:'pass',
+    sub:'100% LaB-authored in dressing_v10.py (zero external textures/meshes). Capped open tube ends, removed all 46 n-gons, deepened velvet black duvetyne & brushed chrome contrast, and wrote LICENSE.txt.',
+    beforeGlb:'assets/models/p008-before.glb', afterGlb:'assets/models/p008-after.glb',
+    beforeImg:'assets/img/p008-before.jpg', afterImg:'assets/img/p008-after.jpg',
+    thumb:'assets/img/p008-after.jpg',
+    metrics:[['Tris','15,932'],['UVs','7 / 7'],['GLB Size','539 KB'],['N-gons','0 (was 46)'],['Provenance','PASS (100% LaB)'],['Reimport','Verified OK']],
+    better:[
+      'Triangulated all 46 n-gons to 0 and capped open tube loops (non-manifold edges cut 240 → 120).',
+      'Upgraded material response: deep matte duvetyne flag, crisp brushed chrome, rich Cordura sandbag & red rubber feet.',
+      'Created LICENSE.txt and verified clean blank-project GLB reimport in Blender 5.2.1.'
+    ],
+    next:[
+      'Final check on remaining 120 internal collar seam edges + bundle zip archive checksum for store listing.'
+    ],
+    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Soon','up']]
+  },
+  {
+    id:'P006', group:'upgraded', name:'Studio Fresnel Back Light', cat:'Studio Lighting',
+    status:'Upgraded · Near Ready for Owner Review', statusClass:'pass',
+    sub:'100% LaB-authored in lights_v10.py + ambientCG CC0 2K textures (canonical SKU over decimated W004). Cleaned n-gons, capped cable ends, stripped C9_C9_C9_ paths, upgraded glowing Fresnel lens, and wrote LICENSE.txt.',
+    beforeGlb:'assets/models/p006-before.glb', afterGlb:'assets/models/p006-after.glb',
+    beforeImg:'assets/img/p006-before.jpg', afterImg:'assets/img/p006-after.jpg',
+    thumb:'assets/img/p006-after.jpg',
+    metrics:[['Tris','30,848'],['UVs','9 / 9'],['GLB Size','1.9 MB (was 17 MB)'],['N-gons','0 (was 24)'],['Provenance','PASS (LaB+CC0)'],['Reimport','Verified OK']],
+    better:[
+      'Triangulated all 24 n-gons to 0 and capped open cable ends (non-manifold edges cut 132 → 52).',
+      'Cleaned redundant C9_C9_C9_ image names and broken relative ambientCG paths; wrote LICENSE.txt with CC0 credit.',
+      'Upgraded Fresnel glass lens with warm optical glow + crisp satin chrome yoke & clamp contrast.',
+      'Compressed review GLB to 1.9 MB WebP while preserving full-res 2K .blend & verified blank-project reimport.'
+    ],
+    next:[
+      'Bundle final versioned zip archive with README/LICENSE and swap to locked/video preview before store launch.'
+    ],
+    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (CC0)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Soon','up']]
+  },
+  {
+    id:'W016', group:'orbit', name:'Trash Can With Dolly', cat:'Utility props',
+    status:'Baseline 3D · Next Upgrade Target', statusClass:'blk',
+    sub:'100% from-scratch build_can_dolly.py (VETTRO source, 9h newer than stale XCODE copy). Orbit the live baseline to inspect the boxy top handle wing & left-leg artifact before we re-sculpt + unwrap + add HDPE patina & lid.',
+    beforeGlb:'assets/models/w016-before.glb', afterGlb:null,
+    beforeImg:'assets/img/w016-before.jpg', afterImg:'assets/img/w016-handle.jpg',
+    compareLabels:['Hero 3/4 (VETTRO)','Handle Close-up Defect'],
+    thumb:'assets/img/w016-before.jpg',
+    metrics:[['Tris','51,296'],['UVs','0 / 93'],['GLB Size','1.2 MB'],['Zero-Area','456'],['Provenance','100% LaB Code'],['Next Pass','Handles + UVs']],
+    better:[],
+    next:[
+      'Re-sculpt smooth molded handles & remove left-leg poke artifact visible in Handle Close-up.',
+      'Clean 456 zero-area faces & 3,212 non-manifold/boundary edges on dolly/casters.',
+      'Unwrap all 93 meshes (0 UVs today) + bake StemCell HDPE orange-peel PBR maps + optional lid & black variant.'
+    ],
+    gates:[['1 Geometry','Blocked (handles)','blk'],['2 UV / PBR','Blocked (0 UVs)','blk'],['3 Lighting','WIP Only','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Trade-dress chk','up'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+  },
+  {
+    id:'W003', group:'orbit', name:'Light Loft Softbox (Isolated)', cat:'Studio Lighting',
+    status:'Baseline 3D · Next Upgrade Target', statusClass:'blk',
+    sub:'Softbox head + domed diffusion face + yoke verified 100% LaB-authored in gear.py (decoupled here from P008 cs_base). Orbit isolated baseline before we add ripstop nylon weave & ribbed diffusion PBR maps.',
+    beforeGlb:'assets/models/w003-before.glb', afterGlb:null,
+    beforeImg:'assets/img/w003-before.jpg', afterImg:null,
+    thumb:'assets/img/w003-before.jpg',
+    metrics:[['Tris','7,188'],['UVs','3 / 3 (flat mats)'],['GLB Size','276 KB'],['N-gons','42'],['Zero-Area','16 (yoke)'],['Provenance','100% LaB']],
+    better:[],
+    next:[
+      'Fix 16 zero-area faces on soft_yoke and 42 n-gons across soft_head/yoke.',
+      'Add real ripstop nylon weave normal/roughness + subtle textured diffusion & anodized COB housing PBR maps.',
+      'Render clean neutral studio turnaround (poster.jpg only shows the wider Light Loft room).'
+    ],
+    gates:[['1 Geometry','Blocked (16 za)','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','Missing','blk'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Clean w/o cs_base','pass'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+  },
+  {
+    id:'P001', group:'orbit', name:'Broadcast Studio Camera Pedestal', cat:'Studio Cameras',
+    status:'Baseline 3D · Flagship Hero SKU', statusClass:'blk',
+    sub:'Built from scratch in rig_v10.py + ambientCG CC0 2K textures (compressed from 41 MB → 4.5 MB WebP for live orbit). Orbit to inspect the visible CAM 1 / BrandPlate hood badge before cleanup.',
+    beforeGlb:'assets/models/p001-before.glb', afterGlb:null,
+    beforeImg:'assets/img/p001-before.jpg', afterImg:null,
+    thumb:'assets/img/p001-before.jpg',
+    metrics:[['Tris','111,895'],['UVs','28 / 28'],['GLB Size','4.5 MB (web)'],['Zero-Area','542'],['Source Rig','4 bones (GLB static)'],['Branding','CAM 1 / Ch9']],
+    better:[],
+    next:[
+      'Neutralize or confirm fictional placeholder status for CAM 1 hood lettering, BrandPlate badge & Ch9 screen PNGs.',
+      'Fix 542 zero-area faces, apply 3 BEVELs, clean broken relative .blend paths & add LICENSE.txt.',
+      'Clarify Blender-rigged vs static-GLB delivery (or export a tested rigged GLB).'
+    ],
+    gates:[['1 Geometry','Blocked (542 za)','blk'],['2 UV / PBR','Path Cleanup','up'],['3 Lighting','Shows CAM 1','prev'],['4 Rig / Anim','Static GLB','blk'],['5 Rights','Ch9 Check','up'],['6 Preview','Baseline 3D','prev'],['7 Package','Pending','blk'],['8 Owner','Pending','up']]
+  },
+  {
+    id:'W026', group:'queue', name:'LaB C72 Cassette Family', cat:'Audio instrument',
+    status:'Look-Dev Master · High-Value Bake', statusClass:'prev',
+    sub:'Iconic LaBApp & 3D reel cassette look-dev master (10.04×6.38×1.15 cm). Needs cm→m normalize, 113 live tape curves baked to low-poly pack, 10 live fonts baked into a crisp 2K editable label PNG, and animated GLB export.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'assets/img/w026-before.jpg', afterImg:null,
+    thumb:'assets/img/w026-before.jpg',
+    metrics:[['Tris','28,890'],['UVs','48 / 57'],['Curves','113 tape windings'],['Fonts','10 live'],['Actions','3–5 reel clips'],['Provenance','100% LaB']],
+    better:[],
+    next:[
+      'Normalize 0.01 cm → 1.0 m, replace 113 tape curves with textured cylinder, bake 9 procedural TEX_NOISE mats.',
+      'Bake 10 live fonts into crisp 2K label PNG (+ blank editable variant) keeping separate spinning reel pivots.'
+    ],
+    gates:[['1 Geometry','Blocked (curves)','blk'],['2 UV / PBR','Blocked (unbaked)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','Blend Only','prev'],['5 Rights','LaB Brand Chk','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+  },
+  {
+    id:'W024', group:'queue', name:'LaB Deck90 Cassette Recorder', cat:'Audio instrument',
+    status:'Look-Dev Master · Heavy Export Prep', statusClass:'prev',
+    sub:'Standout weathered ABS & smoked-door hero look. Heavy offline Cycles scene (170 meshes, 31 live fonts, 113 tape curves, 15 procedural mats, 10 actions) — save for dedicated export-prep pass.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'assets/img/w024-before.jpg', afterImg:null,
+    thumb:'assets/img/w024-before.jpg',
+    metrics:[['Tris','45,550'],['UVs','160 / 170'],['Fonts','31 live'],['Curves','113'],['Actions','10 clips'],['Proc Mats','15 unbaked']],
+    better:[],
+    next:[
+      'Strip 8 non-unit-scale SET/ acoustic rails, convert 31 fonts, replace 113 tape curves, bake 15 procedural mats.',
+      'Test animated GLB/FBX export for 6 CONTROL keys & spinning reels.'
+    ],
+    gates:[['1 Geometry','Blocked','blk'],['2 UV / PBR','Blocked (15 proc)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','10 Blend Acts','prev'],['5 Rights','LaB Brand Chk','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+  },
+  {
+    id:'W025', group:'queue', name:'LaB Transport90 Mechanism', cat:'Audio instrument',
+    status:'Early v001 Study · Flat Shading', statusClass:'blk',
+    sub:'100% LaB-authored internal tape-transport mechanism study (PASS on rights). Early v001 blockout with 448 zero-area faces, 6 live font legends, and flat uniform shaders.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'assets/img/w025-before.jpg', afterImg:null,
+    thumb:'assets/img/w025-before.jpg',
+    metrics:[['Tris','16,384'],['UVs','99 / 104'],['Zero-Area','448'],['Fonts','6 live'],['Textures','0'],['Provenance','PASS (100% LaB)']],
+    better:[],
+    next:[
+      'Fix 448 zero-area faces & 199 n-gons, convert 6 key legends to mesh, unwrap 5 missing meshes.',
+      'Add weathered brushed steel / machined brass / rubber PBR texture pass before export.'
+    ],
+    gates:[['1 Geometry','Blocked (448 za)','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','WIP v001','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+  },
+  {
+    id:'W001', group:'queue', name:'LaBcoon V2 (Mascot Rig)', cat:'Character rig',
+    status:'Preview Only · Live in Workshop', statusClass:'prev',
+    sub:'Strongest live rig showcase (71 GLB joints, 36 clips, 46.7k tris) already live in /3d/workshop/. Keep portfolio-only unless Bobby chooses to license mascot IP.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'/pond/labcoon/v2/meet.jpg', afterImg:null,
+    thumb:'/pond/labcoon/v2/meet.jpg',
+    metrics:[['Tris','46,698'],['Joints','71 GLB / 79 blend'],['Clips','36 embedded'],['UVs in GLB','0 (vertex color)'],['Fur','External shader'],['Rights','Strip Mixamo dance']],
+    better:[],
+    next:[
+      'Keep portfolio-only for Workshop & Pond.',
+      'If ever commercialized: strip Mixamo-adapted dance clip, unwrap 12 missing meshes + bake PBR maps, resolve fur portability.'
+    ],
+    gates:[['1 Geometry','Preview Only','prev'],['2 UV / PBR','Vertex Color Only','blk'],['3 Lighting','Workshop Live','prev'],['4 Rig / Anim','36 Clips Live','prev'],['5 Rights','Strip Dance/IP','blk'],['6 Preview','Live Workshop','pass'],['7 Package','Hold (Mascot)','na'],['8 Owner','Portfolio Only','prev']]
+  },
+  {
+    id:'W002', group:'queue', name:'StudioCam 1 (Anchor Set)', cat:'Studio Cameras',
+    status:'Preview Only · Live in Workshop', statusClass:'prev',
+    sub:'Already live inside /3d/workshop/ via anchor-web.glb. Keep preview-only here (carries BALLCAP NEWS branding & whole-newsroom bundle); route standalone camera SKU through P001.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'/a/3d/news-anchor.webp', afterImg:null,
+    thumb:'/a/3d/news-anchor.webp',
+    metrics:[['Tris','99,227 (subtree)'],['Source Rig','4 bones (GLB static)'],['GLB','Whole newsroom'],['Branding','BALLCAP NEWS'],['Provenance','rig_v10.py+CC0'],['Commercial Lane','Use P001']],
+    better:[],
+    next:[
+      'Keep preview-only for /3d/workshop/ & /newsroom/; do all standalone SKU work on P001.'
+    ],
+    gates:[['1 Geometry','Preview Only','prev'],['2 UV / PBR','Preview Only','prev'],['3 Lighting','Workshop Live','prev'],['4 Rig / Anim','Orbit Only','prev'],['5 Rights','Use P001','blk'],['6 Preview','Live Workshop','pass'],['7 Package','N/A (Use P001)','na'],['8 Owner','Preview Only','prev']]
+  },
+  {
+    id:'W004', group:'queue', name:'Light Loft Spot (Decimated)', cat:'Studio Lighting',
+    status:'Superseded by P006', statusClass:'na',
+    sub:'Batch 1 & 2 proved W004 is a 0.4× decimated Light Loft derivative of P006 with black Fresnel lens/LCD in gear.glb. Keep Light Loft preview as-is and use upgraded P006 for the standalone SKU.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'assets/img/p006-after.jpg', afterImg:null,
+    thumb:'assets/img/p006-before.jpg',
+    metrics:[['Tris','10,820 (0.4× dec)'],['Canonical SKU','P006 (30.8k)'],['Provenance','Solved via P006']],
+    better:[],
+    next:['No standalone work on W004 — review upgraded P006 instead.'],
+    gates:[['1 Geometry','Decimated (use P006)','blk'],['2 UV / PBR','Black lens in GLB','blk'],['3 Lighting','Use P006','na'],['4 Rig / Anim','N/A','na'],['5 Rights','Solved via P006','pass'],['6 Preview','Light Loft','prev'],['7 Package','Use P006','na'],['8 Owner','Use P006','na']]
+  },
+  {
+    id:'W005', group:'queue', name:'Light Loft C-Stand / Oak Stand', cat:'Studio Lighting',
+    status:'Split: P008 + Oak Stand', statusClass:'na',
+    sub:'Batch 1 & 2 proved cs_base comes from P008 (now upgraded!) while the oak sculptor’s subject stand (stand_base + stand_plate) is a separate 100% LaB-authored asset.',
+    beforeGlb:null, afterGlb:null,
+    beforeImg:'assets/img/p008-after.jpg', afterImg:null,
+    thumb:'assets/img/p008-before.jpg',
+    metrics:[['C-Stand SKU','Use P008'],['Oak Stand','2,214 tris (LaB)'],['GLB UVs','0 in gear.glb']],
+    better:[],
+    next:['Use upgraded P008 for the C-stand SKU; optionally spin off the 100%-LaB oak subject stand for UV/PBR cleanup later.'],
+    gates:[['1 Geometry','Split Needed','blk'],['2 UV / PBR','0 UVs in GLB','blk'],['3 Lighting','Use P008','na'],['4 Rig / Anim','N/A','na'],['5 Rights','Solved via P008','pass'],['6 Preview','Light Loft','prev'],['7 Package','Split SKU','blk'],['8 Owner','Use P008','na']]
+  }
+];
+
+const $ = s => document.querySelector(s);
+const all = s => [...document.querySelectorAll(s)];
+const STORE_KEY = 'labmedia_3d_review_verdicts_v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
+
+let currentFilter = 'all';
+let currentModel = MODELS[0];
+let currentView = 'after'; // 'after' | 'before' | 'compare'
+let currentShade = 'lit';  // 'lit' | 'clay' | 'wire'
+
+// --- Three.js single WebGL renderer with shared orbit state across Before/After ---
+const glWrap = $('#gl-wrap');
+const canvas = $('#gl-canvas');
+const glStatus = $('#gl-status');
+let renderer = null, scene, camera, envTex, rootGroup = null, gltfLoader;
+let camAz = 0.55, camEl = 0.28, camDist = 2.6, baseDist = 2.6, camTarget = new THREE.Vector3();
+let dragging = false, lastX = 0, lastY = 0, pinchDist = 0, rafId = 0, needsRender = true;
+const glbCache = new Map();
+
+const clayMat = new THREE.MeshStandardMaterial({color:0xe8dfd0, roughness:0.82, metalness:0.04, side:THREE.DoubleSide});
+const wireBaseMat = new THREE.MeshStandardMaterial({color:0x23202e, roughness:0.9, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+const wireLineMat = new THREE.MeshBasicMaterial({color:0x66f0c8, wireframe:true, transparent:true, opacity:0.55, depthWrite:false});
+
+function initGL() {
+  if (renderer) return true;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.24;
+    scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    pmrem.dispose();
+
+    const key = new THREE.DirectionalLight(0xfff5e6, 2.15);
+    key.position.set(3.2, 5, 4.2);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xc2dcff, 1.15);
+    rim.position.set(-4, 3.2, -3.5);
+    scene.add(rim);
+    const hemi = new THREE.HemisphereLight(0xfffaf2, 0x352f44, 0.72);
+    scene.add(hemi);
+
+    camera = new THREE.PerspectiveCamera(32, 4/3, 0.01, 100);
+    gltfLoader = new GLTFLoader();
+    resizeGL();
+    new ResizeObserver(resizeGL).observe(glWrap);
+    bindOrbit();
+    loop();
+    return true;
+  } catch (e) {
+    renderer = null;
+    return false;
+  }
+}
+
+function resizeGL() {
+  if (!renderer) return;
+  const r = glWrap.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width));
+  const h = Math.max(1, Math.round(r.height));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  needsRender = true;
+}
+
+function updateCamera() {
+  if (!camera) return;
+  const r = camDist;
+  const x = camTarget.x + r * Math.cos(camEl) * Math.sin(camAz);
+  const y = camTarget.y + r * Math.sin(camEl);
+  const z = camTarget.z + r * Math.cos(camEl) * Math.cos(camAz);
+  camera.position.set(x, y, z);
+  camera.lookAt(camTarget);
+  needsRender = true;
+}
+
+function loop() {
+  rafId = requestAnimationFrame(loop);
+  if (renderer && !glWrap.hidden && needsRender) {
+    renderer.render(scene, camera);
+    needsRender = false;
+  }
+}
+
+function bindOrbit() {
+  const ptrs = new Map();
+  glWrap.addEventListener('pointerdown', e => {
+    glWrap.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (ptrs.size === 1) { dragging = true; lastX = e.clientX; lastY = e.clientY; }
+    else if (ptrs.size === 2) {
+      dragging = false;
+      const [a,b] = [...ptrs.values()];
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+  glWrap.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (ptrs.size === 2) {
+      const [a,b] = [...ptrs.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0) {
+        camDist = THREE.MathUtils.clamp(camDist * (pinchDist / d), baseDist * 0.35, baseDist * 2.8);
+        updateCamera();
+      }
+      pinchDist = d;
+    } else if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      camAz -= dx * 0.0085;
+      camEl = THREE.MathUtils.clamp(camEl + dy * 0.007, -1.25, 1.35);
+      updateCamera();
+    }
+  });
+  const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinchDist = 0; if (ptrs.size === 0) dragging = false; };
+  glWrap.addEventListener('pointerup', endPtr);
+  glWrap.addEventListener('pointercancel', endPtr);
+  glWrap.addEventListener('wheel', e => {
+    e.preventDefault();
+    camDist = THREE.MathUtils.clamp(camDist * (1 + Math.sign(e.deltaY) * 0.1), baseDist * 0.35, baseDist * 2.8);
+    updateCamera();
+  }, {passive:false});
+  glWrap.addEventListener('keydown', e => {
+    const step = 0.14;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); camAz -= step; updateCamera(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); camAz += step; updateCamera(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); camEl = THREE.MathUtils.clamp(camEl + step, -1.25, 1.35); updateCamera(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); camEl = THREE.MathUtils.clamp(camEl - step, -1.25, 1.35); updateCamera(); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); camDist = Math.max(baseDist * 0.35, camDist * 0.85); updateCamera(); }
+    else if (e.key === '-') { e.preventDefault(); camDist = Math.min(baseDist * 2.8, camDist * 1.18); updateCamera(); }
+    else if (e.key === 'Home') { e.preventDefault(); resetCamera(); }
+  });
+}
+
+function resetCamera() {
+  camAz = 0.52; camEl = 0.24; camDist = baseDist;
+  updateCamera();
+}
+
+function applyShading(group) {
+  if (!group) return;
+  group.traverse(o => {
+    if (!o.isMesh || o.userData.isWireOverlay) return;
+    if (!o.userData.origMat) o.userData.origMat = o.material;
+    // Remove old wire child if any
+    const oldWire = o.children.find(c => c.userData.isWireOverlay);
+    if (oldWire) o.remove(oldWire);
+    if (currentShade === 'lit') {
+      o.material = o.userData.origMat;
+    } else if (currentShade === 'clay') {
+      o.material = clayMat;
+    } else if (currentShade === 'wire') {
+      o.material = wireBaseMat;
+      const wMesh = new THREE.Mesh(o.geometry, wireLineMat);
+      wMesh.userData.isWireOverlay = true;
+      o.add(wMesh);
+    }
+  });
+  needsRender = true;
+}
+
+let loadToken = 0;
+async function loadGLB(url, keepCamera) {
+  if (!initGL()) {
+    // Graceful WebGL fallback -> Before/After or Still view
+    setView('compare');
+    return;
+  }
+  const tok = ++loadToken;
+  glStatus.hidden = false;
+  glStatus.textContent = 'Loading ' + currentModel.id + '…';
+  try {
+    let holder = glbCache.get(url);
+    if (!holder) {
+      const gltf = await gltfLoader.loadAsync(url);
+      const obj = gltf.scene;
+      // Optional per-model orientation normalization (e.g. Y-up Blender sources)
+      if (currentModel.rotX) obj.rotation.x = currentModel.rotX;
+      if (currentModel.rotY) obj.rotation.y = currentModel.rotY;
+      obj.updateMatrixWorld(true);
+      // Normalize once into a centered 1.6-unit bounding box so every model orbits identically
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+      const scale = 1.6 / maxDim;
+      holder = new THREE.Group();
+      obj.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+      obj.scale.setScalar(scale);
+      holder.add(obj);
+      holder.updateMatrixWorld(true);
+      const normBox = new THREE.Box3().setFromObject(holder);
+      const sphere = new THREE.Sphere();
+      normBox.getBoundingSphere(sphere);
+      holder.userData.radius = Math.max(sphere.radius, 0.5);
+      glbCache.set(url, holder);
+    }
+    if (tok !== loadToken) return;
+    if (rootGroup) scene.remove(rootGroup);
+    rootGroup = holder;
+    scene.add(rootGroup);
+    applyShading(rootGroup);
+
+    const vFov = THREE.MathUtils.degToRad(camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.5));
+    const minHalfFov = Math.min(vFov, hFov) * 0.5;
+    baseDist = (holder.userData.radius / Math.sin(minHalfFov)) * 1.18;
+    camTarget.set(0, 0, 0);
+    if (!keepCamera) resetCamera();
+    else updateCamera();
+    if (renderer && !glWrap.hidden) {
+      renderer.render(scene, camera);
+      needsRender = false;
+    }
+    glStatus.hidden = true;
+  } catch (err) {
+    if (tok !== loadToken) return;
+    glStatus.textContent = 'Could not load 3D model — switch to Slider view.';
+  }
+}
+
+// --- Compare slider (native <input type="range"> per Modern Web Guidance) ---
+const baRange = $('#ba-range');
+const baOut = $('#ba-out');
+const baFrame = $('#ba-frame');
+function syncSlider() {
+  const v = Number(baRange.value);
+  baRange.style.setProperty('--attr-min', baRange.min || 0);
+  baRange.style.setProperty('--attr-max', baRange.max || 100);
+  baRange.style.setProperty('--control-value', v);
+  baFrame.style.setProperty('--split', v + '%');
+  baOut.textContent = v + '%';
+  baRange.setAttribute('aria-valuetext', `${100 - v}% After, ${v}% Before visible`);
+}
+baRange.addEventListener('input', syncSlider);
+syncSlider();
+
+function setView(mode, keepCamera = false) {
+  const m = currentModel;
+  // Auto-fallback if requested mode isn't available for this model
+  if (mode === 'after' && !m.afterGlb) mode = m.beforeGlb ? 'before' : 'compare';
+  if (mode === 'before' && !m.beforeGlb) mode = 'compare';
+  currentView = mode;
+
+  $('#view-after').setAttribute('aria-pressed', String(mode === 'after'));
+  $('#view-before').setAttribute('aria-pressed', String(mode === 'before'));
+  $('#view-compare').setAttribute('aria-pressed', String(mode === 'compare'));
+
+  const is3D = (mode === 'after' || mode === 'before');
+  glWrap.hidden = !is3D;
+  $('#shader-seg').hidden = !is3D;
+  $('#compare-wrap').hidden = is3D;
+
+  if (is3D) {
+    $('#ba-controls').hidden = true;
+    const url = mode === 'after' ? m.afterGlb : m.beforeGlb;
+    $('#hud-label').textContent = (mode === 'after' ? '3D AFTER' : '3D BEFORE') + ' · Drag to orbit';
+    loadGLB(url, keepCamera);
+  } else {
+    const hasPair = Boolean(m.beforeImg && m.afterImg);
+    $('#ba-frame').hidden = !hasPair;
+    $('#ba-controls').hidden = !hasPair;
+    $('#still-single').hidden = hasPair;
+    if (hasPair) {
+      $('#ba-before-img').src = m.beforeImg;
+      $('#ba-before-img').alt = `${m.name} — Before render`;
+      $('#ba-after-img').src = m.afterImg;
+      $('#ba-after-img').alt = `${m.name} — After render`;
+      const labels = m.compareLabels || ['Before', 'After'];
+      $('#ba-left-tag').textContent = labels[0];
+      $('#ba-right-tag').textContent = labels[1];
+      syncSlider();
+    } else {
+      $('#still-single-img').src = m.beforeImg || m.thumb;
+      $('#still-single-img').alt = `${m.name} preview render`;
+      $('#still-tag').textContent = m.status;
+    }
+  }
+}
+
+function renderPanel(m) {
+  $('#m-id').textContent = m.id;
+  const st = $('#m-status');
+  st.textContent = m.status;
+  st.className = 'badge ' + m.statusClass;
+  $('#m-title').textContent = m.name;
+  $('#m-sub').textContent = m.sub;
+
+  $('#m-metrics').innerHTML = m.metrics.map(([k,v]) =>
+    `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div></div>`
+  ).join('');
+
+  const bw = $('#m-better-wrap');
+  if (m.better && m.better.length) {
+    bw.hidden = false;
+    $('#m-better').innerHTML = m.better.map(x => `<li>${x}</li>`).join('');
+  } else {
+    bw.hidden = true;
+  }
+  $('#m-next').innerHTML = m.next.map(x => `<li>${x}</li>`).join('');
+  $('#m-gates').innerHTML = m.gates.map(([n, txt, cls]) =>
+    `<div class="gate"><span class="gn">${n}</span><span class="badge ${cls}">${txt}</span></div>`
+  ).join('');
+
+  // Enable/disable view tabs cleanly
+  $('#view-after').disabled = !m.afterGlb;
+  $('#view-before').disabled = !m.beforeGlb;
+  $('#view-compare').textContent = (m.beforeImg && m.afterImg)
+    ? (m.compareLabels ? 'Hero / Defect' : 'Before / After')
+    : 'Still Preview';
+
+  // Restore saved local verdict
+  const sv = saved[m.id] || {};
+  all('.verdict-btns button').forEach(b => {
+    b.setAttribute('aria-pressed', String(sv.verdict === b.dataset.verdict));
+  });
+  $('#m-note').value = sv.note || '';
+  $('#copy-msg').textContent = '';
+}
+
+function selectModel(id, pushHash = true) {
+  const m = MODELS.find(x => x.id === id) || MODELS[0];
+  currentModel = m;
+  if (pushHash) history.replaceState(null, '', '#' + m.id);
+  renderPanel(m);
+  setView(m.afterGlb ? 'after' : (m.beforeGlb ? 'before' : 'compare'), false);
+  all('#model-grid .card').forEach(c => {
+    c.setAttribute('aria-current', c.dataset.id === m.id ? 'true' : 'false');
+  });
+}
+
+function renderGrid() {
+  const list = currentFilter === 'all' ? MODELS : MODELS.filter(m => m.group === currentFilter);
+  $('#grid-count').textContent = `Showing ${list.length} of ${MODELS.length} audited models`;
+  $('#model-grid').innerHTML = list.map(m => {
+    const sv = saved[m.id];
+    const has3d = m.afterGlb ? '3D Before/After' : (m.beforeGlb ? '3D Orbit' : 'Still');
+    return `<button type="button" class="card" data-id="${m.id}" aria-current="${m.id === currentModel.id ? 'true' : 'false'}">
+      <div class="card-thumb">
+        <img src="${m.thumb}" alt="${m.name}" loading="lazy">
+        <div class="card-chips">
+          <span class="id-code">${m.id}</span>
+          <span class="badge ${m.statusClass}">${has3d}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-title">${m.name}</span>
+        <span class="card-meta">${m.cat} · ${sv?.verdict ? '✓ ' + sv.verdict : m.status}</span>
+      </div>
+    </button>`;
+  }).join('');
+  all('#model-grid .card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectModel(btn.dataset.id);
+      window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    });
+  });
+}
+
+function saveVerdict(patch) {
+  const id = currentModel.id;
+  saved[id] = {...(saved[id] || {}), ...patch};
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch {}
+  renderGrid();
+}
+
+// Event bindings
+$('#view-after').addEventListener('click', () => setView('after', true));
+$('#view-before').addEventListener('click', () => setView('before', true));
+$('#view-compare').addEventListener('click', () => setView('compare', true));
+
+all('#shader-seg button').forEach(b => b.addEventListener('click', () => {
+  currentShade = b.dataset.shade;
+  all('#shader-seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  applyShading(rootGroup);
+}));
+
+$('#btn-in').addEventListener('click', () => { camDist = Math.max(baseDist * 0.35, camDist * 0.82); updateCamera(); });
+$('#btn-out').addEventListener('click', () => { camDist = Math.min(baseDist * 2.8, camDist * 1.22); updateCamera(); });
+$('#btn-reset').addEventListener('click', resetCamera);
+
+all('.filters button').forEach(b => b.addEventListener('click', () => {
+  currentFilter = b.dataset.filter;
+  all('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderGrid();
+}));
+
+all('.verdict-btns button').forEach(b => b.addEventListener('click', () => {
+  const isSame = saved[currentModel.id]?.verdict === b.dataset.verdict;
+  const nextV = isSame ? '' : b.dataset.verdict;
+  all('.verdict-btns button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.verdict === nextV)));
+  saveVerdict({verdict: nextV});
+}));
+$('#m-note').addEventListener('input', e => saveVerdict({note: e.target.value}));
+
+async function copyText(txt, el) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    el.textContent = 'Copied!';
+  } catch {
+    el.textContent = 'Clipboard blocked — copy manually.';
+  }
+}
+$('#copy-one-btn').addEventListener('click', () => {
+  const sv = saved[currentModel.id] || {};
+  const line = `${currentModel.id} (${currentModel.name}): ${sv.verdict || 'No verdict yet'}${sv.note ? ' — ' + sv.note : ''}`;
+  copyText(line, $('#copy-msg'));
+});
+$('#copy-all-btn').addEventListener('click', () => {
+  const lines = MODELS.filter(m => saved[m.id]?.verdict || saved[m.id]?.note).map(m => {
+    const sv = saved[m.id];
+    return `- ${m.id} (${m.name}): ${sv.verdict || 'Note'}${sv.note ? ' — ' + sv.note : ''}`;
+  });
+  const txt = lines.length ? lines.join('\n') : 'No review verdicts logged yet.';
+  copyText(txt, $('#copy-msg'));
+});
+
+// Init from hash
+const initId = (location.hash || '').replace('#', '').toUpperCase();
+renderGrid();
+selectModel(MODELS.some(m => m.id === initId) ? initId : 'W017', false);
+</script>
+</body>
+</html>
