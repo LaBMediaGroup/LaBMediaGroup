@@ -115,7 +115,7 @@ body.wide #view{cursor:default}
 .pg-letters i{display:grid;place-items:center;width:clamp(24px,6vw,75px);aspect-ratio:.82;font:700 clamp(20px,5vw,60px)/1 var(--sans);font-style:normal;color:#151d1c;transition:transform .32s cubic-bezier(.18,.75,.24,1)}
 .pg-letters i:nth-child(1){background:#e6c581;transform:rotate(-9deg)}.pg-letters i:nth-child(2){background:#e47850;transform:translateY(8%) rotate(6deg)}
 .pg-letters i:nth-child(3){background:#e5e0d1;transform:translateY(-7%) rotate(-5deg)}.pg-letters i:nth-child(4){background:#9cbb9a;transform:rotate(9deg)}
-.t-photo:hover .pg-letters i,.t-photo:focus-visible .pg-letters i{transform:translateY(0) rotate(0)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body:not(.wide) .t-photo:hover .pg-letters i,body:not(.wide) .t-photo:focus-visible .pg-letters i{transform:translateY(0) rotate(0)}}
 .pg-wall strong{font:700 clamp(15px,3.5vw,42px)/1 var(--sans);letter-spacing:-.055em;color:#f4eee0}
 .pg-wall small{font:500 clamp(8px,1vw,12px)/1.1 var(--mono);color:#e3d8c3}
 .case-playground .in{max-width:960px}
@@ -295,6 +295,39 @@ body.wide #view{cursor:default}
  .case-playground .endcta{max-width:650px;margin-inline:auto}
 }
 @media(min-width:921px) and (max-width:1039px){.pg-workshop .pg-tools{margin-top:58px;gap:72px}}
+
+
+/* Compact Playground V2.6: two adjacent workspaces; no animation-sized empty corridor. */
+.proj.case-playground .in{max-width:1640px;padding-bottom:calc(38px + var(--sab))}
+.pg-workshop{gap:25px}
+.pg-workshop .pg-tools{margin-top:0;gap:20px}
+.pg-workshop .pg-resident.pg-resident-v24{grid-template-columns:minmax(0,1fr) minmax(0,116px);gap:16px;min-height:105px;align-items:end;padding:6px 0 0}
+.pg-workshop .pg-resident-v24 .pg-den{grid-row:1;grid-column:2;width:116px}
+.pg-workshop .pg-resident-v24 .pg-meet-meta{grid-row:1;grid-column:1;justify-self:end}
+.pg-footer-actions{display:grid;gap:12px}.pg-footer-actions .endcta,.pg-footer-actions .pg-inline-back{margin:0}.pg-footer-actions .pg-inline-back{justify-self:center}
+@media(max-width:360px){.pg-workshop .pg-resident.pg-resident-v24{grid-template-columns:minmax(0,1fr) 105px;gap:10px}.pg-workshop .pg-resident-v24 .pg-den{width:105px}}
+@media(min-width:1040px){
+ .proj.case-playground .in{padding-inline:clamp(26px,2.6vw,44px)}
+ .pg-workshop{--pg-lane:0px;gap:28px;margin-top:32px}
+ .pg-workshop>.pg-intro,.pg-workshop>.pg-tools{width:100%}
+ .pg-workshop>.pg-tools{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px;align-items:stretch}
+ .pg-workshop .pg-tool.pg-golden,.pg-workshop .pg-tool.pg-story{display:flex;flex-direction:column;grid-column:auto;width:100%;min-height:0;justify-self:stretch;border-radius:12px}
+ .pg-workshop .pg-tool.pg-golden .pg-tool-visual,.pg-workshop .pg-tool.pg-story .pg-tool-visual{height:clamp(300px,27vw,402px);min-height:0;order:0;flex:none}
+ .pg-workshop .pg-tool.pg-golden img,.pg-workshop .pg-tool.pg-story img{width:100%;height:100%;aspect-ratio:auto}
+ .pg-workshop .pg-tool.pg-golden img{object-fit:cover}.pg-workshop .pg-tool.pg-story img{object-fit:contain}
+ .pg-workshop .pg-tool-copy{padding:22px 26px;gap:10px;min-height:173px;justify-content:flex-start}
+ .pg-workshop .pg-tool h4,.pg-workshop .pg-story h4{font-size:clamp(30px,3.1vw,41px)}
+ .pg-workshop .pg-tool p{font-size:16px;max-width:46ch}
+ .pg-workshop .pg-tool-open{min-height:44px;margin-top:auto}
+ .pg-workshop .pg-resident.pg-resident-v24{width:min(520px,100%);justify-self:end;grid-template-columns:minmax(0,1fr) 190px;gap:18px;min-height:130px;align-items:end;padding:0}
+ .pg-workshop .pg-resident-v24 .pg-den{width:190px}
+ .pg-workshop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pg-workshop>.pg-intro,.pg-workshop>.pg-tools{grid-column:1/-1}
+ .pg-workshop>.pg-resident.pg-resident-v24{grid-column:2;grid-row:3}
+ .pg-workshop>.pg-footer-actions{grid-column:1;grid-row:3;align-self:center;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}
+ .pg-footer-actions .endcta,.pg-footer-actions .pg-inline-back{margin:0;width:auto;max-width:none}
+
+}
 
 .photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
 .photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
@@ -1309,6 +1342,29 @@ body:has(.cta.inproj) #lab-reload{visibility:hidden}
 body.wide .layer.front .tile.active .tgate,body.wide .layer.front .tile.labelled .tgate{opacity:1;transform:none}
 body.wide .layer.front .tile.active .tcap small,body.wide .layer.front .tile.labelled .tcap small{display:inline;animation:tcapIn .25s ease}
 @keyframes tcapIn{from{opacity:0}to{opacity:1}}
+
+/* Viewfinder wide contact sheet: animate art inside fixed hit rectangles, never the wall itself. */
+body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8edcf;outline-offset:calc(var(--tile-ring,5px)*-1.6)}
+@media(prefers-reduced-motion:no-preference){
+ body.wide #wf .tile .record-tile-face,body.wide #wf .tile .sideways-cast,body.wide #wf .tile .wall-handoff-photo,
+ body.wide #wf .tile [data-wall-handoff=greeting],body.wide #wf .tile [data-wall-handoff=contact],body.wide #wf .tile .handoff-tool-art img{
+  transition:transform .24s cubic-bezier(.2,.7,.25,1);
+ }
+ body.wide #wf .tile.record-tile:is(.hover-react,.key-react) .record-tile-face{transform:translate(-50%,-50%) rotate(10deg) scale(1.035)}
+ body.wide #wf .tile.cast-tile:is(.hover-react,.key-react) .sideways-cast{transform:translateY(-.85%) scale(1.025)}
+ body.wide #wf .tile[data-i="2"]:is(.hover-react,.key-react) .wall-handoff-photo{transform:scale(1.045)}
+ body.wide #wf .tile[data-i="3"]:is(.hover-react,.key-react) .wall-handoff-photo{transform:scale(1.045) rotate(.75deg)}
+ body.wide #wf .tile[data-i="5"]:is(.hover-react,.key-react) .wall-handoff-photo{transform:translate(1%,-1%) scale(1.045)}
+ body.wide #wf .tile.t-hi:is(.hover-react,.key-react) [data-wall-handoff=greeting]{transform:translateY(-4%) rotate(-4deg) scale(1.025)}
+ body.wide #wf .tile.t-say:is(.hover-react,.key-react) [data-wall-handoff=contact]{transform:translateY(-3%) rotate(-3deg) scale(1.03)}
+ body.wide #wf .tile.t-tl:is(.hover-react,.key-react) .handoff-tool-art img:nth-child(1){transform:translate(-4%,-5%) rotate(-5deg)}
+ body.wide #wf .tile.t-tl:is(.hover-react,.key-react) .handoff-tool-art img:nth-child(2){transform:translate(4%,-5%) rotate(5deg)}
+ body.wide #wf .tile.t-photo:is(.hover-react,.key-react) .pg-letters i{transform:translateY(-5%) rotate(0deg)}
+ body.wide #wf .tile.t-photo .pg-letters i:nth-child(2){transition-delay:18ms}
+ body.wide #wf .tile.t-photo .pg-letters i:nth-child(3){transition-delay:36ms}
+ body.wide #wf .tile.t-photo .pg-letters i:nth-child(4){transition-delay:54ms}
+}
+
 /* First-visit viewfinder reveal, contained in the frame. */
 .frame.vf-first i{animation:vfLock .72s cubic-bezier(.2,.9,.2,1) both}
 .frame.vf-first i:nth-child(1){transform-origin:0 0}.frame.vf-first i:nth-child(2){transform-origin:100% 0}
@@ -1477,7 +1533,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
   <div class="znums"><span>24mm</span><span>35</span><span>50mm</span></div>
 </div>
 
-<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="dots" id="dots" role="group" aria-label="Choose a Viewfinder frame"></div>
 <div class="exp">
   <span class="meter">
     <span class="mm" id="m-mm">50mm</span>
@@ -2301,7 +2357,13 @@ function renderWall(x,y,s){
   wf.style.transform=tr;
 }
 
-document.addEventListener('focusin',e=>{const d=e.target.closest&&e.target.closest('#dots button[data-i]');frontTiles.forEach((el,j)=>el.classList.toggle('labelled',!!d&&j===+d.dataset.i))});
+function clearWideReactions(){frontTiles.forEach(e=>e.classList.remove('hover-react','key-react'))}
+function cueWideCast(i){if(reduce||!zoomedOut||isOpen||zooming)return;const cast=wallCasts.get(i);if(!cast||!cast.visible||cast.raf||cast.loading||!cast.played)return;clearTimeout(cast.idle);cast.idle=0;cast.played=false;runCast(cast)}
+document.addEventListener('focusin',e=>{
+  const d=e.target.closest&&e.target.closest('#dots button[data-i]'),key=!!d&&d.matches(':focus-visible')&&zoomedOut&&!isOpen;
+  frontTiles.forEach((el,j)=>{const hit=!!d&&j===+d.dataset.i,enter=key&&hit&&!el.classList.contains('key-react');el.classList.toggle('labelled',hit);el.classList.toggle('key-react',key&&hit);if(enter)cueWideCast(j)});
+});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('#dots button[data-i]'))frontTiles.forEach(el=>el.classList.remove('key-react'))});
 function updateActiveTile(i){
   frontTiles.forEach((el,j)=>el.classList.toggle('active',j===i));
   dotEls.forEach((d,j)=>d.classList.toggle('on',j===i));
@@ -2417,6 +2479,7 @@ function setZoom(out,focusIdx){
     const tg=targetFor(focusIdx);
     ox=tg.x;oy=tg.y;setCurrent(focusIdx,true);
   }
+  clearWideReactions();
   zooming=true;
   zoomedOut=out;
   buzz();
@@ -2566,6 +2629,14 @@ view.addEventListener('pointermove',e=>{
   last={x:e.clientX,y:e.clientY,t:n};
 });
 
+let pendingTouchOpen=null;
+function rememberTouchOpen(e){if(e.pointerType==='touch')pendingTouchOpen={x:e.clientX,y:e.clientY,t:performance.now()}}
+window.addEventListener('pointerdown',()=>{pendingTouchOpen=null},{capture:true,passive:true});
+window.addEventListener('click',e=>{
+  const p=pendingTouchOpen;if(!p)return;pendingTouchOpen=null;
+  if(!e.isTrusted||e.detail===0||e.pointerType&&e.pointerType!=='touch'||performance.now()-p.t>400||Math.hypot(e.clientX-p.x,e.clientY-p.y)>18)return;
+  if(e.target.closest?.('#proj')){e.preventDefault();e.stopImmediatePropagation()}
+},true);
 function onPointerEnd(e){
   pointers.delete(e.pointerId);
   if(pointers.size<2)pinchStart=0;
@@ -2583,7 +2654,7 @@ function onPointerEnd(e){
       if(hit>=0){
         setCurrent(hit,true);
         const tg=targetFor(hit);ox=tg.x;oy=tg.y;
-        openProject(hit,'wide');
+        rememberTouchOpen(e);openProject(hit,'wide');
       }else{
         setZoom(false);
       }
@@ -2594,7 +2665,7 @@ function onPointerEnd(e){
   if(!wasDrag){
     const insideFrame=e.clientX>=F.l&&e.clientX<=F.l+F.w&&e.clientY>=F.t&&e.clientY<=F.t+F.h;
     if(insideFrame){
-      openProject(cur,'wall');
+      rememberTouchOpen(e);openProject(cur,'wall');
     }else{
       const hit=hitTileAt(e.clientX,e.clientY);
       if(hit>=0&&hit!==cur)goto(hit);
@@ -2631,12 +2702,13 @@ view.addEventListener('pointercancel',onPointerEnd);
 
 // desktop trackpad pinch support
 view.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||!zoomedOut||isOpen)return;
+  if(e.pointerType!=='mouse'||!zoomedOut||isOpen||zooming){frontTiles.forEach(el=>el.classList.remove('hover-react'));return}
   let hit=-1;
   frontTiles.forEach((el,j)=>{const r=el.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)hit=j});
-  frontTiles.forEach((el,j)=>el.classList.toggle('labelled',j===hit));
+  frontTiles.forEach((el,j)=>{const on=j===hit,enter=on&&!el.classList.contains('hover-react');el.classList.toggle('labelled',on||el.classList.contains('key-react'));el.classList.toggle('hover-react',on);if(enter)cueWideCast(j)});
 });
-view.addEventListener('pointerleave',()=>frontTiles.forEach(el=>el.classList.remove('labelled')));
+view.addEventListener('pointerleave',()=>frontTiles.forEach(el=>{el.classList.remove('hover-react');if(!el.classList.contains('key-react'))el.classList.remove('labelled')}));
+view.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')clearWideReactions()},{passive:true});
 view.addEventListener('wheel',e=>{
   if(isOpen||zooming||!e.ctrlKey)return;
   e.preventDefault();
@@ -2773,7 +2845,7 @@ function playgroundCharacterSVG(){
 function playgroundHTML(){
   return `<section class="showcase pg pg-workshop" aria-label="Creative playground">
     <canvas class="pg-roamer" aria-hidden="true" hidden></canvas>
-    <div class="pg-intro"><h3>Try the tools.</h3><p>Two creative workspaces, built at LaB.</p></div>
+    <div class="pg-intro"><h3>Try the tools.</h3></div>
 
     <div class="pg-tools">
       <a class="pg-tool pg-golden" href="/light-loft/" data-pg-tool="light-loft"><div class="pg-tool-visual"><img src="/a/playground/light-loft.jpg" alt="The Light Loft, a 3D studio with a big window, a camera and a portrait on a stand" width="780" height="510" loading="lazy" decoding="async"></div><div class="pg-tool-copy"><span class="pg-tool-kicker">New: light a room</span><h4>The Light Loft</h4><p>Experiment with window sunlight, studio lamps and the camera in one room.</p><span class="pg-tool-open">Open the Light Loft <span aria-hidden="true">↗</span></span></div></a>
@@ -2797,6 +2869,7 @@ function playgroundHTML(){
       <p class="pg-model-distinction">The new character design is the basis for his Playground animations. A new 3D model and rig are still to come. The recorded world uses his original Blender character.</p>
       <a class="pg-replay" href="explore.html?live=">Explore the recorded world <span aria-hidden="true">↗</span></a><p class="pg-replay-mode">Replay only. This does not contact the live brain or start a conversation.</p></div></dialog>
     </section>
+    <div class="pg-footer-actions"><button type="button" class="endcta" data-goto="say">Tell me about your project →</button><button type="button" class="pg-inline-back">← Back to Viewfinder</button></div>
   </section>`;
 }
 function startPlayground(){
@@ -2815,7 +2888,7 @@ function startPlayground(){
   dialog.addEventListener('close',()=>{meetClosing=false;if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
   if(history.state?.labcoonMeet)openMeet(false);
   pin.querySelector('.pg-inline-back')?.addEventListener('click',()=>closeProject());
-  import('/a/playground/labcoon-v25/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
+  import('/a/playground/labcoon-v26/actor.mjs').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startActor(resident,proj)}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 // The source artwork is not redrawn. CSS/SVG isolate parts of the existing
@@ -3752,8 +3825,8 @@ function paintProject(p){
     `${p.facts.length?`<div class="facts">${p.facts.map((f,k)=>`<div style="--i:${k}">${fact(f)}</div>`).join('')}</div>`:''}`+
     `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
-    `${p.k==='say'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`+
-    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='playground'?'<button type="button" class="pg-inline-back">← Back to Viewfinder</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':'');
+    `${p.k==='say'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Tell me about your project →</button>'}`+
+    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':'');
   if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
   cta.classList.toggle('away',p.k==='say');
@@ -3953,6 +4026,7 @@ function beatDelay(p){return Math.round(WALL_BEATS[p.k].ms*.68)}
 
 function openProject(idx,src,restore=null){
   if(isOpen||closingProject)return;
+  clearWideReactions();
   const tileData=byK(ORDER[idx]);
   const p=restore?.key&&byK(restore.key)|| (tileData.same?byK(tileData.same):tileData);
   if(p.k==='3d'&&!restore){location.assign('/newsroom/');return}
