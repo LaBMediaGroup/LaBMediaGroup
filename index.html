@@ -341,6 +341,11 @@ body.wide #view{cursor:default}
 .handoff-layer{position:fixed;inset:0;z-index:29;pointer-events:none}
 .handoff-layer>:first-child{display:block;position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 .wall-handoff-hidden{visibility:hidden!important}
+.player.arriving{background:transparent}.player.arriving video{opacity:0!important;transition:none}
+/* A page closes back into its own tile, so the art it came from is what you see land. */
+.tile-morph{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
+.tile-morph>.tile{left:0!important;top:0!important;margin:0;transform-origin:0 0;transition:none}
+.tile-morph .tcap,.tile-morph .tgate{display:none}
 .proj .player .case-handoff-photo,.proj.open .player .case-handoff-photo{transform:none;transition:none}
 .case-hi-title .about-hi-glyph{display:inline-block;vertical-align:middle;margin-right:.17em;font:italic .6em/1 var(--serif);text-transform:none;letter-spacing:-.065em}
 .case-say-title .say-hi-glyph{display:inline-block;font-family:var(--serif);font-style:italic;font-size:.82em;font-weight:500;letter-spacing:-.055em;text-transform:none}
@@ -1466,6 +1471,7 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
 .case-ab .art-colors .art-chromatic.mint{--panel:clamp(0,calc(var(--arrival,0)*3 - 1.24),1)}
 .case-ab .art-colors{background:transparent}.case-ab .art-colors .art-source-label{opacity:clamp(0,calc((var(--arrival,0) - .7)*3.34),1)}
 .case-ab .brass-art-credits{margin-top:0}
+.case-ab .endcta{background:#f6eedc;color:#193d35}
 @media(max-width:849px){
  .case-ab .art-tree .art-world,.case-ab .art-birds .art-bird-world{clip-path:inset(0 0 calc(44% * var(--chapter,0)) 0);transform:translate3d(0,calc(-14vh * var(--chapter,0)),0) scale(1.06)}
  .case-ab .art-process-panel,.case-ab .art-birds .art-process-panel,.case-ab .art-falls .art-process-panel{inset:53% 0 0;justify-content:flex-start;padding:18px 22px 72px;gap:8px;transform:translate3d(0,calc((1 - var(--chapter,0))*100%),0)}
@@ -2107,17 +2113,18 @@ function paintSideways(c,media,now,exit=null){
 }
 function exitSideways(s,done){
   if(!s?.media||reduce||!s.target.isConnected)return false;
-  const still=Number(s.target.dataset.sceneFrame)||0;let start=null;
+  const still=Number(s.target.dataset.sceneFrame)||0;let start=null,called=false;
   const frame=now=>{
     castExit=0;
     if(!isOpen)return;
-    if(!s.target.isConnected){done();return}
+    if(!s.target.isConnected){if(!called)done();return}
     if(start===null)start=now;
     const t=Math.min(1,(now-start)/1060);
     paintSideways(s.inks[0],s.media,still,t);
     s.canvas[0].dataset.castExit=t.toFixed(2);
     for(let i=1;i<s.inks.length;i++){s.inks[i].drawImage(s.canvas[0],0,0);s.canvas[i].dataset.castExit=t.toFixed(2)}
-    if(t<1)castExit=requestAnimationFrame(frame);else done();
+    if(t>=.74&&!called){called=true;done()}
+    if(t<1)castExit=requestAnimationFrame(frame);
   };
   castExit=requestAnimationFrame(frame);return true;
 }
@@ -2957,7 +2964,7 @@ const brassFoliage=(name,view,id,source,key,shape)=>`<svg class="${name}" aria-h
 const brassGreen=(name,id)=>brassFoliage(name,'126 24 121 303',id,'a/brass-art-highlights.jpg','-.7 2.7 -1.8 0 -.07','M204 305 Q196 298 190 292 Q182 308 178 323 L173 322 Q175 300 190 293 L184 286 Q157 278 143 259 Q135 241 134 216 Q147 237 161 242 Q146 221 141 198 Q132 166 133 139 L132 43 Q144 60 148 84 L149 109 Q153 70 164 52 Q164 90 155 123 Q166 108 169 104 Q165 138 153 162 Q164 157 168 153 Q166 178 158 204 Q170 194 177 190 Q174 221 192 247 Q190 203 190 166 Q194 135 198 93 L198 55 Q208 46 211 38 Q208 70 207 78 Q216 50 240 34 Q228 68 219 99 Q225 92 235 96 Q222 126 212 145 Q226 131 230 126 Q229 157 211 181 Q207 191 205 201 Q219 183 229 170 L234 181 Q219 202 207 231 Q223 218 232 215 L237 218 Q222 248 209 261 Q213 281 216 294 Z');
 const brassCrimson=(name,id)=>brassFoliage(name,'205 20 563 412',id,'a/brass-painted-foliage.webp','2.9 -4.9 0 0 .73','M293 432 Q289 394 283 351 C273 319 257 288 239 267 Q225 249 208 240 Q219 239 237 250 C255 263 275 290 287 311 Q281 252 265 222 C253 195 239 176 235 153 Q223 116 238 88 L252 76 Q268 105 273 137 Q271 170 267 183 Q284 232 293 276 Q299 225 326 183 C351 145 355 92 385 58 Q421 21 458 29 Q490 32 511 50 Q483 42 462 56 C440 84 419 131 391 171 C360 215 328 263 307 329 Q340 275 374 234 C419 188 483 158 542 134 Q603 108 674 129 Q633 138 597 158 Q558 186 514 202 C417 239 353 296 311 377 Q330 339 369 315 C416 290 464 300 501 328 Q528 348 551 371 Q526 333 513 296 C497 261 506 231 536 204 Q548 194 560 184 Q565 210 598 231 Q636 258 641 315 Q640 354 622 374 Q657 322 684 309 Q723 285 768 314 L768 432 Z');
 function brassArrivalHTML(){return `<div class="brass-arrival" aria-hidden="true">${brassGreen('brass-arrival-west','arrivalWestKey')}${brassCrimson('brass-arrival-east','arrivalEastKey')}</div>`}
-function brassForestFilm(p,f){return `<figure class="brass-film-opening"><div class="brass-film-stage">${filmCard(p.film,p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}</div><figcaption class="brass-film-credit">Artwork and story by Anthony Brass. Film by LaB Media.</figcaption></figure>`}
+function brassForestFilm(p,f){return `<figure class="brass-film-opening"><div class="brass-film-stage">${filmCard(p.film,p.wall||p.img,`${p.filmTitle||'Watch the film'} · ${f.dur}`)}</div><figcaption class="brass-film-credit">Artwork and story by Anthony Brass. Film by LaB Media.</figcaption></figure>`}
 function brassEditorialHTML(p,f){return `<div class="showcase brass-editorial">
   ${brassForestFilm(p,f)}
   <section class="brass-journey" aria-label="A journey through Anthony Brass’s artwork">
@@ -2997,7 +3004,7 @@ function runBrassArt(){
 function mozEditorialHTML(p,f){
   return `<div class="showcase moz-editorial" aria-label="MOZ Interiors film showcase">
     <figure class="moz-opening">
-      ${filmCard(p.film,p.img,`Watch the film · ${f.dur}`)}
+      ${filmCard(p.film,p.wall||p.img,`Watch the film · ${f.dur}`)}
       <figcaption class="moz-caption"><span>MOZ Interiors · Film by LaB Media</span><span>July 2024 · 6:02</span></figcaption>
     </figure>
     <section class="moz-space" aria-label="A view across the living space">
@@ -4059,6 +4066,7 @@ function playWallBeat(p,origins){
     const ghost=wb.querySelector('[data-i="'+openIdx+'"] [data-wall-handoff="'+node.dataset.wallHandoff+'"]');
     ghost?.classList.add('wall-handoff-hidden');
     dest.classList.add('wall-handoff-hidden');
+    const landing=dest.closest('.player');landing?.classList.add('arriving');
     const clip=(l,t,r,d,radius)=>'inset('+[Math.max(0,t),Math.max(0,innerWidth-r),Math.max(0,innerHeight-d),Math.max(0,l)].map(x=>x+'px').join(' ')+' round '+radius+'px)';
     const startClip=clip(visible.left,visible.top,visible.right,visible.bottom,p.k==='tl'?5:3);
     const box=dest.closest('.player,.scr,.scene-monitor')||dest;
@@ -4084,7 +4092,7 @@ function playWallBeat(p,origins){
     function finish(){
       if(cleared)return;cleared=true;
       layer.remove();mover.cancel();matte?.cancel();
-      node.classList.remove('wall-handoff-hidden');ghost?.classList.remove('wall-handoff-hidden');dest.classList.remove('wall-handoff-hidden');
+      node.classList.remove('wall-handoff-hidden');ghost?.classList.remove('wall-handoff-hidden');dest.classList.remove('wall-handoff-hidden');landing?.classList.remove('arriving');
       window.removeEventListener('resize',finish);proj.removeEventListener('scroll',cancelOnScroll);
     }
     function cancelOnScroll(){if(Math.abs(proj.scrollTop)>2)finish()}
@@ -4106,6 +4114,35 @@ function playWallBeat(p,origins){
     label?.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,delay:beatDelay(p),fill:'backwards'});
   }
   return flights;
+}
+// Full-screen page <-> its tile. The tile is copied, so the wall itself never moves.
+function tileMorph(idx,src,opening,opts){
+  const tile=frontTiles[idx];
+  if(reduce||src==='cta'||!tile||typeof Element.prototype.animate!=='function')return null;
+  const r=tile.getBoundingClientRect();if(!r.width||!tile.offsetWidth)return null;
+  const layer=document.createElement('div'),copy=tile.cloneNode(true),base=r.width/tile.offsetWidth;
+  layer.className='tile-morph';layer.style.background=getComputedStyle(tile).backgroundColor;layer.setAttribute('aria-hidden','true');
+  copy.classList.remove('hover-react','key-react');
+  copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  copy.querySelectorAll('.wall-handoff-hidden').forEach(e=>e.classList.remove('wall-handoff-hidden'));
+  const was=tile.querySelectorAll('canvas,video');
+  copy.querySelectorAll('canvas,video').forEach((e,i)=>{
+    const from=was[i],still=document.createElement('canvas');
+    still.className=e.className;still.style.cssText=e.style.cssText;
+    still.width=from.videoWidth||from.width||1;still.height=from.videoHeight||from.height||1;
+    const cast=wallCasts.get(idx),ink=still.getContext('2d');
+    // Al and Joe walked out to open the page; put them back in their resting pose.
+    try{cast?.media?paintSideways(ink,cast.media,0,0):ink.drawImage(from,0,0,still.width,still.height)}catch(_){}
+    e.replaceWith(still);
+  });
+  const k=Math.max(innerWidth/r.width,innerHeight/r.height),full='inset(0px 0px 0px 0px round 0px)',small=clipForSource(src,idx);
+  const at=(x,y,z)=>({transform:`translate3d(${x}px,${y}px,0) scale(${z})`});
+  const big=at((innerWidth-r.width*k)/2,(innerHeight-r.height*k)/2,base*k),home=at(r.left,r.top,base);
+  layer.append(copy);document.body.append(layer);
+  copy.animate(opening?[home,big]:[big,home],opts);
+  layer.animate(opening?[{clipPath:small},{clipPath:full}]:[{clipPath:full},{clipPath:small}],opts);
+  layer.animate(opening?[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.62},{opacity:0}]:[{opacity:0},{opacity:1,offset:.42},{opacity:1}],{...opts,easing:'linear'});
+  return layer;
 }
 function beatDelay(p){return Math.round(WALL_BEATS[p.k].ms*.68)}
 
@@ -4157,7 +4194,9 @@ function openProject(idx,src,restore=null){
     }
     if(carried){
       backb.classList.add('visible');pscrim.classList.add('visible');
-      proj.animate([{opacity:0},{opacity:1}],{duration:p.k==='3d'?390:310,easing:'cubic-bezier(.35,.1,.2,1)'});
+      proj.animate([{opacity:0},{opacity:1}],{duration:p.k==='3d'?390:240,easing:'cubic-bezier(.35,.1,.2,1)'});
+      [...pin.children].filter(e=>e.matches('h2,.meta,.line')&&!e.querySelector('.wall-handoff-hidden')).forEach((e,n)=>
+        e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,delay:190+n*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
       return;
     }
     if(p.k==='say'){
@@ -4178,7 +4217,9 @@ function openProject(idx,src,restore=null){
       [{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],
       {duration:540,easing:RACK_EASE,fill:'forwards'}
     );
-    pin.animate(
+    const morph=tileMorph(idx,src,true,{duration:540,easing:RACK_EASE,fill:'forwards'});
+    if(morph){setTimeout(()=>morph.remove(),560);cleanups.push(()=>morph.remove())}
+    else pin.animate(
       [{opacity:0,transform:'translateY(16px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'blur(0)'}],
       {duration:500,delay:90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}
     );
@@ -4235,10 +4276,11 @@ function closeProject(fromHistory=false){
   if(reduce||!proj.classList.contains('open')){done();return}
   const to=clipForSource(openedFrom,openIdx);
   proj.getAnimations().forEach(a=>a.cancel());
+  const morph=tileMorph(openIdx,openedFrom,false,{duration:480,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
   proj.animate(
     [{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:to}],
-    {duration:440,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}
-  ).onfinish=done;
+    {duration:480,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}
+  ).onfinish=()=>{done();morph?.remove()};
 }
 
 backb.addEventListener('click',closeProject);
