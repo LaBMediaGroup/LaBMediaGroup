@@ -11,7 +11,7 @@
 <link rel="icon" href="../golden-hour-loft/assets/mark.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
-<link rel="stylesheet" href="loft.css?v=20261223c">
+<link rel="stylesheet" href="loft.css?v=20261223d">
 <script type="importmap">{"imports":{"three":"../studio/vendor/three/three.module.js","three/addons/":"../studio/vendor/three/addons/"}}</script>
 <script src="sun-calc.js"></script>
 </head>
@@ -53,7 +53,7 @@
   <div class="acts"><a id="save" class="btn hot" download="light-loft.jpg">Save picture</a><button id="use" class="btn">Use this light</button><button id="link" class="btn">Copy link</button><button id="shut" class="btn">Close</button></div></dialog>
 <dialog id="day-planner" aria-labelledby="day-plan-title"><div class="day-plan-head"><div><p>Plan the real sunlight</p><h2 id="day-plan-title">Date &amp; light windows</h2></div><button type="button" id="day-plan-close" class="btn" aria-label="Close day planner">×</button></div>
 <div class="day-plan-fields"><label for="plan-date">Shoot date<input type="date" id="plan-date" min="2000-01-01" max="2099-12-31"></label><label for="plan-time">Local time<input type="time" id="plan-time" step="60"></label><label for="plan-location">Location<select id="plan-location"><option value="shelby">Shelby Township, MI</option><option value="detroit">Detroit, MI</option></select></label><label for="plan-outside">Outdoor scene<select id="plan-outside"><option value="auto">Follow date</option><option value="fall">Fall / no snow</option><option value="snow">Snow</option></select></label></div>
-<p class="ph day-plan-rises" id="plan-sun"></p><p class="day-plan-rises" id="plan-rises"></p><div id="plan-windows" class="day-plan-windows" role="group" aria-label="Jump to a solar light window"></div>
+<p class="day-plan-rises" id="plan-rises"></p><p class="ph plan-tip">Tap a time to jump to that light. Times are estimates.</p><div id="plan-windows" class="day-plan-windows" role="group" aria-label="Jump to a solar light window"></div>
 <p class="day-plan-note">Tap a window to move the real loft sunlight to its midpoint. Times are local Michigan estimates from the existing solar calculator; clear, overcast, and snow are visual scenarios, not a weather forecast. Window direction changes which sunlight actually reaches the loft.</p>
 </dialog>
 <dialog id="face-dialog" aria-labelledby="face-title"><div class="day-plan-head"><div><p>Light direction</p><h2 id="face-title">Window compass</h2></div><button type="button" id="face-close" class="btn" aria-label="Close window compass">×</button></div>
@@ -65,6 +65,6 @@
 <button id="cred" class="cred">Credits</button>
 <div id="load"><div><p>The Light Loft</p><i><b id="bar"></b></i><span id="lmsg">Opening the blinds</span></div></div>
 <noscript><p style="position:fixed;inset:40% 20px auto;color:#efe9de">This room needs JavaScript. The <a style="color:inherit" href="/sun.html">sun planner</a> and <a style="color:inherit" href="/room-light.html">room light guide</a> have the same ideas in words and pictures.</p></noscript>
-<script type="module" src="main.js?v=20261223c"></script>
+<script type="module" src="main.js?v=20261223d"></script>
 </body>
 </html>

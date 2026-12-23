@@ -45,8 +45,7 @@ function paintDayPlan(){
  const d=realDay(),loc=PLACES[S.place]||PLACES.shelby;
  $('#plan-date').value=S.date;$('#plan-time').value=exactTime(S.min);$('#plan-location').value=S.place;$('#plan-outside').value=S.outside;
  $('#plan-rises').textContent=d?loc.name+' · Sunrise '+solarFmt.format(d.sunrise)+' · Sunset '+solarFmt.format(d.sunset):'Sunrise and sunset unavailable for this date.';
- $('#plan-sun').textContent=$('#sun-position').textContent;
- $('#plan-windows').innerHTML=phases.map((p,i)=>`<button type="button" data-phase="${i}" ${d&&d[p.start]&&d[p.end]?'':'disabled'}><span>${p.name}</span><strong>${phaseRange(d,p)}</strong><small>${d&&d[p.start]&&d[p.end]?Math.round((d[p.end]-d[p.start])/60000)+' min · jump to midpoint':'Unavailable'}</small></button>`).join('');
+ $('#plan-windows').innerHTML=phases.map((p,i)=>`<button type="button" data-phase="${i}" ${d&&d[p.start]&&d[p.end]?'':'disabled'}><span>${p.name}</span><strong>${phaseRange(d,p).replace(/\s([AP]M)(?=.*\1)/,'<i> $1</i>')}</strong><small>${d&&d[p.start]&&d[p.end]?Math.round((d[p.end]-d[p.start])/60000)+' min<i> · jump to midpoint</i>':'Unavailable'}</small></button>`).join('');
 }
 const exactTime=m=>{m=Math.round(m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const direction=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(a/45)%8];
@@ -288,7 +287,7 @@ function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').inne
   E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec,tab};
   try{await E.init()}catch(x){console.error(x);return fail()}
   E.wake=run;C.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#load').classList.remove('off');$('#lmsg').innerHTML='The room fell asleep. <a href="">Open it again</a>'});
-  const home=()=>{const ph=phone();$('#hint').textContent=ph?'Slide the sun to change the light. Drag the room to look around.':'Drag to look around. Choose Daylight or Studio below to light the same room.';
+  const home=()=>{const ph=phone();$('#plan-location').options[0].text=ph?'Shelby Twp, MI':'Shelby Township, MI';$('#hint').textContent=ph?'Slide the sun to change the light. Drag the room to look around.':'Drag to look around. Choose Daylight or Studio below to light the same room.';
     if(ph){$('.face-visual').after($('#face-main'));$('.day-plan-fields').after($('#dates'));$('#setups-panel').append($('#cred'))}else{$('.window-strip').insertBefore($('#face-main'),$('#face-detail'));$('.when').prepend($('#dates'));body.insertBefore($('#cred'),$('#load'))}};
   const ro=()=>{home();phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};
   tab('sun');E.apply(S);view(s?'shot':'room');Object.assign(E.orbit,phone()?{x:-.9,dist:6.6}:{});ro();go();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(ro,80)}).observe($('#stage'));addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(ro,80)});
