@@ -1227,8 +1227,38 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
   68%{transform:translateX(-5%) scale(.94,1.05)}
   82%{transform:translateX(6%) scale(1.07,.95)}
 }
-.ssa-case-beat{margin:22px 0 0;padding:14px 0;border-top:1px solid #3333;font-size:16px}
-.ssa-case-beat b{background:#ffcb55;padding:1px 5px}
+/* Al and Joe's own pencil rules the list once it lands. */
+.case-sw .facts{position:relative;border-top:0}
+.case-sw .facts>div{position:relative;border-bottom-color:#17181c26}
+.case-sw .facts>div:first-child:before{content:"";position:absolute;inset:0 0 auto;border-top:1px solid #17181c26}
+.sw-rule{position:absolute;left:0;bottom:-4px;width:100%;height:7px;overflow:visible;clip-path:inset(-3px 100% -3px 0);pointer-events:none}
+.sw-rule path{fill:none;stroke:#17181c;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sw-pen{position:absolute;z-index:4;left:0;top:0;width:22px;height:auto;transform-origin:20.6% 97.7%;opacity:0;pointer-events:none;will-change:transform}
+.case-sw .facts b{transition:color .15s}
+@media(hover:hover){.case-sw .facts>div:hover b{color:#c23b20}}
+.sw-inline-back{display:block;margin:20px auto 0;min-height:48px;padding:12px 24px;background:transparent;color:#17181c;border:2px solid #17181c;border-radius:999px;font:700 15px/1.3 var(--sans);cursor:pointer}
+.sw-inline-back:focus-visible{outline:3px solid #1689b2;outline-offset:3px}
+body:has(.proj.case-sw.open) #backb{visibility:hidden!important;pointer-events:none!important}
+body:has(.proj.case-sw.open) #pscrim{display:none!important}
+.case-sw .in{padding-bottom:calc(48px + var(--sab))}
+@media(min-width:1000px){
+ .sw-pen{width:29px}
+ .case-sw .in{--col:min(max(725px,25vw),62svh,(100vw - 144px - clamp(44px,4.6vw,130px))/2);max-width:none;padding-block:calc(18px + var(--sat)) calc(20px + var(--sab));display:grid;grid-template-columns:var(--col) var(--col);column-gap:clamp(44px,4.6vw,130px);justify-content:center;grid-template-rows:auto auto auto auto 1fr auto auto auto}
+ .case-sw .grab,.case-sw .case-sw-title,.case-sw .endcta,.case-sw .sw-inline-back{grid-column:1/-1}
+ .case-sw .grab{margin-bottom:10px}
+ .case-sw .ssa-case-sign{width:min(max(1050px,36vw),82svh,100%);max-width:none;margin-inline:auto}
+ .case-sw .showcase{grid-column:1;grid-row:3/7;margin:26px 0 0;max-width:none}
+ .case-sw .sideways-mini{height:100%;box-sizing:border-box}
+ .case-sw .meta{grid-column:2;grid-row:3;margin:26px 0 0}
+ .case-sw .line{grid-column:2;grid-row:4;margin-top:14px;max-width:none;font-size:clamp(20px,calc(var(--col)*.0385),34px);line-height:1.3;text-wrap:balance}
+ .case-sw .facts{grid-column:2;grid-row:5;max-width:none;margin-top:18px;display:flex;flex-direction:column}
+ .case-sw .facts>div{flex:1;align-items:center;padding:8px 0}
+ .case-sw .facts b{font-size:clamp(17px,calc(var(--col)*.029),25px)}
+ .case-sw .facts span{font-size:clamp(12px,calc(var(--col)*.0185),16px);max-width:none}
+ .case-sw .go{grid-column:2;grid-row:6;justify-self:start;margin:20px 0 4px;font-size:clamp(16px,calc(var(--col)*.0255),21px)}
+ .case-sw .endcta{grid-row:7;width:min(100%,650px);justify-self:center;margin-top:26px}
+ .case-sw .sw-inline-back{grid-row:8;margin-top:14px}
+}
 /* Anthony Brass: woodland foreground, actual painted leaves from LaB Media's
    film still. No separate artwork selector, controls or invented illustrations. */
 .proj.case-ab{background:radial-gradient(ellipse at 70% 180px,#317b69 0%,#245f52 36%,#193d35 83%);color:#f6eedc}
@@ -2195,6 +2225,41 @@ function paintSidewaysReel(c,media,t,reaction=null){
   }
   c.save();c.translate(...p);c.rotate(angle);c.drawImage(pencil,-ph*131/440,-ph/2,ph*131/220,ph);c.restore();
 }
+// The pencil that lands in the reel leaves the stage and rules the list, one line there, one line back.
+function wireSidewaysList(s,gesture){
+  const list=pin.querySelector('.case-sw .facts')||pin.querySelector('.facts');if(!list)return;
+  const rows=[...list.children];
+  rows.forEach((r,k)=>r.insertAdjacentHTML('beforeend',`<svg class="sw-rule" viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><path d="${['M2 4C180 1 320 6 520 3S860 5 998 3','M2 3C240 6 380 1 610 4S900 2 998 4','M2 4C120 5 360 2 480 4S820 1 998 3'][k%3]}"/></svg>`));
+  const rules=rows.map(r=>r.lastElementChild),cut=(k,f)=>rules[k].style.clipPath=k%2?`inset(-3px 0 -3px ${(100-f*100).toFixed(1)}%)`:`inset(-3px ${(100-f*100).toFixed(1)}% -3px 0)`;
+  if(reduce){rules.forEach((_,k)=>cut(k,1));return}
+  const pen=new Image();pen.src='a/ssa-pencil-prop.webp';pen.alt='';pen.className='sw-pen';list.append(pen);
+  const RULE=.3,TURN=.1,FLY=.5;let raf=0,seen=false,due=false,rest=-1;
+  const y=k=>rows[k].offsetTop+rows[k].offsetHeight,W=()=>list.clientWidth,end=k=>k%2?0:W();
+  const put=(x,y,a)=>{pen.style.opacity=1;pen.style.transform=`translate(${(x-pen.offsetWidth*.206).toFixed(1)}px,${(y-pen.offsetHeight*.977).toFixed(1)}px) rotate(${a.toFixed(1)}deg)`};
+  const line=(k,f)=>{cut(k,f);put(k%2?W()*(1-f):W()*f,y(k)+Math.sin(f*17)*1.4,Math.sin(f*26)*5)};
+  const run=(length,paint,done)=>{cancelAnimationFrame(raf);let from=null;const step=n=>{raf=0;if(!pen.isConnected)return;if(from===null)from=n;const t=Math.min(length,(n-from)/1000);paint(t);if(t<length)raf=requestAnimationFrame(step);else done?.()};raf=requestAnimationFrame(step)};
+  const settle=k=>{rest=k;const out=proj.clientWidth<1000?3:17;put(k%2?-out:W()+out,y(k),0)};
+  const start=()=>{
+    if(!due||!seen)return;due=false;
+    const a=list.getBoundingClientRect(),b=s.target.getBoundingClientRect(),dock=[b.left+b.width*.448-a.left,b.top+b.height*.67-a.top],near=b.bottom>0&&b.right<a.left+4,from=near?dock:[-30,-70];
+    run(FLY+rows.length*(RULE+TURN),t=>{
+      if(t<FLY){const f=easeCast(t/FLY);put(from[0]*(1-f),from[1]+(y(0)-from[1])*f-4*f*(1-f)*70,near?-360*(1-f):-40*(1-f));return}
+      const q=(t-FLY)/(RULE+TURN),k=Math.min(rows.length-1,Math.floor(q)),f=(q-k)*(RULE+TURN);
+      for(let i=0;i<k;i++)cut(i,1);
+      if(f<=RULE)line(k,easeCast(f/RULE));
+      else if(k<rows.length-1){cut(k,1);const g=(f-RULE)/TURN;put(end(k),y(k)+(y(k+1)-y(k))*g,8*Math.sin(g*Math.PI))}
+      else line(k,1);
+    },()=>settle(rows.length-1))};
+  s.rule=()=>{due=true;start()};
+  s.unrule=()=>{cancelAnimationFrame(raf);due=false;rest=-1;pen.style.opacity=0;rules.forEach((_,k)=>cut(k,0))};
+  // point at a line: the pencil goes over it again and one of them reacts
+  const again=k=>{if(rest<0)return;const [px,py]=[end(rest),y(rest)],sx=k%2?W():0;gesture(/Joe/.test(rows[k].textContent)||k%2===0?'joe':'al');
+    run(.16+RULE,t=>{if(t<.16){const f=t/.16;put(px+(sx-px)*f,py+(y(k)-py)*f-10*Math.sin(f*Math.PI),0)}else line(k,easeCast((t-.16)/RULE))},()=>settle(k))};
+  rows.forEach((r,k)=>{r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')again(k)});r.addEventListener('click',e=>{if(!e.target.closest('a'))again(k)})});
+  const eye=new IntersectionObserver(es=>{seen=es[0].isIntersecting;start()},{root:proj,threshold:.35});eye.observe(list);
+  const fit=()=>{if(rest>=0&&!raf)settle(rest)};window.addEventListener('resize',fit,{passive:true});
+  s.stopRule=()=>{cancelAnimationFrame(raf);eye.disconnect();window.removeEventListener('resize',fit)};
+}
 function wireSidewaysReel(s){
   const box=s.target.closest('.sideways-mini');
   const slot=box.querySelector('.sw-reel-slot');
@@ -2218,11 +2283,12 @@ function wireSidewaysReel(s){
     s.reactionRaf=requestAnimationFrame(frame);
   }
   actors.forEach(b=>b.addEventListener('click',()=>gesture(b.dataset.castActor)));
+  wireSidewaysList(s,gesture);
   replay.addEventListener('click',()=>{
     if(!s.armed){s.arm();return}
     if(reduce){s.land();return}
     castEnd(s);clearTimeout(s.fallbackTimer);
-    s.landed=false;s.caught=false;s.played=false;resetActors();
+    s.landed=false;s.caught=false;s.played=false;resetActors();s.unrule?.();
     box.classList.remove('reel-landed','reel-fallback','reel-player-ready');
     if(s.player){s.player.tabIndex=-1;s.player.contentWindow?.postMessage({method:'pause'},reelOrigin)}
     status.textContent='Watch Joe bring Al the pencil.';
@@ -2254,7 +2320,7 @@ function wireSidewaysReel(s){
     slot.append(player);
     s.land=()=>{
       if(s.landed)return;
-      s.landed=true;box.classList.add('reel-landed');resetActors();status.textContent=reduce?'The reel is ready.':'They made it. Tap Joe or Al for a reaction, or replay the pencil toss.';
+      s.landed=true;box.classList.add('reel-landed');resetActors();s.rule?.();status.textContent=reduce?'The reel is ready.':'They made it. Tap Joe or Al for a reaction, or replay the pencil toss.';
       if(s.ready)showPlayer();
       else s.fallbackTimer=setTimeout(()=>{if(!s.ready&&box.isConnected)box.classList.add('reel-fallback')},950);
     };
@@ -2268,7 +2334,7 @@ function castEnd(s){
   if(s&&s.idle){clearTimeout(s.idle);s.idle=0;if(s.wall)s.played=false}
 }
 function dropCast(s){
-  if(!s)return;castEnd(s);clearTimeout(s.fallbackTimer);castObserver.unobserve(s.target);tileScenes.delete(s.target);
+  if(!s)return;castEnd(s);s.stopRule?.();clearTimeout(s.fallbackTimer);castObserver.unobserve(s.target);tileScenes.delete(s.target);
   if(s.onMessage)window.removeEventListener('message',s.onMessage);
   if(s.player)s.player.remove();
 }
@@ -2323,6 +2389,8 @@ function watchCast(canvas,wall){
   if(!canvas.length)return null;
   const target=canvas[0];
   const s={target,canvas,wall,inks:canvas.map(el=>el.getContext('2d')),visible:false,raf:0,played:false,loading:false};
+  // the page's stage is big on a wide window: same drawing, twice the pixels
+  if(!wall)s.inks.forEach((c,i)=>{const k=canvas[i].width/stageW;c.setTransform(k,0,0,k,0,0)});
   tileScenes.set(target,s);castObserver.observe(target);
   if(!wall)wireSidewaysReel(s);
   return s;
@@ -3114,7 +3182,7 @@ function topShowcaseHTML(p){
     return `<div class="showcase">
       <figure class="sideways-mini" aria-label="Al and Joe’s pencil toss into the Sideways Studio reel">
         <div class="sideways-stage">
-          <canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>
+          <canvas class="sideways-cast" width="1200" height="984" aria-hidden="true"></canvas>
           <div class="cast-hit-actions"><button type="button" class="cast-hit" data-cast-actor="joe" aria-label="Ask Joe for a reaction" disabled><span>Joe</span></button><button type="button" class="cast-hit" data-cast-actor="al" aria-label="Ask Al for a reaction" disabled><span>Al</span></button></div>
           <div class="sw-reel-slot"><a class="sw-reel-preview" href="https://vimeo.com/938684872" target="_blank" rel="noopener"><img src="a/ssa-reel-poster.webp" alt=""><span>Watch reel on Vimeo ↗</span></a></div>
         </div>
@@ -3124,8 +3192,6 @@ function topShowcaseHTML(p){
           <p class="cast-note" role="status">Watch Joe bring Al the pencil.</p>
         </figcaption>
       </figure>
-      <p class="ssa-case-beat"><b>The name is the reel.</b> Al and Joe’s work runs inside the letters, so visitors see what they make before reading a pitch.</p>
-      <p class="ssa-case-beat"><b>From pencil to picture.</b> The redesign lets visitors drag from a storyboard to the finished shot, then filter the work by the kind of animation they need.</p>
     </div>`;
   }
   if(p.show==='film'){
@@ -3957,7 +4023,7 @@ function paintProject(p){
     `${p.link?`<a class="go" href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]} ↗</a>`:''}`+
     `${p.also?`<button type="button" class="go btn" data-goto="${p.also[0]}">${p.also[1]} →</button>`:''}`+
     `${p.k==='say'||p.show==='playground'?'':'<button type="button" class="endcta" data-goto="say">Say hi →</button>'}`+
-    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
+    (p.k==='ab'?'<button type="button" class="brass-inline-back">← Back to all work</button>':p.show==='sb'?'<button type="button" class="sb-inline-back">← Back to Viewfinder</button>':p.k==='moz'?'<button type="button" class="moz-back moz-inline-back">← Back to Viewfinder</button>':p.show==='sw'?'<button type="button" class="sw-inline-back">← Back to Viewfinder</button>':p.k==='hi'?'<button type="button" class="about-inline-back">← Back to Viewfinder</button>':'');
   if(p.show==='film')pin.querySelector('.player img')?.classList.add('case-handoff-photo');
   projectCast=watchCast([...pin.querySelectorAll('.sideways-cast')],false);
   cta.classList.toggle('away',p.k==='say');
@@ -3968,6 +4034,7 @@ function paintProject(p){
 pin.addEventListener('click',e=>{
   const g=e.target.closest('[data-goto]');
   if(g&&isOpen)swapTo(g.dataset.goto);
+  else if(isOpen&&e.target.closest('.sw-inline-back'))closeProject();
 });
 let contactCue=null, contactInputTimer=0;
 function clearContactCue(){
