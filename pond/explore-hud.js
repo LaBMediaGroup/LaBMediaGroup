@@ -44,7 +44,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&
 
 /* sound lives in explore-audio.js (one engine for the field, the HUD, his tunes and the games) */
 const blip = k => sfx(k);
-export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet, onPhoto, brainWorld = () => ({}), ground, pond, live = false, api = null, onGame = null}) {
+export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet, onPhoto, brainWorld = () => ({}), ground, pond, live = false, api = null, readWriting = null, onGame = null}) {
   const hud = $('#hud2');
   hud.innerHTML = `
     <div class="needs st-card pe" role="group" aria-label="How Labcoon feels"><span class="who">Labcoon</span>
@@ -396,9 +396,10 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
   const ownerWriting = $('#ownerWriting');
   const requestedJournal = new URLSearchParams(location.search).get('journal');
   let refreshWriting = null;
-  if (ownerHere || (live && api)) {                       // visitors read the filtered copy the brain publishes
+  if (ownerHere || readWriting) {                         // visitors read the filtered copy the brain publishes, in a replay too
     ownerWriting.hidden=false; $('#sharedNotes').hidden=true;
-    refreshWriting=ownerHere ? fieldNotebook(ownerWriting,places,requestedJournal) : fieldNotebook(ownerWriting,places,requestedJournal,()=>api('/writing'));
+    refreshWriting=ownerHere ? fieldNotebook(ownerWriting,places,requestedJournal) : fieldNotebook(ownerWriting,places,requestedJournal,readWriting);
+    if (!live) ownerWriting.insertAdjacentHTML('beforebegin', '<p class="note-hint">The pond is playing a recorded night. This is his real journal.</p>');
   }
   const journal = [];
   onTab.journal = () => {
@@ -408,7 +409,7 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
       return `<li><time>field note</time><span>Wondering about ${esc(subject)}${source}</span></li>`;
     });
     const events = journal.map(j=>`<li><time>${esc(j.time)}</time><span>${esc(j.text)}</span></li>`);
-    $('#journalList').innerHTML = notes.join('') || '<li class="empty">He hasn’t shared a field note yet.</li>';
+    $('#journalList').innerHTML = notes.join('') || `<li class="empty">${live ? 'He hasn’t shared a field note yet.' : 'This is a recorded night, so his journal isn’t here.'}</li>`;
     $('#activityList').innerHTML = events.join('') || '<li class="empty">No recent activity.</li>';
     refreshWriting?.();
   };

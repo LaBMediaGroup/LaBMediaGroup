@@ -13,7 +13,7 @@ import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {buildPlaces, PLACES} from './labcoon-places.js?v=3';
-import {createHud} from './explore-hud.js?v=33';
+import {createHud} from './explore-hud.js?v=34';
 import {makeFind, fieldFinds} from './field-finds.js?v=5';
 import {field as fieldSound, sfx, coon as coonSound} from './explore-audio.js?v=5';
 import {fieldLitter} from './field-litter.js?v=2';
@@ -30,6 +30,9 @@ const LIFE_SPEED = Math.min(8, Math.max(.25, +(q.get('speed') || 1)));
 // On labmedia.work (GitHub Pages) the service is its own Worker at labcoon-api.labmedia.work; ?live= (empty) forces
 // the replay. If the service is missing or down, startLive fails and the page falls back to the replayed night.
 const LIVE_BASE = q.has('live') ? q.get('live') : /(^|\.)labmedia\.work$/.test(location.hostname) ? 'https://labcoon-api.labmedia.work/api/labcoon' : '';
+// His journal is a published copy, so a replayed night can still open the real one. A plain read: it never reaches his brain.
+const WRITING_BASE = LIVE_BASE || (/(^|\.)labmedia\.work$/.test(location.hostname) ? 'https://labcoon-api.labmedia.work/api/labcoon' : '');
+const readWriting = WRITING_BASE ? async () => { const r = await fetch(WRITING_BASE + '/writing'); if (!r.ok) throw Error('writing ' + r.status); return r.json(); } : null;
 const VID = (() => { try { let v = localStorage.getItem('labcoon-vid'); if (!v) { v = crypto.randomUUID().replace(/-/g, '').slice(0, 24); localStorage.setItem('labcoon-vid', v); } return v; } catch { return 'anon' + Math.random().toString(36).slice(2, 14); } })();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
@@ -944,7 +947,7 @@ places.group.traverse(mesh=>{
 });
 litter = fieldLitter(THREE, W.scene, {uniforms: W.uniforms, ground, encode: displayEncode, reduced: reduce});
 finds = LIVE_BASE ? fieldFinds(THREE, W.scene, {ground, dry, places: PLACES, encode: displayEncode, reduced: reduce}) : null;
-H = createHud({places: PLACES, ground, pond: W.pond, onTakeMe: takeMeTo, onWalkTo: walkToHim, onPet: petHim, onPhoto: caption => takePhoto({renderer: W.renderer, scene: W.scene, camera: W.camera, caption, sound: sfx}), brainWorld: () => ({weather: observedWeather, nearby: finds?.near(coon.pos) || []}), onFollow: () => toggleFollow(), onSayHi: sayHi, live: !!LIVE_BASE, api: LIVE_BASE ? api : null,
+H = createHud({places: PLACES, ground, pond: W.pond, onTakeMe: takeMeTo, onWalkTo: walkToHim, onPet: petHim, onPhoto: caption => takePhoto({renderer: W.renderer, scene: W.scene, camera: W.camera, caption, sound: sfx}), brainWorld: () => ({weather: observedWeather, nearby: finds?.near(coon.pos) || []}), onFollow: () => toggleFollow(), onSayHi: sayHi, live: !!LIVE_BASE, api: LIVE_BASE ? api : null, readWriting,
   onGame: r => { if (liveOn) api('/game', r).catch(() => {}); }});   // results reach his brain; he'll think about them later
 me.pos.y = ground(me.pos.x, me.pos.z);
 liveSky(); setInterval(liveSky, 60000);
