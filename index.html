@@ -3780,6 +3780,7 @@ function openProject(idx,src,restore=null){
   if(isOpen||closingProject)return;
   const tileData=byK(ORDER[idx]);
   const p=restore?.key&&byK(restore.key)|| (tileData.same?byK(tileData.same):tileData);
+  if(p.k==='3d'&&!restore){location.assign('/newsroom/');return}
   const generation=++projectGeneration;
   if(!restore){try{history.pushState({...history.state,labProject:{idx,key:p.k,src}},'')}catch(_){}}
   const recordOrigin=p.show==='sb'?recordTileOrigin(idx,src):null;
@@ -4167,6 +4168,7 @@ function init(){
   if(remembered&&Number.isInteger(remembered.idx)&&ORDER[remembered.idx]&&byK(remembered.key)){
     goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
   }
+  if(location.hash==='#3d-gallery'){const i=ORDER.indexOf('3d');try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){};goto(i,()=>openProject(i,'cta',{key:'3d',gallery:true}));return}
   if(location.hash==='#tools'||location.hash==='#playground'){
     const i=ORDER.indexOf(location.hash==='#tools'?'tl':'photo');
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
