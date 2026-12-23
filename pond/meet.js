@@ -6,7 +6,7 @@ import * as THREE from 'three';
 export function createMeet({coon, me, W, ground, dry, blocked, clearShot, faceTo, fishing, taskDone, reduce, takeMeTo, headAt}) {
   const page = document.documentElement, el = document.getElementById('loading'), eyes = document.getElementById('eyes');
   let angle = null, since = 0, greeted = false, rise = 0, open = false, closing = 0;
-  const wide = () => innerWidth > innerHeight * 1.05, p = new THREE.Vector3(), right = new THREE.Vector3();
+  const wide = () => innerWidth > innerHeight * 1.05, p = new THREE.Vector3(), gaze = new THREE.Vector3(), ahead = new THREE.Vector3(), right = new THREE.Vector3();
   const spot = (a, d, h) => { const x = coon.pos.x + Math.sin(a) * d, z = coon.pos.z + Math.cos(a) * d; return p.set(x, Math.max(Math.max(0, ground(x, z)) + .13, coon.pos.y + h), z); };
   function pick() {                                     // low in the grass in front of him, wherever there is a clear view of his face
     for (const a of [.35, -.35, 0, .75, -.75, 1.15, -1.15, 1.6, -1.6, 2.2, -2.2, Math.PI]) if (clearShot(spot(coon.yaw + a, 1, .24))) return coon.yaw + a;
@@ -25,13 +25,18 @@ export function createMeet({coon, me, W, ground, dry, blocked, clearShot, faceTo
     get glow() { return me.mode === 'meet' ? 1 : Math.max(0, rise / 2.4); },
     /** how quickly the walking camera catches up: slow just after the meeting, so you seem to stand up from the grass */
     pace(dt) { if (rise <= 0) return 0; rise -= dt; return 1.5 + 6 * Math.max(0, 1 - rise / 2.2) ** 2; },
+    /** and keep him in sight on the way up, handing over bit by bit to wherever you are looking */
+    hold(from, camPos, look) {
+      if (rise <= 0) return; let k = Math.min(1, Math.max(0, 1 - rise / 2.4)); k = k * k * (3 - 2 * k);
+      ahead.copy(look).sub(camPos).setLength(from.distanceTo(gaze)).add(from); look.lerpVectors(gaze, ahead, k);
+    },
     camera(camPos, look, dt) {
       since += dt; if (closing > 0) { closing -= dt; eyesToHim(W.camera); if (closing < 1.1) eyes.style.transition = 'opacity .9s .1s'; }
       const walking = coon.task?.walk;
       if (walking) angle += ((coon.yaw + .5 - angle + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * .9);
       const push = reduce ? 1 : 1 - Math.exp(-since / 3.2), d = (wide() ? 1.02 : 1.3) + (1 - push) * .55;
       camPos.copy(spot(angle + (reduce ? 0 : .05 * Math.sin(since * .22)), d, .22)); right.set(Math.cos(angle), 0, -Math.sin(angle));
-      look.copy(coon.pos); look.y += wide() ? headAt * .42 : headAt * -.12; if (wide()) look.addScaledVector(right, -.27);
+      look.copy(coon.pos); look.y += wide() ? headAt * .42 : headAt * -.12; if (wide()) look.addScaledVector(right, -.27); gaze.copy(look);
       const t = coon.task;                              // standing about? then he hears you, looks, and waves. Busy or asleep, he is left to it
       if (open && !greeted && since > .5 && t?.type === 'idle' && !coon.asleep && !coon.swimming && !fishing.on && coon.actions.wave) {
         greeted = true; const cam = camPos.clone();

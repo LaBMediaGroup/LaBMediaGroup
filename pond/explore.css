@@ -334,6 +334,8 @@ html.meeting #hud2{opacity:0;pointer-events:none;visibility:hidden}
 .meet figcaption{margin-top:6px;font:700 13px/1.4 var(--body);color:#c3cabd}
 .meet .go[hidden]{display:none}
 .meet .go:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:24px 0 0}
+.meet .go button,.meet .go a{-webkit-tap-highlight-color:transparent}
+.meet p.lede{text-wrap:pretty}
 .meet .go button{font:800 17px/1 var(--body);padding:17px 26px;border:0;border-radius:999px;background:var(--orange);color:#1d2322;cursor:pointer;transition:scale .15s,background .2s}
 .meet .go button:hover{background:#ffb454}.meet .go button:active{scale:.97}
 .meet .go a{font:800 16px/1 var(--body);color:#f7efe0;padding:15px 0;text-underline-offset:4px}

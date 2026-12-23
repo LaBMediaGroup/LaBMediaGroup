@@ -19,7 +19,7 @@ import {field as fieldSound, sfx, coon as coonSound} from './explore-audio.js?v=
 import {fieldLitter} from './field-litter.js?v=2';
 import {takePhoto} from './photo-mode.js?v=1';
 import {loadBody, V2} from './labcoon/v2/body.js?v=1';
-import {createMeet} from './meet.js?v=1';
+import {createMeet} from './meet.js?v=2';
 
 // His body: V2 (Dec 2026). To go back to the original raccoon, make this null; ?coon=v1 shows him on one visit.
 let SHAPE = new URLSearchParams(location.search).get('coon') === 'v1' ? null : V2, body = null;
@@ -878,7 +878,7 @@ function update(dt, camera) {
     look.set(coon.pos.x, coon.pos.y + (SHAPE?.look ?? .17), coon.pos.z);
   }
   if (first || reduce) { camera.position.copy(camPos); first = false; }
-  else { const pace = meet?.pace(dt) || 7.6; camera.position.lerp(camPos, 1 - Math.exp(-pace * dt)); }
+  else { const pace = meet?.pace(dt) || 7.6; camera.position.lerp(camPos, 1 - Math.exp(-pace * dt)); meet?.hold(camera.position, camPos, look); }
   if(me.mode==='follow'&&!clearShot(camera.position))camera.position.copy(camPos);
   W.uniforms.uFollowSubject.value.set(coon.pos.x,coon.pos.y,coon.pos.z,me.mode!=='walk'?1:0);
   camera.lookAt(look);
