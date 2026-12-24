@@ -273,9 +273,9 @@ footer{
     </div>
     <div class="filters" role="group" aria-label="Filter models">
       <button type="button" data-filter="all" aria-pressed="true">All (14)</button>
-      <button type="button" data-filter="upgraded" aria-pressed="false">Before / After (4)</button>
-      <button type="button" data-filter="orbit" aria-pressed="false">3D Baseline (3)</button>
-      <button type="button" data-filter="queue" aria-pressed="false">Look-Dev &amp; Queue (7)</button>
+      <button type="button" data-filter="upgraded" aria-pressed="false">Before / After (6)</button>
+      <button type="button" data-filter="orbit" aria-pressed="false">3D Baseline (2)</button>
+      <button type="button" data-filter="queue" aria-pressed="false">Look-Dev &amp; Queue (6)</button>
     </div>
   </div>
 
@@ -407,16 +407,15 @@ const MODELS = [
       'Baked weathered red steel PBR maps (Albedo/Roughness/Metallic) across all painted parts + verified blank-project Blender 5.2.1 GLB reimport.'
     ],
     next:[
-      '3D Modeler polish: switch raised white GASOLINE / 20 L mesh text to stamped same-color red steel enamel (or flat worn stencil) for max realism.',
-      'Optional variant: add separate detachable hollow-bore NATO bayonet pour nozzle if Bobby wants a spouted version alongside the closed cap.',
-      'Pack LICENSE.txt + README.md once Bobby signs off on Pass 2.'
+      'Bobby note (for Claude): "Almost there — double-check real 3-handle NATO can photo reference (yes, authentic Wavian/Valpro NATO 20L cans use 3 parallel lengthwise handles for 1- or 2-person carry); refine stamped riser bridge cutouts to match real Wavian welds."',
+      '3D Modeler polish: switch raised white GASOLINE / 20 L mesh text to stamped same-color red steel enamel (or flat worn stencil) + optional detachable hollow-bore bayonet pour nozzle.'
     ],
     gates:[['1 Geometry','Pass 2 NATO','up'],['2 UV / PBR','Baked 1K PBR','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Review Pass 2','up']]
   },
   {
     id:'W023', group:'upgraded', name:'LaB 70s Analog Deck', cat:'Audio instrument',
-    status:'Pass 2 · Tier A Store-Ready Hero', statusClass:'pass',
-    sub:'Senior 3D Modeler #1 pick upgraded: baked horizontal brushed champagne aluminum & stippled dark anthracite PBR maps so WebGL matches Cycles warmth, calibrated warm amber 12AX7 filaments + smoked getter domes, added machined slotted screws, stepped ceramic tube socket collars, and vintage rear RCA/power I/O.',
+    status:'Pass 2 · Needs Reference Redesign (Claude)', statusClass:'up',
+    sub:'Pass 2 fixed WebGL PBR washout, slotted screws & rear I/O, but Bobby noted: "this one needs a proper reference pulled to properly build it, does not look real." Queued for Claude reference-driven redesign.',
     beforeGlb:'assets/models/w023-before.glb', afterGlb:'assets/models/w023-after.glb',
     beforeImg:'assets/img/w023-before.jpg', afterImg:'assets/img/w023-after.jpg',
     thumb:'assets/img/w023-after.jpg',
@@ -428,8 +427,8 @@ const MODELS = [
       'Preserved meter-scale upright glTF +Y orientation, explicit [0,1] VU dial UVs (dual meters right-side-up), and verified blank-project reimport.'
     ],
     next:[
-      'Confirm font/artwork provenance for vu_meter_face.png and decide whether to bundle an unbranded ANALOG 70 dial swap PNG.',
-      'Final Bobby sign-off + pack LICENSE.txt & README.md for storefront archive.'
+      'Bobby note (for Claude): "Needs a proper real 70s hi-fi reference pulled (McIntosh/Marantz/Nagra tube VU deck) to properly build proportions, recessed meter housing, tube internals, chassis vents & tactile controls so it looks genuinely real."',
+      'Confirm vu_meter_face.png provenance + ship optional unbranded ANALOG 70 dial swap.'
     ],
     gates:[['1 Geometry','PASS (0 nm)','pass'],['2 UV / PBR','Baked PBR OK','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Dial Check','up'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Ready Review','up']]
   },
@@ -472,24 +471,22 @@ const MODELS = [
     gates:[['1 Geometry','Pass 2 Optical','pass'],['2 UV / PBR','CC0 Clean','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (CC0)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Review','up']]
   },
   {
-    id:'W016', group:'orbit', name:'Trash Can With Dolly', cat:'Utility props',
-    status:'Tier C · Dolly Great · Brute Handles Next', statusClass:'blk',
-    sub:'Bobby note: dolly is GREAT, can is supposed to match a genericized Rubbermaid Brute Trash Can (zero logos) — handles never got right across reference passes. Full Brute handle sculpt spec & hygiene list logged here for Antigravity or Claude.',
-    beforeGlb:'assets/models/w016-before.glb', afterGlb:null,
-    beforeImg:'assets/img/w016-before.jpg', afterImg:'assets/img/w016-handle.jpg',
-    compareLabels:['Hero 3/4 (VETTRO)','Handle Close-up Defect'],
-    thumb:'assets/img/w016-before.jpg',
-    metrics:[['Tris','51,296'],['UVs','0 / 93'],['GLB Size','1.2 MB'],['Zero-Area','456'],['Dolly','GREAT (keep!)'],['Modeler Tier','Tier C (#2)']],
+    id:'W016', group:'upgraded', name:'Trash Can With Dolly', cat:'Utility props',
+    status:'Pass 2 · Brute Rim Handles + HDPE PBR', statusClass:'up',
+    sub:'Preserved Bobby’s great 4-caster twist-lock dolly while replacing the boxy slab handle & left-leg poke with compact Brute-inspired ergonomic rim handles, cleaning 456 zero-area faces, unwrapping 93/93 meshes (was 0), and baking commercial HDPE pebble/scuff PBR.',
+    beforeGlb:'assets/models/w016-before.glb', afterGlb:'assets/models/w016-after.glb',
+    beforeImg:'assets/img/w016-before.jpg', afterImg:'assets/img/w016-after.jpg',
+    thumb:'assets/img/w016-after.jpg',
+    metrics:[['Tris','53,596'],['UVs','93 / 93 (was 0)'],['GLB Size','1.6 MB'],['Zero-Area','0 (was 456)'],['Dolly','Preserved!'],['Modeler Tier','Tier B · Review']],
     better:[
-      'Audited VETTRO build_can_dolly.py (9h newer than XCODE copy) & verified dolly twist-lock ring + dual swivel casters silhouette.',
-      'Logged Bobby Brute-reference notes + exact ergonomic C/D-arch handle sculpt spec for next pass or Claude handoff.'
+      'Removed boxy WasteCan_HandleWing + colliding U-loop & left-leg poke artifact; sculpted compact Brute-inspired curved rim brows & ergonomic molded D-arch handles (zero logos).',
+      'Cleaned all 456 zero-area faces & n-gons while keeping Bobby’s 4-segment twist-lock dolly & dual swivel casters intact; stripped STUDIO_Floor.',
+      'Unwrapped all 93/93 meshes (was 0/93) and baked commercial grey HDPE micro-pebble & scuff roughness PBR maps + verified blank-project GLB reimport.'
     ],
     next:[
-      'Delete boxy WasteCan_HandleWing + colliding U-loop (removes left-leg poke); sculpt 2 continuous injection-molded Brute-style C/D-arch handles flared smoothly out of the rolled rim (42–48 mm projection, R8–12 mm fillets, ergonomic palm bar, blended R15–20 mm side cheeks, zero logos).',
-      'Add molded underside rim gusset ribs, watertight bag-cinch notches, 4 subtle inner venting channels, and stepped base chime mating cleanly to dolly.',
-      'Keep dolly silhouette while fixing 456 zero-area faces & 3,212 open/non-manifold edges, unwrapping all 93 meshes, baking HDPE orange-peel/scuff 2K PBR (grey + black swap), and adding optional snap-fit lid.'
+      'Optional final sculpt pass (Claude handoff ready in upgrades/W016/): boolean-weld handle roots into a single SubD rim mesh to eliminate subtle inner-rim seam bumps + add snap-fit domed lid.'
     ],
-    gates:[['1 Geometry','Rebuild Handles','blk'],['2 UV / PBR','Blocked (0 UVs)','blk'],['3 Lighting','WIP Only','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Generic (No Logo)','up'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Next #2 Pick','up']]
+    gates:[['1 Geometry','Pass 2 Handles','up'],['2 UV / PBR','93/93 Baked','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Generic (No Logo)','pass'],['6 Preview','Workshop + Bench','pass'],['7 Package','Pending','blk'],['8 Owner','Review Pass 2','up']]
   },
   {
     id:'W003', group:'orbit', name:'Light Loft Softbox (Isolated)', cat:'Studio Lighting',
@@ -516,27 +513,29 @@ const MODELS = [
     metrics:[['Tris','111,895'],['UVs','28 / 28'],['GLB Size','4.5 MB (web)'],['Zero-Area','542'],['Source Rig','4 bones (GLB static)'],['Modeler Tier','Tier B']],
     better:[],
     next:[
-      'Strip CAM 1, BrandPlate & Ch9 reflected text -> neutral swappable blank/SMPTE test screen PNGs.',
-      'Chamfer/detail prompter hood (rails, thumbscrews, beamsplitter frame) & replace 7 floating deck blocks with recessed foot locks + bolted trim weights + floor/wheel clearance.',
-      'Fix 542 zero-area faces, 196 n-gons, 5,735 open edges, 4 kinky curves, broken relative .blend paths; add LICENSE.txt; verify rigged GLB or explicitly label static GLB + rigged .blend.'
+      'Bobby note (for Claude): "Looks pretty damn sick and truly real from afar, but up close buttons and details fall apart fast." Do a close-up hero detail pass on camera body switches/tally/BNC/XLR/louvers, chamfered prompter hood rails/thumbscrews, and pedestal deck foot locks/trim weights.',
+      'Strip CAM 1, BrandPlate & Ch9 reflected text -> neutral swappable blank/SMPTE test screen PNGs; clean 542 zero-area faces, 196 n-gons, 4 kinky curves & broken paths; verify rigged vs static GLB.'
     ],
     gates:[['1 Geometry','Blocked (542 za)','blk'],['2 UV / PBR','Path Cleanup','up'],['3 Lighting','Shows CAM 1','prev'],['4 Rig / Anim','Static GLB','blk'],['5 Rights','Strip Ch9/CAM1','blk'],['6 Preview','Baseline 3D','prev'],['7 Package','Pending','blk'],['8 Owner','Queued','up']]
   },
   {
-    id:'W026', group:'queue', name:'LaB C72 Cassette Family', cat:'Audio instrument',
-    status:'Tier B · Highest Curb-Appeal Flagship', statusClass:'prev',
-    sub:'Senior 3D Modeler: museum-grade 10.04×6.38×1.15 cm design that already beats 95% of store cassettes. Needs cm→m normalize, 113 curves baked to low-poly spool pack + bottom tape ribbon, clear acrylic window pane + ticks, and animated GLB.',
-    beforeGlb:null, afterGlb:null,
-    beforeImg:'assets/img/w026-before.jpg', afterImg:null,
-    thumb:'assets/img/w026-before.jpg',
-    metrics:[['Tris','28,890'],['UVs','48 / 57'],['Curves','113 tape windings'],['Fonts','10 live'],['Actions','3–5 reel clips'],['Modeler Tier','Tier B (#5)']],
-    better:[],
-    next:[
-      'Normalize 0.01 cm → 1.0 m, apply 50 bevels, fix 28 zero-area / 155 n-gons, replace 113 curves with textured concentric spool cylinders + brown ferric tape ribbon across bottom head bridge.',
-      'Add recessed clear polystyrene window pane with 100/50/0 counter ticks & lower roller hubs.',
-      'Bake 10 live fonts into crisp 2K editable label PNG (+ blank variant) & 9 procedural shaders to 2K PBR, preserving spinning reel pivots for animated GLB/USDZ.'
+    id:'W026', group:'upgraded', name:'LaB C72 Cassette Family', cat:'Audio instrument',
+    status:'Pass 2 · First Portable Hero GLB', statusClass:'pass',
+    sub:'Museum-grade 10.04×6.38×1.15 cm cassette upgraded to portable 3D: normalized cm→m, replaced 113 live curves with concentric ferric tape spools + bottom magnetic tape ribbon, added full-aperture clear polystyrene window + counter ticks, and baked ABS/paper PBR maps.',
+    beforeGlb:null, afterGlb:'assets/models/w026-after.glb',
+    beforeImg:'assets/img/w026-before.jpg', afterImg:'assets/img/w026-after.jpg',
+    thumb:'assets/img/w026-after.jpg',
+    metrics:[['Tris','99,322'],['UVs','69 / 69'],['GLB Size','5.4 MB'],['Curves','0 (was 113)'],['Fonts','0 live (mesh)'],['Modeler Tier','Tier A · Ready']],
+    better:[
+      'Normalized 0.01 cm Blender scene to real-world 1.0 m scale (10.04×6.38×1.15 cm) standing upright for live WebGL & Workshop orbit.',
+      'Replaced all 113 heavy CURVE tape windings with concentric radial-winding ferric oxide spools + added continuous brown ferric magnetic tape ribbon behind the lower pressure pad.',
+      'Added full-aperture clear polystyrene acrylic window pane with crisp printed 100/50/0 tape-counter gauge ticks.',
+      'Converted all 10 live fonts to clean mesh, applied ~50 bevels, fixed zero-area/n-gons, unwrapped 69/69 meshes, and baked ABS stipple + warm ivory paper PBR maps.'
     ],
-    gates:[['1 Geometry','Blocked (curves)','blk'],['2 UV / PBR','Blocked (unbaked)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','Blend Only','prev'],['5 Rights','Add Blank Label','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Next #5 Pick','up']]
+    next:[
+      'Optional store polish: ship a clean blank/editable 2K label PNG swap alongside the LaB C72 label + export animated spinning-reel GLB/USDZ variant.'
+    ],
+    gates:[['1 Geometry','Pass 2 Clean','pass'],['2 UV / PBR','69/69 Baked','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','Static GLB OK','up'],['5 Rights','Add Blank Label','up'],['6 Preview','Workshop + Bench','pass'],['7 Package','Pending','blk'],['8 Owner','Ready Review','up']]
   },
   {
     id:'W024', group:'queue', name:'LaB Deck90 Cassette Recorder', cat:'Audio instrument',
@@ -548,8 +547,8 @@ const MODELS = [
     metrics:[['Tris','45,550'],['UVs','160 / 170'],['Fonts','31 live'],['Curves','113'],['Actions','10 clips'],['Modeler Tier','Tier B']],
     better:[],
     next:[
-      'Invert 4×5 front-left speaker pegs into properly recessed perforated holes over dark mesh; add bezels around side slider switches.',
-      'Strip 8 SET/ acoustic rails, swap cassette to baked W026 pack, bake 31 fonts + 15 procedural mats to 2K PBR, apply 58 modifiers, fix 44 zero-area / 396 n-gons, test animated GLB/FBX.'
+      'Bobby note (for Claude): "Close and already feels nostalgic, but the cassette door is clipping and the speaker grill dot holes are noticeably not good — needs work to feel real." Fix door hinge/clearance clipping + invert 4×5 speaker pegs into recessed perforated holes over dark mesh.',
+      'Add bezels around side slider switches, strip 8 SET/ rails, swap cassette to baked W026 pack, bake 31 fonts + 15 procedural mats to 2K PBR, apply 58 modifiers & test animated GLB/FBX.'
     ],
     gates:[['1 Geometry','Speaker Pegs/Hygiene','blk'],['2 UV / PBR','Blocked (15 proc)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','10 Blend Acts','prev'],['5 Rights','LaB Brand Chk','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Queued','up']]
   },
@@ -563,8 +562,8 @@ const MODELS = [
     metrics:[['Tris','16,384'],['UVs','99 / 104'],['Zero-Area','448'],['Fonts','6 live'],['Textures','0'],['Modeler Tier','Tier C (Hold)']],
     better:[],
     next:[
-      'Fix 448 zero-area faces & 199 n-gons, unwrap 5 missing meshes, convert 6 live fonts, bevel stamped deck plate.',
-      'Add Phillips screws/e-clips/torsion springs, laminated head gaps, involute gear profiles + rubber belt, PCB wire termination, and weathered steel/brass/rubber PBR pass (hold behind higher-ROI SKUs).'
+      'Bobby note (for Claude): "Feels like it mapped out where some things are, but by no means looks believable to a pro tape-deck repair person." Pull real 1980s/90s cassette transport teardown/service-manual reference (Tanashin/Sony/Nakamichi) for stamped sub-chassis, flywheel/drive belt, spring-loaded pinch roller arm, permalloy R/P + erase heads with lead wires, leaf switches, e-clips & meshing involute gears.',
+      'Fix 448 zero-area faces & 199 n-gons, unwrap 5 missing meshes, convert 6 live fonts, and do full weathered steel/brass/rubber PBR pass.'
     ],
     gates:[['1 Geometry','Blocked (448 za)','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','WIP v001','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Hold','na']]
   },
