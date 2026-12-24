@@ -17,6 +17,7 @@
 body{margin:0;background:#f8c365;--accent:#ffce6e;--soft:#ffecba;--base:#f3b952;--hue:#f8c365}
 body[data-work="1"]{--accent:#a8daeb;--soft:#ecf6f3;--base:#7fa8b9;--hue:#a8cbd7}
 body[data-work="2"],body.still{--accent:#ffd17d;--soft:#332b28;--base:#171317;--hue:#171317;color:var(--paper)}
+body[data-work="3"]{--accent:#ffd17d;--soft:#ece7dc;--base:#8c9188;--hue:#b4b7af}
 [hidden]{display:none!important}
 button,a,select,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,a{border:0;background:none;text-decoration:none;padding:0;display:inline-flex;gap:.48em;align-items:center;justify-content:center;font-weight:550;min-height:44px;letter-spacing:-.025em}
@@ -149,11 +150,13 @@ footer{font-size:.75em;height:calc(46px + env(safe-area-inset-bottom));padding-b
 
 .preview-tag{display:inline-block;font-weight:650;font-size:.68em;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;margin-top:.8em;padding:.36em .62em;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:999px}
 #clip-menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:0 var(--g) 10px}
+body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 #clip-menu button{min-width:0;min-height:44px;font-weight:650;font-size:.86em;padding:5px 4px;letter-spacing:-.015em;border:1px solid #241e2950;border-radius:9px;background:#fff9ef40;color:var(--ink);line-height:1.05;text-align:center}
 #clip-menu button[aria-pressed=true]{background:var(--ink);color:var(--soft);border-color:var(--ink)}
 #clip-menu button:focus-visible{outline-offset:2px}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  #clip-menu{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 var(--g) 7px}
+ body[data-work="3"] #clip-menu{grid-template-columns:repeat(3,minmax(0,1fr))}
  #clip-menu button{font-size:.79em;min-height:44px;border-radius:6px;padding:3px 1px}
  .preview-tag{font-size:10px;margin-top:4px}
  body[data-work="0"] #intro h1{margin-block:.07em .06em}
@@ -170,6 +173,7 @@ footer{font-size:.75em;height:calc(46px + env(safe-area-inset-bottom));padding-b
 <button data-i="0" aria-pressed="true"><b>01</b>LaBcoon</button>
 <button data-i="1" aria-pressed="false"><b>02</b>Studio cam</button>
 <button data-i="2" aria-pressed="false"><b>03</b>Garage</button>
+<button data-i="3" aria-pressed="false"><b>04</b>Props</button>
 </nav>
 <a href="/#say-hi" id="say">Say hi <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </header>
@@ -233,15 +237,27 @@ const works=[
  clips:{arc:'Orbit',detail:'Close-up'}},
  {title:'Garage',type:'Environment & camera',glyph:'M3 3h18v18H3z M3 8h18 M3 16h18 M8 3v5m8-5v5 M8 16v5m8-5v5',
  copy:'Follow the focus from the motorcycle to the sunset, or take the low shot across the floor.',link:['More scenes','3d/?view=stills#more'],poster:'/a/3d/lm3-garage-rackfocus-clean.webp',
- clips:{'rackfocus-clean':'Rack focus','floor-push':'Floor push'}}
+ clips:{'rackfocus-clean':'Rack focus','floor-push':'Floor push'}},
+ {title:'Analog 70',type:'Hard-surface prop',glyph:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22',
+ copy:'70s tube VU meter deck with baked brushed champagne aluminum, dark anthracite chassis, and rear RCA I/O.',link:['Before & After bench','3d/review/'],poster:'/3d/review/assets/img/w023-after.jpg',
+ clips:{w023:'Analog 70',w026:'C72 Tape',w017:'Jerry Can',p008:'C-Stand',p006:'Fresnel',w016:'Utility Can'}}
 ];
+const propSpecs={
+ w023:{title:'Analog 70',copy:'70s tube VU meter deck with baked brushed champagne aluminum, dark anthracite chassis, and rear RCA I/O.',url:'/3d/review/assets/models/w023-after.glb'},
+ w026:{title:'C72 Tape',copy:'Precision LaB C72 cassette with concentric ferric tape reels, clear polystyrene window, and lower magnetic tape ribbon.',url:'/3d/review/assets/models/w026-after.glb'},
+ w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
+ p008:{title:'C-Stand',copy:'40-inch studio C-stand with height-staggered turtle-base legs, rod-framed duvetyne flag, and draped Cordura sandbag.',url:'/3d/review/assets/models/p008-after.glb'},
+ p006:{title:'Fresnel',copy:'Studio Fresnel back light with 7-ring stepped optical glass lens, hemmed barn doors, and rear DMX/PowerCON panel.',url:'/3d/review/assets/models/p006-after.glb'},
+ w016:{title:'Utility Can',copy:'Commercial heavy-duty utility bin on a 4-caster twist-lock dolly with ergonomic molded rim handles and HDPE grain.',url:'/3d/review/assets/models/w016-after.glb'}
+};
+const propCache=new Map();
 const props={peek:['Card'],pull:['Block','Cap'],inspect:['Cap'],ocarina:['Ocarina']};
 const clamp=T.MathUtils.clamp, v=()=>new T.Vector3(), PI=Math.PI;
 let i=0, mode=0, wipe=null, busy=false, playing=!reduced.matches&&!frozen, live=false,
  clip='wave',duration=3,time=0,speed=1,az=0,el=.11,z=1,targetZ=1,intro=0,
  W=1,H=1,dpr=1,renderer,actor,camModel,group,frame=0,prev=0;
 const camera=new T.PerspectiveCamera(24,1,.03,30);
-const stageColors=[0xfff9f0,0xf7faff];
+const stageColors=[0xfff9f0,0xf7faff,0xfff9f0,0xfff8ee];
 const clay=new T.MeshStandardMaterial({color:0xe7ded1,roughness:.85,side:T.DoubleSide});
 const ghost=new T.MeshStandardMaterial({color:0x3c3553,roughness:1});
 const wire=new T.MeshBasicMaterial({color:0x70f4d1,wireframe:true,transparent:true,opacity:.52,depthWrite:false});
@@ -331,6 +347,28 @@ async function cameraModel(){
  a.scene.environment=a.env.texture;a.scene.environmentIntensity=.7;
  return a
 }
+async function loadProp(key){
+ if(propCache.has(key))return propCache.get(key);
+ const [{RoomEnvironment}]=await Promise.all([import('three/addons/environments/RoomEnvironment.js')]);
+ const g=await new GLTFLoader().loadAsync(propSpecs[key].url);
+ const raw=g.scene;
+ const rawBox=new T.Box3().setFromObject(raw,true);
+ const rawSize=rawBox.getSize(v()), rawCenter=rawBox.getCenter(v());
+ const maxDim=Math.max(rawSize.x,rawSize.y,rawSize.z,.001);
+ const sc=1.18/maxDim;
+ const root=new T.Group();
+ raw.scale.setScalar(sc);
+ raw.position.set(-rawCenter.x*sc,-rawBox.min.y*sc,-rawCenter.z*sc);
+ root.add(raw);root.updateMatrixWorld(true);
+ const a=studio(root,3), box=new T.Box3().setFromObject(root,true);
+ a.floor.position.y=box.min.y-.001;a.ring.position.y=box.min.y;
+ a.center=box.getCenter(v());a.size=box.getSize(v());a.min=box.min;
+ const pmrem=new T.PMREMGenerator(renderer),env=new RoomEnvironment();
+ a.env=pmrem.fromScene(env,.04);pmrem.dispose();env.dispose();
+ a.scene.environment=a.env.texture;a.scene.environmentIntensity=.85;
+ propCache.set(key,a);
+ return a
+}
 function resize(){
  if(!renderer||!live||i===2)return;
  W=Math.max(1,stage.clientWidth);H=Math.max(1,stage.clientHeight);
@@ -418,11 +456,17 @@ function draw(dt){
    const s=actor.key.shadow;
    if(s.map){u.shMap.value=s.map.texture;u.shMat.value.copy(s.matrix);u.shOn.value=1}
   }
- }else{
+ }else if(i===1){
   const r=time/duration, detail=clip==='detail';
   focus.copy(group.center);y=group.center.y-.065;size=group.size.y*1.28;width=Math.max(2.1,group.size.z*1.3);
   if(detail){angle=az-2.18+1.04*Math.cos(2*PI*r);push=.51+.065*Math.sin(2*PI*r);tilt+=.16}
   else angle+=2*PI*r;
+ }else{
+  const r=time/duration;
+  focus.copy(group.center);y=group.center.y;
+  size=Math.max(group.size.y*1.32,1.1);
+  width=Math.max(group.size.x,group.size.z)*1.42;
+  angle+=2*PI*r;
  }
  const k=reduced.matches?1:1-Math.exp(-dt*11);
  z+=(targetZ-z)*k;
@@ -476,8 +520,9 @@ function sync(){
  request()
 }
 function reset(){
- az=i?2.18:.35;el=i ? .125 : .106;targetZ=1;request()
+ az=i===1?2.18:(i===3?.55:.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
 }
+let propToken=0;
 function setClip(name,first=false){
  clip=name;select.value=name;$('#take').textContent=works[i].clips[name];
  all('#clip-menu button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===name)));
@@ -487,6 +532,16 @@ function setClip(name,first=false){
   actor.mixer.stopAllAction();actor.action=actor.actions[name].reset().play();
   duration=actor.action.getClip().duration;actor.fur?.userData.snap()
  }else if(i===1){duration=clip==='detail'?7:14;reset();z=1}
+ else if(i===3){
+  duration=12;
+  const spec=propSpecs[name];
+  if(spec){$('h1').textContent=spec.title;$('#copy').textContent=spec.copy;$('#related').href='/3d/review/#'+name.toUpperCase();}
+  if(propCache.has(name)){group=propCache.get(name);reset();z=1;if(live){draw(0);draw(0)}}
+  else{
+   const tok=++propToken;note('Loading '+(spec?.title||name)+'…');
+   loadProp(name).then(loaded=>{if(tok!==propToken||i!==3)return;group=loaded;note('');reset();z=1;if(live){draw(0);draw(0);request()}}).catch(()=>{if(tok===propToken)note('Could not load prop')});
+  }
+ }
  else{
   duration=name==='floor-push'?2.75:5;
   const base='/a/3d/lm3-garage-'+name;
@@ -533,15 +588,15 @@ async function openProject(n,first=false){
  $('.transport').hidden=false;$('.transport').inert=true;
  $('[data-mode="3"]').hidden=i!==0;
  select.replaceChildren(...Object.entries(data.clips).map(([k,label])=>new Option(label,k)));
- const clipMenu=$('#clip-menu');clipMenu.replaceChildren();clipMenu.hidden=n!==0;clipMenu.inert=true;
- if(n===0)for(const [k,label] of Object.entries(data.clips)){const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.clip=k;button.setAttribute('aria-pressed','false');button.onclick=()=>{if(live&&!busy)setClip(k)};clipMenu.append(button)}
+ const clipMenu=$('#clip-menu');clipMenu.replaceChildren();clipMenu.hidden=!(n===0||n===3);clipMenu.inert=true;
+ if(n===0||n===3)for(const [k,label] of Object.entries(data.clips)){const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.clip=k;button.setAttribute('aria-pressed','false');button.onclick=()=>{if(live&&!busy)setClip(k)};clipMenu.append(button)}
  $('#take').textContent=select.selectedOptions[0].text;
- $('#clips').setAttribute('aria-label',['Choose animation','Choose camera move','Choose shot'][n]);
+ $('#clips').setAttribute('aria-label',['Choose animation','Choose camera move','Choose shot','Choose prop'][n]);
  note('Loading '+data.title+'…');reset();z=1;intro=0;
  try{
   if(stills){poster();return}
   if(i!==2)init();
-  const loading=Promise.resolve(i===0?(actor||character()):i===1?(camModel||cameraModel()):null).catch(error=>({error}));
+  const loading=Promise.resolve(i===0?(actor||character()):i===1?(camModel||cameraModel()):i===3?loadProp(Object.keys(data.clips)[0]):null).catch(error=>({error}));
   // Lift the iris into a labeled stage if a cold model fetch takes time.
   if(i===2){film.poster=data.poster;film.src='/a/3d/lm3-garage-rackfocus-clean.mp4'}
   if(renderer)renderer.clear();
@@ -558,7 +613,7 @@ async function openProject(n,first=false){
 }
 function orbit(dx,dy){
  if(!live||i===2)return;
- if(i===1&&playing){playing=false;sync()}
+ if((i===1||i===3)&&playing){playing=false;sync()}
  intro=0;az+=dx;el=clamp(el+dy,.015,1.05);request()
 }
 function zoom(f){targetZ=clamp(targetZ*f,i&&clip==='detail' ? .8 : .49,1.6);request()}
