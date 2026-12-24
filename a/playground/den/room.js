@@ -162,7 +162,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     const inBed = clamp(1 - Math.hypot(C.pos.x - BED.x, C.pos.z - BED.z) / (tall ? .26 : .33), 0, 1); C.pos.y = lerp(spot.y, BED.y, Math.min(1, inBed * 2.2)) + (C.path && inBed > 0 && inBed < .9 ? Math.sin(inBed * Math.PI) * .10 : 0);
     const off = Math.atan2(Math.sin(C.face - C.yaw), Math.cos(C.face - C.yaw)); C.yaw += off * (1 - Math.exp(-dt * 5.5));
   }
-  const qA = new THREE.Quaternion(), qP = new THREE.Quaternion(), eu = new THREE.Euler(), turn = (b, y, p) => { if (!b) return; b.parent.getWorldQuaternion(qP); qA.setFromEuler(eu.set(p, y, 0, 'YXZ')); b.quaternion.premultiply(qP.clone().invert().multiply(qA).multiply(qP)); b.updateMatrixWorld(true); };
+  const qA = new THREE.Quaternion(), qP = new THREE.Quaternion(), eu = new THREE.Euler(), turned = [], turn = (b, y, p) => { if (!b) return; turned.push([b, b.quaternion.clone()]); b.parent.getWorldQuaternion(qP); qA.setFromEuler(eu.set(p, y, 0, 'YXZ')); b.quaternion.premultiply(qP.clone().invert().multiply(qA).multiply(qP)); b.updateMatrixWorld(true); };
   const headV = new V3();
   function eyes(dt) {
     const on = ({idle: 1, wave: .5, walk: .4, listen: .35})[coon.clip] || 0, fresh = performance.now() - ptr.on < 3200 ? 1 : 0, h = headV.copy(C.pos); h.y += .42; h.project(cam); const k = 1 - Math.exp(-dt * 6);
@@ -170,6 +170,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     C.gaze.x += (clamp(y, -.8, .8) * on * fresh - C.gaze.x) * k; C.gaze.y += (p * on * fresh - C.gaze.y) * k; if (Math.abs(C.gaze.x) + Math.abs(C.gaze.y) < .003) return;
     const {x, y: g} = C.gaze; turn(C.bone.Neck, x * .25, g * .2); turn(C.bone.Head, x * .5, g * .5); turn(C.bone.LeftEye, x * .38, g * .5); turn(C.bone.RightEye, x * .38, g * .5);
   }
+  // his look is added on top of the animation, so it has to come off again before the next frame: the mixer skips bones that aren't moving, and his head would wind round and round
   async function wakeCoon() {
     const envS = new THREE.Scene(); envS.background = new THREE.Color('#6d5a48'); const panel = (c, i, w, h, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(i), side: 2})); m.position.set(...p); m.lookAt(0, 0, 0); envS.add(m); }; panel('#fff', 8, 2.2, 2.6, [-3.2, 3.4, 4.2]); panel('#ffd9ae', 3, 1.4, 3, [4.5, 1.8, 2.4]); panel('#3a2a20', 1, 12, 12, [0, -3, 0]);
     const pm = new THREE.PMREMGenerator(renderer), env = own(pm.fromScene(envS, .02).texture); pm.dispose();
@@ -223,7 +224,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     time += dt; skyM.uniforms.time.value = time; const {s, sum} = light(dt); things(dt);
     const fine = !coarse && performance.now() - ptr.on < 6000 ? 1 : 0; sway.x += ((fine ? clamp(ptr.x, -1, 1) : Math.sin(time * .21) * .35) - sway.x) * (1 - Math.exp(-dt * 2.4)); sway.y += ((fine ? clamp(ptr.y, -1, 1) : 0) - sway.y) * (1 - Math.exp(-dt * 2.4)); cam.position.set(home.x + sway.x * .075, home.y + sway.y * .035, home.z); cam.lookAt(at); cam.updateMatrixWorld();
     if (C.root) {
-      think(dt); coon.mixer.update(dt); C.root.position.copy(C.pos); C.root.rotation.y = C.yaw; C.root.updateMatrixWorld(true); eyes(dt);
+      think(dt); while (turned.length) { const [b, q] = turned.pop(); b.quaternion.copy(q); } coon.mixer.update(dt); C.root.position.copy(C.pos); C.root.rotation.y = C.yaw; C.root.updateMatrixWorld(true); eyes(dt);
       const col = (l, f) => { const a = new THREE.Color(0, 0, 0); SKY.forEach((q, i) => { const c = new THREE.Color(q[f][0]); a.r += c.r * s[i]; a.g += c.g * s[i]; a.b += c.b * s[i]; }); l.copy(a); };
       col(hemi.color, 'hemi'); hemi.groundColor.set(SKY[0].hemi[1]).lerp(new THREE.Color(SKY[2].hemi[1]), s[2]); hemi.intensity = sum(q => q.hemi[2]) * (1 - .30 * cur.lamp); col(key.color, 'key'); key.intensity = sum(q => q.key[1]); key.position.set(-.8, 1.5, 1.4);
       if (cur.lamp > .01) { const d = lampAt.clone().sub(C.pos); d.z += .9; key.position.lerp(d, cur.lamp); key.color.lerp(new THREE.Color('#ffc083'), cur.lamp * .8); key.intensity = lerp(key.intensity, 3.1, cur.lamp); }
@@ -238,13 +239,13 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   }
   const kick = () => { if (!raf && !dead && seen && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(loop); } };
   const ro = new ResizeObserver(() => { size(); if (!raf) draw(0); }); ro.observe(stage); const io = new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; kick(); }, {rootMargin: '80px'}); io.observe(stage); document.addEventListener('visibilitychange', kick, {signal: stop.signal});
-  size(); draw(0); kick(); wakeCoon().catch(e => { if (!dead) console.warn('LaBcoon could not come in', e); });
+  size(); draw(0); kick(); const awake = wakeCoon().catch(e => { if (!dead) console.warn('LaBcoon could not come in', e); });
   return {
     tap(k) { C.last = 0; const r = DO[k]?.() || {}; if (C.root) getUp(() => REACT[k]?.()); return r; },
     look(k) { if (!k || !boxes[k]) return; const b = boxes[k]; ptr.x = b.left + b.right - 1; ptr.y = 1 - (b.top + b.bottom); ptr.on = performance.now(); },
     // while a game is on he stays at the board; then he takes it well, or he doesn't
     game(e) { C.last = 0; C.playing = e === 'start' || C.playing && e !== 'end'; if (!C.root) return; const f = {start: () => { C.face = 0; act('listen'); }, win: () => { C.face = 0; act('shake'); }, loss: () => { C.face = 0; act('dance', 5); }, draw: () => { C.face = 0; act('wave'); }}[e]; if (f) getUp(() => C.pos.distanceTo(spot) > .05 ? go(spot, f) : f()); },
-    boxes, coonBox, state: st, cur, C, draw, still(on) { seen = !on; if (!on) kick(); }, pause() { seen = false; },
+    awake, boxes, coonBox, state: st, cur, C, draw, still(on) { seen = !on; if (!on) kick(); }, pause() { seen = false; },
     dispose() { dead = true; cancelAnimationFrame(raf); stop.abort(); ro.disconnect(); io.disconnect(); coon.mixer?.stopAllAction(); scene.traverse(o => { o.geometry?.dispose?.(); for (const m of [o.material].flat()) m?.dispose?.(); }); for (const j of junk) j.dispose?.(); renderer.dispose(); renderer.forceContextLoss?.(); },
   };
 }

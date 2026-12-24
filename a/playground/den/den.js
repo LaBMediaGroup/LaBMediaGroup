@@ -1,7 +1,7 @@
-import {openBoard, tally} from './board.js?v=2';
+import {openBoard, tally} from './board.js?v=3';
 /* The den's buttons and paper tags. The 3D room is room.js, fetched only when motion is on and the device can draw it.
    Without it (reduced motion, no WebGL, or it failed) the still picture stays up and every object still opens its tool. */
-const V = '2', HERE = '/a/playground/den/';
+const V = '3', HERE = '/a/playground/den/';
 const ARR = '<svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 export const TOOLS = {
   golden: {n: 'Golden Hour', at: 'the round window', say: 'Plan a shoot around sunrise, sunset and the good light in between.', href: '/sun.html', go: 'Open Golden Hour', did: r => ({day: 'Back to daytime in here.', golden: 'It\u2019s golden hour in here now.', night: 'Night. The string lights take over.'})[r.sky]},
@@ -58,20 +58,22 @@ export function startDen(den, {reduce, meet}) {
   for (const el of [den, tag]) el.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); e.preventDefault(); hide(true); } });
   den.addEventListener('click', e => { if (open && !e.target.closest('.den-hot,.den-tag')) hide(); });
   // names float over everything once, so a phone knows what it can touch
-  const io = new IntersectionObserver(es => { if (!es.at(-1).isIntersecting) return; io.disconnect(); den.classList.add('names'); setTimeout(() => den.classList.remove('names'), 5200); }, {threshold: .55}); io.observe(den);
+  let io = null; const names = () => { if (io) return; io = new IntersectionObserver(es => { if (!es.at(-1).isIntersecting) return; io.disconnect(); den.classList.add('names'); setTimeout(() => den.classList.remove('names'), 5200); }, {threshold: .55}); io.observe(den); };
   const ro = new ResizeObserver(measure); ro.observe(den);
   let run = 0;
   async function build() {
-    const me = ++run, layout = narrow.matches ? 'tall' : 'wide'; hide(); room?.dispose(); room = null; den.classList.remove('live'); btn.labcoon.hidden = true; clearInterval(timer);
-    const r = await fetch(`${HERE}${layout}.json?v=${V}`); if (!r.ok) throw new Error('den layout'); const j = await r.json(); if (gone || me !== run) return; J = j; measure(); hots.hidden = false;
-    if (reduce) return;
+    const me = ++run, layout = narrow.matches ? 'tall' : 'wide'; hide(); room?.dispose(); room = null; den.classList.remove('live'); hots.hidden = true; btn.labcoon.hidden = true; clearInterval(timer);
+    const r = await fetch(`${HERE}${layout}.json?v=${V}`); if (!r.ok) throw new Error('den layout'); const j = await r.json(); if (gone || me !== run) return; J = j; if (reduce) return picture();
     const fresh = canvas.cloneNode(); den.querySelector('canvas').replaceWith(fresh); fresh.hidden = false;
     const m = await import(`./room.js?v=${V}`), made = await m.startRoom({canvas: fresh, stage: den, layout, version: V, onTap: (what, d) => { if (what === 'wind' && open === 'weather') { const el = tag.querySelector('.den-did'); el.textContent = TOOLS.weather.did(d); hang(); } }});
-    if (gone || me !== run) return made.dispose(); room = made; den.classList.add('live');
-    fresh.addEventListener('webglcontextlost', e => { e.preventDefault(); if (gone || room !== made) return; room.dispose(); room = null; den.classList.remove('live'); fresh.hidden = true; btn.labcoon.hidden = true; }, {once: true});
+    if (gone || me !== run) return made.dispose(); room = made;
+    await Promise.race([made.awake, new Promise(r => setTimeout(r, 6000))]); if (gone || me !== run || room !== made) return; // he's home when the lights come up
+    hots.hidden = false; measure(); den.classList.add('live'); names();
+    fresh.addEventListener('webglcontextlost', e => { e.preventDefault(); if (gone || room !== made) return; room.dispose(); room = null; den.classList.remove('live'); fresh.hidden = true; btn.labcoon.hidden = true; picture(); }, {once: true});
     timer = setInterval(() => { const q = room?.coonBox(); if (!q) return; btn.labcoon.hidden = false; put(btn.labcoon, q, den.clientWidth, den.clientHeight); btn.labcoon.style.zIndex = 46; }, 160); den.room = room;
   }
-  const attempt = () => build().catch(e => { if (!gone) { console.warn('The den stays a picture:', e?.message || e); den.querySelector('canvas').hidden = true; } });
+  const picture = () => { den.classList.add('pic'); if (J) { hots.hidden = false; measure(); names(); } }; // no 3D: a still of the room, and every object still opens
+  const attempt = () => build().catch(e => { if (!gone) { console.warn('The den stays a picture:', e?.message || e); den.querySelector('canvas').hidden = true; picture(); } });
   narrow.addEventListener('change', attempt); attempt();
-  return () => { gone = true; run++; game?.close(); clearInterval(timer); io.disconnect(); ro.disconnect(); narrow.removeEventListener('change', attempt); room?.dispose(); room = null; };
+  return () => { gone = true; run++; game?.close(); clearInterval(timer); io?.disconnect(); ro.disconnect(); narrow.removeEventListener('change', attempt); room?.dispose(); room = null; };
 }
