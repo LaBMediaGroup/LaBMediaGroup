@@ -24,6 +24,9 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#12191a;overscroll-behavior:none;touch-action:none}
   #world{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
   #world:active{cursor:grabbing}
+  .den-in{position:fixed;z-index:4;left:50%;bottom:max(96px,calc(84px + env(safe-area-inset-bottom)));translate:-50% 0;min-height:48px;padding:0 22px;font-size:16px}
+  #introGo[hidden],#introJournal[hidden]{display:none}@media(max-width:760px){.den-in{bottom:calc(146px + env(safe-area-inset-bottom))}}.den-in[hidden]{display:none}.den-in:focus-visible{outline:3px solid #f7efe0;outline-offset:3px}
+  .den-veil{position:fixed;inset:0;z-index:30;background:#20140d;opacity:0;pointer-events:none;transition:opacity .55s ease}.den-veil.on{opacity:1}
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 <script type="importmap">{"imports":{"three":"/pond/vendor/three/three.module.js","three/addons/":"/pond/vendor/three/addons/"}}</script>
@@ -58,12 +61,12 @@ addEventListener('DOMContentLoaded', () => {
 try {
   await import('/pond/world.js?v=34');
   document.documentElement.classList.add('world-in'); document.getElementById('loadingText').textContent = 'Loading Labcoon';
-  await import('/pond/explore.js?v=69');
+  await import('/pond/explore.js?v=70');
 } catch (e) {
   console.error(e);
   document.documentElement.classList.add('no-world');
   document.documentElement.classList.add('met'); document.getElementById('loadingText').textContent = '';
-  document.getElementById('introNow').textContent = 'His field is 3D and couldn’t start on this device.'; document.querySelector('.meet .go').hidden = true;
+  document.getElementById('introNow').textContent = 'His field is 3D and couldn’t start on this device.'; document.getElementById('introGo').hidden = document.getElementById('introJournal').hidden = true;
   Promise.resolve(window.labcoonThoughts).then(list => {        // the journal lives in the field too, so show his latest entries right here
     const line = document.getElementById('introLine'); line.hidden = true;
     for (const t of (list || []).slice(-3)) { const f = line.cloneNode(true); f.removeAttribute('id'); f.hidden = false; f.querySelector('blockquote').textContent = t.text; f.querySelector('figcaption').textContent = 'From his journal' + (t.stamp ? ', ' + t.stamp.replace(' · ', ', ') : ''); line.after(f); }
@@ -84,7 +87,7 @@ try {
     <h2 class="title">Labcoon</h2>
     <p class="lede">An AI raccoon who lives in the field behind the LaB. <span id="introNow"></span></p>
     <figure id="introLine" hidden><blockquote></blockquote><figcaption></figcaption></figure>
-    <div class="go"><button type="button" id="introGo" disabled>Step into the field</button><a href="?journal=thoughts" id="introJournal">Read his journal</a></div>
+    <div class="go"><button type="button" id="introGo" disabled>Step into the field</button><a href="?journal=thoughts" id="introJournal">Read his journal</a><a href="/#playground">Visit his den</a></div>
     <p class="fine">He’s run by an AI and remembers what happens to him. Be kind. What you say to him stays between you two.</p>
   </div>
 </div>

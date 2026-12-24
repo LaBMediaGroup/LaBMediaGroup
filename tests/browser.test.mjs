@@ -1121,7 +1121,7 @@ test('production viewfinder keeps old tool and project bookmarks working', async
     await page.goto(baseURL+'/#tools');
     await page.getByRole('heading',{name:'Playground',exact:true}).waitFor();
     // LaBcoon's den: every tool is an object in the room and a plain link under it. With motion reduced the room is a picture and the objects still open.
-    assert.deepEqual(await page.locator('#proj .den-doors a').evaluateAll(a=>a.map(x=>x.getAttribute('href')).sort()),['/droneweather.html','/light-loft/','/resources.html','/room-light.html','/skybound.html','/slate/','/story-generator/','/sun.html']);
+    assert.deepEqual(await page.locator('#proj .den-doors a').evaluateAll(a=>a.map(x=>x.getAttribute('href')).sort()),['/droneweather.html','/explore.html?from=den','/light-loft/','/resources.html','/room-light.html','/skybound.html','/slate/','/story-generator/','/sun.html']);
     await page.locator('#proj .den-hot[data-den="slate"]').click();
     assert.equal(await page.locator('#den-tag a').getAttribute('href'),'/slate/');
     assert.equal(await page.locator('#proj .den.live').count(),0);

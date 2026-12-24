@@ -426,7 +426,7 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
     el('polygon', {points: pts.join(' '), class: 'm-pond'});
     el('rect', {x: -14.6, y: -5.6, width: 3, height: 2.4, class: 'm-shed', transform: 'rotate(8.6 -13.1 -4.4)'});
     if (labels) {
-      const SHORT = {culvert: 'culvert · home', washing_rock: 'washing rock', trash_can: 'trash can', drone_course: 'drone course', picnic_table: 'picnic table', bird_feeder: 'bird feeder', art_shed: 'art shed', cattails: 'cattails', oak: 'oak', mailbox: 'mailbox'};
+      const SHORT = {culvert: 'culvert · home', washing_rock: 'washing rock', trash_can: 'trash can', drone_course: 'drone course', picnic_table: 'picnic table', bird_feeder: 'bird feeder', art_shed: 'art shed', cattails: 'cattails', oak: 'oak · den door', mailbox: 'mailbox'};
       const NUDGE = {picnic_table: [1.2, -.6], drone_course: [1.2, 1.6], bird_feeder: [1.2, -.4], art_shed: [-6.8, 1.8], trash_can: [1.2, .6], mailbox: [1.2, .6]};
       for (const k of Object.keys(SHORT)) {
         const p = places[k]; if (!p) continue;
@@ -441,7 +441,7 @@ export function createHud({places, onTakeMe, onWalkTo, onFollow, onSayHi, onPet,
     return {you, coon};
   }
   const bigMap = drawMap($('#mapSvg'), true), radar = drawMap($('#radarSvg'), false);
-  for (const [k, text] of [['labcoon', 'Labcoon'], ['culvert', 'His culvert'], ['washing_rock', 'Washing rock'], ['art_shed', 'Art shed'], ['mailbox', 'Mailbox'], ['the_shed', 'The LaB shed'], ['drone_course', 'Drone course'], ['oak', 'The oak']]) {
+  for (const [k, text] of [['labcoon', 'Labcoon'], ['culvert', 'His culvert'], ['washing_rock', 'Washing rock'], ['art_shed', 'Art shed'], ['mailbox', 'Mailbox'], ['the_shed', 'The LaB shed'], ['drone_course', 'Drone course'], ['oak', 'The oak'], ['den', 'His den door']]) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'st-pill'; b.textContent = text;
     b.addEventListener('click', () => { hideSheet(); onTakeMe(k); }); $('#mapList').appendChild(b);
   }

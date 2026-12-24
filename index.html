@@ -240,7 +240,7 @@ body.wide #view{cursor:default}
 .den-still{position:absolute;inset:0}
 .den-still img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;width:auto;height:max(111.31cqh,188.24cqw)}
 .den canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s ease}
-.den.live canvas{opacity:1}
+.den.live canvas{opacity:1}.den.live.leaving canvas{opacity:0;transition-duration:.4s}
 .den-still{display:none}.den.pic .den-still{display:block}
 /* before the lights come up: a dark room and a few string lights */
 .den-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse at 50% 45%,#4a3020,#20140d 75%)}
@@ -3569,7 +3569,7 @@ function playgroundHTML(){
       <canvas aria-hidden="true" hidden></canvas>
       <div class="den-hots" role="group" aria-label="Things in the den you can try" hidden><div class="den-tag" id="den-tag" role="status" hidden></div></div>
     </div>
-    <nav class="den-doors" aria-label="All the tools"><span>Or go straight to</span><a href="/light-loft/">The Light Loft</a><a href="/story-generator/">Story Generator</a><a href="/droneweather.html">Drone Weather</a><a href="/skybound.html">Drone Guide</a><a href="/slate/">Slate</a><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a><a href="/resources.html">The Notebook</a><button type="button" class="den-play">Checkers &amp; chess</button><button type="button" class="den-meet" aria-haspopup="dialog" aria-controls="pg-resident-dialog">Meet LaBcoon</button></nav>
+    <nav class="den-doors" aria-label="All the tools"><span>Or go straight to</span><a href="/light-loft/">The Light Loft</a><a href="/story-generator/">Story Generator</a><a href="/droneweather.html">Drone Weather</a><a href="/skybound.html">Drone Guide</a><a href="/slate/">Slate</a><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a><a href="/resources.html">The Notebook</a><a href="/explore.html?from=den">Out to the pond</a><button type="button" class="den-play">Checkers &amp; chess</button><button type="button" class="den-meet" aria-haspopup="dialog" aria-controls="pg-resident-dialog">Meet LaBcoon</button></nav>
     <dialog class="pg-resident-dialog pg-meet-v2" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop">
       <div class="pg-pop-top"><div><span class="pg-model-kicker">Little resident of the LaB</span><h3 id="pg-resident-title">Meet LaBcoon.</h3></div><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div>
       <figure class="pg-model-figure den-portrait"><img src="/a/playground/den/meet.webp" alt="LaBcoon, a fluffy raccoon with amber eyes, waving from the rug in his den" width="1000" height="581" loading="lazy" decoding="async"><figcaption><span>At home in his den</span></figcaption></figure>
@@ -3595,7 +3595,7 @@ function startPlayground(){
   dialog.addEventListener('close',()=>{meetClosing=false;if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
   if(history.state?.labcoonMeet)openMeet(false);
   pin.querySelector('.pg-inline-back')?.addEventListener('click',()=>closeProject());
-  import('/a/playground/den/den.js?v=4').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startDen(resident.querySelector('.den'),{reduce,meet:()=>openMeet()})}).catch(()=>{});
+  import('/a/playground/den/den.js?v=5').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startDen(resident.querySelector('.den'),{reduce,meet:()=>openMeet()})}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 // The source artwork is not redrawn. CSS/SVG isolate parts of the existing

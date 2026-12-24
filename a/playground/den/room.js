@@ -32,9 +32,9 @@ const COONTONE = 'gl_FragColor.rgb=gl_FragColor.rgb*(2.51*gl_FragColor.rgb+.03)/
 const get = async (u, as, signal) => { const r = await fetch(u, {signal}); if (!r.ok) throw new Error(u + ' ' + r.status); return r[as](); };
 const picture = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
 
-export async function startRoom({canvas, stage, layout, version = '1', onTap, onReady}) {
+export async function startRoom({canvas, stage, layout, version = '1', onTap, onReady, fromPond = false}) {
   const tall = layout === 'tall', coarse = matchMedia('(max-width: 760px), (pointer: coarse)').matches, stop = new AbortController(), v = '?v=' + version;
-  const VIEWS = ['pond-day', 'pond-golden', 'pond-night'];
+  const VIEWS = ['pond-day', 'pond-golden', 'pond-night', 'step-day', 'step-golden', 'step-night'];
   const [J, blob, ...all] = await Promise.all([get(`${HERE}${layout}.json${v}`, 'json', stop.signal), get(`${HERE}${layout}.bin${v}`, 'arrayBuffer', stop.signal), ...LAMPS.map(l => picture(`${HERE}${layout}-${l}.webp${v}`)), ...VIEWS.map(l => picture(`${HERE}${l}.webp${v}`))]), pics = all.slice(0, LAMPS.length);
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
   renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setClearColor('#2a1c13');
@@ -68,6 +68,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     mesh.frustumCulled = false; hold.matrixAutoUpdate = false; hold.matrix.copy(p.parent ? mat4(J.parts[p.parent].m).invert().multiply(rest) : rest); hold.add(move); move.add(mesh); (p.parent ? part[p.parent].move : scene).add(hold); return part[name] = {hold, move, mesh, m};
   }
   mover('Stick'); mover('Needle'); mover('Cups', {tint: {value: new V3(.70, .17, .045), glsl: 'vec3'}}, 'vec3 c=tint*(w_day*.62+w_lamp*.25+w_bulbs*3.)*(.72+lp.y*22.);'); mover('Drone'); for (let i = 0; i < 4; i++) mover('Prop' + i);
+  mover('Door', {dim: {value: 1, glsl: 'float'}}, 'vec3 c=room(spot())*dim;');
   mover('Cover', {bare: {value: 0, glsl: 'float'}}, 'vec3 c=room(spot());if(bare>.5)c=vec3(.52,.33,.14)*(w_day*.62+w_lamp*.35+w_bulbs*3.);');
   const pageC = document.createElement('canvas'); pageC.width = 420; pageC.height = 430; const pg = pageC.getContext('2d'), pageT = own(new THREE.CanvasTexture(pageC)); pageT.colorSpace = THREE.NoColorSpace;
   mover('Page', {ink: {value: pageT, glsl: 'sampler2D'}, up: {value: 0, glsl: 'float'}}, 'if(lp.y+up<.104)discard;vec3 c=room(spot());vec4 k=texture2D(ink,vec2(lp.x/.21+.5,(lp.y-.106)/.215));c*=k.rgb;');
@@ -89,6 +90,11 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
       float m=length(p-vec2(.12,.155));vec2 cr=floor(p*52.);nite=mix(nite,vec3(.93,.90,.78)*(.90+.10*h2(cr)),smoothstep(.045,.041,m));nite+=vec3(.42,.48,.60)*exp(-m*11.)*.5+vec3(.40,.46,.55)*exp(-abs(p.x-.12)*30.)*low*(.13+.08*sin(p.y*300.+time*1.6));
       gl_FragColor=vec4(day*s.x+gold*s.y+nite*s.z,1.);}`}));
   const sky = new THREE.Mesh(own(new THREE.PlaneGeometry(1.0, .767)), skyM); sky.position.set(wx * 1.04, wy + .005, wz - .42); scene.add(sky);
+  // ---------- outside the door: the bank of the same pond, laid over a bit of ground and a backdrop so he can walk out onto it ----------
+  const [ox, oy, oz, oR, oTurn] = J.door, doorAt = new V3(ox, oz, -oy), doorIn = new V3(Math.sin(oTurn), 0, Math.cos(oTurn)), yard = new THREE.Group(); yard.position.copy(doorAt); yard.rotation.y = oTurn; yard.visible = false; scene.add(yard);
+  { const c = doorAt.clone().project(plateCam), e = doorAt.clone().add(new V3(0, oR, 0)).project(plateCam), ry = Math.abs(e.y - c.y) * 1.22;
+    const m = own(new THREE.ShaderMaterial({side: THREE.DoubleSide, uniforms: {s: skyM.uniforms.s, VP: {value: VP}, mid: {value: new THREE.Vector2(c.x, c.y)}, half_: {value: new THREE.Vector2(ry / plateCam.aspect, ry)}, a: {value: out[3]}, b: {value: out[4]}, c: {value: out[5]}}, vertexShader: 'uniform mat4 VP;varying vec4 q;varying float deep;void main(){vec4 w=modelMatrix*vec4(position,1.);q=VP*w;deep=-position.z;gl_Position=projectionMatrix*viewMatrix*w;}', fragmentShader: 'uniform vec3 s;uniform vec2 mid,half_;uniform sampler2D a,b,c;varying vec4 q;varying float deep;void main(){vec2 u=clamp((q.xy/q.w-mid)/half_*.5+.5,0.,1.);gl_FragColor=vec4((texture2D(a,u).rgb*s.x+texture2D(b,u).rgb*s.y+texture2D(c,u).rgb*s.z)*mix(.45,1.,smoothstep(0.,.22,deep)),1.);}'}));
+    const back = new THREE.PlaneGeometry(2.4, 1.5), floor = new THREE.PlaneGeometry(2.4, .74).rotateX(-Math.PI / 2); back.translate(0, .3, -.74); floor.translate(0, .008 - oz, -.37); for (const g of [back, floor]) yard.add(new THREE.Mesh(own(g), m)); }
 
   // ---------- a shaft of light with dust in it, and halos round the lamps ----------
   const sunDir = new V3(...(tall ? [.20, -1.55, 1.10] : [.66, -.98, 1.22])).normalize(), beamG = own(new THREE.BufferGeometry());
@@ -105,7 +111,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   const lampAt = new V3(0, 0, .07).applyMatrix4(mat4(J.lamp.m)), lampGlow = halo(lampAt.toArray(), .85, '#ffc47e'), loftGlow = halo([J.loft[0], J.loft[1] - .02, J.loft[2] + .14], .62, '#ffcf95');
 
   // ---------- state ----------
-  const st = {sky: 0, lamp: 0, loft: 0, take: 1, page: -1, wind: null, open: 0, fly: 0}, cur = {sky: new V3(1, 0, 0), lamp: 0, loft: 0, needle: 0, stick: 0, cover: 0, lift: 0, spin: 0, page: 0, cup: .8, mph: 6}, W0 = {}; let time = 0;
+  const st = {sky: 0, lamp: 0, loft: 0, take: 1, page: -1, wind: null, open: 0, fly: 0, door: 0}, cur = {sky: new V3(1, 0, 0), lamp: 0, loft: 0, needle: 0, door: 0, stick: 0, cover: 0, lift: 0, spin: 0, page: 0, cup: .8, mph: 6}, W0 = {}; let time = 0;
   const mix3 = f => SKY[0].sky && f;
   function light(dt) {
     const k = 1 - Math.exp(-dt * 3.2), aim = SKY[st.sky].sky; cur.sky.x += (aim[0] - cur.sky.x) * k; cur.sky.y += (aim[1] - cur.sky.y) * k; cur.sky.z += (aim[2] - cur.sky.z) * k;
@@ -119,8 +125,8 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   }
 
   // ---------- LaBcoon ----------
-  const spot = new V3(J.spot[0], .012, J.spot[2]), bx = J.bed.map(p => p[0]), bz = J.bed.map(p => p[2]), BED = new V3((Math.min(...bx) + Math.max(...bx)) / 2 - (tall ? .02 : .03), tall ? .055 : .068, tall ? .50 : .42);
-  const C = {root: null, body: null, want: 'idle', pos: spot.clone(), yaw: 0, face: 0, path: null, then: null, busy: 0, last: 0, bed: false, look: new THREE.Vector2(), gaze: new THREE.Vector2(), alive: 0};
+  const spot = new V3(J.spot[0], .012, J.spot[2]), bx = J.bed.map(p => p[0]), bz = J.bed.map(p => p[2]), BED = new V3((Math.min(...bx) + Math.max(...bx)) / 2 - (tall ? .02 : .03), tall ? .055 : .068, tall ? .52 : .50);
+  const C = {root: null, body: null, want: 'idle', pos: spot.clone(), yaw: 0, face: 0, path: null, then: null, busy: 0, last: 0, bed: false, look: new THREE.Vector2(), gaze: new THREE.Vector2(), alive: 0, trip: 0, away: false};
   const hemi = new THREE.HemisphereLight('#fff', '#a58a6c', 2), key = new THREE.DirectionalLight('#fff', 1.6), rim = new THREE.DirectionalLight('#ffd9b0', .8); key.position.set(-.8, 1.5, 1.4); rim.position.set(wx, wy + .4, wz); scene.add(hemi, key, key.target, rim, rim.target);
   const blobM = own(new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, uniforms: {k: {value: 0}}, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float k;varying vec2 u;void main(){float d=dot(u,u);float a=k*(.62*exp(-d*5.5)+.30*exp(-d*2.2))*smoothstep(1.,.6,d);gl_FragColor=vec4(mix(vec3(1.),vec3(.20,.11,.07),a),1.);}'}));
   const blobMesh = new THREE.Mesh(own(new THREE.PlaneGeometry(.52, .62)), blobM); blobMesh.rotation.x = -Math.PI / 2; blobMesh.renderOrder = 1; scene.add(blobMesh);
@@ -130,13 +136,25 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   const long = n => coon.actions[n]?.getClip().duration || 1;
   function act(n, secs) { play(n); C.busy = secs ?? long(n); }
   const yawTo = p => Math.atan2(p.x - C.pos.x, p.z - C.pos.z);
-  function go(to, then, run) { C.path = to.clone(); C.run = run; C.then = then; C.busy = 0; }
-  function getUp(next) { if (!C.bed) return next(); coon.asleep = false; act('wake_stretch'); C.queue = () => { C.bed = false; C.pos.y = spot.y; go(spot, next); }; }
+  function go(to, then, run) { let way = [to].flat(); if (way.length === 1 && way[0] !== byDoor && way[0] !== outside && depth(C.pos) < .45) way = [...route.slice().reverse(), ...way]; const [first, ...more] = way; C.path = first.clone(); C.more = more; C.run = run; C.then = then; C.busy = 0; }
+  function getUp(next) { if (C.away) return stay(next); if (!C.bed) return next(); coon.asleep = false; act('wake_stretch'); C.queue = () => { C.bed = false; C.pos.y = spot.y; go(spot, next); }; }
   // where he goes and what he does about each thing you touch
   const face = p => Math.atan2(p.x - C.pos.x, p.z - C.pos.z), mid = k => J.tools[k].reduce((a, p) => a.add(new V3(...p)), new V3()).divideScalar(8);
   const M = Object.fromEntries(Object.keys(J.tools).map(k => [k, mid(k)]));
-  const near = tall ? {story: new V3(.12, .012, .25), notebook: new V3(-.02, .012, .22), home: spot, away: new V3(.14, .012, .30)} : {story: new V3(.42, .012, .34), notebook: new V3(.08, .012, .28), home: spot, away: new V3(.40, .012, .38), slate: new V3(-.36, .012, .52)};
+  const near = tall ? {story: new V3(.10, .012, .16), notebook: new V3(.06, .012, .12), home: spot, away: new V3(.14, .012, .30)} : {story: new V3(.27, .012, .36), notebook: new V3(.08, .012, .28), home: spot, away: new V3(.40, .012, .38), slate: new V3(-.36, .012, .52)};
   const turnTo = (p, k = .60) => { C.face = clamp(face(p), -Math.PI * k, Math.PI * k); };
+  // the round door: over to it, open it, out. Anything else you touch on the way calls him back
+  const byDoor = doorAt.clone().addScaledVector(doorIn, .29).setY(spot.y), outside = doorAt.clone().addScaledVector(doorIn, -.46).setY(spot.y), route = tall ? [new V3(.20, .012, .02)] : [new V3(.78, .012, .12), new V3(1.05, .012, -.02)];
+  const depth = p => (p.x - doorAt.x) * doorIn.x + (p.z - doorAt.z) * doorIn.z;               // how far into the room from the door
+  function stay(next) { C.trip++; C.away = false; C.queue = null; C.busy = 0; if (depth(C.pos) < .12) go(byDoor, () => { st.door = 0; next(); }, true); else { st.door = 0; next(); } }
+  function leave() {
+    C.last = 0; const n = ++C.trip; return new Promise(ok => {
+      const done = () => ok(n === C.trip), late = setTimeout(done, 11000), end = () => { clearTimeout(late); setTimeout(done, 120); };
+      if (!C.root) { st.door = 1; clearTimeout(late); setTimeout(done, 900); return; }
+      if (C.away) { C.away = false; if (depth(C.pos) < .12) { C.away = true; return end(); } }
+      getUp(() => { if (n !== C.trip) return; C.away = true; const ahead = C.pos.distanceTo(byDoor) < .5 ? [byDoor] : [...route.filter(p => p.x > C.pos.x), byDoor]; go(ahead, () => { C.face = Math.atan2(-doorIn.x, -doorIn.z); st.door = 1; C.busy = .62; C.queue = () => go(outside, () => { C.face = Math.atan2(-doorIn.x, -doorIn.z); C.busy = 1e6; end(); }, true); }, true); });
+    });
+  }
   const REACT = {
     golden: () => { turnTo(M.golden, .60); act(st.sky === 2 ? 'moon' : 'listen'); },
     room: () => { turnTo(M.room, .35); act(st.lamp ? 'dance' : 'sleepy_yawn', st.lamp ? 4.4 : undefined); },
@@ -152,14 +170,14 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   const IDLE = ['listen', 'sniff', 'wash', 'look_back', 'ocarina', 'wave', 'draw'];
   function think(dt) {
     C.last = C.playing ? 0 : C.last + dt; if (C.path) {
-      const d = Math.hypot(C.path.x - C.pos.x, C.path.z - C.pos.z); if (d < .012) { C.path = null; const f = C.then; C.then = null; C.face = 0; play('idle'); f?.(); }
+      const d = Math.hypot(C.path.x - C.pos.x, C.path.z - C.pos.z); if (C.more?.length && d < .10) { C.path = C.more.shift().clone(); } else if (d < .012) { C.path = null; const f = C.then; C.then = null; C.face = 0; play('idle'); f?.(); }
       else { const speed = C.run ? .595 : .209, want = yawTo(C.path), off = Math.atan2(Math.sin(want - C.yaw), Math.cos(want - C.yaw)); C.face = want; play(C.run ? 'trot' : 'walk', .18); if (Math.abs(off) < .9) { const s = Math.min(d, speed * dt); C.pos.x += (C.path.x - C.pos.x) / d * s; C.pos.z += (C.path.z - C.pos.z) / d * s; } }
     } else if (C.busy > 0) { C.busy -= dt; if (C.busy <= 0) { const q = C.queue; C.queue = null; if (q) q(); else if (!C.bed) { play('idle', .4); if (Math.abs(C.face) > .7) C.face = .25 * Math.sign(C.face); C.rest = 5 + Math.random() * 6; } } }
     else if (!C.bed) {
       if (C.last > 48) go(BED, () => { C.pos.copy(BED); C.bed = true; C.face = tall ? -.7 : -.9; act('settle_curl'); C.queue = () => { play('sleep', .5); coon.asleep = true; }; });
       else if ((C.rest -= dt) < 0) { if (C.pos.distanceTo(spot) > .1) go(spot); else { C.face = (Math.random() - .5) * .7; act(IDLE[Math.floor(Math.random() * IDLE.length)], undefined); } }
     }
-    const inBed = clamp(1 - Math.hypot(C.pos.x - BED.x, C.pos.z - BED.z) / (tall ? .26 : .33), 0, 1); C.pos.y = lerp(spot.y, BED.y, Math.min(1, inBed * 2.2)) + (C.path && inBed > 0 && inBed < .9 ? Math.sin(inBed * Math.PI) * .10 : 0);
+    const inBed = clamp(1 - Math.hypot(C.pos.x - BED.x, C.pos.z - BED.z) / (tall ? .26 : .33), 0, 1); C.pos.y = lerp(spot.y, BED.y, Math.min(1, inBed * 2.2)) + (C.path && inBed > 0 && inBed < .9 ? Math.sin(inBed * Math.PI) * .10 : 0); { const o = Math.hypot(C.pos.x - doorAt.x, C.pos.z - doorAt.z); if (o < .20) C.pos.y += .034 * (1 - (o / .20) ** 2); }   // a step over the sill
     const off = Math.atan2(Math.sin(C.face - C.yaw), Math.cos(C.face - C.yaw)); C.yaw += off * (1 - Math.exp(-dt * 5.5));
   }
   const qA = new THREE.Quaternion(), qP = new THREE.Quaternion(), eu = new THREE.Euler(), turned = [], turn = (b, y, p) => { if (!b) return; turned.push([b, b.quaternion.clone()]); b.parent.getWorldQuaternion(qP); qA.setFromEuler(eu.set(p, y, 0, 'YXZ')); b.quaternion.premultiply(qP.clone().invert().multiply(qA).multiply(qP)); b.updateMatrixWorld(true); };
@@ -171,6 +189,9 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     const {x, y: g} = C.gaze; turn(C.bone.Neck, x * .25, g * .2); turn(C.bone.Head, x * .5, g * .5); turn(C.bone.LeftEye, x * .38, g * .5); turn(C.bone.RightEye, x * .38, g * .5);
   }
   // his look is added on top of the animation, so it has to come off again before the next frame: the mixer skips bones that aren't moving, and his head would wind round and round
+  function comeHome() { // you came in by the oak, so he does too
+    C.pos.copy(outside); C.yaw = C.face = Math.atan2(doorIn.x, doorIn.z); st.door = cur.door = 1; C.busy = .5; C.queue = () => go(byDoor, () => { st.door = 0; go([...route.slice().reverse(), spot], () => { C.face = 0; act('wave'); }, true); });
+  }
   function comeIn() { // the lights were on before he was here: he trots in from outside the frame
     const from = spot.clone(), step = tall ? new V3(-.05, 0, .045) : new V3(.07, 0, .028); for (let i = 0; i < 60; i++) { from.add(step); C.pos.copy(from); const b = boxOf([[from.x - .3, 0, from.z], [from.x + .3, .5, from.z]]); if (b.left > 1.02 || b.right < -.02 || b.top > 1.02) break; }
     C.yaw = C.face = Math.atan2(spot.x - from.x, spot.z - from.z); go(spot, () => { C.face = 0; act('wave'); }, true);
@@ -180,7 +201,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     const pm = new THREE.PMREMGenerator(renderer), env = own(pm.fromScene(envS, .02).texture); pm.dispose();
     const displayEncode = m => { const was = m.onBeforeCompile; m.toneMapped = false; m.onBeforeCompile = (s, r) => { was?.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <colorspace_fragment>', COONTONE); }; };
     const b = await loadBody({coon, W: {scene, renderer}, env, coarse, displayEncode}); if (dead) return;
-    C.body = b; C.root = b.root; C.bone = {}; b.root.traverse(o => { if (o.isBone) C.bone[o.name] = o; }); scene.add(b.root); C.cur = null; coon.clip = ''; play('idle'); C.last = 0; C.rest = 4; if (C.late) comeIn(); else act('wave'); await renderer.compileAsync?.(scene, cam).catch(() => {}); stage.classList.add('den-coon');
+    C.body = b; C.root = b.root; C.bone = {}; b.root.traverse(o => { if (o.isBone) C.bone[o.name] = o; }); scene.add(b.root); C.cur = null; coon.clip = ''; play('idle'); C.last = 0; C.rest = 4; if (fromPond) comeHome(); else if (C.late) comeIn(); else act('wave'); await renderer.compileAsync?.(scene, cam).catch(() => {}); stage.classList.add('den-coon');
   }
 
   // ---------- the things themselves ----------
@@ -200,12 +221,14 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     guide: () => { st.fly = 6.5; return {}; },
     notebook: () => { st.open = st.open ? 0 : 1; return {on: !!st.open}; },
     board: () => ({}),
+    door: () => ({}),
     labcoon: () => ({}),
   };
   const ease = t => t * t * (3 - 2 * t);
   function things(dt) {
     if (cur.clap != null) { cur.clap += dt; const t = cur.clap, a = t < .22 ? -.16 * ease(t / .22) : t < .29 ? lerp(-.16, 1, (t - .22) / .07) : t < .75 ? 1 : 1 - ease(Math.min(1, (t - .75) / .5)); if (t > .29 && !cur.hit) { cur.hit = 1; drawTake(String(st.take)); part.Take.visible = true; } cur.stick = a; if (t > 1.3) { cur.clap = null; cur.hit = 0; cur.stick = 0; } }
     part.Stick.move.rotation.z = -.36 * cur.stick;
+    cur.door += (st.door - cur.door) * (1 - Math.exp(-dt * (st.door ? 6.5 : 5))); if (cur.door < .002 && !st.door) cur.door = 0; part.Door.move.rotation.y = -1.75 * cur.door; part.Door.m.uniforms.dim.value = 1 - .38 * cur.door; yard.visible = cur.door > 0;
     const mph = st.wind ?? 7; cur.gust = Math.max(0, (cur.gust || 0) - dt * .55); cur.mph += ((mph + cur.gust * 26 + Math.sin(time * 1.3) * .5 + Math.sin(time * 2.9) * .3) - cur.mph) * (1 - Math.exp(-dt * 4)); part.Needle.move.rotation.z = -(clamp(cur.mph, 0, 40) - 20) / 40 * 260 * Math.PI / 180; part.Cups.move.rotation.y += dt * (.6 + cur.mph * .35);
     cur.cover += (st.open - cur.cover) * (1 - Math.exp(-dt * 5.5)); part.Cover.move.rotation.x = -2.86 * cur.cover; part.Cover.m.uniforms.bare.value = cur.cover > .52 ? 1 : 0;
     if (cur.typed != null) { const t = PREMISES[st.page], was = cur.typed; cur.typed += dt * 34; const n = Math.floor(cur.typed); if (n !== Math.floor(was) && n <= t.length + 1) drawPage(t, n); cur.page = Math.max(0, 1 - ease(clamp(cur.typed / (t.length + 6), 0, 1))); if (cur.typed > t.length + 8) cur.typed = null; }
@@ -245,7 +268,8 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   const ro = new ResizeObserver(() => { size(); if (!raf) draw(0); }); ro.observe(stage); const io = new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; kick(); }, {rootMargin: '80px'}); io.observe(stage); document.addEventListener('visibilitychange', kick, {signal: stop.signal});
   size(); draw(0); kick(); const awake = wakeCoon().catch(e => { if (!dead) console.warn('LaBcoon could not come in', e); });
   return {
-    tap(k) { C.last = 0; const r = DO[k]?.() || {}; if (C.root) getUp(() => REACT[k]?.()); return r; },
+    leave, stay() { if (C.away) stay(() => go(depth(C.pos) < .5 ? [...route.slice().reverse(), spot] : spot, () => { C.face = 0; }, true)); else { C.trip++; st.door = 0; } },
+    tap(k) { C.last = 0; const r = DO[k]?.() || {}; if (C.root && k !== 'door') getUp(() => REACT[k]?.()); return r; },
     look(k) { if (!k || !boxes[k]) return; const b = boxes[k]; ptr.x = b.left + b.right - 1; ptr.y = 1 - (b.top + b.bottom); ptr.on = performance.now(); },
     // while a game is on he stays at the board; then he takes it well, or he doesn't
     game(e) { C.last = 0; C.playing = e === 'start' || C.playing && e !== 'end'; if (!C.root) return; const f = {start: () => { C.face = 0; act('listen'); }, win: () => { C.face = 0; act('shake'); }, loss: () => { C.face = 0; act('dance', 5); }, draw: () => { C.face = 0; act('wave'); }}[e]; if (f) getUp(() => C.pos.distanceTo(spot) > .05 ? go(spot, f) : f()); },

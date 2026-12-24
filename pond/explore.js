@@ -13,7 +13,8 @@ import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {buildPlaces, PLACES} from './labcoon-places.js?v=3';
-import {createHud} from './explore-hud.js?v=34';
+import {createHud} from './explore-hud.js?v=35';
+import {denDoor} from './den-door.js?v=1';
 import {makeFind, fieldFinds} from './field-finds.js?v=5';
 import {field as fieldSound, sfx, coon as coonSound} from './explore-audio.js?v=5';
 import {fieldLitter} from './field-litter.js?v=2';
@@ -38,6 +39,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const perf = document.getElementById('perf'); if (q.has('debug')) perf.hidden = false;
 let meet = null;           // the way in (meet.js)
+let den = null;            // the round door into his den (den-door.js)
 let H = null;              // the HUD (explore-hud.js), made at boot
 
 /* ---------------- walker ---------------- */
@@ -678,8 +680,9 @@ function tapAt(x, y) {
     const what = (/s$/.test(found) && !/glass|bolt|cross/.test(found) ? 'Some ' : /^[aeiou]/.test(found) ? 'An ' : 'A ') + found;
     H?.bubble(what + '. He hasn’t found it yet.', x, y); sfx('pick'); clearTimeout(tapAt.t); tapAt.t = setTimeout(() => H?.bubble(null), 2600); return;
   }
-  H?.sheet(null);
+  H?.sheet(null); den?.cancel();
   if (me.mode === 'follow') return;
+  if (den?.tap(ray.ray)) return;
   const o = ray.ray.origin, d = ray.ray.direction;           // march to the terrain
   for (let s = .3; s < 70; s *= 1.04) {
     const x = o.x + d.x * s, y = o.y + d.y * s, z = o.z + d.z * s;
@@ -795,6 +798,7 @@ function walkToHim() {                               // walk over, stopping a co
 }
 function takeMeTo(k) {
   let target, look;
+  if (k === 'den') { if (me.mode === 'follow') toggleFollow(); den?.visit(); return; }
   if (k === 'labcoon') { target = new THREE.Vector2(coon.pos.x, coon.pos.z); look = target; }
   else if (k === 'the_shed') { target = new THREE.Vector2(-13.1, -4.4); look = target; }
   else { const p = PLACES[k]; if (!p) return; target = new THREE.Vector2(...p.at); look = target; }
@@ -889,6 +893,7 @@ function update(dt, camera) {
     camera.rotateX(Math.sin(now * .53 + 1) * .0045); camera.rotateZ(Math.sin(now * .31) * .0035);
     camera.position.y += Math.sin(now * 1.05) * .0012;
   }
+  den?.update(dt, W.uniforms.uNight.value);
   updatePrecipitation?.(dt,observedWeather);
   updateWildlife?.(dt);
   finds?.tick(dt, W.uniforms.uNight.value);
@@ -937,6 +942,7 @@ if(localField||remoteField){updatePrecipitation=precipitation(W,reduce);updateWi
 W.scene.add(marker);
 places = buildPlaces({THREE, ground, encode: displayEncode});
 W.scene.add(places.group); SOLID.push(...places.colliders);
+den = denDoor({THREE, W, ground, encode: displayEncode, me, blocked, reduce, sound: sfx}); W.scene.add(den.group); SOLID.push(den.collider);
 const [drainX,drainZ]=PLACES.culvert.at;
 const drainAxis=new THREE.Vector2(W.pond.center.x-drainX,W.pond.center.y-drainZ).normalize();
 W.uniforms.uDrainAxis.value.set(drainX,drainZ,drainAxis.x,drainAxis.y);
@@ -965,7 +971,13 @@ loadLabcoon().then(() => {
   if (skip) { document.documentElement.classList.remove('meeting'); l.classList.add('gone'); setTimeout(() => l.remove(), 700); return; }
   meet = createMeet({coon, me, W, ground, dry, blocked, clearShot, faceTo, fishing, taskDone, reduce, takeMeTo, headAt: SHAPE?.head ?? .42});
   meet.start(); first = true;
-  const enter = () => { if (!meet.on) return; remember(); meet.enter(); };
+  const fromDen = q.get('from') === 'den', back = 'The way back in is the round door in the oak. It’s on the map too.';
+  const tell = text => {
+    const tip = document.createElement('p'); tip.className = 'waytip'; tip.setAttribute('role', 'status'); document.body.append(tip);
+    setTimeout(() => { tip.textContent = text; tip.classList.add('on'); }, 1500);
+    const off = () => { tip.classList.remove('on'); setTimeout(() => tip.remove(), 500); }; setTimeout(off, 9500); setTimeout(() => addEventListener('pointerdown', off, {once: true}), 1500);
+  };
+  const enter = () => { if (!meet.on) return; remember(); meet.enter(); if (seen && !force && fromDen) tell(back); };
   setTimeout(() => meet.reveal(), 250);                             // one drawn frame first, so his eyes can be found on screen
   document.getElementById('loadingText').textContent = '';
   document.getElementById('introJournal').addEventListener('click', remember);
@@ -975,10 +987,8 @@ loadLabcoon().then(() => {
   document.getElementById('coach').hidden = true;                           // the way to walk is said once he has been met, not on a card
   go.addEventListener('click', () => {
     try { localStorage.setItem('labcoon-coached', '1'); } catch {}
-    const tip = document.createElement('p'); tip.className = 'waytip'; tip.setAttribute('role', 'status'); document.body.append(tip);
-    setTimeout(() => { tip.textContent = coarse ? 'Tap the ground to walk. Drag to look. Tap him to say hi.' : 'Click the ground or use WASD to walk. Drag to look. Click him to say hi.'; tip.classList.add('on'); }, 1500);
-    const off = () => { tip.classList.remove('on'); setTimeout(() => tip.remove(), 500); }; setTimeout(off, 9500); setTimeout(() => addEventListener('pointerdown', off, {once: true}), 1500);
+    tell((coarse ? 'Tap the ground to walk. Drag to look. Tap him to say hi.' : 'Click the ground or use WASD to walk. Drag to look. Click him to say hi.') + (fromDen ? ' ' + back : ''));
   }, {once: true});
 })
   .catch(err => { console.error(err); say('Labcoon could not load: ' + err.message); });
-window.LabExplore = {me, coon, world: W, get live() { return liveOn; }, follow: toggleFollow, followCam: follow, tapAt, get perf() { return perf?.textContent; }};
+window.LabExplore = {me, coon, den, world: W, get live() { return liveOn; }, follow: toggleFollow, followCam: follow, tapAt, get perf() { return perf?.textContent; }};

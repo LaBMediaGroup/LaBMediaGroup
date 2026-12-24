@@ -1,7 +1,7 @@
-import {openBoard, tally} from './board.js?v=4';
+import {openBoard, tally} from './board.js?v=5';
 /* The den's buttons and paper tags. The 3D room is room.js, fetched only when motion is on and the device can draw it.
    Without it (reduced motion, no WebGL, or it failed) the still picture stays up and every object still opens its tool. */
-const V = '4', HERE = '/a/playground/den/';
+const V = '5', HERE = '/a/playground/den/';
 const ARR = '<svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 export const TOOLS = {
   golden: {n: 'Golden Hour', at: 'the round window', say: 'Plan a shoot around sunrise, sunset and the good light in between.', href: '/sun.html', go: 'Open Golden Hour', did: r => ({day: 'Back to daytime in here.', golden: 'It\u2019s golden hour in here now.', night: 'Night. The string lights take over.'})[r.sky]},
@@ -13,8 +13,9 @@ export const TOOLS = {
   guide: {n: 'Drone Guide', at: 'the drone on its chart', say: 'Pre-flight checks and FAA rules checked against faa.gov, plus sims, gear and the Part 107 path.', href: '/skybound.html', go: 'Open Drone Guide', did: () => ''},
   notebook: {n: 'The Notebook', at: 'the notepad', say: 'Channels, software, gear and people worth knowing.', href: '/resources.html', go: 'Open The Notebook', did: () => ''},
   board: {n: 'Checkers & chess', at: 'his game board', say: 'Checkers is your acorns against his bottle caps. He\u2019s still learning chess.', play: [['checkers', 'Play checkers'], ['chess', 'Play chess']], did: () => tally()},
+  door: {n: 'Out to the pond', at: 'the round door', say: 'His pond is right outside. To come back in, use the round door in the oak.', href: '/explore.html?from=den', go: 'Go out to the pond', did: () => 'He\u2019s heading out. Hang on, or go on ahead.'},
 };
-const ORDER = ['golden', 'weather', 'loft', 'story', 'room', 'guide', 'slate', 'notebook', 'board'];
+const ORDER = ['golden', 'weather', 'loft', 'story', 'room', 'guide', 'slate', 'notebook', 'board', 'door'];
 
 export function startDen(den, {reduce, meet}) {
   const hots = den.querySelector('.den-hots'), tag = den.querySelector('.den-tag'), canvas = den.querySelector('canvas'), narrow = matchMedia('(max-width:699px)');
@@ -54,6 +55,7 @@ export function startDen(den, {reduce, meet}) {
     const t = TOOLS[k]; if (open && open !== k) btn[open].setAttribute('aria-expanded', 'false'); open = k; const n = ++seq;
     tag.innerHTML = t ? `<h3>${t.n}</h3><p class="den-did"></p><p>${t.say}</p>${t.play ? t.play.map(([g, l]) => `<button type="button" class="den-go" data-game="${g}" aria-haspopup="dialog">${l}</button>`).join('') : `<a class="den-go" href="${t.href}">${t.go}${ARR}</a>`}` : '<h3>LaBcoon</h3><p>Little resident of the LaB. This is his place.</p><button type="button" class="den-go" aria-haspopup="dialog">Meet LaBcoon' + ARR + '</button>';
     if (t) { const d = tag.querySelector('.den-did'), s = room || t.play ? t.did(r) : ''; d.textContent = s; d.hidden = !s; } else tag.querySelector('.den-go').addEventListener('click', () => meet());
+    if (k === 'door') room?.leave().then(ok => { if (!ok || gone || open !== 'door' || n !== seq) return; den.classList.add('leaving'); setTimeout(() => { if (!gone && open === 'door' && n === seq) location.assign(t.href); else den.classList.remove('leaving'); }, 420); });
     den.scrollLeft = den.scrollTop = 0; if (narrow.matches) den.after(tag); else btn[k].after(tag); hung = false; btn[k].setAttribute('aria-expanded', 'true'); tag.hidden = false; hang(); tag.classList.remove('up'); requestAnimationFrame(() => n === seq && tag.classList.add('up')); den.classList.add('used');
     if (!btn[k].contains(document.activeElement)) btn[k].focus({preventScroll: true}); // Safari doesn't focus a clicked button, and Escape should close the tag, not the page
   }
@@ -64,7 +66,7 @@ export function startDen(den, {reduce, meet}) {
     catch (x) { const d = tag.querySelector('.den-did'); d.textContent = 'The board didn\u2019t load. Try once more.'; d.hidden = false; hang(); room?.game('end'); }
     finally { opening = false; b.removeAttribute('aria-busy'); }
   });
-  function hide(focus) { if (!open) return; const b = btn[open]; b.setAttribute('aria-expanded', 'false'); open = null; seq++; tag.hidden = true; if (focus) b.focus({preventScroll: true}); }
+  function hide(focus) { if (!open) return; if (open === 'door') { room?.stay(); den.classList.remove('leaving'); } const b = btn[open]; b.setAttribute('aria-expanded', 'false'); open = null; seq++; tag.hidden = true; if (focus) b.focus({preventScroll: true}); }
   hots.addEventListener('click', e => { const b = e.target.closest('.den-hot'); if (!b) return; const k = b.dataset.den; show(k, room?.tap(k) || {}); if (!e.detail && narrow.matches) tag.querySelector('.den-go').focus({preventScroll: true}); });
   hots.addEventListener('focusin', e => { const b = e.target.closest('.den-hot'); if (b && b.matches(':focus-visible')) room?.look(b.dataset.den); });
   for (const el of [den, tag]) el.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); e.preventDefault(); hide(true); } });
@@ -75,11 +77,14 @@ export function startDen(den, {reduce, meet}) {
   let want = null; const quick = den.parentElement.querySelector('.den-play'), toBoard = () => { if (hots.hidden) { want = 'board'; return; } want = null; den.scrollIntoView({block: narrow.matches ? 'end' : 'nearest', behavior: 'instant'}); show('board', room?.tap('board') || {}); tag.querySelector('.den-go').focus({preventScroll: true}); }; quick?.addEventListener('click', toBoard);
   // on a phone the tag is docked to the screen, so it tucks away once you scroll past the room
   const roll = den.closest('.proj'), past = () => { if (open && narrow.matches && !game && roll.scrollTop > from + 110 && den.getBoundingClientRect().bottom < tag.getBoundingClientRect().top - 40) hide(); }; roll?.addEventListener('scroll', past, {passive: true});
+  // back from the pond with the Back button: the room is as it was, so he comes in again
+  const again = e => { if (e.persisted) { den.classList.remove('leaving'); hide(); } }; addEventListener('pageshow', again);
+  let fromPond = false; try { fromPond = !!sessionStorage.getItem('den-door'); sessionStorage.removeItem('den-door'); } catch {}
   const ro = new ResizeObserver(measure); ro.observe(den);
   // everything the room needs starts downloading at once, instead of one thing waiting for another
   function early(layout) {
     const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches, him = '/pond/labcoon/v2/';
-    for (const [u, as] of [['/pond/vendor/three/three.module.js', 'mod'], ['/pond/vendor/three/three.core.js', 'mod'], [him + 'body.js?v=2', 'mod'], [`${HERE}${layout}.bin?v=${V}`, 'fetch'], ...['day', 'sun', 'lamp', 'bulbs', 'loft'].map(l => [`${HERE}${layout}-${l}.webp?v=${V}`, 'image']), ...['day', 'golden', 'night'].map(l => [`${HERE}pond-${l}.webp?v=${V}`, 'image']), [him + 'labcoon-v2.glb?v=2', 'fetch'], [him + (small ? 'fur-phone.bin' : 'fur.bin'), 'fetch']]) { if (document.querySelector(`link[data-den="${u}"]`)) continue; const l = document.createElement('link'); if (as === 'mod') l.rel = 'modulepreload'; else { l.rel = 'preload'; l.as = as; if (as === 'fetch') l.crossOrigin = 'anonymous'; } if (u.startsWith(him) && as === 'fetch') l.fetchPriority = 'low'; l.href = u; l.dataset.den = u; document.head.append(l); }
+    for (const [u, as] of [['/pond/vendor/three/three.module.js', 'mod'], ['/pond/vendor/three/three.core.js', 'mod'], [him + 'body.js?v=2', 'mod'], [`${HERE}${layout}.bin?v=${V}`, 'fetch'], ...['day', 'sun', 'lamp', 'bulbs', 'loft'].map(l => [`${HERE}${layout}-${l}.webp?v=${V}`, 'image']), ...['day', 'golden', 'night'].flatMap(l => [[`${HERE}pond-${l}.webp?v=${V}`, 'image'], [`${HERE}step-${l}.webp?v=${V}`, 'image']]), [him + 'labcoon-v2.glb?v=2', 'fetch'], [him + (small ? 'fur-phone.bin' : 'fur.bin'), 'fetch']]) { if (document.querySelector(`link[data-den="${u}"]`)) continue; const l = document.createElement('link'); if (as === 'mod') l.rel = 'modulepreload'; else { l.rel = 'preload'; l.as = as; if (as === 'fetch') l.crossOrigin = 'anonymous'; } if (u.startsWith(him) && as === 'fetch') l.fetchPriority = 'low'; l.href = u; l.dataset.den = u; document.head.append(l); }
   }
   let run = 0;
   async function build() {
@@ -87,15 +92,15 @@ export function startDen(den, {reduce, meet}) {
     const mod = reduce ? null : import(`./room.js?v=${V}`); mod?.catch(() => {}); if (mod) early(layout);
     const r = await fetch(`${HERE}${layout}.json?v=${V}`); if (!r.ok) throw new Error('den layout'); const j = await r.json(); if (gone || me !== run) return; J = j; if (reduce) return picture();
     const fresh = canvas.cloneNode(); den.querySelector('canvas').replaceWith(fresh); fresh.hidden = false;
-    const m = await mod, made = await m.startRoom({canvas: fresh, stage: den, layout, version: V, onTap: (what, d) => { if (what === 'wind' && open === 'weather') { const el = tag.querySelector('.den-did'); el.textContent = TOOLS.weather.did(d); hang(); } }});
-    if (gone || me !== run) return made.dispose(); room = made;
+    const m = await mod, made = await m.startRoom({canvas: fresh, stage: den, layout, version: V, fromPond, onTap: (what, d) => { if (what === 'wind' && open === 'weather') { const el = tag.querySelector('.den-did'); el.textContent = TOOLS.weather.did(d); hang(); } }});
+    if (gone || me !== run) return made.dispose(); room = made; fromPond = false;
     await Promise.race([made.awake, new Promise(r => setTimeout(r, 450))]); if (gone || me !== run || room !== made) return; made.lit(); // usually he's home when the lights come up. On a slow connection the room comes first and he walks in
     hots.hidden = false; measure(); den.classList.add('live'); names(); if (want) toBoard();
     fresh.addEventListener('webglcontextlost', e => { e.preventDefault(); if (gone || room !== made) return; room.dispose(); room = null; den.classList.remove('live'); fresh.hidden = true; btn.labcoon.hidden = true; picture(); }, {once: true});
-    timer = setInterval(() => { const q = room?.coonBox(); if (!q) return; btn.labcoon.hidden = false; put(btn.labcoon, q, den.clientWidth, den.clientHeight); btn.labcoon.style.zIndex = 46; }, 160); den.room = room;
+    timer = setInterval(() => { const q = room?.coonBox(); if (!q) return; btn.labcoon.hidden = room.C.away; if (room.C.away) return; put(btn.labcoon, q, den.clientWidth, den.clientHeight); btn.labcoon.style.zIndex = 46; }, 160); den.room = room;
   }
   const picture = () => { den.classList.add('pic'); if (J) { hots.hidden = false; measure(); names(); if (want) toBoard(); } }; // no 3D: a still of the room, and every object still opens
   const attempt = () => build().catch(e => { if (!gone) { console.warn('The den stays a picture:', e?.message || e); den.querySelector('canvas').hidden = true; picture(); } });
   narrow.addEventListener('change', attempt); attempt();
-  return () => { gone = true; run++; clearTimeout(hint); roll?.removeEventListener('scroll', past); quick?.removeEventListener('click', toBoard); game?.close(); clearInterval(timer); io?.disconnect(); ro.disconnect(); narrow.removeEventListener('change', attempt); room?.dispose(); room = null; };
+  return () => { gone = true; run++; clearTimeout(hint); removeEventListener('pageshow', again); roll?.removeEventListener('scroll', past); quick?.removeEventListener('click', toBoard); game?.close(); clearInterval(timer); io?.disconnect(); ro.disconnect(); narrow.removeEventListener('change', attempt); room?.dispose(); room = null; };
 }
