@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09" id="theme-meta">
 <title>LaB Media — Bobby Baldwin, Shelby Township</title>
+<script>/* A reload plays the shutter; an ordinary visit loads nothing. The frame carries the name of whatever was open. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=1" data-hold data-name="'+({'sweet-babe':'Sweet Babe',sideways:'Sideways',moz:'MOZ','anthony-brass':'Anthony Brass',about:'About me',playground:'Playground','say-hi':'say hi'}[location.hash.slice(1)]||'hi.')+'"><\/script>')</script>
 <meta name="description" content="Custom websites, films and tools by Bobby Baldwin at LaB Media in Shelby Township, Michigan.">
 <meta property="og:title" content="LaB Media">
 <meta property="og:description" content="Custom websites, films and tools by Bobby Baldwin in Shelby Township, Michigan.">
@@ -1370,38 +1371,20 @@ body:has(.proj.case-ab.open) #pscrim{opacity:0!important}
   .ssa-case-pen{opacity:1}
 }
 
-#lab-reload{position:fixed;z-index:13;top:calc(48px + var(--sat));left:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border:0;background:none;color:#efe9de;font:600 10px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;touch-action:none;user-select:none}
-#lab-reload svg{width:14px;height:14px;transform:translateY(var(--pull,0px));flex:none}
-#lab-reload:hover,#lab-reload[data-armed]{color:#ffd23a}
+#lab-reload{position:fixed;z-index:13;top:calc(48px + var(--sat));left:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border:0;background:none;color:#efe9de;font:600 10px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;touch-action:manipulation;user-select:none}
+#lab-reload svg{width:14px;height:14px;flex:none}
+#lab-reload:hover{color:#ffd23a}
 #lab-reload:focus-visible{outline:2px solid #ffd23a;outline-offset:2px;border-radius:4px}
 body:has(.cta.inproj) #lab-reload{visibility:hidden}
 #lab-reload-scene{position:fixed;inset:0;z-index:60;isolation:isolate;overflow:hidden;display:grid;place-items:center;pointer-events:auto;color:#f1e9d9}
 #lab-reload-scene[hidden]{display:none}
-/* Refresh, the way the finder would do it. Pulling winds the film in the frame on by one, letting go drops the shutter,
-   and the page comes back into focus. The gate below sits exactly where build() puts the frame, so the brackets never move. */
-html.lab-reloading #lab-reload-scene[hidden]{display:block}
+/* Reset: one press of the shutter. Reloads have their own, in /shutter.js. The gate sits exactly where build() puts the frame, so the brackets never move. */
 #lab-reload-scene:not([hidden]){display:block}
 .lr-dark{position:absolute;inset:0;background:#0b0a09;will-change:transform}
 .lr-gate{--gw:min(76vw,540px);--gh:min(calc(var(--gw)*.8),50%);position:absolute;left:calc(50% - var(--gw)/2);width:var(--gw);height:var(--gh);top:47%;transform:translateY(-50%)}
 .lr-gate>i{position:absolute;width:24px;height:24px;border:2px solid #ffd23a}
 .lr-gate>i:nth-child(1){left:1px;top:1px;border-right:0;border-bottom:0}.lr-gate>i:nth-child(2){right:1px;top:1px;border-left:0;border-bottom:0}
 .lr-gate>i:nth-child(3){left:1px;bottom:1px;border-right:0;border-top:0}.lr-gate>i:nth-child(4){right:1px;bottom:1px;border-left:0;border-top:0}
-.lr-gate .ev{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);animation:evShow .2s .6s both}
-/* The film: two frames tall, the fresh one waiting above the gate. */
-#lr-film{position:fixed;z-index:2;overflow:hidden;border-radius:4px;pointer-events:none}
-#lr-film[hidden]{display:none}
-.lr-strip{position:absolute;left:0;right:0;top:-100%;height:200%;will-change:transform}
-.lr-fresh{position:absolute;inset:0 0 50%;background:#1b1410}
-.lr-line{position:absolute;left:0;right:0;bottom:0;height:22px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;background:#0d0a08;color:#eda13c;font:600 10px/1 var(--mono);letter-spacing:.08em}
-.lr-line span:last-child::before{content:"";display:inline-block;margin-right:5px;border-left:6px solid;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
-.lr-perf{position:absolute;top:0;bottom:0;width:20px;opacity:var(--perf,0);background:#0d0a08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect x='5' y='4' width='10' height='12' rx='2.5' fill='%23d9d0bb'/%3E%3C/svg%3E") 0 100%/20px 20px repeat-y}
-.lr-perf.r{right:0}
-.lr-pull-note{position:fixed;z-index:15;left:0;right:0;top:calc(var(--ft) - 34px);text-align:center;font:italic 18px/1.3 var(--serif);color:#efe9de;pointer-events:none;opacity:0;transition:opacity .12s ease}
-.lr-pull-note.on{opacity:.9}.lr-pull-note.armed{opacity:1;color:#ffd23a}
-body.wide .lr-pull-note{top:47%}body.wide .lr-pull-note span:not(:empty){padding:9px 16px;border-radius:4px;background:#0b0a09}
-body:has(.lr-pull-note.on) .hint{visibility:hidden}
-@media(prefers-reduced-motion:reduce){html.lab-reloading #lab-reload-scene[hidden]{display:none}}
-@media(prefers-reduced-motion:reduce){#lab-reload svg{transform:none}}
 
 /* ---- Five ideas from the crew (Sideband #507, Dec 18) ---- */
 /* Contact-sheet frame number + year, and a one-line "what it is", in the wide wall: on hover, keyboard focus or the selected tile. */
@@ -1880,22 +1863,6 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
   const root=document.documentElement;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const nav=performance.getEntriesByType?.('navigation')[0]?.type||(performance.navigation?.type===1?'reload':'navigate');
-  if(nav==='reload'&&!reduced.matches){
-    root.classList.add('lab-reloading');window.labReloadEarly=true;
-    // Real progress: how much of the page's main script has streamed in, against its length last time.
-    let size=0;try{size=+sessionStorage.getItem('lab.pageSize')||0}catch{}
-    const count=()=>{
-      if(!root.classList.contains('lab-reloading')||window.labReloadTaken)return;
-      const s=document.body&&document.scripts[document.scripts.length-1];
-      let n=0;if(s&&!s.src)for(const t of s.childNodes)n+=t.length;
-      root.style.setProperty('--lr-p',(document.body?.15+.45*(size?Math.min(1,n/size):0):0).toFixed(3));
-      requestAnimationFrame(count);
-    };
-    requestAnimationFrame(count);
-    // If the main script never takes over, give the page back.
-    const free=()=>{if(!window.labReloadTaken)root.classList.remove('lab-reloading')};
-    addEventListener('load',()=>setTimeout(free,600),{once:true});window.labReloadWatchdog=setTimeout(free,15000);
-  }
   let seen=false;
   try { seen=sessionStorage.getItem('lab.homeMacroIntro.v1')==='1'; sessionStorage.setItem('lab.homeMacroIntro.v1','1'); } catch {}
   if(seen||location.hash||nav==='back_forward'||nav==='reload'||reduced.matches) return;
@@ -1926,11 +1893,9 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 </head>
 <body>
 <div id="lab-reload-scene" hidden aria-hidden="true">
-  <div class="lr-dark"><!-- Safari holds a new page's first paint until it finds a picture; this gives it one. --><svg width="64" height="64" viewBox="0 0 64 64"><path d="M0 0h64v64H0z" fill="#0b0a09"/></svg></div>
-  <div class="lr-gate"><i></i><i></i><i></i><i></i><span class="ev" aria-hidden="true"><span class="ev-t"><i class="maj"></i><i></i><i></i><i class="maj"></i><i></i><i></i><i class="maj"></i><i></i><i></i><i class="maj"></i><em></em></span><span class="ev-n"><i>-3</i><i>-2</i><i>-1</i><i>0</i></span></span></div>
+  <div class="lr-dark"></div>
+  <div class="lr-gate"><i></i><i></i><i></i><i></i></div>
 </div>
-<div id="lr-film" hidden aria-hidden="true"><div class="lr-strip"><div class="lr-fresh"><div class="lr-line"><span>LAB MEDIA</span><span id="lr-count"></span></div></div><div class="lr-perf"></div><div class="lr-perf r"></div></div></div>
-<div id="lr-pull-note" class="lr-pull-note" role="status" aria-live="polite"><span></span></div>
 <div id="lab-brand-entry" role="region" aria-label="LaB Media introduction"><canvas aria-hidden="true"></canvas><button type="button" aria-label="Skip introduction">Skip ↵</button></div>
 <noscript>
   <style>body{overflow:auto}.end-credit,#view,.hud,.cta,.fx-toggle{display:none!important}</style>
@@ -2031,7 +1996,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
   </div>
 </div>
 
-<button id="lab-reload" type="button" aria-label="Reset viewfinder" title="Reset viewfinder; pull from the top to refresh"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2.5v12m-4-4 4 4 4-4M3 17.5h14"/></svg><span>Reset</span></button>
+<button id="lab-reload" type="button" aria-label="Reset viewfinder" title="Back to the first frame"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 6.5v-4h4m7 0h4v4m0 7v4h-4m-7 0h-4v-4"/><circle cx="10" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg><span>Reset</span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -3317,19 +3282,18 @@ view.addEventListener('pointerdown',e=>{
     const pts=[...pointers.values()];
     pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
     pinchFired=false;
-    dragging=false;down=null;lrPullCue(0);cancelAnimationFrame(followRaf);view.classList.remove('drag');
+    dragging=false;down=null;cancelAnimationFrame(followRaf);view.classList.remove('drag');
     return;
   }
   if(pointers.size>1)return;
 
-  const refreshEdge=e.pointerType==='touch'&&e.clientY<=Math.max(104,readSafe('--sat')+88);
   if(zoomedOut){
-    down={x:e.clientX,y:e.clientY,t:performance.now(),wide:true,refreshEdge};
+    down={x:e.clientX,y:e.clientY,t:performance.now(),wide:true};
     return;
   }
 
   cancelAnimationFrame(panRaf);cancelAnimationFrame(followRaf);setFocus(0);
-  down={x:e.clientX,y:e.clientY,ox,oy,wide:false,refreshEdge};
+  down={x:e.clientX,y:e.clientY,ox,oy,wide:false};
   last={x:e.clientX,y:e.clientY,t:performance.now()};
   vx=vy=0;
 });
@@ -3348,14 +3312,6 @@ view.addEventListener('pointermove',e=>{
 
   if(!down||isOpen||zooming)return;
   const dx=e.clientX-down.x, dy=e.clientY-down.y;
-  if(down.refreshEdge||down.refreshClaim){
-    if(!down.refreshClaim&&Math.hypot(dx,dy)>8){
-      if(dy>8&&dy>Math.abs(dx)*1.5)down.refreshClaim=true;
-      else down.refreshEdge=false;
-    }
-    if(down.refreshClaim){down.refreshDistance=Math.max(0,dy);lrPullCue(down.refreshDistance);return;}
-    if(down.refreshEdge)return;
-  }
   if(down.wide||zoomedOut)return;
   if(!dragging&&Math.hypot(dx,dy)>6){
     dragging=true;view.classList.add('drag');
@@ -3387,7 +3343,6 @@ function onPointerEnd(e){
   if(!down)return;
 
   const d=down; down=null;
-  if(d.refreshClaim){if(e.type==='pointerup'&&lrArmed)lrReload();else lrPullCue(0);return;}
   const wasDrag=dragging;
   dragging=false;
   cancelAnimationFrame(followRaf);
@@ -5507,13 +5462,11 @@ function fpKey(e){
 }
 
 const labReset=$('#lab-reload'), lrScene=$('#lab-reload-scene');
-const navWasReload=!!window.labReloadEarly||(performance.getEntriesByType?.('navigation')[0]?.type==='reload'||performance.navigation?.type===1);
-const LR_PULL=96, lrRoot=document.documentElement, lrDark=lrScene.querySelector('.lr-dark'), lrMeter=lrScene.querySelector('.ev');
-const lrFilm=$('#lr-film'), lrStrip=lrFilm.firstElementChild, lrNote=$('#lr-pull-note');
-let lrBusy=false,lrPull=null,lrIgnoreClick=0,lrTimer=0,lrGuard=0,lrToken=0,lrAnimations=[];
-let lrArmed=false,lrWind=0,lrWindTo=0,lrWindRaf=0,lrWindAt=0,lrFocusRaf=0;
+const navWasReload=(performance.getEntriesByType?.('navigation')[0]?.type==='reload'||performance.navigation?.type===1);
+const lrDark=lrScene.querySelector('.lr-dark');
+let lrBusy=false,lrTimer=0,lrGuard=0,lrToken=0,lrAnimations=[],lrFocusRaf=0;
 const lrCalm=()=>reduce||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate;
-let lrFrameNo=1;try{lrFrameNo=+sessionStorage.getItem('lab.frameNo')||1;sessionStorage.setItem('lab.pageSize',document.scripts[document.scripts.length-1].textContent.length)}catch(_){}
+try{sessionStorage.setItem('lab.pageSize',document.scripts[document.scripts.length-1].textContent.length)}catch(_){}
 function lrHome(){
   cancelAnimationFrame(panRaf);cancelAnimationFrame(followRaf);cancelAnimationFrame(zoomRaf);
   clearTimeout(zringT);zring.classList.remove('show');
@@ -5523,54 +5476,21 @@ function lrHome(){
   meter.mm=50;setApertureGeometry(0);updateHudForZoom();
   setCurrent(4,true);applyPan();setFocus(0);updateMeterTarget();
 }
-// Winding: the film follows the thumb, then catches on the sprocket and seats itself for the last bit.
-function lrWindStep(now){
-  const dt=Math.min(40,now-lrWindAt);lrWindAt=now;
-  lrWind+=(lrWindTo-lrWind)*(1-Math.exp(-dt/28));
-  if(Math.abs(lrWindTo-lrWind)<.4)lrWind=lrWindTo;
-  if(!lrWind&&!lrWindTo){lrUnload();return}
-  lrStrip.style.transform=`translate3d(0,${lrWind.toFixed(1)}px,0)`;
-  lrStrip.style.setProperty('--perf',Math.min(1,lrWind/26).toFixed(2));
-  wf.style.transform=`translate3d(${camX.toFixed(2)}px,${(camY+lrWind).toFixed(2)}px,0) scale(${camS.toFixed(4)})`;
-  lrWindRaf=lrWind===lrWindTo?0:requestAnimationFrame(lrWindStep);
-}
-function lrUnload(){
-  cancelAnimationFrame(lrWindRaf);lrWindRaf=0;lrWind=lrWindTo=0;
-  if(lrFilm.hidden)return;
-  lrFilm.hidden=true;setApertureGeometry(zoomedOut?1:0);renderWall(camX,camY,camS);
-}
-function lrPullCue(distance){
-  const was=lrArmed,on=distance>8;
-  lrArmed=distance>=(was?LR_PULL-14:LR_PULL);
-  lrNote.classList.toggle('on',on);lrNote.classList.toggle('armed',lrArmed);
-  const text=on?(lrArmed?'Let go to refresh':'Keep pulling to refresh'):'';
-  if(lrNote.firstChild.textContent!==text)lrNote.firstChild.textContent=text;
-  if(lrArmed&&!was)buzz();
-  if(lrCalm()||(!on&&lrFilm.hidden))return;
-  const box=zoomedOut?WF:F,h=H-box.t-box.b;
-  if(lrFilm.hidden){
-    Object.assign(lrFilm.style,{left:box.l+'px',right:box.r+'px',top:box.t+'px',height:h+'px'});
-    $('#lr-count').textContent=lrFrameNo+1;lrFilm.hidden=false;lrWind=0;
-    if(zoomedOut)front.style.clipPath=`inset(${box.t}px ${box.r}px ${box.b}px ${box.l}px round 4px)`;
-  }
-  lrWindTo=lrArmed?h:on?h*.86*Math.min(1,(distance-8)/(LR_PULL-8)):0;
-  if(!lrWindRaf){lrWindAt=performance.now();lrWindRaf=requestAnimationFrame(lrWindStep)}
-}
 function lrFinish(){
-  ++lrToken;clearTimeout(lrTimer);clearTimeout(lrGuard);clearTimeout(window.labReloadWatchdog);window.labReloadTaken=true;
-  lrAnimations.forEach(a=>a.cancel());lrAnimations=[];lrUnload();
-  lrRoot.classList.remove('lab-reloading');lrScene.hidden=true;lrScene.style.pointerEvents='';lrMeter.style.visibility='';
+  ++lrToken;clearTimeout(lrTimer);clearTimeout(lrGuard);
+  lrAnimations.forEach(a=>a.cancel());lrAnimations=[];
+  lrScene.hidden=true;lrScene.style.pointerEvents='';
   lrBusy=false;labReset.removeAttribute('aria-disabled');
 }
 const lrSlide=(from,to,duration,easing)=>{const a=lrDark.animate([{transform:`translateY(${from}%)`},{transform:`translateY(${to}%)`}],{duration,easing,fill:'both'});lrAnimations.push(a);return a};
 function lrClose(){
-  lrBusy=true;lrScene.hidden=false;labReset.setAttribute('aria-disabled','true');lrRoot.style.setProperty('--lr-p',0);shutterSound();
+  lrBusy=true;lrScene.hidden=false;labReset.setAttribute('aria-disabled','true');shutterSound();
   lrSlide(-100,0,95,'cubic-bezier(.4,0,.9,.7)');
 }
 // Second curtain runs off the same way, and the picture behind it is pulled into focus.
 function lrOpen(token){
   if(token!==lrToken)return;
-  lrMeter.style.visibility='hidden';lrScene.style.pointerEvents='none';lrUnload();
+  lrScene.style.pointerEvents='none';
   if(!isOpen)lrFocus();
   lrSlide(0,100,150,'cubic-bezier(.2,.3,.5,1)').finished.then(()=>{if(token===lrToken)lrFinish()},()=>{});
 }
@@ -5585,44 +5505,26 @@ function lrFocus(){
   };
   lrFocusRaf=requestAnimationFrame(step);
 }
-function lrReload(){
-  if(lrBusy||isOpen||zooming||pointers.size){lrPullCue(0);return}
-  if(lrCalm()){location.reload();return}
-  lrNote.classList.remove('on','armed');lrArmed=false;
-  try{sessionStorage.setItem('lab.frameNo',lrFrameNo+1)}catch(_){}
-  lrClose();lrTimer=setTimeout(()=>location.reload(),150);
-}
 // What is still on its way to the part of the page you can see.
 function lrPending(){
   const seen=e=>{const r=e.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<H&&r.right>0&&r.left<W};
   const pics=[...(isOpen?pin:wf).querySelectorAll('img')].filter(seen);
   return [pics.length+1,pics.filter(i=>i.complete).length+(document.fonts?.status==='loading'?0:1)];
 }
-// A reload starts dark (see the head script). Open as soon as the picture is there.
+// A reload is behind /shutter.js. Tell it how far along things are, and let it open as soon as the picture is there.
 function lrArrive(){
-  const token=++lrToken,t0=performance.now();
-  lrBusy=true;window.labReloadTaken=true;clearTimeout(window.labReloadWatchdog);
-  lrScene.hidden=false;lrRoot.classList.remove('lab-reloading');labReset.setAttribute('aria-disabled','true');
-  let shown=.6,going=false;
-  const go=()=>{
-    if(going||token!==lrToken)return;going=true;removeEventListener('keydown',go,true);
-    lrRoot.style.setProperty('--lr-p',1);
-    // Only if the meter made it on screen does its needle get a moment to land.
-    if(+getComputedStyle(lrMeter).opacity>.05)lrTimer=setTimeout(()=>lrOpen(token),190);else lrOpen(token);
-  };
-  lrScene.addEventListener('pointerdown',go,{once:true});addEventListener('keydown',go,true);
+  const shutter=window.labShutter,t0=performance.now();if(!shutter)return;
+  if(!lrCalm())shutter.onopen=()=>{if(!isOpen)lrFocus()};
   const look=()=>{
-    if(going||token!==lrToken)return;
     const [all,done]=lrPending(),waited=performance.now()-t0;
-    shown=Math.max(shown,.6+.4*done/all);lrRoot.style.setProperty('--lr-p',shown.toFixed(3));
+    shutter.progress(.6+.4*done/all);
     // Nobody can see a project's opening move behind the shutter, so skip to its end.
     const up=!isOpen||proj.classList.contains('open');
     if(isOpen&&up){proj.getAnimations().forEach(a=>{try{a.finish()}catch(_){}});document.querySelectorAll('.tile-morph').forEach(m=>m.remove())}
     // On the wall the frame itself is ready at once; its blurred neighbours only get a moment.
-    if((up&&done===all)||waited>(isOpen?2500:450))go();else requestAnimationFrame(look);
+    if((up&&done===all)||waited>(isOpen?2500:450))shutter.ready();else requestAnimationFrame(look);
   };
   requestAnimationFrame(look);
-  lrGuard=setTimeout(()=>{if(token===lrToken)lrFinish()},4000);
 }
 // Tapping Reset: one press of the shutter, and the finder is back on "hi."
 function lrBlink(){
@@ -5633,28 +5535,7 @@ function lrBlink(){
   lrGuard=setTimeout(()=>{if(token===lrToken)lrFinish()},1200);
 }
 addEventListener('pageshow',e=>{if(e.persisted&&lrBusy)lrFinish()});
-labReset.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||lrBusy||isOpen)return;
-  lrPull={id:e.pointerId,x:e.clientX,y:e.clientY,armed:false,moved:false};
-  labReset.setPointerCapture(e.pointerId);
-});
-labReset.addEventListener('pointermove',e=>{
-  if(!lrPull||lrPull.id!==e.pointerId)return;
-  const y=e.clientY-lrPull.y,x=e.clientX-lrPull.x;
-  lrPull.moved ||= Math.hypot(x,y)>10;
-  lrPull.armed=y>=(lrPull.armed?44:52)&&Math.abs(x)<Math.max(26,y*.65);
-  labReset.style.setProperty('--pull',Math.max(0,Math.min(18,y*.27))+'px');
-  labReset.toggleAttribute('data-armed',lrPull.armed);if(lrPull.moved)lrPullCue(Math.max(0,y)*LR_PULL/52);
-});
-function lrRelease(e){
-  if(!lrPull||lrPull.id!==e.pointerId)return;
-  const p=lrPull;lrPull=null;
-  labReset.style.removeProperty('--pull');labReset.removeAttribute('data-armed');
-  if(p.moved)lrIgnoreClick=performance.now()+325;
-  if(e.type==='pointerup'&&p.armed)lrReload();else lrPullCue(0);
-}
-['pointerup','pointercancel','lostpointercapture'].forEach(type=>labReset.addEventListener(type,lrRelease));
-labReset.addEventListener('click',e=>{if(e.detail===0||performance.now()>=lrIgnoreClick)lrBlink();});
+labReset.addEventListener('click',lrBlink);
 // ---- boot: arrive with a gentle camera settle onto "hi."
 function init(){
   build();
@@ -5664,7 +5545,7 @@ function init(){
   setCurrent(4,true);
   applyPan();
   requestAnimationFrame(meterLoop);
-  if(navWasReload&&!lrCalm())lrArrive();
+  if(navWasReload)lrArrive();
   // Behind the closed shutter there is no need to pan across the wall first.
   const jump=i=>{if(navWasReload){const t=targetFor(i);ox=t.x;oy=t.y}};
   // Older LaB pages and shared bookmarks still point to the old homepage anchors.

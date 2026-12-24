@@ -576,3 +576,13 @@ test('retired work stays off the site', () => {
   for (const file of realPages.filter((name) => name !== 'field.html')) assert.doesNotMatch(read(file), /href="\/?events(-archive)?\.html/, `${file} still links Events`);
   for (const file of trackedRootFiles.filter((name) => /\.(html|js|json|xml)$/.test(name))) assert.doesNotMatch(read(file), /juic/i, file);
 });
+
+test('every page plays the shutter on a reload, and only on a reload', () => {
+  const pages = execFileSync('git', ['ls-files', '-z', '*.html'], { cwd: root, encoding: 'utf8' }).split('\0')
+    .filter((file) => file && !file.startsWith('tests/') && file !== 'light-loft/credits.html');
+  for (const file of pages) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    if (/http-equiv=["']refresh/i.test(html)) continue;
+    assert.match(html, /==='reload'\)document\.write\('<script src="\/shutter\.js/, `${file} has no reload shutter line after its title`);
+  }
+});
