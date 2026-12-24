@@ -1128,6 +1128,9 @@ test('production viewfinder keeps old tool and project bookmarks working', async
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#den-tag').isVisible(),false);
     assert.equal(await page.locator('#proj.open').count(),1);
+    await page.locator('#proj .den-play').click();
+    assert.equal(await page.locator('#den-tag [data-game]').count(),2);
+    await page.keyboard.press('Escape');
     // his game board plays the pond's checkers, and closing it stays in the den
     await page.locator('#proj .den-hot[data-den="board"]').click();
     await page.locator('#den-tag [data-game="checkers"]').click();

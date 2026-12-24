@@ -254,7 +254,13 @@ body.wide #view{cursor:default}
 .den-hot:focus-visible{outline:3px solid #fff8e6;outline-offset:1px;box-shadow:0 0 0 7px #1f4f70}
 .den-hot span{position:absolute;left:50%;top:-6px;transform:translate(-50%,-70%) scale(.94);padding:6px 11px;border-radius:7px;background:#fbf3e0;color:#2b1d13;font:700 14px/1.2 var(--sans);white-space:nowrap;box-shadow:0 2px 8px #2b150a55;opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
 .den-hot.low span{top:auto;bottom:-4px;transform:translate(-50%,70%) scale(.94)}
-.den.names .den-hot span,.den-hot:focus-visible span{opacity:1}
+.den-hot:focus-visible span{opacity:1}
+.den-hot.side span{left:auto;right:100%;top:50%;transform:translate(-6px,-50%) scale(.94)}
+.den-hot::before{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff3d2;box-shadow:0 0 0 5px #ffdf9a66,0 0 20px 9px #ffcf7a99;opacity:0;pointer-events:none}
+.den.names .den-hot:not([data-den=labcoon])::before{animation:denhint 1.5s ease-in-out calc(.5s + var(--i,0)*.16s) 2 both}
+.den.used .den-hot::before{animation:none!important}
+.pg-meet-v2 .den-portrait img{width:100%;height:auto;max-height:none;border-radius:0;object-fit:cover}
+@keyframes denhint{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:none}}
 .den-hot[aria-expanded=true] span{opacity:0!important}
 .pg-den-page .den-tag{position:absolute;z-index:60;box-sizing:border-box;width:min(300px,calc(100% - 24px));padding:15px 17px 13px;background:#fbf3e0;color:#2b1d13;border-radius:10px;box-shadow:0 12px 30px -8px #2b150a99,0 2px 6px #2b150a40;opacity:0;transform:translateY(7px);transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.3,1)}
 .pg-den-page .den-tag.up{opacity:1;transform:none}.pg-den-page .den-tag[hidden],.den-hots[hidden],.den-hot[hidden]{display:none}
@@ -271,12 +277,15 @@ body.wide #view{cursor:default}
 @media(min-width:700px){
  .proj.case-playground .in{padding-inline:clamp(26px,2.6vw,44px);padding-top:calc(34px + var(--sat))}
  .case-playground #ptitle{font-size:clamp(60px,5.4vw,84px)}
- .den{height:max(41.5vw,min(56.8vw,80svh))}
+ .den{height:max(41.5vw,min(56.8vw,80svh,100svh - 226px))}
+ /* the heading starts clear of the Back button that floats over it */
+ .case-playground :is(#ptitle,.meta,.line),.den-doors{margin-left:max(0px,116px - (100vw - min(100vw,1640px))/2 - clamp(26px,2.6vw,44px))}
  .den-still img{height:max(114.78cqh,65.17cqw)}
- .den-doors span{flex-basis:auto}
+ .den-doors{column-gap:17px}.den-doors span{flex-basis:auto}.den-doors :is(a,button){font-size:15px}
 }
-@media(hover:hover){.den-hot:hover span{opacity:1;transform:translate(-50%,-70%)}.den-hot.low:hover span{transform:translate(-50%,70%)}.den-doors a:hover,.den-doors button:hover{text-decoration-thickness:2px}.den-go:hover{background:#38593f}}
-@media(prefers-reduced-motion:reduce){.den-hot span,.pg-den-page .den-tag,.den canvas{transition:none!important}}
+@media(hover:hover){.den-hot:hover span{opacity:1;transform:translate(-50%,-70%)}.den-hot.low:hover span{transform:translate(-50%,70%)}.den-hot.side:hover span{transform:translate(-6px,-50%)}.den-doors a:hover,.den-doors button:hover{text-decoration-thickness:2px}.den-go:hover{background:#38593f}}
+@media(prefers-reduced-motion:reduce){.den-hot span,.pg-den-page .den-tag,.den canvas{transition:none!important}.den.names .den-hot:not([data-den=labcoon])::before{animation:none!important;opacity:.85;transform:scale(.6)}.den.used .den-hot::before{opacity:0!important}}
+@media(min-width:700px) and (max-height:520px){.pg-den-page .den-tag{width:252px;padding:11px 14px 10px}.den-tag h3{font-size:18px;margin-bottom:3px}.den-tag p{font-size:13px;line-height:1.35;margin-bottom:5px}.den-go{padding:0 13px;font-size:14px}}
 
 .photo-reserve{display:grid;gap:8px;place-items:center;width:72%;height:57%;align-content:center;text-align:center;border-block:1px solid #ddd5c25c;font:400 clamp(18px,4vw,64px)/1.07 var(--serif);letter-spacing:-.035em}
 .photo-reserve small{font:500 clamp(9px,1.45vw,16px)/1.4 var(--mono);color:#dbd1bb;text-transform:uppercase;letter-spacing:.12em}
@@ -3560,13 +3569,13 @@ function playgroundHTML(){
       <canvas aria-hidden="true" hidden></canvas>
       <div class="den-hots" role="group" aria-label="Things in the den you can try" hidden><div class="den-tag" id="den-tag" role="status" hidden></div></div>
     </div>
-    <nav class="den-doors" aria-label="All the tools"><span>Or go straight to</span><a href="/light-loft/">The Light Loft</a><a href="/story-generator/">Story Generator</a><a href="/droneweather.html">Drone Weather</a><a href="/skybound.html">Drone Guide</a><a href="/slate/">Slate</a><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a><a href="/resources.html">The Notebook</a><button type="button" class="den-meet" aria-haspopup="dialog" aria-controls="pg-resident-dialog">Meet LaBcoon</button></nav>
+    <nav class="den-doors" aria-label="All the tools"><span>Or go straight to</span><a href="/light-loft/">The Light Loft</a><a href="/story-generator/">Story Generator</a><a href="/droneweather.html">Drone Weather</a><a href="/skybound.html">Drone Guide</a><a href="/slate/">Slate</a><a href="/sun.html">Golden Hour</a><a href="/room-light.html">Room Light</a><a href="/resources.html">The Notebook</a><button type="button" class="den-play">Checkers &amp; chess</button><button type="button" class="den-meet" aria-haspopup="dialog" aria-controls="pg-resident-dialog">Meet LaBcoon</button></nav>
     <dialog class="pg-resident-dialog pg-meet-v2" id="pg-resident-dialog" aria-labelledby="pg-resident-title"><div class="pg-pop">
       <div class="pg-pop-top"><div><span class="pg-model-kicker">Little resident of the LaB</span><h3 id="pg-resident-title">Meet LaBcoon.</h3></div><button type="button" class="pg-pop-close" aria-label="Close LaBcoon details">×</button></div>
-      <figure class="pg-model-figure"><div class="pg-model-studio"><img src="/a/playground/labcoon-meet-v2/portrait.webp" alt="LaBcoon V2 character concept, a curious fluffy raccoon with an amber-eyed smile and a ringed tail" width="386" height="440" loading="lazy" decoding="async"></div><figcaption><span>V2 · Character design</span><span>Live in 3D in his den</span></figcaption></figure>
+      <figure class="pg-model-figure den-portrait"><img src="/a/playground/den/meet.webp" alt="LaBcoon, a fluffy raccoon with amber eyes, waving from the rug in his den" width="1000" height="581" loading="lazy" decoding="async"><figcaption><span>At home in his den</span></figcaption></figure>
       <p class="pg-model-lead">An inquisitive little raccoon with a pond to explore, things to collect and a world of his own.</p>
-      <p class="pg-model-distinction">The raccoon in the den is his new 3D model, the same one that lives at the pond. The recorded world uses his original Blender character.</p>
-      <a class="pg-replay" href="explore.html?live=">Explore the recorded world<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><p class="pg-replay-mode">Replay only. This does not contact the live brain or start a conversation.</p></div></dialog>
+      <p class="pg-model-distinction">The den is where he naps, plays checkers and pokes at whatever you touch. The pond outside the window is his too.</p>
+      <a class="pg-replay" href="explore.html?live=">Watch him out at the pond<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><p class="pg-replay-mode">This one’s a recording, so he looks a little different and he can’t hear you in there.</p></div></dialog>
     <div class="pg-footer-actions"><button type="button" class="endcta" data-goto="say">Say hi →</button><button type="button" class="pg-inline-back">← Back to Viewfinder</button></div>
   </section>`;
 }
@@ -3586,7 +3595,7 @@ function startPlayground(){
   dialog.addEventListener('close',()=>{meetClosing=false;if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
   if(history.state?.labcoonMeet)openMeet(false);
   pin.querySelector('.pg-inline-back')?.addEventListener('click',()=>closeProject());
-  import('/a/playground/den/den.js?v=3').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startDen(resident.querySelector('.den'),{reduce,meet:()=>openMeet()})}).catch(()=>{});
+  import('/a/playground/den/den.js?v=4').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startDen(resident.querySelector('.den'),{reduce,meet:()=>openMeet()})}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 // The source artwork is not redrawn. CSS/SVG isolate parts of the existing

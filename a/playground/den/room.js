@@ -171,12 +171,16 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     const {x, y: g} = C.gaze; turn(C.bone.Neck, x * .25, g * .2); turn(C.bone.Head, x * .5, g * .5); turn(C.bone.LeftEye, x * .38, g * .5); turn(C.bone.RightEye, x * .38, g * .5);
   }
   // his look is added on top of the animation, so it has to come off again before the next frame: the mixer skips bones that aren't moving, and his head would wind round and round
+  function comeIn() { // the lights were on before he was here: he trots in from outside the frame
+    const from = spot.clone(), step = tall ? new V3(-.05, 0, .045) : new V3(.07, 0, .028); for (let i = 0; i < 60; i++) { from.add(step); C.pos.copy(from); const b = boxOf([[from.x - .3, 0, from.z], [from.x + .3, .5, from.z]]); if (b.left > 1.02 || b.right < -.02 || b.top > 1.02) break; }
+    C.yaw = C.face = Math.atan2(spot.x - from.x, spot.z - from.z); go(spot, () => { C.face = 0; act('wave'); }, true);
+  }
   async function wakeCoon() {
     const envS = new THREE.Scene(); envS.background = new THREE.Color('#6d5a48'); const panel = (c, i, w, h, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(i), side: 2})); m.position.set(...p); m.lookAt(0, 0, 0); envS.add(m); }; panel('#fff', 8, 2.2, 2.6, [-3.2, 3.4, 4.2]); panel('#ffd9ae', 3, 1.4, 3, [4.5, 1.8, 2.4]); panel('#3a2a20', 1, 12, 12, [0, -3, 0]);
     const pm = new THREE.PMREMGenerator(renderer), env = own(pm.fromScene(envS, .02).texture); pm.dispose();
     const displayEncode = m => { const was = m.onBeforeCompile; m.toneMapped = false; m.onBeforeCompile = (s, r) => { was?.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <colorspace_fragment>', COONTONE); }; };
     const b = await loadBody({coon, W: {scene, renderer}, env, coarse, displayEncode}); if (dead) return;
-    C.body = b; C.root = b.root; C.bone = {}; b.root.traverse(o => { if (o.isBone) C.bone[o.name] = o; }); scene.add(b.root); C.cur = null; coon.clip = ''; play('idle'); act('wave'); C.last = 0; C.rest = 4; await renderer.compileAsync?.(scene, cam).catch(() => {}); stage.classList.add('den-coon');
+    C.body = b; C.root = b.root; C.bone = {}; b.root.traverse(o => { if (o.isBone) C.bone[o.name] = o; }); scene.add(b.root); C.cur = null; coon.clip = ''; play('idle'); C.last = 0; C.rest = 4; if (C.late) comeIn(); else act('wave'); await renderer.compileAsync?.(scene, cam).catch(() => {}); stage.classList.add('den-coon');
   }
 
   // ---------- the things themselves ----------
@@ -245,7 +249,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     look(k) { if (!k || !boxes[k]) return; const b = boxes[k]; ptr.x = b.left + b.right - 1; ptr.y = 1 - (b.top + b.bottom); ptr.on = performance.now(); },
     // while a game is on he stays at the board; then he takes it well, or he doesn't
     game(e) { C.last = 0; C.playing = e === 'start' || C.playing && e !== 'end'; if (!C.root) return; const f = {start: () => { C.face = 0; act('listen'); }, win: () => { C.face = 0; act('shake'); }, loss: () => { C.face = 0; act('dance', 5); }, draw: () => { C.face = 0; act('wave'); }}[e]; if (f) getUp(() => C.pos.distanceTo(spot) > .05 ? go(spot, f) : f()); },
-    awake, boxes, coonBox, state: st, cur, C, draw, still(on) { seen = !on; if (!on) kick(); }, pause() { seen = false; },
+    lit() { if (!C.root) C.late = true; }, awake, cam, boxes, coonBox, state: st, cur, C, draw, still(on) { seen = !on; if (!on) kick(); }, pause() { seen = false; },
     dispose() { dead = true; cancelAnimationFrame(raf); stop.abort(); ro.disconnect(); io.disconnect(); coon.mixer?.stopAllAction(); scene.traverse(o => { o.geometry?.dispose?.(); for (const m of [o.material].flat()) m?.dispose?.(); }); for (const j of junk) j.dispose?.(); renderer.dispose(); renderer.forceContextLoss?.(); },
   };
 }
