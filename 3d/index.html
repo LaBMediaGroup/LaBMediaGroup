@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>3D Work | LaB Media</title><meta name="description" content="Stand inside a newsroom built in Blender by Bobby Baldwin, look around, and tune the video wall to the garage, the cabin and more 3D work.">
+<title>3D Work | LaB Media</title><meta name="description" content="Stand inside a newsroom built in Blender by Bobby Baldwin, look around, and tune the video wall to a cabin, a recording studio and more 3D work.">
 <meta name="theme-color" content="#101213"><link rel="canonical" href="https://labmedia.work/3d/">
 <meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="Stand inside a newsroom built in Blender, then tune the video wall to more 3D work."><meta property="og:image" content="https://labmedia.work/a/3d/news-floor.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/edition/beaker-arrival.svg"><link rel="preload" as="image" href="/a/3d/news-floor.webp">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="importmap">{"imports":{"three":"/studio/vendor/three/three.module.js","three/addons/":"/studio/vendor/three/addons/"}}</script>
-<script type="module" src="room.js?v=4"></script><script defer src="page.js?v=5"></script>
-<noscript><style>.hud,.look,#spin-view,.garage-play,.play,#scene,.skip{display:none!important}.garage{height:auto}.garage-stick{position:relative}</style></noscript></head>
+<script type="module" src="room.js?v=5"></script><script defer src="page.js?v=6"></script>
+<noscript><style>.hud,.look,#spin-view,.play,#scene,.skip{display:none!important}</style></noscript></head>
 <body>
 <a class="skip" href="#channels">Skip to the channels</a>
 <header class="bar"><a href="/" aria-label="Back to the viewfinder"><svg viewBox="0 0 14 12" width="15" height="13" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Viewfinder</a><a class="mark workshop-link" href="/3d/workshop/" aria-label="Open the 3D Workshop">3D<span>/</span>Workshop <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/#say-hi">Say hi</a></header>
@@ -23,16 +23,6 @@
   <div class="card" id="card" hidden><div><h2 id="card-name"></h2><p id="card-copy"></p></div><div class="card-acts" id="card-acts"></div></div>
   <div class="look" role="group" aria-label="Places to stand" id="spots"></div>
   <div class="channels" id="channels" role="group" aria-label="Video wall channels" tabindex="-1"></div>
- </div>
-</section>
-
-<section class="garage" id="garage" aria-labelledby="garage-title">
- <div class="garage-stick">
-  <video id="garage-film" data-src="/a/3d/lm3-garage-rackfocus-clean.mp4" poster="/a/3d/lm3-garage-rackfocus-clean.webp" muted playsinline preload="none" width="1280" height="720" aria-label="One continuous camera move through the garage, past a motorcycle and a hatchback to a sunset window"></video>
-  <div class="garage-shade" aria-hidden="true"></div>
-  <div class="garage-words"><h2 id="garage-title">The Garage.</h2><p id="garage-hint">One take. Your scroll moves the camera.</p></div>
-  <button class="garage-play" id="garage-play" type="button">Play the shot</button>
-  <div class="garage-bar" aria-hidden="true"><i id="garage-bar"></i></div>
  </div>
 </section>
 

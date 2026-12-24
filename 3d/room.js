@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
 const sec=$('#set'),canvas=$('#scene'),load=$('#load'),card=$('#card'),acts=$('#card-acts'),hud=$('#hud');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,small=Math.min(innerWidth,innerHeight)<=700;
 const CH=[
- {id:'garage',screen:'NR_TV_10_Screen',name:'The Garage',img:'/a/3d/lm3-garage-rackfocus-clean.webp',copy:'Brick, old Hondas and a sunset through the big window. One continuous camera move.',go:['See the full shot',()=>toGarage()]},
+ {id:'house',screen:'NR_TV_10_Screen',name:'Day and night',img:'/a/3d/house-day.webp',copy:'A 1980s ranch house on a fall street, lit for night and for daylight.',go:['Drag the sun yourself',()=>toSun()]},
  {id:'cabin',screen:'NR_TV_11_Screen',name:'The Cabin',img:'/a/3d/cabin-room.webp',video:'/a/3d/cabin-dolly.mp4',copy:'A log cabin lit by one lantern and the fire.'},
  {id:'loft',screen:'NR_TV_12_Screen',name:'Light Loft',img:'/light-loft/poster.jpg',copy:'A loft you can light yourself, with real sun, fixtures and a camera.',href:['Open Light Loft','/light-loft/']},
  {id:'splitbone',screen:'NR_TV_00_Screen',name:'Splitbone',img:'/a/3d/splitbone-room.webp',video:'/a/3d/splitbone-room.mp4',copy:'A wood-lined recording studio, built for a website concept.'},
@@ -27,7 +27,7 @@ SPOTS.forEach(s=>{const b=document.createElement('button');b.type='button';b.dat
 const press=(box,id)=>{for(const b of $(box).children)b.setAttribute('aria-pressed',String(b.dataset.id===id))};
 function act(label,fn,href){const e=document.createElement(href?'a':'button');if(href)e.href=href;else{e.type='button';e.onclick=fn}e.textContent=label;acts.append(e);return e}
 function measure(){document.documentElement.style.setProperty('--hud',hud.offsetHeight+22+'px')}
-function toGarage(){$('#garage').scrollIntoView({behavior:'instant',block:'start'})}
+function toSun(){$('#lighting').scrollIntoView({behavior:'instant',block:'center'})}
 function showCard(c){card.hidden=true;void card.offsetWidth;$('#card-name').textContent=c.name;$('#card-copy').textContent=c.copy;acts.replaceChildren();
  if(c.go)act(...c.go);if(c.href)act(c.href[0],0,c.href[1]);if(c.video){if(live)act('Play it again',()=>playClip(c));else act('Play the shot',0,c.video)}
  act('Next channel',()=>tune(CH[(CH.indexOf(c)+1)%CH.length]));act('Back to the wall',()=>stand(SPOTS[1]));card.hidden=false}
@@ -82,8 +82,8 @@ const mat=map=>new THREE.MeshBasicMaterial({map,toneMapped:false,side:THREE.Doub
 function cell(t,i){const c=t.clone();c.repeat.set(1/3,1/2);c.offset.set((i%3)/3,i>2?0:.5);return c}
 function wallMaps(tex){CH.forEach((c,i)=>{const o=set.screens[c.screen],old=o.material;o.material=mat(cell(tex,i));maps.set(c.id,o.material);if(old!==o.material)old.dispose?.()})}
 async function buildWall(){for(const c of CH)screenUV(set.screens[c.screen]);
- wallTex=await new THREE.TextureLoader().loadAsync('/3d/set/wall.webp');wallTex.colorSpace=THREE.SRGBColorSpace;wallMaps(wallTex)}
-function runWall(){if(!live)return;for(const c of CH){if(maps.has(c.id))set.screens[c.screen].material=maps.get(c.id)}if(reduce){ask();return}if(!wallVid){const v=wallVid=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto',src:'/3d/set/wall.mp4'});
+ wallTex=await new THREE.TextureLoader().loadAsync('/3d/set/wall.webp?v=2');wallTex.colorSpace=THREE.SRGBColorSpace;wallMaps(wallTex)}
+function runWall(){if(!live)return;for(const c of CH){if(maps.has(c.id))set.screens[c.screen].material=maps.get(c.id)}if(reduce){ask();return}if(!wallVid){const v=wallVid=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto',src:'/3d/set/wall.mp4?v=2'});
   const start=()=>{const t=new THREE.VideoTexture(v);t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;CH.forEach((c,i)=>{if(chan!==c){const k=new THREE.VideoTexture(v);k.colorSpace=THREE.SRGBColorSpace;k.repeat.set(1/3,1/2);k.offset.set((i%3)/3,i>2?0:.5);const m=mat(k);maps.set(c.id,m);set.screens[c.screen].material=m}});ask()};
   v.addEventListener('playing',start,{once:true});v.play().catch(()=>{})}
  else{for(const c of CH)set.screens[c.screen].material=maps.get(c.id);if(!wallVid.ended)wallVid.play().catch(()=>{})}ask()}
