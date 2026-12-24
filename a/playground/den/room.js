@@ -135,7 +135,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   // where he goes and what he does about each thing you touch
   const face = p => Math.atan2(p.x - C.pos.x, p.z - C.pos.z), mid = k => J.tools[k].reduce((a, p) => a.add(new V3(...p)), new V3()).divideScalar(8);
   const M = Object.fromEntries(Object.keys(J.tools).map(k => [k, mid(k)]));
-  const near = tall ? {story: new V3(.10, .012, .42), notebook: new V3(-.12, .012, .36), home: spot, away: new V3(.12, .012, .52)} : {story: new V3(.42, .012, .40), notebook: new V3(-.04, .012, .36), home: spot, away: new V3(.36, .012, .56), slate: new V3(-.36, .012, .52)};
+  const near = tall ? {story: new V3(.12, .012, .25), notebook: new V3(-.02, .012, .22), home: spot, away: new V3(.14, .012, .30)} : {story: new V3(.42, .012, .34), notebook: new V3(.08, .012, .28), home: spot, away: new V3(.40, .012, .38), slate: new V3(-.36, .012, .52)};
   const turnTo = (p, k = .60) => { C.face = clamp(face(p), -Math.PI * k, Math.PI * k); };
   const REACT = {
     golden: () => { turnTo(M.golden, .60); act(st.sky === 2 ? 'moon' : 'listen'); },
@@ -146,11 +146,12 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     weather: () => { turnTo(M.weather, .60); act('look_back'); },
     guide: () => { const f = () => { turnTo(M.guide, .5); act('beg'); }; near.guide ? go(near.guide, f) : f(); },
     notebook: () => go(near.notebook, () => { turnTo(M.notebook, .60); act('sniff'); }),
+    board: () => go(spot, () => { C.face = 0; act('sniff'); }),
     labcoon: () => { C.face = 0; act('wave'); },
   };
   const IDLE = ['listen', 'sniff', 'wash', 'look_back', 'ocarina', 'wave', 'draw'];
   function think(dt) {
-    C.last += dt; if (C.path) {
+    C.last = C.playing ? 0 : C.last + dt; if (C.path) {
       const d = Math.hypot(C.path.x - C.pos.x, C.path.z - C.pos.z); if (d < .012) { C.path = null; const f = C.then; C.then = null; C.face = 0; play('idle'); f?.(); }
       else { const speed = C.run ? .595 : .209, want = yawTo(C.path), off = Math.atan2(Math.sin(want - C.yaw), Math.cos(want - C.yaw)); C.face = want; play(C.run ? 'trot' : 'walk', .18); if (Math.abs(off) < .9) { const s = Math.min(d, speed * dt); C.pos.x += (C.path.x - C.pos.x) / d * s; C.pos.z += (C.path.z - C.pos.z) / d * s; } }
     } else if (C.busy > 0) { C.busy -= dt; if (C.busy <= 0) { const q = C.queue; C.queue = null; if (q) q(); else if (!C.bed) { play('idle', .4); if (Math.abs(C.face) > .7) C.face = .25 * Math.sign(C.face); C.rest = 5 + Math.random() * 6; } } }
@@ -193,6 +194,7 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
     weather: () => { cur.gust = 1; if (st.wind == null) fetch('https://api.open-meteo.com/v1/forecast?latitude=42.67&longitude=-83.03&current=wind_speed_10m&wind_speed_unit=mph', {signal: stop.signal}).then(r => r.json()).then(j => { const w = j?.current?.wind_speed_10m; if (Number.isFinite(w)) { st.wind = w; onTap?.('wind', {mph: Math.round(w)}); } }).catch(() => {}); return {mph: st.wind == null ? null : Math.round(st.wind)}; },
     guide: () => { st.fly = 6.5; return {}; },
     notebook: () => { st.open = st.open ? 0 : 1; return {on: !!st.open}; },
+    board: () => ({}),
     labcoon: () => ({}),
   };
   const ease = t => t * t * (3 - 2 * t);
@@ -240,6 +242,8 @@ export async function startRoom({canvas, stage, layout, version = '1', onTap, on
   return {
     tap(k) { C.last = 0; const r = DO[k]?.() || {}; if (C.root) getUp(() => REACT[k]?.()); return r; },
     look(k) { if (!k || !boxes[k]) return; const b = boxes[k]; ptr.x = b.left + b.right - 1; ptr.y = 1 - (b.top + b.bottom); ptr.on = performance.now(); },
+    // while a game is on he stays at the board; then he takes it well, or he doesn't
+    game(e) { C.last = 0; C.playing = e === 'start' || C.playing && e !== 'end'; if (!C.root) return; const f = {start: () => { C.face = 0; act('listen'); }, win: () => { C.face = 0; act('shake'); }, loss: () => { C.face = 0; act('dance', 5); }, draw: () => { C.face = 0; act('wave'); }}[e]; if (f) getUp(() => C.pos.distanceTo(spot) > .05 ? go(spot, f) : f()); },
     boxes, coonBox, state: st, cur, C, draw, still(on) { seen = !on; if (!on) kick(); }, pause() { seen = false; },
     dispose() { dead = true; cancelAnimationFrame(raf); stop.abort(); ro.disconnect(); io.disconnect(); coon.mixer?.stopAllAction(); scene.traverse(o => { o.geometry?.dispose?.(); for (const m of [o.material].flat()) m?.dispose?.(); }); for (const j of junk) j.dispose?.(); renderer.dispose(); renderer.forceContextLoss?.(); },
   };

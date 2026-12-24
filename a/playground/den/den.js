@@ -1,6 +1,7 @@
+import {openBoard, tally} from './board.js?v=2';
 /* The den's buttons and paper tags. The 3D room is room.js, fetched only when motion is on and the device can draw it.
    Without it (reduced motion, no WebGL, or it failed) the still picture stays up and every object still opens its tool. */
-const V = '1', HERE = '/a/playground/den/';
+const V = '2', HERE = '/a/playground/den/';
 const ARR = '<svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 export const TOOLS = {
   golden: {n: 'Golden Hour', at: 'the round window', say: 'Plan a shoot around sunrise, sunset and the good light in between.', href: '/sun.html', go: 'Open Golden Hour', did: r => ({day: 'Back to daytime in here.', golden: 'It\u2019s golden hour in here now.', night: 'Night. The string lights take over.'})[r.sky]},
@@ -11,8 +12,9 @@ export const TOOLS = {
   slate: {n: 'Slate', at: 'the clapperboard', say: 'A film slate for your phone. Tap to clap, mark the good ones, and save the take sheet.', href: '/slate/', go: 'Open the Slate', did: r => r.take ? `Scene 12, take ${r.take}.` : ''},
   guide: {n: 'Drone Guide', at: 'the drone on its chart', say: 'Pre-flight checks and FAA rules checked against faa.gov, plus sims, gear and the Part 107 path.', href: '/skybound.html', go: 'Open Drone Guide', did: () => ''},
   notebook: {n: 'The Notebook', at: 'the notepad', say: 'Channels, software, gear and people worth knowing.', href: '/resources.html', go: 'Open The Notebook', did: () => ''},
+  board: {n: 'Checkers & chess', at: 'his game board', say: 'Checkers is your acorns against his bottle caps. He\u2019s still learning chess.', play: [['checkers', 'Play checkers'], ['chess', 'Play chess']], did: () => tally()},
 };
-const ORDER = ['golden', 'weather', 'loft', 'story', 'room', 'guide', 'slate', 'notebook'];
+const ORDER = ['golden', 'weather', 'loft', 'story', 'room', 'guide', 'slate', 'notebook', 'board'];
 
 export function startDen(den, {reduce, meet}) {
   const hots = den.querySelector('.den-hots'), tag = den.querySelector('.den-tag'), canvas = den.querySelector('canvas'), narrow = matchMedia('(max-width:699px)');
@@ -39,10 +41,17 @@ export function startDen(den, {reduce, meet}) {
   }
   function show(k, r = {}) {
     const t = TOOLS[k]; if (open && open !== k) btn[open].setAttribute('aria-expanded', 'false'); open = k; const n = ++seq;
-    tag.innerHTML = t ? `<h3>${t.n}</h3><p class="den-did"></p><p>${t.say}</p><a class="den-go" href="${t.href}">${t.go}${ARR}</a>` : '<h3>LaBcoon</h3><p>Little resident of the LaB. This is his place.</p><button type="button" class="den-go" aria-haspopup="dialog">Meet LaBcoon' + ARR + '</button>';
-    if (t) { const d = tag.querySelector('.den-did'), s = room ? t.did(r) : ''; d.textContent = s; d.hidden = !s; } else tag.querySelector('.den-go').addEventListener('click', () => meet());
+    tag.innerHTML = t ? `<h3>${t.n}</h3><p class="den-did"></p><p>${t.say}</p>${t.play ? t.play.map(([g, l]) => `<button type="button" class="den-go" data-game="${g}" aria-haspopup="dialog">${l}</button>`).join('') : `<a class="den-go" href="${t.href}">${t.go}${ARR}</a>`}` : '<h3>LaBcoon</h3><p>Little resident of the LaB. This is his place.</p><button type="button" class="den-go" aria-haspopup="dialog">Meet LaBcoon' + ARR + '</button>';
+    if (t) { const d = tag.querySelector('.den-did'), s = room || t.play ? t.did(r) : ''; d.textContent = s; d.hidden = !s; } else tag.querySelector('.den-go').addEventListener('click', () => meet());
     den.scrollLeft = den.scrollTop = 0; if (narrow.matches) den.after(tag); else btn[k].after(tag); hung = false; btn[k].setAttribute('aria-expanded', 'true'); tag.hidden = false; hang(); tag.classList.remove('up'); requestAnimationFrame(() => n === seq && tag.classList.add('up')); den.classList.add('used');
   }
+  let game = null, opening = false;
+  tag.addEventListener('click', async e => {
+    const b = e.target.closest('[data-game]'); if (!b || opening) return; opening = true; b.setAttribute('aria-busy', 'true');
+    try { room?.game('start'); const g = await openBoard(b.dataset.game, {host: den.parentElement, version: V, onResult: r => room?.game(r.result), onClose: () => { game = null; if (open === 'board') { const d = tag.querySelector('.den-did'), s = tally(); d.textContent = s; d.hidden = !s; hang(); b.focus({preventScroll: true}); } room?.game('end'); }}); if (gone) g?.close(); else game = g; }
+    catch (x) { const d = tag.querySelector('.den-did'); d.textContent = 'The board didn\u2019t load. Try once more.'; d.hidden = false; hang(); room?.game('end'); }
+    finally { opening = false; b.removeAttribute('aria-busy'); }
+  });
   function hide(focus) { if (!open) return; const b = btn[open]; b.setAttribute('aria-expanded', 'false'); open = null; seq++; tag.hidden = true; if (focus) b.focus({preventScroll: true}); }
   hots.addEventListener('click', e => { const b = e.target.closest('.den-hot'); if (!b) return; const k = b.dataset.den; show(k, room?.tap(k) || {}); if (!e.detail && narrow.matches) tag.querySelector('.den-go').focus({preventScroll: true}); });
   hots.addEventListener('focusin', e => { const b = e.target.closest('.den-hot'); if (b && b.matches(':focus-visible')) room?.look(b.dataset.den); });
@@ -64,5 +73,5 @@ export function startDen(den, {reduce, meet}) {
   }
   const attempt = () => build().catch(e => { if (!gone) { console.warn('The den stays a picture:', e?.message || e); den.querySelector('canvas').hidden = true; } });
   narrow.addEventListener('change', attempt); attempt();
-  return () => { gone = true; run++; clearInterval(timer); io.disconnect(); ro.disconnect(); narrow.removeEventListener('change', attempt); room?.dispose(); room = null; };
+  return () => { gone = true; run++; game?.close(); clearInterval(timer); io.disconnect(); ro.disconnect(); narrow.removeEventListener('change', attempt); room?.dispose(); room = null; };
 }

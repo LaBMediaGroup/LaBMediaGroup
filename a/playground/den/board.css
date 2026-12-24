@@ -1,0 +1,57 @@
+/* The game board's styles, copied from the pond (pond/explore.css) by den/build/boardcss.py and kept inside .den-game */
+.den-game{--paper:#f5ecdc;--paper2:#efe2cc;--ink:#22302f;--ink-soft:#22302fc0;--orange:#f2a33a;--head:'Bebas Neue',sans-serif;--body:var(--sans);--line:2.5px solid var(--ink);--lift:0 4px 0 #22302f57;--lift-s:0 3px 0 #22302f57;--r:22px;
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden}
+.den-game::backdrop{background:#1b100966}
+.den-game *{box-sizing:border-box}
+.den-game .title{font:400 24px/1 var(--head);letter-spacing:.035em}
+.den-game .game button{min-height:0}.den-game .game header .x{width:44px;height:44px}.den-game .game-foot button,.den-game .levels .st-pill{min-height:44px}
+.den-game .game .levels{margin-top:12px}
+.den-game:not([open]){display:none}
+.den-game .game button:focus-visible{outline:3px solid #1d5f8a;outline-offset:-3px}
+@keyframes den-sayPop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+@keyframes den-conf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),420px) rotate(var(--r));opacity:0}}
+@keyframes den-pulse{to{transform:scale(1.1);box-shadow:0 0 0 6px rgba(242,163,58,.35)}}
+.den-game .st-card{background:var(--paper);border:var(--line);border-radius:var(--r);box-shadow:var(--lift)}
+.den-game .st-pill{display:inline-flex;align-items:center;gap:8px;font:800 14px/1 var(--body);color:var(--ink);background:var(--paper);border:var(--line);border-radius:999px;box-shadow:var(--lift-s);padding:10px 15px;cursor:pointer;transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.den-game .st-pill:active,.den-game .st-round:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(34,48,47,.34)}
+.den-game .st-pill.primary{background:var(--orange)}
+.den-game .st-pill.dark{background:var(--ink);color:var(--paper)}
+.den-game .st-round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:var(--line);box-shadow:var(--lift-s);cursor:pointer;transition:transform .08s,box-shadow .08s;padding:0;color:var(--ink)}
+.den-game .st-round svg{width:22px;height:22px}
+.den-game .game-scrim{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,20,19,.4);opacity:0;transition:opacity .22s;padding:12px}
+.den-game .game-scrim.on{opacity:1}
+.den-game .game{position:relative;width:min(460px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:14px 16px 16px;transform:translateY(16px) scale(.97);transition:transform .3s cubic-bezier(.2,.9,.25,1.15)}
+.den-game .game-scrim.on .game{transform:none}
+.den-game .game header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.den-game .game header .x{width:36px;height:36px;box-shadow:none}
+.den-game .game-who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.den-game .game-who .face{width:46px;height:46px;flex:none;border-radius:50%;border:var(--line);background:var(--paper2);display:grid;place-items:center}
+.den-game .game-who .face svg{width:34px;height:34px}
+.den-game .game-say{position:relative;flex:1;background:#fffaf1;border:var(--line);border-radius:16px;padding:8px 12px;font:700 14px/1.3 var(--body);min-height:40px}
+.den-game .game-say::before{content:'';position:absolute;left:-8px;top:12px;width:12px;height:12px;background:#fffaf1;border-left:var(--line);border-bottom:var(--line);transform:rotate(45deg)}
+.den-game .game-say.pop{animation:den-sayPop .28s cubic-bezier(.2,.9,.3,1.4)}
+.den-game .board{display:grid;grid-template-columns:repeat(8,1fr);border:var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--lift);aspect-ratio:1;background:#e8dcc4}
+.den-game .sq{all:unset;position:relative;display:grid;place-items:center;aspect-ratio:1;cursor:default}
+.den-game .sq.light{background:#efe2c6}
+.den-game .sq.dark{background:#5f7f73}
+.den-game .sq.last{box-shadow:inset 0 0 0 100px rgba(242,200,78,.32)}
+.den-game .sq.can{cursor:pointer}
+.den-game .sq.sel{box-shadow:inset 0 0 0 4px var(--orange)}
+.den-game .sq.to{cursor:pointer}
+.den-game .sq.to::after{content:'';width:28%;height:28%;border-radius:50%;background:var(--orange);border:2.5px solid var(--ink);box-shadow:var(--lift-s)}
+.den-game .sq.to.cap::after{width:70%;height:70%;background:transparent;border:4px solid var(--orange);box-shadow:none}
+.den-game .pc{position:absolute;inset:8%;display:grid;place-items:center;transition:transform .18s}
+.den-game .pc svg{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(34,48,47,.35))}
+.den-game .pc .crown{position:absolute;width:62%;height:62%;top:-14%;filter:none}
+.den-game .sq.can:hover .pc,.den-game .sq.sel .pc{transform:translateY(-3px) scale(1.05)}
+.den-game .game-foot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.den-game .game-foot .turn{cursor:default}
+.den-game .game-foot .score{flex:1;font-size:12px;color:var(--ink-soft);text-align:right}
+.den-game .conf{position:absolute;top:30%;width:9px;height:14px;border:1.5px solid var(--ink);border-radius:2px;animation:den-conf 1.4s ease-out forwards;pointer-events:none}
+.den-game .levels{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.den-game .levels .st-pill{padding:7px 12px;font-size:13px}
+.den-game .board.chess .sq.light{background:#efe2c6}
+.den-game .board.chess .sq.dark{background:#8fae9f}
+.den-game .board.chess .pc{inset:6%}
+.den-game .sq.check{box-shadow:inset 0 0 0 100px rgba(239,127,168,.45);animation:den-pulse .6s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.den-game *{animation:none!important;transition:none!important}}
