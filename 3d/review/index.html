@@ -394,174 +394,180 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const MODELS = [
   {
     id:'W017', group:'upgraded', name:'Jerry Can (20 L NATO)', cat:'Utility props',
-    status:'Upgraded · Visual Patina Pass', statusClass:'up',
-    sub:'100% LaB-authored procedural build. Upgraded from flat red plastic + live fonts + 0 UVs to weathered painted steel with edge chipping, 31/31 UVs, and baked PBR maps.',
+    status:'Pass 2 · Authentic NATO Rebuild', statusClass:'up',
+    sub:'Bobby flagged that legacy handles/spout felt wrong. Rebuilt to authentic Wavian/Valpro NATO mil-spec (345×165×468 mm): sloped front shoulder, 3 lengthwise tubular steel handles on stamped risers, and angled bayonet cap + cam lever + brass lock pin.',
     beforeGlb:'assets/models/w017-before.glb', afterGlb:'assets/models/w017-after.glb',
     beforeImg:'assets/img/w017-before.jpg', afterImg:'assets/img/w017-after.jpg',
     thumb:'assets/img/w017-after.jpg',
-    metrics:[['Tris','29,896'],['UVs','31 / 31 (was 0)'],['GLB Size','1.0 MB'],['Fonts','0 live (mesh)'],['Provenance','100% LaB'],['Scale','0.35×0.16×0.43 m']],
+    metrics:[['Tris','27,408'],['UVs','29 / 29 (was 0)'],['GLB Size','975 KB'],['Fonts','0 live (mesh)'],['Provenance','100% LaB'],['Scale','0.35×0.17×0.47 m']],
     better:[
-      'Converted live GASOLINE & 20 L FONT objects to clean embossed mesh.',
-      'Smart-UV unwrapped all 31 parts (was 0/29 can meshes) and applied BEVEL/EDGE_SPLIT.',
-      'Added weathered red enamel patina: metallic edge-chipping on seams/handles/X-ribs + subtle crease grime, baked into portable PBR maps for the GLB.',
-      'Raised backdrop contrast so the black ribbed spout reads clearly.'
+      'Bobby note: legacy handles & spout felt wrong -> found 3 ribbon handles rotated 90° sideways & filler neck on broadside face with clipping worm spout.',
+      'Rebuilt true NATO top deck: sloped front spout shoulder, 3 parallel lengthwise tubular handles (left/center/right) welded to stamped steel riser bridges.',
+      'Moved bayonet filler neck onto sloped front shoulder with opposing lugs, closed domed cap + rubber gasket, arched cam-lock lever, keeper eye, and brass safety lock pin.',
+      'Baked weathered red steel PBR maps (Albedo/Roughness/Metallic) across all painted parts + verified blank-project Blender 5.2.1 GLB reimport.'
     ],
     next:[
-      'If approved: bake full 2K map set across hardware parts too (spout/brass/gasket) and pack LICENSE.txt + README.md.',
-      'Confirm whether GASOLINE / 20 L embossed text stays as-is (generic, zero trademarks).'
+      '3D Modeler polish: switch raised white GASOLINE / 20 L mesh text to stamped same-color red steel enamel (or flat worn stencil) for max realism.',
+      'Optional variant: add separate detachable hollow-bore NATO bayonet pour nozzle if Bobby wants a spouted version alongside the closed cap.',
+      'Pack LICENSE.txt + README.md once Bobby signs off on Pass 2.'
     ],
-    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Waiting','up']]
+    gates:[['1 Geometry','Pass 2 NATO','up'],['2 UV / PBR','Baked 1K PBR','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Review Pass 2','up']]
   },
   {
     id:'W023', group:'upgraded', name:'LaB 70s Analog Deck', cat:'Audio instrument',
-    status:'Upgraded · First Portable GLB', statusClass:'up',
-    sub:'Cleanest LaBApp hero mesh (0 non-manifold, 64/64 UVs). Normalized from 0.01 cm scene to 1.0 m real-world scale, 27 bevels applied, VU dial packed, and exported to its first interactive GLB.',
+    status:'Tier A · Fastest Store-Ready Hero', statusClass:'up',
+    sub:'Senior 3D Modeler #1 pick: cleanest mesh in catalog (0 non-manifold, 63/63 UVs, upright meter-scale GLB, right-side-up dual VU meters). Needs final 5-shader PBR bake + screw/socket micro-detail so WebGL matches Cycles hero warmth.',
     beforeGlb:'assets/models/w023-before.glb', afterGlb:'assets/models/w023-after.glb',
     beforeImg:'assets/img/w023-before.jpg', afterImg:'assets/img/w023-after.jpg',
     thumb:'assets/img/w023-after.jpg',
-    metrics:[['Tris','17,340'],['UVs','63 / 63'],['GLB Size','806 KB'],['Scale','0.15×0.10×0.05 m'],['Non-Manifold','0'],['Provenance','LaB Original']],
+    metrics:[['Tris','17,340'],['UVs','63 / 63'],['GLB Size','806 KB'],['Scale','0.15×0.10×0.05 m'],['Non-Manifold','0'],['Modeler Tier','Tier A (#1)']],
     better:[
       'Normalized 0.01 cm Blender scene cleanly to real-world 1.0 m scale (15 × 9.7 × 5.4 cm) and upright glTF +Y orientation.',
       'Applied all 27 BEVEL modifiers and triangulated 68 n-gons.',
-      'Packed external vu_meter_face.png, converted the VU dial card from Blender Generated coords to explicit [0,1] UVs so dual meters render right-side-up in WebGL/glTF, and tuned glass/filament PBR.',
-      'Rendered crisp neutral meter-scale hero still + verified blank-project GLB reimport.'
+      'Packed external vu_meter_face.png and converted the VU dial card from Blender Generated coords to explicit [0,1] UVs so dual meters render right-side-up in WebGL.'
     ],
     next:[
-      'Confirm font/artwork provenance for vu_meter_face.png and decide LaB • ANALOG 70 vs optional generic dial.',
-      'Bake remaining 5 procedural TEX_NOISE micro-roughness shaders to 2K PNGs for StemCell packaging.'
+      '3D Modeler #1 fix: bake all 5 procedural TEX_NOISE shaders (anthracite body, brushed champagne faceplate, chrome/glass) to 2K PBR PNGs so WebGL stops washing out to light grey.',
+      'Restore warm amber 12AX7 filament glow + smoked barium getter domes + clear glass Fresnel in GLB.',
+      'Replace 4 flat black faceplate discs with modeled slotted/hex screws; add ceramic 9-pin tube socket collars & subtle plate/mica silhouettes.',
+      'Confirm vu_meter_face.png provenance + ship optional unbranded ANALOG 70 dial swap.'
     ],
-    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Dial Check','up'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Waiting','up']]
+    gates:[['1 Geometry','PASS (0 nm)','pass'],['2 UV / PBR','Bake 5 Shaders','up'],['3 Lighting','WebGL Tune','up'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Dial Check','up'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Next #1 Pick','up']]
   },
   {
     id:'P008', group:'upgraded', name:'C Stand With Flag', cat:'Studio Grip',
-    status:'Upgraded · Near Ready for Owner Review', statusClass:'pass',
-    sub:'100% LaB-authored in dressing_v10.py (zero external textures/meshes). Capped open tube ends, removed all 46 n-gons, deepened velvet black duvetyne & brushed chrome contrast, and wrote LICENSE.txt.',
+    status:'Pass 1 · Needs Mechanical Realism Pass', statusClass:'blk',
+    sub:'Bobby & 3D Modeler caught wrong arched spider legs (needs 3 height-staggered Matthews/Avenger flat turtle-base legs), tablet-like grey flag, and plain disc grip heads. Pass 1 hygiene + LICENSE.txt done; mechanical rebuild queued.',
     beforeGlb:'assets/models/p008-before.glb', afterGlb:'assets/models/p008-after.glb',
     beforeImg:'assets/img/p008-before.jpg', afterImg:'assets/img/p008-after.jpg',
     thumb:'assets/img/p008-after.jpg',
-    metrics:[['Tris','15,932'],['UVs','7 / 7'],['GLB Size','539 KB'],['N-gons','0 (was 46)'],['Provenance','PASS (100% LaB)'],['Reimport','Verified OK']],
+    metrics:[['Tris','15,932'],['UVs','7 / 7'],['GLB Size','539 KB'],['N-gons','0 (was 46)'],['Provenance','PASS (100% LaB)'],['Modeler Tier','Tier B (#4)']],
     better:[
-      'Triangulated all 46 n-gons to 0 and capped open tube loops (non-manifold edges cut 240 → 120).',
-      'Upgraded material response: deep matte duvetyne flag, crisp brushed chrome, rich Cordura sandbag & red rubber feet.',
-      'Created LICENSE.txt and verified clean blank-project GLB reimport in Blender 5.2.1.'
+      'Pass 1 hygiene: triangulated 46 n-gons to 0, cut open edges 240 → 120, tuned base contrast, wrote LICENSE.txt, verified blank-project reimport.',
+      'Logged Bobby note + exact Matthews/Avenger 40" turtle-base spec (for Antigravity or Claude handoff).'
     ],
     next:[
-      'Final check on remaining 120 internal collar seam edges + bundle zip archive checksum for store listing.'
+      'Bobby & Modeler fix: rebuild 3 stacked pivot collars + 3 height-staggered straight horizontal legs (Z≈55/108/162 mm) bending sharply ~85° down to flat rubber tips.',
+      'Rebuild flag as 3/8" welded steel rod frame + mounting pin wrapped in matte stitched black duvetyne (not a rigid grey tablet).',
+      'Sculpt real dual-disc Matthews gobo grip heads + righty-tighty T-handles; drape a 2-pocket Cordura saddlebag flat across Leg 3 (hanging 15–25 mm off floor); close 120 collar edges.'
     ],
-    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Soon','up']]
+    gates:[['1 Geometry','Rebuild Base/Flag','blk'],['2 UV / PBR','Duvetyne/Chrome','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Needs Pass 2','blk']]
   },
   {
     id:'P006', group:'upgraded', name:'Studio Fresnel Back Light', cat:'Studio Lighting',
-    status:'Upgraded · Near Ready for Owner Review', statusClass:'pass',
-    sub:'100% LaB-authored in lights_v10.py + ambientCG CC0 2K textures (canonical SKU over decimated W004). Cleaned n-gons, capped cable ends, stripped C9_C9_C9_ paths, upgraded glowing Fresnel lens, and wrote LICENSE.txt.',
+    status:'Pass 1 · Needs Mechanical Rescue', statusClass:'blk',
+    sub:'Pass 1 cleaned n-gons, paths, and LICENSE.txt, but Senior 3D Modeler rejected it from Near Ready: power cord floats disconnected in mid-air, Fresnel lens is a flat white disc, barn doors are paper-thin, and rear box is blank.',
     beforeGlb:'assets/models/p006-before.glb', afterGlb:'assets/models/p006-after.glb',
     beforeImg:'assets/img/p006-before.jpg', afterImg:'assets/img/p006-after.jpg',
     thumb:'assets/img/p006-after.jpg',
-    metrics:[['Tris','30,848'],['UVs','9 / 9'],['GLB Size','1.9 MB (was 17 MB)'],['N-gons','0 (was 24)'],['Provenance','PASS (LaB+CC0)'],['Reimport','Verified OK']],
+    metrics:[['Tris','30,848'],['UVs','9 / 9'],['GLB Size','1.9 MB (was 17 MB)'],['N-gons','0 (was 24)'],['Provenance','PASS (LaB+CC0)'],['Modeler Tier','Tier B (#3)']],
     better:[
-      'Triangulated all 24 n-gons to 0 and capped open cable ends (non-manifold edges cut 132 → 52).',
-      'Cleaned redundant C9_C9_C9_ image names and broken relative ambientCG paths; wrote LICENSE.txt with CC0 credit.',
-      'Upgraded Fresnel glass lens with warm optical glow + crisp satin chrome yoke & clamp contrast.',
-      'Compressed review GLB to 1.9 MB WebP while preserving full-res 2K .blend & verified blank-project reimport.'
+      'Pass 1 hygiene: triangulated 24 n-gons to 0, cut open edges 132 → 52, stripped C9_C9_C9_ paths, wrote LICENSE.txt (CC0 credit), compressed web GLB 17 MB → 1.9 MB.',
+      'Logged full Senior 3D Modeler mechanical rescue spec (for Antigravity or Claude handoff).'
     ],
     next:[
-      'Bundle final versioned zip archive with README/LICENSE and swap to locked/video preview before store launch.'
+      '3D Modeler critical fix: connect floating PowerCable into a modeled rear rubber strain-relief gland & wrap SafetyCable physically around yoke/C-clamp.',
+      'Model real stepped concentric-ring Fresnel glass lens recessed behind a circular bezel + 4 accessory ears & spring latch.',
+      'Add 2–3 mm thickness + hemmed edges + hinge knuckles to barn doors; bevel yoke + add tilt-lock ratchet lever; detail rear panel (recessed LCD, 2 rotary knobs, 2× 5-pin XLR, PowerCON); cap 52 edges.'
     ],
-    gates:[['1 Geometry','Upgraded','up'],['2 UV / PBR','Upgraded','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (CC0)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Soon','up']]
+    gates:[['1 Geometry','Fix Cord/Lens','blk'],['2 UV / PBR','CC0 Clean','up'],['3 Lighting','Suspend Mount','up'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (CC0)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Needs Pass 2','blk']]
   },
   {
     id:'W016', group:'orbit', name:'Trash Can With Dolly', cat:'Utility props',
-    status:'Baseline 3D · Next Upgrade Target', statusClass:'blk',
-    sub:'100% from-scratch build_can_dolly.py (VETTRO source, 9h newer than stale XCODE copy). Orbit the live baseline to inspect the boxy top handle wing & left-leg artifact before we re-sculpt + unwrap + add HDPE patina & lid.',
+    status:'Tier C · Dolly Great · Brute Handles Next', statusClass:'blk',
+    sub:'Bobby note: dolly is GREAT, can is supposed to match a genericized Rubbermaid Brute Trash Can (zero logos) — handles never got right across reference passes. Full Brute handle sculpt spec & hygiene list logged here for Antigravity or Claude.',
     beforeGlb:'assets/models/w016-before.glb', afterGlb:null,
     beforeImg:'assets/img/w016-before.jpg', afterImg:'assets/img/w016-handle.jpg',
     compareLabels:['Hero 3/4 (VETTRO)','Handle Close-up Defect'],
     thumb:'assets/img/w016-before.jpg',
-    metrics:[['Tris','51,296'],['UVs','0 / 93'],['GLB Size','1.2 MB'],['Zero-Area','456'],['Provenance','100% LaB Code'],['Next Pass','Handles + UVs']],
-    better:[],
-    next:[
-      'Re-sculpt smooth molded handles & remove left-leg poke artifact visible in Handle Close-up.',
-      'Clean 456 zero-area faces & 3,212 non-manifold/boundary edges on dolly/casters.',
-      'Unwrap all 93 meshes (0 UVs today) + bake StemCell HDPE orange-peel PBR maps + optional lid & black variant.'
+    metrics:[['Tris','51,296'],['UVs','0 / 93'],['GLB Size','1.2 MB'],['Zero-Area','456'],['Dolly','GREAT (keep!)'],['Modeler Tier','Tier C (#2)']],
+    better:[
+      'Audited VETTRO build_can_dolly.py (9h newer than XCODE copy) & verified dolly twist-lock ring + dual swivel casters silhouette.',
+      'Logged Bobby Brute-reference notes + exact ergonomic C/D-arch handle sculpt spec for next pass or Claude handoff.'
     ],
-    gates:[['1 Geometry','Blocked (handles)','blk'],['2 UV / PBR','Blocked (0 UVs)','blk'],['3 Lighting','WIP Only','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Trade-dress chk','up'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+    next:[
+      'Delete boxy WasteCan_HandleWing + colliding U-loop (removes left-leg poke); sculpt 2 continuous injection-molded Brute-style C/D-arch handles flared smoothly out of the rolled rim (42–48 mm projection, R8–12 mm fillets, ergonomic palm bar, blended R15–20 mm side cheeks, zero logos).',
+      'Add molded underside rim gusset ribs, watertight bag-cinch notches, 4 subtle inner venting channels, and stepped base chime mating cleanly to dolly.',
+      'Keep dolly silhouette while fixing 456 zero-area faces & 3,212 open/non-manifold edges, unwrapping all 93 meshes, baking HDPE orange-peel/scuff 2K PBR (grey + black swap), and adding optional snap-fit lid.'
+    ],
+    gates:[['1 Geometry','Rebuild Handles','blk'],['2 UV / PBR','Blocked (0 UVs)','blk'],['3 Lighting','WIP Only','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Generic (No Logo)','up'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Next #2 Pick','up']]
   },
   {
     id:'W003', group:'orbit', name:'Light Loft Softbox (Isolated)', cat:'Studio Lighting',
-    status:'Baseline 3D · Next Upgrade Target', statusClass:'blk',
-    sub:'Softbox head + domed diffusion face + yoke verified 100% LaB-authored in gear.py (decoupled here from P008 cs_base). Orbit isolated baseline before we add ripstop nylon weave & ribbed diffusion PBR maps.',
+    status:'Tier C · Needs Deep Octabox Rebuild', statusClass:'blk',
+    sub:'100% LaB-authored when decoupled from P008 cs_base, but Senior 3D Modeler flagged it reads as a shallow rigid hatbox with a flat white circle and zero textures/UVs in gear.glb.',
     beforeGlb:'assets/models/w003-before.glb', afterGlb:null,
     beforeImg:'assets/img/w003-before.jpg', afterImg:null,
     thumb:'assets/img/w003-before.jpg',
-    metrics:[['Tris','7,188'],['UVs','3 / 3 (flat mats)'],['GLB Size','276 KB'],['N-gons','42'],['Zero-Area','16 (yoke)'],['Provenance','100% LaB']],
+    metrics:[['Tris','7,188'],['UVs','3 / 3 (flat mats)'],['GLB Size','276 KB'],['N-gons','42'],['Zero-Area','16 (yoke)'],['Modeler Tier','Tier C']],
     better:[],
     next:[
-      'Fix 16 zero-area faces on soft_yoke and 42 n-gons across soft_head/yoke.',
-      'Add real ripstop nylon weave normal/roughness + subtle textured diffusion & anodized COB housing PBR maps.',
-      'Render clean neutral studio turnaround (poster.jpg only shows the wider Light Loft room).'
+      'Rebuild shallow cylinder into an 8- or 16-rib parabolic octabox with scalloped tension seams, 3–4 cm recessed black Velcro lip, Bowens speed-ring, and detailed COB LED lamp head (heatsink, dimmer, power jack, beveled U-yoke + ratchet lock).',
+      'Fix 16 zero-area faces on soft_yoke & 42 n-gons; unwrap & bake 2K black ripstop nylon + woven silk diffusion PBR maps + render neutral studio turnarounds.'
     ],
-    gates:[['1 Geometry','Blocked (16 za)','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','Missing','blk'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Clean w/o cs_base','pass'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+    gates:[['1 Geometry','Rebuild Shell','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','Missing','blk'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Clean w/o cs_base','pass'],['6 Preview','Baseline 3D','prev'],['7 Package','Unchecked','blk'],['8 Owner','Queued','up']]
   },
   {
     id:'P001', group:'orbit', name:'Broadcast Studio Camera Pedestal', cat:'Studio Cameras',
-    status:'Baseline 3D · Flagship Hero SKU', statusClass:'blk',
-    sub:'Built from scratch in rig_v10.py + ambientCG CC0 2K textures (compressed from 41 MB → 4.5 MB WebP for live orbit). Orbit to inspect the visible CAM 1 / BrandPlate hood badge before cleanup.',
+    status:'Tier B · Flagship Cleanup + De-Brand', statusClass:'blk',
+    sub:'Strong broadcast pedestal silhouette & 4-bone .blend rig, but Senior 3D Modeler flagged boxy prompter hood, visible CAM 1 / Ch9 branding, 7 floating black domino blocks on pedestal deck, 542 zero-area faces, and static GLB mismatch.',
     beforeGlb:'assets/models/p001-before.glb', afterGlb:null,
     beforeImg:'assets/img/p001-before.jpg', afterImg:null,
     thumb:'assets/img/p001-before.jpg',
-    metrics:[['Tris','111,895'],['UVs','28 / 28'],['GLB Size','4.5 MB (web)'],['Zero-Area','542'],['Source Rig','4 bones (GLB static)'],['Branding','CAM 1 / Ch9']],
+    metrics:[['Tris','111,895'],['UVs','28 / 28'],['GLB Size','4.5 MB (web)'],['Zero-Area','542'],['Source Rig','4 bones (GLB static)'],['Modeler Tier','Tier B']],
     better:[],
     next:[
-      'Neutralize or confirm fictional placeholder status for CAM 1 hood lettering, BrandPlate badge & Ch9 screen PNGs.',
-      'Fix 542 zero-area faces, apply 3 BEVELs, clean broken relative .blend paths & add LICENSE.txt.',
-      'Clarify Blender-rigged vs static-GLB delivery (or export a tested rigged GLB).'
+      'Strip CAM 1, BrandPlate & Ch9 reflected text -> neutral swappable blank/SMPTE test screen PNGs.',
+      'Chamfer/detail prompter hood (rails, thumbscrews, beamsplitter frame) & replace 7 floating deck blocks with recessed foot locks + bolted trim weights + floor/wheel clearance.',
+      'Fix 542 zero-area faces, 196 n-gons, 5,735 open edges, 4 kinky curves, broken relative .blend paths; add LICENSE.txt; verify rigged GLB or explicitly label static GLB + rigged .blend.'
     ],
-    gates:[['1 Geometry','Blocked (542 za)','blk'],['2 UV / PBR','Path Cleanup','up'],['3 Lighting','Shows CAM 1','prev'],['4 Rig / Anim','Static GLB','blk'],['5 Rights','Ch9 Check','up'],['6 Preview','Baseline 3D','prev'],['7 Package','Pending','blk'],['8 Owner','Pending','up']]
+    gates:[['1 Geometry','Blocked (542 za)','blk'],['2 UV / PBR','Path Cleanup','up'],['3 Lighting','Shows CAM 1','prev'],['4 Rig / Anim','Static GLB','blk'],['5 Rights','Strip Ch9/CAM1','blk'],['6 Preview','Baseline 3D','prev'],['7 Package','Pending','blk'],['8 Owner','Queued','up']]
   },
   {
     id:'W026', group:'queue', name:'LaB C72 Cassette Family', cat:'Audio instrument',
-    status:'Look-Dev Master · High-Value Bake', statusClass:'prev',
-    sub:'Iconic LaBApp & 3D reel cassette look-dev master (10.04×6.38×1.15 cm). Needs cm→m normalize, 113 live tape curves baked to low-poly pack, 10 live fonts baked into a crisp 2K editable label PNG, and animated GLB export.',
+    status:'Tier B · Highest Curb-Appeal Flagship', statusClass:'prev',
+    sub:'Senior 3D Modeler: museum-grade 10.04×6.38×1.15 cm design that already beats 95% of store cassettes. Needs cm→m normalize, 113 curves baked to low-poly spool pack + bottom tape ribbon, clear acrylic window pane + ticks, and animated GLB.',
     beforeGlb:null, afterGlb:null,
     beforeImg:'assets/img/w026-before.jpg', afterImg:null,
     thumb:'assets/img/w026-before.jpg',
-    metrics:[['Tris','28,890'],['UVs','48 / 57'],['Curves','113 tape windings'],['Fonts','10 live'],['Actions','3–5 reel clips'],['Provenance','100% LaB']],
+    metrics:[['Tris','28,890'],['UVs','48 / 57'],['Curves','113 tape windings'],['Fonts','10 live'],['Actions','3–5 reel clips'],['Modeler Tier','Tier B (#5)']],
     better:[],
     next:[
-      'Normalize 0.01 cm → 1.0 m, replace 113 tape curves with textured cylinder, bake 9 procedural TEX_NOISE mats.',
-      'Bake 10 live fonts into crisp 2K label PNG (+ blank editable variant) keeping separate spinning reel pivots.'
+      'Normalize 0.01 cm → 1.0 m, apply 50 bevels, fix 28 zero-area / 155 n-gons, replace 113 curves with textured concentric spool cylinders + brown ferric tape ribbon across bottom head bridge.',
+      'Add recessed clear polystyrene window pane with 100/50/0 counter ticks & lower roller hubs.',
+      'Bake 10 live fonts into crisp 2K editable label PNG (+ blank variant) & 9 procedural shaders to 2K PBR, preserving spinning reel pivots for animated GLB/USDZ.'
     ],
-    gates:[['1 Geometry','Blocked (curves)','blk'],['2 UV / PBR','Blocked (unbaked)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','Blend Only','prev'],['5 Rights','LaB Brand Chk','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+    gates:[['1 Geometry','Blocked (curves)','blk'],['2 UV / PBR','Blocked (unbaked)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','Blend Only','prev'],['5 Rights','Add Blank Label','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Next #5 Pick','up']]
   },
   {
     id:'W024', group:'queue', name:'LaB Deck90 Cassette Recorder', cat:'Audio instrument',
-    status:'Look-Dev Master · Heavy Export Prep', statusClass:'prev',
-    sub:'Standout weathered ABS & smoked-door hero look. Heavy offline Cycles scene (170 meshes, 31 live fonts, 113 tape curves, 15 procedural mats, 10 actions) — save for dedicated export-prep pass.',
+    status:'Tier B · Standout Look · Heavy Bake', statusClass:'prev',
+    sub:'Most tactile hero look in catalog (weathered ABS + smoked acrylic lid), but 3D Modeler spotted inverted front-left 4×5 speaker pegs poking UP instead of recessed holes, plus 31 floating font labels and heavy offline scene debt.',
     beforeGlb:null, afterGlb:null,
     beforeImg:'assets/img/w024-before.jpg', afterImg:null,
     thumb:'assets/img/w024-before.jpg',
-    metrics:[['Tris','45,550'],['UVs','160 / 170'],['Fonts','31 live'],['Curves','113'],['Actions','10 clips'],['Proc Mats','15 unbaked']],
+    metrics:[['Tris','45,550'],['UVs','160 / 170'],['Fonts','31 live'],['Curves','113'],['Actions','10 clips'],['Modeler Tier','Tier B']],
     better:[],
     next:[
-      'Strip 8 non-unit-scale SET/ acoustic rails, convert 31 fonts, replace 113 tape curves, bake 15 procedural mats.',
-      'Test animated GLB/FBX export for 6 CONTROL keys & spinning reels.'
+      'Invert 4×5 front-left speaker pegs into properly recessed perforated holes over dark mesh; add bezels around side slider switches.',
+      'Strip 8 SET/ acoustic rails, swap cassette to baked W026 pack, bake 31 fonts + 15 procedural mats to 2K PBR, apply 58 modifiers, fix 44 zero-area / 396 n-gons, test animated GLB/FBX.'
     ],
-    gates:[['1 Geometry','Blocked','blk'],['2 UV / PBR','Blocked (15 proc)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','10 Blend Acts','prev'],['5 Rights','LaB Brand Chk','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+    gates:[['1 Geometry','Speaker Pegs/Hygiene','blk'],['2 UV / PBR','Blocked (15 proc)','blk'],['3 Lighting','Hero Still','prev'],['4 Rig / Anim','10 Blend Acts','prev'],['5 Rights','LaB Brand Chk','up'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Queued','up']]
   },
   {
     id:'W025', group:'queue', name:'LaB Transport90 Mechanism', cat:'Audio instrument',
-    status:'Early v001 Study · Flat Shading', statusClass:'blk',
-    sub:'100% LaB-authored internal tape-transport mechanism study (PASS on rights). Early v001 blockout with 448 zero-area faces, 6 live font legends, and flat uniform shaders.',
+    status:'Tier C · Early v001 Blockout', statusClass:'blk',
+    sub:'Good conceptual mechanism layout & PASS on provenance, but 3D Modeler flagged early v001 flat shaders, razor-sharp deck plate, sugar-cube heads, floating levers/keys without fasteners or springs, and wires ending in mid-air.',
     beforeGlb:null, afterGlb:null,
     beforeImg:'assets/img/w025-before.jpg', afterImg:null,
     thumb:'assets/img/w025-before.jpg',
-    metrics:[['Tris','16,384'],['UVs','99 / 104'],['Zero-Area','448'],['Fonts','6 live'],['Textures','0'],['Provenance','PASS (100% LaB)']],
+    metrics:[['Tris','16,384'],['UVs','99 / 104'],['Zero-Area','448'],['Fonts','6 live'],['Textures','0'],['Modeler Tier','Tier C (Hold)']],
     better:[],
     next:[
-      'Fix 448 zero-area faces & 199 n-gons, convert 6 key legends to mesh, unwrap 5 missing meshes.',
-      'Add weathered brushed steel / machined brass / rubber PBR texture pass before export.'
+      'Fix 448 zero-area faces & 199 n-gons, unwrap 5 missing meshes, convert 6 live fonts, bevel stamped deck plate.',
+      'Add Phillips screws/e-clips/torsion springs, laminated head gaps, involute gear profiles + rubber belt, PCB wire termination, and weathered steel/brass/rubber PBR pass (hold behind higher-ROI SKUs).'
     ],
-    gates:[['1 Geometry','Blocked (448 za)','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','WIP v001','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Pending','up']]
+    gates:[['1 Geometry','Blocked (448 za)','blk'],['2 UV / PBR','Blocked (flat)','blk'],['3 Lighting','WIP v001','prev'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Still Only','prev'],['7 Package','Unchecked','blk'],['8 Owner','Hold','na']]
   },
   {
     id:'W001', group:'queue', name:'LaBcoon V2 (Mascot Rig)', cat:'Character rig',
