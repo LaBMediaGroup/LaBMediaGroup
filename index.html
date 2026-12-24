@@ -290,15 +290,23 @@ body.wide #view{cursor:default}
 .handoff-layer>:first-child{display:block;position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 .wall-handoff-hidden{visibility:hidden!important}
 /* Actual exported Ballcap mesh alongside its original Blender render. */
-.three-tile .vf-three-mesh{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 69% 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
-.three-tile .vf-three-mesh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.16) contrast(1.04)}
-.three-tile .vf-three-mesh::after{content:"";position:absolute;inset:0;left:30%;width:1.5px;background:#e6c466a8}
-body.wide .three-tile:is(.hover-react,.key-react) .vf-three-mesh{clip-path:inset(0)}
-.vf-three-mark{position:absolute;left:5%;top:42%;z-index:2;color:#f6efda;pointer-events:none;display:grid;text-shadow:0 2px 15px #000}
-.vf-three-mark strong{font:900 75px/.8 var(--disp);letter-spacing:-.04em}.vf-three-mark small{font:600 16px/1.2 var(--mono);letter-spacing:.05em;margin-top:8px}
+/* The line travels: rests partway through the desk, crosses to the full mesh, then back to uncover the whole render.
+   Window and picture move by opposite amounts, so the picture itself stays still. Only the sharp wall moves, and only while this frame is in view. */
+.three-tile .vf-three-mesh{position:absolute;inset:0;overflow:hidden;transform:translateX(-46%);pointer-events:none;z-index:1}
+.three-tile .vf-three-mesh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.16) contrast(1.04);transform:translateX(46%)}
+.three-tile .vf-three-mesh::after{content:"";position:absolute;inset:0 0 0 auto;width:3px;background:#f2cf62}
+#wf .three-tile .vf-three-mesh{animation:threeWindow 15s infinite paused}
+#wf .three-tile .vf-three-mesh img{animation:threeHold 15s infinite paused}
+#wf .three-tile.active :is(.vf-three-mesh,.vf-three-mesh img),body.wide #wf .three-tile :is(.vf-three-mesh,.vf-three-mesh img){animation-play-state:running}
+body:has(#proj[aria-hidden="false"]) #wf .three-tile :is(.vf-three-mesh,.vf-three-mesh img){animation-play-state:paused}
+@keyframes threeWindow{0%,6%{transform:translateX(-46%);animation-timing-function:cubic-bezier(.45,.05,.35,1)}26%,34%{transform:translateX(0);animation-timing-function:cubic-bezier(.45,.05,.35,1)}64%,84%{transform:translateX(-101%);animation-timing-function:cubic-bezier(.45,.05,.35,1)}100%{transform:translateX(-46%)}}
+@keyframes threeHold{0%,6%{transform:translateX(46%);animation-timing-function:cubic-bezier(.45,.05,.35,1)}26%,34%{transform:translateX(0);animation-timing-function:cubic-bezier(.45,.05,.35,1)}64%,84%{transform:translateX(101%);animation-timing-function:cubic-bezier(.45,.05,.35,1)}100%{transform:translateX(46%)}}
+.three-tile .tcap{z-index:2}
+.vf-three-mark{position:absolute;left:10%;bottom:17%;z-index:2;color:#fbf6e6;background:#14130f;padding:16px 20px 14px;border-radius:4px;pointer-events:none;display:grid}
+.vf-three-mark strong{font:900 92px/.8 var(--disp);letter-spacing:-.04em}
 .three-launch{position:fixed;inset:0;z-index:58;overflow:hidden;background:#17191a;pointer-events:auto}.three-launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%}
-@media(max-width:680px){.vf-three-mark small{display:none}}
-@media(prefers-reduced-motion:reduce){.three-tile .vf-three-mesh{transition:none}}
+@media(max-width:680px){.vf-three-mark{padding:11px 13px 10px}.vf-three-mark strong{font-size:58px}body.wide .vf-three-mark{display:none}}
+@media(prefers-reduced-motion:reduce){#wf .three-tile :is(.vf-three-mesh,.vf-three-mesh img){animation:none}}
 .player.arriving{background:transparent}.player.arriving video{opacity:0!important;transition:none}
 /* A page closes back into its own tile, so the art it came from is what you see land. */
 .tile-morph{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
@@ -3013,7 +3021,7 @@ function build(){
       photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.wall||t.img}" width="${PHOTO_WH[t.k][0]}" height="${PHOTO_WH[t.k][1]}" decoding="async"${front&&t.k==='ab'?' fetchpriority="high"':''} alt="" draggable="false">`:'';
     // looping clip only on the sharp front layer; the blurred back layer keeps the still
     const vid=front&&t.vid&&!reduce?`<video src="${t.vid}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`:'';
-    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tileW}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${t.k==='3d'?'<div class="vf-three-mesh" aria-hidden="true"><img src="/a/3d/news-wire.webp" width="960" height="640" alt="" decoding="async" draggable="false"></div><div class="vf-three-mark" aria-hidden="true"><strong>3D</strong><small>Mesh / Render</small></div>':''}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
+    return `<div class="${cls}" data-i="${i}" style="left:${x}px;top:${y}px;width:${tileW}px;height:${th}px;--tc:${t.c};${bg}">${vinyl}${t.k==='3d'?'<div class="vf-three-mesh" aria-hidden="true"><img src="/a/3d/news-wire.webp" width="960" height="640" alt="" decoding="async" draggable="false"></div><div class="vf-three-mark" aria-hidden="true"><strong>3D</strong></div>':''}${vid}${t.cast?'<canvas class="sideways-cast" width="600" height="492" aria-hidden="true"></canvas>':''}${t.txt||''}<span class="tgate" aria-hidden="true">${String(i+1).padStart(2,'0')}${t.yr?' · '+t.yr:''}</span><span class="tcap">${label}<small> · ${t.d}</small></span></div>`;
   }).join('');
 
   wb.innerHTML=html(false);
