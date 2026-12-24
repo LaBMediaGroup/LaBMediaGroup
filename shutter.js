@@ -45,40 +45,51 @@
   name.classList.toggle('hi', name.textContent === 'hi.');
   root.append(host);
 
-  let opened = false, ready = false, wound = false, t0 = 0, p = 0;
+  let opening = null, opensAt = 0, ready = false, t0 = 0, p = 0;
   const set = v => { p = Math.max(p, Math.min(1, v)); $('.t b').style.left = p * 100 + '%'; };
-  const gone = () => host.remove();
-  const api = window.labShutter = {
-    onopen: null,
-    progress: set,
-    ready() { ready = true; set(1); if (wound) open(); },
-  };
-  function open() {
-    if (opened) return;
-    opened = true;
-    removeEventListener('keydown', open, true);
-    host.style.pointerEvents = 'none';
-    try { api.onopen && api.onopen(); } catch {}
-    const o = { duration: calm ? 260 : 240, fill: 'forwards', easing: calm ? 'linear' : 'cubic-bezier(.45,0,.6,1)' };
-    const marks = host.shadowRoot.lastElementChild.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], o);
-    $('.dark').animate(calm ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'none' }, { transform: 'translateY(100%)' }], o);
-    marks.finished.then(gone, gone);
-    setTimeout(gone, 900);
-  }
-  host.addEventListener('pointerdown', open);
-  addEventListener('keydown', open, true);
+  const gone = () => { removeEventListener('keydown', skip, true); host.remove(); };
 
   // One frame on: a beat to see what you had, the wind, and it seats.
+  const BEAT = calm ? 0 : 120, WIND = calm ? 480 : 400, SEAT = 50;
   const wind = $('.strip').animate(
     calm ? [{ opacity: 1 }, { opacity: 1 }] : [{ transform: 'translateY(0)' }, { transform: 'translateY(50%)' }],
-    { duration: calm ? 480 : 400, delay: calm ? 0 : 120, fill: 'both', easing: 'cubic-bezier(.5,0,.15,1)' });
-  wind.finished.then(() => setTimeout(() => { wound = true; if (ready) open(); }, 50), () => {});
+    { duration: WIND, delay: BEAT, fill: 'both', easing: 'cubic-bezier(.5,0,.15,1)' });
   // Only a real wait brings out the light meter, and only where there is something true for it to show.
   if (hold) $('.ev').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 900, fill: 'both' });
 
+  // The opening is booked ahead with a delay, so the browser runs it on time even while a 3D page is busy starting up.
+  function open(wait) {
+    if (opening) opening.forEach(a => a.cancel());
+    const o = { duration: calm ? 260 : 240, delay: wait, fill: 'both', easing: calm ? 'linear' : 'cubic-bezier(.45,0,.6,1)' };
+    opening = [
+      $('.dark').animate(calm ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'none' }, { transform: 'translateY(100%)' }], o),
+      host.shadowRoot.lastElementChild.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], o)];
+    opensAt = performance.now() + wait;
+    const mine = opening;
+    opening[1].finished.then(gone, () => {});
+    setTimeout(() => {
+      if (mine !== opening) return;
+      host.style.pointerEvents = 'none';
+      try { api.onopen && api.onopen(); } catch {}
+    }, wait);
+    setTimeout(() => { if (mine === opening) gone(); }, wait + 700);
+  }
+  function skip() { if (!opening || performance.now() < opensAt) open(0); }
+  const api = window.labShutter = {
+    onopen: null,
+    progress: set,
+    ready() {
+      if (ready) return;
+      ready = true; set(1);
+      if (!opening) open(Math.max(0, BEAT + WIND + SEAT - (wind.currentTime || 0)));
+    },
+  };
+  host.addEventListener('pointerdown', skip);
+  addEventListener('keydown', skip, true);
+
   let size = 0; try { size = +sessionStorage.getItem('lab.pageSize') || 0; } catch {}
   const watch = now => {
-    if (opened || ready) return;
+    if (opening) return;
     t0 ||= now;
     const body = document.body, loading = document.readyState === 'loading';
     if (hold) {
@@ -92,5 +103,5 @@
   requestAnimationFrame(watch);
   // Whatever goes wrong, the page is given back.
   addEventListener('load', () => setTimeout(() => api.ready(), hold ? 600 : 0), { once: true });
-  setTimeout(() => { ready = wound = true; open(); }, hold ? 15000 : 6000);
+  setTimeout(() => api.ready(), hold ? 15000 : 6000);
 })();
