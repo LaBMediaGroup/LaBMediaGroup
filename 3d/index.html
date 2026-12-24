@@ -5,10 +5,10 @@
 <meta name="theme-color" content="#101213"><link rel="canonical" href="https://labmedia.work/3d/">
 <meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="Stand inside a newsroom built in Blender, then tune the video wall to more 3D work."><meta property="og:image" content="https://labmedia.work/a/3d/news-floor.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/edition/beaker-arrival.svg"><link rel="preload" as="image" href="/a/3d/news-floor.webp">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="importmap">{"imports":{"three":"/studio/vendor/three/three.module.js","three/addons/":"/studio/vendor/three/addons/"}}</script>
-<script type="module" src="room.js?v=4"></script><script defer src="page.js?v=4"></script>
-<noscript><style>.hud,.look,.garage-play,.play,#scene,.skip{display:none!important}.garage{height:auto}.garage-stick{position:relative}</style></noscript></head>
+<script type="module" src="room.js?v=4"></script><script defer src="page.js?v=5"></script>
+<noscript><style>.hud,.look,#spin-view,.garage-play,.play,#scene,.skip{display:none!important}.garage{height:auto}.garage-stick{position:relative}</style></noscript></head>
 <body>
 <a class="skip" href="#channels">Skip to the channels</a>
 <header class="bar"><a href="/" aria-label="Back to the viewfinder"><svg viewBox="0 0 14 12" width="15" height="13" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Viewfinder</a><a class="mark workshop-link" href="/3d/workshop/" aria-label="Open the 3D Workshop">3D<span>/</span>Workshop <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/#say-hi">Say hi</a></header>
@@ -34,6 +34,11 @@
   <button class="garage-play" id="garage-play" type="button">Play the shot</button>
   <div class="garage-bar" aria-hidden="true"><i id="garage-bar"></i></div>
  </div>
+</section>
+
+<section class="props" id="props" aria-labelledby="props-title">
+ <div class="props-stage" id="spin" tabindex="0" role="slider" aria-label="Turn the Deck90" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 degrees"><img id="spin-pic" src="/a/3d/spin/deck90/s-00.webp" srcset="/a/3d/spin/deck90/s-00.webp 720w, /a/3d/spin/deck90/l-00.webp 1280w" sizes="(max-width:900px) 100vw, 1280px" alt="The LaB Deck90, a cream cassette recorder with a tape behind a clear door" width="1280" height="960" loading="lazy"><canvas id="spin-view" width="1280" height="960" aria-hidden="true"></canvas></div>
+ <div class="props-words"><h2 id="props-title">The Props.</h2><p id="spin-copy">A LaB cassette recorder, with a tape in it. Drag to turn it.</p><div class="look" role="group" aria-label="Choose a prop" id="spin-pick"><button type="button" data-prop="deck90" aria-pressed="true">Deck90</button><button type="button" data-prop="can" aria-pressed="false">Trash can</button><button type="button" data-prop="jerry" aria-pressed="false">Jerry can</button></div></div>
 </section>
 
 <section class="small" id="more" aria-label="More 3D work">
