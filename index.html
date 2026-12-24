@@ -833,11 +833,16 @@ body.wide .hint{opacity:0}
 }
 .fp-big::after{content:"";position:absolute;left:29px;top:22px;border-left:20px solid #0b0a09;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .fp.playing .fp-big{opacity:0;transform:scale(.9);pointer-events:none}
-.fp-wait{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;
-  border:2.5px solid rgba(255,255,255,.2);border-top-color:#ffd23a;animation:spin .9s linear infinite;display:none}
+.fp-wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px 10px;border-radius:6px;background:rgba(5,5,5,.6);display:none;animation:evShow .2s .4s both}
+/* Light meter: the needle climbs to 0 as things really arrive. It stands still when they do. */
+.ev{display:block;width:min(180px,46vw)}
+.ev-t{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:14px}
+.ev-t i{width:1px;height:5px;background:rgba(239,233,222,.4)}.ev-t i.maj{height:10px;background:rgba(239,233,222,.8)}
+.ev-t em{position:absolute;bottom:0;left:calc(var(--lr-p,0)*100%);width:2px;height:14px;margin-left:-1px;border-radius:1px;background:#ffd23a;transition:left .16s linear}
+.ev-n{display:flex;justify-content:space-between;margin:5px -8px 0;font:10px/1 var(--mono);color:#efe9de}.ev-n i{width:16px;text-align:center;font-style:normal;opacity:.7}
+@keyframes evShow{from{opacity:0}to{opacity:1}}
 .fp.waiting .fp-wait{display:block}
 .fp.waiting .fp-big{opacity:0}
-@keyframes spin{to{transform:rotate(360deg)}}
 .fp-msg{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;font-size:14px}
 .fp-msg a{font-weight:600}
 .fp-bar{
@@ -1372,26 +1377,30 @@ body:has(.proj.case-ab.open) #pscrim{opacity:0!important}
 body:has(.cta.inproj) #lab-reload{visibility:hidden}
 #lab-reload-scene{position:fixed;inset:0;z-index:60;isolation:isolate;overflow:hidden;display:grid;place-items:center;pointer-events:auto;color:#f1e9d9}
 #lab-reload-scene[hidden]{display:none}
-/* A tiny LaB kinetic loop: one yellow bead makes a complete circuit. */
-html.lab-reloading #lab-reload-scene[hidden]{display:grid}
-html.lab-reloading .lr-rail.top,html.lab-reloading .lr-grid,html.lab-reloading .lr-plate{opacity:1}
-.lr-rail,.lr-grid,.lr-scan{position:absolute;pointer-events:none}
-.lr-rail{inset:0;background:#161917;opacity:0}.lr-rail.bottom{display:none}
-.lr-rail.top{background:radial-gradient(ellipse at 50% 50%,#253029 0,#161917 66%)}
-.lr-grid{inset:auto 0 max(28px,calc(18px + var(--sab)));text-align:center;opacity:0;font:600 10px/1.3 var(--mono);letter-spacing:.2em;color:#e6dfd0}
-.lr-plate{z-index:1;display:grid;justify-items:center;gap:0;opacity:0;width:min(360px,88vw)}
-.lr-kinetic{width:100%;height:auto;display:block;overflow:visible}
-.lr-track{fill:none;stroke:#e8e3d8;stroke-opacity:.18;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lr-progress-track{fill:none;stroke:#ffe04b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:.85}
-.lr-bead{fill:#ffda44;stroke:#ffed96;stroke-width:1;filter:drop-shadow(0 4px 8px #ffce4150)}
-.lr-beaker{display:block;width:clamp(46px,9vw,76px);height:auto;margin-bottom:6px}
-.lr-wordmark{font:800 clamp(28px,7vw,46px)/.85 var(--disp);letter-spacing:.025em;color:#e9e3d5}
-.lr-plate>i{display:none}.lr-scan{display:none}
-/* The pull gesture scrubs a mini loop and rises below the toolbar. */
-.lr-pull-note{position:fixed;z-index:15;pointer-events:none;top:calc(65px + var(--sat));left:50%;transform:translate(-50%,calc(-39px + var(--pull-y,0px)*.45));display:flex;align-items:center;gap:9px;padding:10px 15px;background:#252c26;color:#f5efe0;border:1px solid #ffffff24;border-radius:999px;font:650 11px/1.3 var(--mono);letter-spacing:.025em;white-space:nowrap;box-shadow:0 7px 22px #0005;opacity:0;overflow:hidden}
-.lr-pull-note.on{opacity:1}.lr-pull-note.armed{background:#ffda44;color:#171714}
-.lr-pull-note svg{width:56px;height:24px;flex:none;overflow:visible}.lr-pull-path{stroke:currentColor;opacity:.5;fill:none;stroke-width:1.5;stroke-linecap:round}.lr-pull-ball{fill:#ffda44;stroke:#ffed96;stroke-width:.8}.lr-pull-note.armed .lr-pull-ball{fill:#171714;stroke:#171714}
-@media(prefers-reduced-motion:reduce){html.lab-reloading #lab-reload-scene[hidden]{display:none}.lr-pull-note{transform:translateX(-50%)}}
+/* Refresh, the way the finder would do it. Pulling winds the film in the frame on by one, letting go drops the shutter,
+   and the page comes back into focus. The gate below sits exactly where build() puts the frame, so the brackets never move. */
+html.lab-reloading #lab-reload-scene[hidden]{display:block}
+#lab-reload-scene:not([hidden]){display:block}
+.lr-dark{position:absolute;inset:0;background:#0b0a09;will-change:transform}
+.lr-gate{--gw:min(76vw,540px);--gh:min(calc(var(--gw)*.8),50%);position:absolute;left:calc(50% - var(--gw)/2);width:var(--gw);height:var(--gh);top:47%;transform:translateY(-50%)}
+.lr-gate>i{position:absolute;width:24px;height:24px;border:2px solid #ffd23a}
+.lr-gate>i:nth-child(1){left:1px;top:1px;border-right:0;border-bottom:0}.lr-gate>i:nth-child(2){right:1px;top:1px;border-left:0;border-bottom:0}
+.lr-gate>i:nth-child(3){left:1px;bottom:1px;border-right:0;border-top:0}.lr-gate>i:nth-child(4){right:1px;bottom:1px;border-left:0;border-top:0}
+.lr-gate .ev{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);animation:evShow .2s .6s both}
+/* The film: two frames tall, the fresh one waiting above the gate. */
+#lr-film{position:fixed;z-index:2;overflow:hidden;border-radius:4px;pointer-events:none}
+#lr-film[hidden]{display:none}
+.lr-strip{position:absolute;left:0;right:0;top:-100%;height:200%;will-change:transform}
+.lr-fresh{position:absolute;inset:0 0 50%;background:#1b1410}
+.lr-line{position:absolute;left:0;right:0;bottom:0;height:22px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;background:#0d0a08;color:#eda13c;font:600 10px/1 var(--mono);letter-spacing:.08em}
+.lr-line span:last-child::before{content:"";display:inline-block;margin-right:5px;border-left:6px solid;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.lr-perf{position:absolute;top:0;bottom:0;width:20px;opacity:var(--perf,0);background:#0d0a08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect x='5' y='4' width='10' height='12' rx='2.5' fill='%23d9d0bb'/%3E%3C/svg%3E") 0 100%/20px 20px repeat-y}
+.lr-perf.r{right:0}
+.lr-pull-note{position:fixed;z-index:15;left:0;right:0;top:calc(var(--ft) - 34px);text-align:center;font:italic 18px/1.3 var(--serif);color:#efe9de;pointer-events:none;opacity:0;transition:opacity .12s ease}
+.lr-pull-note.on{opacity:.9}.lr-pull-note.armed{opacity:1;color:#ffd23a}
+body.wide .lr-pull-note{top:47%}body.wide .lr-pull-note span:not(:empty){padding:9px 16px;border-radius:4px;background:#0b0a09}
+body:has(.lr-pull-note.on) .hint{opacity:0;transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){html.lab-reloading #lab-reload-scene[hidden]{display:none}}
 @media(prefers-reduced-motion:reduce){#lab-reload svg{transform:none}}
 
 /* ---- Five ideas from the crew (Sideband #507, Dec 18) ---- */
@@ -1871,8 +1880,21 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
   const root=document.documentElement;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const nav=performance.getEntriesByType?.('navigation')[0]?.type||(performance.navigation?.type===1?'reload':'navigate');
-  if(nav==='reload'&&!reduced.matches){root.classList.add('lab-reloading');window.labReloadEarly=true;
-    window.labReloadWatchdog=setTimeout(()=>root.classList.remove('lab-reloading'),2800);
+  if(nav==='reload'&&!reduced.matches){
+    root.classList.add('lab-reloading');window.labReloadEarly=true;
+    // Real progress: how much of the page's main script has streamed in, against its length last time.
+    let size=0;try{size=+sessionStorage.getItem('lab.pageSize')||0}catch{}
+    const count=()=>{
+      if(!root.classList.contains('lab-reloading')||window.labReloadTaken)return;
+      const s=document.body&&document.scripts[document.scripts.length-1];
+      let n=0;if(s&&!s.src)for(const t of s.childNodes)n+=t.length;
+      root.style.setProperty('--lr-p',(document.body?.15+.45*(size?Math.min(1,n/size):0):0).toFixed(3));
+      requestAnimationFrame(count);
+    };
+    requestAnimationFrame(count);
+    // If the main script never takes over, give the page back.
+    const free=()=>{if(!window.labReloadTaken)root.classList.remove('lab-reloading')};
+    addEventListener('load',()=>setTimeout(free,600),{once:true});window.labReloadWatchdog=setTimeout(free,15000);
   }
   let seen=false;
   try { seen=sessionStorage.getItem('lab.homeMacroIntro.v1')==='1'; sessionStorage.setItem('lab.homeMacroIntro.v1','1'); } catch {}
@@ -1904,14 +1926,11 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 </head>
 <body>
 <div id="lab-reload-scene" hidden aria-hidden="true">
-  <div class="lr-rail top"></div><div class="lr-rail bottom"></div>
-  <div class="lr-grid"><span>READY TO ROLL</span></div>
-  <div class="lr-scan"></div><div class="lr-plate">
-    <img class="lr-beaker" src="/edition/beaker-arrival.svg" alt="" width="102" height="102"><b class="lr-wordmark">LaB Media</b>
-    <svg class="lr-kinetic" viewBox="0 0 360 158" aria-hidden="true"><path class="lr-track" d="M38 79 C38 37 83 23 124 49 L236 109 C277 135 322 121 322 79 C322 37 277 23 236 49 L124 109 C83 135 38 121 38 79Z"/><path class="lr-progress-track" pathLength="100" d="M38 79 C38 37 83 23 124 49 L236 109 C277 135 322 121 322 79 C322 37 277 23 236 49 L124 109 C83 135 38 121 38 79Z"/><circle class="lr-bead" cx="38" cy="79" r="9"/></svg><i></i>
-  </div>
+  <div class="lr-dark"><!-- Safari holds a new page's first paint until it finds a picture; this gives it one. --><svg width="64" height="64" viewBox="0 0 64 64"><path d="M0 0h64v64H0z" fill="#0b0a09"/></svg></div>
+  <div class="lr-gate"><i></i><i></i><i></i><i></i><span class="ev" aria-hidden="true"><span class="ev-t"><i class="maj"></i><i></i><i></i><i class="maj"></i><i></i><i></i><i class="maj"></i><i></i><i></i><i class="maj"></i><em></em></span><span class="ev-n"><i>-3</i><i>-2</i><i>-1</i><i>0</i></span></span></div>
 </div>
-<div id="lr-pull-note" class="lr-pull-note" role="status" aria-live="polite"><svg viewBox="0 0 56 24" aria-hidden="true"><path class="lr-pull-path" d="M5 12 C5 2 16 1 23 7 L33 17 C40 23 51 22 51 12 C51 2 40 1 33 7 L23 17 C16 23 5 22 5 12Z"/><circle class="lr-pull-ball" cx="5" cy="12" r="3.6"/></svg><span></span></div>
+<div id="lr-film" hidden aria-hidden="true"><div class="lr-strip"><div class="lr-fresh"><div class="lr-line"><span>LAB MEDIA</span><span id="lr-count"></span></div></div><div class="lr-perf"></div><div class="lr-perf r"></div></div></div>
+<div id="lr-pull-note" class="lr-pull-note" role="status" aria-live="polite"><span></span></div>
 <div id="lab-brand-entry" role="region" aria-label="LaB Media introduction"><canvas aria-hidden="true"></canvas><button type="button" aria-label="Skip introduction">Skip ↵</button></div>
 <noscript>
   <style>body{overflow:auto}.end-credit,#view,.hud,.cta,.fx-toggle{display:none!important}</style>
@@ -1996,7 +2015,7 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
       <video id="fpv" playsinline preload="metadata"></video>
       <b></b><b></b><b></b><b></b>
       <button class="fp-big" id="fpBig" type="button" aria-label="Play"></button>
-      <span class="fp-wait" aria-hidden="true"></span>
+      <span class="fp-wait" aria-hidden="true"><span class="ev" aria-hidden="true"><span class="ev-t"><i class="maj"></i><i></i><i></i><i class="maj"></i><i></i><i></i><i class="maj"></i><i></i><i></i><i class="maj"></i><em></em></span><span class="ev-n"><i>-3</i><i>-2</i><i>-1</i><i>0</i></span></span></span>
     </div>
     <p class="fp-msg" id="fpMsg" role="status"></p>
   </div>
@@ -3368,7 +3387,7 @@ function onPointerEnd(e){
   if(!down)return;
 
   const d=down; down=null;
-  if(d.refreshClaim){lrPullCue(0);if(e.type==='pointerup'&&d.refreshDistance>=86)lrReload();return;}
+  if(d.refreshClaim){if(e.type==='pointerup'&&lrArmed)lrReload();else lrPullCue(0);return;}
   const wasDrag=dragging;
   dragging=false;
   cancelAnimationFrame(followRaf);
@@ -5367,6 +5386,14 @@ function fpPaint(){
   fpScrub.setAttribute('aria-valuenow',String(Math.round(t)));
   fpScrub.setAttribute('aria-valuetext',`${clock(t)} of ${clock(d)}`);
 }
+// How ready the film really is to play: opened, then seconds in hand against the two it needs.
+let fpGot=0;
+function fpLight(fresh){
+  const t=fpv.currentTime||0;let ahead=0;
+  for(let i=0;i<fpv.buffered.length;i++)if(fpv.buffered.start(i)<=t+.5)ahead=Math.max(ahead,fpv.buffered.end(i)-t);
+  const now=fpv.readyState>=3?1:fpv.readyState?.3+.65*Math.min(1,ahead/2):0;
+  fpGot=fresh===true?now:Math.max(fpGot,now);fp.style.setProperty('--lr-p',fpGot.toFixed(3));
+}
 function fpState(){
   const on=!fpv.paused&&!fpv.ended;
   fp.classList.toggle('playing',on);
@@ -5431,7 +5458,9 @@ fpv.addEventListener('play',fpState);
 fpv.addEventListener('pause',fpState);
 fpv.addEventListener('ended',fpState);
 fpv.addEventListener('volumechange',fpState);
-fpv.addEventListener('waiting',()=>fp.classList.add('waiting'));
+fpv.addEventListener('waiting',()=>{fpLight(true);fp.classList.add('waiting')});
+['loadstart','emptied'].forEach(t=>fpv.addEventListener(t,()=>fpLight(true)));
+['loadedmetadata','loadeddata','progress','canplay'].forEach(t=>fpv.addEventListener(t,fpLight));
 fpv.addEventListener('playing',()=>fp.classList.remove('waiting'));
 fpv.addEventListener('canplay',()=>fp.classList.remove('waiting'));
 fpv.addEventListener('timeupdate',()=>{if(!fpSeeking)fpPaint()});
@@ -5479,11 +5508,12 @@ function fpKey(e){
 
 const labReset=$('#lab-reload'), lrScene=$('#lab-reload-scene');
 const navWasReload=!!window.labReloadEarly||(performance.getEntriesByType?.('navigation')[0]?.type==='reload'||performance.navigation?.type===1);
-let lrBusy=false,lrPull=null,lrIgnoreClick=0,lrTimer=0,lrGuard=0,lrToken=0,lrAnimations=[],lrBeadFrame=0;
-const lrEase='cubic-bezier(.2,.85,.24,1)';
-let lrWasPulled=false;try{lrWasPulled=sessionStorage.getItem('lab.kinetic.pull')==='1';sessionStorage.removeItem('lab.kinetic.pull')}catch(_){}
-function lrDot(path,dot,f){const q=path.getPointAtLength(path.getTotalLength()*Math.max(0,Math.min(1,f)));dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y)}
-function lrMoveBead(start,end,duration){cancelAnimationFrame(lrBeadFrame);const path=lrScene.querySelector('.lr-track'),dot=lrScene.querySelector('.lr-bead'),track=lrScene.querySelector('.lr-progress-track'),begin=performance.now();const tick=t=>{const an=Math.min(1,(t-begin)/duration),f=start+(end-start)*(an*an*(3-2*an));lrDot(path,dot,f);track.style.strokeDashoffset=String(100*(1-f));if(an<1)lrBeadFrame=requestAnimationFrame(tick)};lrBeadFrame=requestAnimationFrame(tick)}
+const LR_PULL=96, lrRoot=document.documentElement, lrDark=lrScene.querySelector('.lr-dark'), lrMeter=lrScene.querySelector('.ev');
+const lrFilm=$('#lr-film'), lrStrip=lrFilm.firstElementChild, lrNote=$('#lr-pull-note');
+let lrBusy=false,lrPull=null,lrIgnoreClick=0,lrTimer=0,lrGuard=0,lrToken=0,lrAnimations=[];
+let lrArmed=false,lrWind=0,lrWindTo=0,lrWindRaf=0,lrWindAt=0,lrFocusRaf=0;
+const lrCalm=()=>reduce||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate;
+let lrFrameNo=1;try{lrFrameNo=+sessionStorage.getItem('lab.frameNo')||1;sessionStorage.setItem('lab.pageSize',document.scripts[document.scripts.length-1].textContent.length)}catch(_){}
 function lrHome(){
   cancelAnimationFrame(panRaf);cancelAnimationFrame(followRaf);cancelAnimationFrame(zoomRaf);
   clearTimeout(zringT);zring.classList.remove('show');
@@ -5493,35 +5523,116 @@ function lrHome(){
   meter.mm=50;setApertureGeometry(0);updateHudForZoom();
   setCurrent(4,true);applyPan();setFocus(0);updateMeterTarget();
 }
-function lrPullCue(distance){const note=$('#lr-pull-note'),armed=distance>=86,f=Math.max(0,Math.min(1,distance/86));note.classList.toggle('on',distance>8);note.classList.toggle('armed',armed);note.style.setProperty('--pull-y',Math.min(95,distance)+'px');lrDot(note.querySelector('.lr-pull-path'),note.querySelector('.lr-pull-ball'),f);const text=distance>8?(armed?'Release to refresh':'Pull to refresh'):'';if(note.querySelector('span').textContent!==text)note.querySelector('span').textContent=text}
+// Winding: the film follows the thumb, then catches on the sprocket and seats itself for the last bit.
+function lrWindStep(now){
+  const dt=Math.min(40,now-lrWindAt);lrWindAt=now;
+  lrWind+=(lrWindTo-lrWind)*(1-Math.exp(-dt/28));
+  if(Math.abs(lrWindTo-lrWind)<.4)lrWind=lrWindTo;
+  if(!lrWind&&!lrWindTo){lrUnload();return}
+  lrStrip.style.transform=`translate3d(0,${lrWind.toFixed(1)}px,0)`;
+  lrStrip.style.setProperty('--perf',Math.min(1,lrWind/26).toFixed(2));
+  wf.style.transform=`translate3d(${camX.toFixed(2)}px,${(camY+lrWind).toFixed(2)}px,0) scale(${camS.toFixed(4)})`;
+  lrWindRaf=lrWind===lrWindTo?0:requestAnimationFrame(lrWindStep);
+}
+function lrUnload(){
+  cancelAnimationFrame(lrWindRaf);lrWindRaf=0;lrWind=lrWindTo=0;
+  if(lrFilm.hidden)return;
+  lrFilm.hidden=true;setApertureGeometry(zoomedOut?1:0);renderWall(camX,camY,camS);
+}
+function lrPullCue(distance){
+  const was=lrArmed,on=distance>8;
+  lrArmed=distance>=(was?LR_PULL-14:LR_PULL);
+  lrNote.classList.toggle('on',on);lrNote.classList.toggle('armed',lrArmed);
+  const text=on?(lrArmed?'Let go to refresh':'Keep pulling to refresh'):'';
+  if(lrNote.firstChild.textContent!==text)lrNote.firstChild.textContent=text;
+  if(lrArmed&&!was)buzz();
+  if(lrCalm()||(!on&&lrFilm.hidden))return;
+  const box=zoomedOut?WF:F,h=H-box.t-box.b;
+  if(lrFilm.hidden){
+    Object.assign(lrFilm.style,{left:box.l+'px',right:box.r+'px',top:box.t+'px',height:h+'px'});
+    $('#lr-count').textContent=lrFrameNo+1;lrFilm.hidden=false;lrWind=0;
+    if(zoomedOut)front.style.clipPath=`inset(${box.t}px ${box.r}px ${box.b}px ${box.l}px round 4px)`;
+  }
+  lrWindTo=lrArmed?h:on?h*.86*Math.min(1,(distance-8)/(LR_PULL-8)):0;
+  if(!lrWindRaf){lrWindAt=performance.now();lrWindRaf=requestAnimationFrame(lrWindStep)}
+}
 function lrFinish(){
-  ++lrToken;clearTimeout(lrTimer);clearTimeout(lrGuard);clearTimeout(window.labReloadWatchdog);cancelAnimationFrame(lrBeadFrame);
-  lrAnimations.forEach(a=>a.cancel());lrAnimations=[];
-  document.documentElement.classList.remove('lab-reloading');lrScene.hidden=true;lrBusy=false;labReset.removeAttribute('aria-disabled');
+  ++lrToken;clearTimeout(lrTimer);clearTimeout(lrGuard);clearTimeout(window.labReloadWatchdog);window.labReloadTaken=true;
+  lrAnimations.forEach(a=>a.cancel());lrAnimations=[];lrUnload();
+  lrRoot.classList.remove('lab-reloading');lrScene.hidden=true;lrScene.style.pointerEvents='';lrMeter.style.visibility='';
+  lrBusy=false;labReset.removeAttribute('aria-disabled');
+}
+const lrSlide=(from,to,duration,easing)=>{const a=lrDark.animate([{transform:`translateY(${from}%)`},{transform:`translateY(${to}%)`}],{duration,easing,fill:'both'});lrAnimations.push(a);return a};
+function lrClose(){
+  lrBusy=true;lrScene.hidden=false;labReset.setAttribute('aria-disabled','true');lrRoot.style.setProperty('--lr-p',0);shutterSound();
+  lrSlide(-100,0,95,'cubic-bezier(.4,0,.9,.7)');
+}
+// Second curtain runs off the same way, and the picture behind it is pulled into focus.
+function lrOpen(token){
+  if(token!==lrToken)return;
+  lrMeter.style.visibility='hidden';lrScene.style.pointerEvents='none';lrUnload();
+  if(!isOpen)lrFocus();
+  lrSlide(0,100,150,'cubic-bezier(.2,.3,.5,1)').finished.then(()=>{if(token===lrToken)lrFinish()},()=>{});
+}
+function lrFocus(){
+  cancelAnimationFrame(lrFocusRaf);const t0=performance.now(),x0=ox,y0=oy;setFocus(9);
+  const step=now=>{
+    if(isOpen||zooming||ox!==x0||oy!==y0)return;if(down){setFocus(0);return}
+    const t=Math.min(1,(now-t0)/430);
+    // rack in, go a hair past, come back: how a hand finds focus
+    setFocus(t<.68?9*Math.pow(1-t/.68,2):t<1?1.1*Math.sin(Math.PI*(t-.68)/.32):0);
+    if(t<1)lrFocusRaf=requestAnimationFrame(step);
+  };
+  lrFocusRaf=requestAnimationFrame(step);
 }
 function lrReload(){
-  if(lrBusy||isOpen||zooming||pointers.size)return;
-  if(reduce||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){location.reload();return;}
-  lrBusy=true;lrPullCue(0);lrScene.hidden=false;labReset.setAttribute('aria-disabled','true');
-  const opts={duration:160,easing:lrEase,fill:'both'};
-  lrScene.querySelector('.lr-rail.top').animate([{opacity:0},{opacity:1}],opts);
-  lrScene.querySelector('.lr-plate').animate([{opacity:0,transform:'translateY(10px) scale(.96)'},{opacity:1,transform:'translateY(0) scale(1)'}],opts);
-  lrMoveBead(0,.24,200);try{sessionStorage.setItem('lab.kinetic.pull','1')}catch(_){}
-  lrTimer=setTimeout(()=>location.reload(),205);
+  if(lrBusy||isOpen||zooming||pointers.size){lrPullCue(0);return}
+  if(lrCalm()){location.reload();return}
+  lrNote.classList.remove('on','armed');lrArmed=false;
+  try{sessionStorage.setItem('lab.frameNo',lrFrameNo+1)}catch(_){}
+  lrClose();lrTimer=setTimeout(()=>location.reload(),150);
 }
-function lrPlay(interactive,boot=false){
-  if(lrBusy||(!boot&&(isOpen||zooming||pointers.size||!fp.hidden)))return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){if(interactive){lrHome();say('Viewfinder reset');}lrFinish();return;}
-  const token=++lrToken;lrBusy=true;lrScene.hidden=false;labReset.setAttribute('aria-disabled','true');document.documentElement.classList.remove('lab-reloading');
+// What is still on its way to the part of the page you can see.
+function lrPending(){
+  const seen=e=>{const r=e.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<H&&r.right>0&&r.left<W};
+  const pics=[...(isOpen?pin:wf).querySelectorAll('img')].filter(seen);
+  return [pics.length+1,pics.filter(i=>i.complete).length+(document.fonts?.status==='loading'?0:1)];
+}
+// A reload starts dark (see the head script). Open as soon as the picture is there.
+function lrArrive(){
+  const token=++lrToken,t0=performance.now();
+  lrBusy=true;window.labReloadTaken=true;clearTimeout(window.labReloadWatchdog);
+  lrScene.hidden=false;lrRoot.classList.remove('lab-reloading');labReset.setAttribute('aria-disabled','true');
+  let shown=.6,going=false;
+  const go=()=>{
+    if(going||token!==lrToken)return;going=true;removeEventListener('keydown',go,true);
+    lrRoot.style.setProperty('--lr-p',1);
+    // Only if the meter made it on screen does its needle get a moment to land.
+    if(+getComputedStyle(lrMeter).opacity>.05)lrTimer=setTimeout(()=>lrOpen(token),190);else lrOpen(token);
+  };
+  lrScene.addEventListener('pointerdown',go,{once:true});addEventListener('keydown',go,true);
+  const look=()=>{
+    if(going||token!==lrToken)return;
+    const [all,done]=lrPending(),waited=performance.now()-t0;
+    shown=Math.max(shown,.6+.4*done/all);lrRoot.style.setProperty('--lr-p',shown.toFixed(3));
+    // Nobody can see a project's opening move behind the shutter, so skip to its end.
+    const up=!isOpen||proj.classList.contains('open');
+    if(isOpen&&up){proj.getAnimations().forEach(a=>{try{a.finish()}catch(_){}});document.querySelectorAll('.tile-morph').forEach(m=>m.remove())}
+    // On the wall the frame itself is ready at once; its blurred neighbours only get a moment.
+    if((up&&done===all)||waited>(isOpen?2500:450))go();else requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+  lrGuard=setTimeout(()=>{if(token===lrToken)lrFinish()},4000);
+}
+// Tapping Reset: one press of the shutter, and the finder is back on "hi."
+function lrBlink(){
+  if(lrBusy||isOpen||zooming||pointers.size||!fp.hidden)return;
+  if(lrCalm()){lrHome();say('Viewfinder reset');return}
+  const token=++lrToken;lrClose();
+  lrTimer=setTimeout(()=>{lrHome();lrOpen(token)},120);
   lrGuard=setTimeout(()=>{if(token===lrToken)lrFinish()},1200);
-  const phase=(sel,keys,duration,delay=0)=>lrAnimations.push(lrScene.querySelector(sel).animate(keys,{duration,delay,fill:'both',easing:'linear'}));
-  phase('.lr-rail.top',[{opacity:interactive?0:1},{opacity:1,offset:.18},{opacity:1,offset:.76},{opacity:0,easing:lrEase}],840);
-  phase('.lr-plate',[{opacity:interactive?0:1,transform:'translateY(8px) scale(.98)',offset:0,easing:lrEase},{opacity:1,transform:'translateY(0) scale(1)',offset:.24},{opacity:1,transform:'translateY(0) scale(1)',offset:.76},{opacity:0,transform:'translateY(-8px) scale(1.025)'}],840);
-  phase('.lr-grid',[{opacity:0},{opacity:1,offset:.65},{opacity:0}],510,260);
-  lrMoveBead((boot&&lrWasPulled)?0.24:0,1,620);
-  if(interactive)lrTimer=setTimeout(lrHome,200);
-  Promise.allSettled(lrAnimations.map(a=>a.finished)).then(()=>{if(token===lrToken)lrFinish()});
 }
+addEventListener('pageshow',e=>{if(e.persisted&&lrBusy)lrFinish()});
 labReset.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||lrBusy||isOpen)return;
   lrPull={id:e.pointerId,x:e.clientX,y:e.clientY,armed:false,moved:false};
@@ -5531,19 +5642,19 @@ labReset.addEventListener('pointermove',e=>{
   if(!lrPull||lrPull.id!==e.pointerId)return;
   const y=e.clientY-lrPull.y,x=e.clientX-lrPull.x;
   lrPull.moved ||= Math.hypot(x,y)>10;
-  lrPull.armed=y>=52&&Math.abs(x)<Math.max(26,y*.65);
+  lrPull.armed=y>=(lrPull.armed?44:52)&&Math.abs(x)<Math.max(26,y*.65);
   labReset.style.setProperty('--pull',Math.max(0,Math.min(18,y*.27))+'px');
-  labReset.toggleAttribute('data-armed',lrPull.armed);if(lrPull.moved)lrPullCue(Math.max(0,y)*86/52);
+  labReset.toggleAttribute('data-armed',lrPull.armed);if(lrPull.moved)lrPullCue(Math.max(0,y)*LR_PULL/52);
 });
 function lrRelease(e){
   if(!lrPull||lrPull.id!==e.pointerId)return;
   const p=lrPull;lrPull=null;
   labReset.style.removeProperty('--pull');labReset.removeAttribute('data-armed');
   if(p.moved)lrIgnoreClick=performance.now()+325;
-  lrPullCue(0);if(e.type==='pointerup'&&p.armed)lrReload();
+  if(e.type==='pointerup'&&p.armed)lrReload();else lrPullCue(0);
 }
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>labReset.addEventListener(type,lrRelease));
-labReset.addEventListener('click',e=>{if(e.detail===0||performance.now()>=lrIgnoreClick)lrPlay(true);});
+labReset.addEventListener('click',e=>{if(e.detail===0||performance.now()>=lrIgnoreClick)lrBlink();});
 // ---- boot: arrive with a gentle camera settle onto "hi."
 function init(){
   build();
@@ -5553,7 +5664,9 @@ function init(){
   setCurrent(4,true);
   applyPan();
   requestAnimationFrame(meterLoop);
-  if(navWasReload)lrPlay(false,true);
+  if(navWasReload&&!lrCalm())lrArrive();
+  // Behind the closed shutter there is no need to pan across the wall first.
+  const jump=i=>{if(navWasReload){const t=targetFor(i);ox=t.x;oy=t.y}};
   // Older LaB pages and shared bookmarks still point to the old homepage anchors.
   if(location.hash==='#directory'){location.replace('/directory/');return}
   if(location.hash==='#films'){location.replace('/portfolio.html');return}
@@ -5562,7 +5675,7 @@ function init(){
   const remembered=history.state?.labProject;
   if(remembered&&ORDER.includes(remembered.key))remembered.idx=ORDER.indexOf(remembered.key);
   if(remembered&&Number.isInteger(remembered.idx)&&ORDER[remembered.idx]&&byK(remembered.key)){
-    goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
+    jump(remembered.idx);goto(remembered.idx,()=>openProject(remembered.idx,remembered.src||'cta',remembered));return;
   }
   if(location.hash==='#3d-gallery'){location.replace('/3d/');return}
   if(location.hash==='#photography'){location.replace('/photography/');return}
@@ -5571,7 +5684,7 @@ function init(){
   if(addressed){
     const i=ORDER.indexOf(addressed);
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
-    goto(i,()=>openProject(i,'cta'));
+    jump(i);goto(i,()=>openProject(i,'cta'));
     return;
   }
   if(navWasReload)return;
