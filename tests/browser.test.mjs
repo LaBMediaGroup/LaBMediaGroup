@@ -1120,10 +1120,16 @@ test('production viewfinder keeps old tool and project bookmarks working', async
   try {
     await page.goto(baseURL+'/#tools');
     await page.getByRole('heading',{name:'Playground',exact:true}).waitFor();
-    assert.equal(await page.locator('#proj .pg-tools .pg-tool').count(),5);
-    assert.equal(await page.locator('#proj .pg-shelf a').count(),3);
+    // LaBcoon's den: every tool is an object in the room and a plain link under it. With motion reduced the room is a picture and the objects still open.
+    assert.deepEqual(await page.locator('#proj .den-doors a').evaluateAll(a=>a.map(x=>x.getAttribute('href')).sort()),['/droneweather.html','/light-loft/','/resources.html','/room-light.html','/skybound.html','/slate/','/story-generator/','/sun.html']);
+    await page.locator('#proj .den-hot[data-den="slate"]').click();
+    assert.equal(await page.locator('#den-tag a').getAttribute('href'),'/slate/');
+    assert.equal(await page.locator('#proj .den.live').count(),0);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#den-tag').isVisible(),false);
+    assert.equal(await page.locator('#proj.open').count(),1);
     await page.goto(baseURL+'/index.html#site-index');
-    assert.equal(await page.locator('body.wide #wf .tile').count(),8);
+    assert.equal(await page.locator('body.wide #wf .tile').count(),9);
     assert.equal(await page.locator('#shelbyCredit .mitten-heart').count(),1);
     await page.goto(baseURL+'/#directory');
     await page.waitForURL(baseURL+'/directory/');
