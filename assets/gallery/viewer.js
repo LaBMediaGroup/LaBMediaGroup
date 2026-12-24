@@ -31,9 +31,15 @@ q('.pg-browse').onclick=()=>{const tray=q('.pg-thumbs');tray.hidden=!tray.hidden
 dialog.addEventListener('keydown',e=>{if(e.target.matches('select,video'))return;if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}});
 stage.addEventListener('touchstart',e=>{touch=e.touches.length===1&&!e.target.closest('video')?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
 stage.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(Date.now()-touch.t<700&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)show(index+(dx<0?1:-1));touch=null},{passive:true});
-// The Reel page opens a film's gallery by id and asks how many photos it holds.
-const count=(p,type)=>flatten(p).filter(i=>i.type===type).length;
-window.LaBGallery={open:id=>{const p=projects.find(p=>p.id===id);if(p)open(p)},photos:id=>{const p=projects.find(p=>p.id===id);return p?count(p,'image'):0}};
+projects.forEach(p=>{
+ const section=document.getElementById(p.id);if(!section)return;
+ // Existing editorial photos now enter the same project viewer at that frame.
+ section.querySelectorAll('[data-image]').forEach(b=>{const src=b.dataset.image;if(!flatten(p).some(i=>i.src===src)){let g=p.groups.find(g=>g.name==='Selected frames');if(!g){g={name:'Selected frames',note:'Selected frames',items:[]};p.groups.push(g)}g.items.push({src,thumb:src,type:'image',caption:b.dataset.caption||'',meta:''})}b.onclick=()=>open(p,src)});
+ const row=document.createElement('div');row.className='project-gallery-entry';const button=document.createElement('button');button.className='gallery-open';const photos=flatten(p).filter(i=>i.type==='image').length,clips=flatten(p).filter(i=>i.type==='video').length;
+ const fan=document.createElement('span');fan.className='gallery-fan';fan.setAttribute('aria-hidden','true');flatten(p).slice(0,3).forEach(i=>{const im=document.createElement('img');im.src=i.thumb;im.alt='';im.loading='lazy';fan.append(im)});
+ const label=document.createElement('span');label.innerHTML=`Explore the gallery · ${photos} photos${clips?' · '+clips+' clip'+(clips>1?'s':''):''}<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;button.append(fan,label);button.onclick=()=>open(p);row.append(button);
+ if(section.tagName==='SPAN'){section.style.display='block'}section.append(row);
+});
 function favoriteLink(){if(!location.hash.startsWith('#fav='))return;let src;try{src=decodeURIComponent(location.hash.slice(5))}catch{return}const p=projects.find(p=>flatten(p).some(i=>i.src===src));if(p){if(dialog.open)dialog.close();open(p,src)}}
 window.addEventListener('hashchange',favoriteLink);favoriteLink();
 })();

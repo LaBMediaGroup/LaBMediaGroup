@@ -305,7 +305,7 @@ test('shared atmosphere panel works at narrow widths and remembers the palette',
   const context = await browser.newContext({ viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
-  for (const file of ['whats-new.html']) {
+  for (const file of ['whats-new.html', 'portfolio.html']) {
     await page.goto(`${baseURL}/${file}`);
     await page.locator('.appearance summary').click();
     await page.locator('[data-palette="forest"]').click();
@@ -319,24 +319,26 @@ test('shared atmosphere panel works at narrow widths and remembers the palette',
   await context.close();
 });
 
-test('the reel page plays each film over the desk and Escape stops playback', async () => {
+test('the reel enters a single screening room and Escape stops playback', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   await page.route('**/*', route => route.request().url().startsWith(baseURL) ? route.continue() : route.abort());
   await page.goto(`${baseURL}/portfolio.html`);
-  const ids = ['v3u32w66o-E','bwmKomu0xPo','BsIad5S8bQc','rtEs8chuDlM','G0zfFWwQuZA','HtF4L9RpkaU','CPvxM8GrCg8','ZXYtZmIRiRI','UAFQ5KU-6Jg'];
-  assert.equal(await page.locator('#list a').count(), ids.length);
-  for (const [i, id] of ids.entries()) {
-    await page.locator('#list a').nth(i).click();
-    await page.waitForFunction(i => document.querySelectorAll('#list a')[i].getAttribute('aria-current') === 'true', i);
-    await page.locator('#go').click();
-    assert.equal(await page.locator('#watch').evaluate(el => el.open), true);
-    assert.equal(await page.locator('#gate iframe').count(), 1);
-    assert.ok((await page.locator('#gate iframe').getAttribute('src')).includes(id));
-    assert.equal(await page.locator('video').evaluateAll(videos => videos.filter(v => !v.paused).length), 0);
-    if (i % 2) await page.keyboard.press('Escape'); else await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.locator('#gate iframe').waitFor({ state: 'detached' });
-    assert.equal(await page.locator('#go').evaluate(el => el === document.activeElement), true);
-  }
+  await page.locator('.theater-watch').click();
+  assert.equal(await page.locator('.cinema-room').evaluate(el => el.open), true);
+  assert.equal(await page.locator('.cinema-audience .audience-row').count(),5);
+  assert.equal(await page.locator('.cinema-screen iframe').count(), 1);
+  assert.equal(await page.locator('.theater-player iframe').count(), 0, 'the old inline player must not launch too');
+  assert.match(await page.locator('.cinema-screen iframe').getAttribute('src'), /UAFQ5KU-6Jg/);
+  assert.equal(await page.locator('video').evaluateAll(videos => videos.filter(v => !v.paused).length), 0);
+  await page.keyboard.press('Escape');
+  await page.locator('.cinema-screen iframe').waitFor({state:'detached'});
+  assert.equal(await page.locator('.cinema-screen iframe').count(), 0);
+  assert.equal(await page.locator('.theater-watch').evaluate(el => el === document.activeElement), true);
+  await page.getByRole('button', { name: 'Watch Gone in the theater', exact: true }).click();
+  assert.match(await page.locator('.cinema-screen iframe').getAttribute('src'), /v3u32w66o-E/);
+  await page.getByRole('button', { name: 'Leave theater ×', exact: true }).click();
+  await page.locator('.cinema-screen iframe').waitFor({state:'detached'});
+  assert.equal(await page.locator('.cinema-screen iframe').count(), 0);
   await page.close();
 });
 
@@ -371,19 +373,18 @@ test('notebook pages, search, free filter and cards work', async () => {
   await page.close();
 });
 
-test('old reel page addresses land on their film and its photos open on request',async()=>{
+test('film gallery keeps production archives closed until requested',async()=>{
  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
  await page.route('**/*',r=>r.request().url().startsWith(baseURL)?r.continue():r.abort());
- for(const [hash,film] of [['gone','gone'],['scattered','scattered'],['itsaboy','itsaboy'],['trail-dead','trail-dead'],['horror','trail-dead'],['lookout','lookout'],['comedy','lookout'],['moz','moz'],['more-films','moz'],['artist','artist'],['pandys','pandys']]){
-  await page.goto('about:blank');await page.goto(baseURL+'/portfolio.html#'+hash);
-  await page.waitForFunction(f=>window.reelState?.().film===f,film);
-  assert.equal(await page.locator('.project-viewer[open]').count(),0);
- }
- await page.goto('about:blank');await page.goto(baseURL+'/portfolio.html#scattered');
- await page.locator('#photos').click();
- assert.equal(await page.locator('.project-viewer[open] .pg-stage img').count(),1);
- await page.locator('.pg-close').click();
- assert.equal(await page.locator('.project-viewer[open]').count(),0);
+ await page.goto(baseURL+'/portfolio.html');
+ assert.equal(await page.locator('.film-tile').count(),7);
+ assert.equal(await page.locator('.film-detail-host>section:visible').count(),0);
+ await page.getByRole('button',{name:'Behind the film: Scattered',exact:true}).click();
+ assert.equal(await page.locator('#scattered').isVisible(),true);
+ await page.locator('#scattered .film-notes-close').click();
+ assert.equal(await page.locator('.film-detail-host>section:visible').count(),0);
+ await page.goto(baseURL+'/portfolio.html#gone');
+ assert.equal(await page.locator('#gone').isVisible(),true);
  await page.close();
 });
 
