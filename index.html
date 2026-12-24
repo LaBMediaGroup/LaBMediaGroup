@@ -1117,12 +1117,7 @@ body:has(.proj.case-sb.open) #pscrim{opacity:0!important}
 .scene-picks button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .scene-note{font:12px/1.5 var(--mono);color:#c8bdd6;margin-top:10px}
 .scene-feature{overflow:hidden;background:#1b1616}
-.garage-shot{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0b0a09}
-.garage-shot img,.garage-shot video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.garage-shot video{opacity:0}
-.garage-shot video.has-frame{opacity:1}
-.garage-shot button{position:absolute;z-index:1;bottom:10px;right:10px;min-height:44px;padding:0 13px;border-radius:30px;background:#111217e8;color:#f4edf8;border:1px solid #e8deed70;font:12px var(--mono)}
-.trio .garage-shot{grid-column:1/-1}
+.trio.pair img:first-child{grid-column:auto;aspect-ratio:16/10}
 .scene-prop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
 .scene-prop img{display:block;width:100%;height:auto}
 @media(max-width:580px){.scene-prop{grid-template-columns:minmax(0,1fr)}}
@@ -3520,13 +3515,6 @@ function sweetBabeStoryHTML(){
   </section>`;
 }
 
-function garageShot(file,alt,button){
-  return `<div class="garage-shot">
-    <img src="a/3d/${file}.webp" alt="${alt}" width="1280" height="720" loading="lazy">
-    ${reduce?'':`<video data-garage-shot src="a/3d/${file}.mp4" muted playsinline preload="none" aria-hidden="true"></video><button type="button" aria-label="${button}">Play shot</button>`}
-  </div>`;
-}
-
 function playgroundCharacterSVG(){
   // Hand-drawn cartoon from the original LaBcoon V07 look: low quadruped,
   // taper-ring tail, pale mask stripe, amber eye and long wedge muzzle.
@@ -4016,15 +4004,13 @@ function topShowcaseHTML(p){
         <p class="scene-copy">A fictional broadcast studio built to render like a real set. The anchor desk, newsroom and control room can each be framed for a different shot. Swap the video-wall graphics for the story you’re filming, or render a clean desk plate to composite an actor into later.</p>
       </section>
       <section class="scene-block" aria-labelledby="scene-garage-title">
-        <p class="scene-overline">02 / Scene study · Lighting and camera</p>
+        <p class="scene-overline">02 / Scene study · Props and lighting</p>
         <h3 id="scene-garage-title">The Garage</h3>
-      ${garageShot('lm3-garage-rackfocus-clean','The garage: workbench, motorcycle and hatchback in front of the bay doors','Play garage rack focus')}
-      <p class="cap"><span><b>The garage</b> · a rack focus, rendered in Blender</span><span>Moving shot</span></p>
-      <div class="trio">
-        ${garageShot('lm3-garage-floor-push','Floor-level view of the motorcycle and hatchback under the workbench','Play garage floor-level push')}
+      <div class="trio pair">
         ${im('garage-crt','An old TV and a stack of tapes on a wire shelf')}
         ${im('garage-tubes','Glowing vacuum tubes on an amplifier, close up')}
       </div>
+      <p class="cap"><span>Two close-ups from the garage, rendered in Blender.</span></p>
       </section>
       <section class="scene-block scene-prop" aria-labelledby="scene-cassette-title">
         <img src="a/3d/cassette.webp" alt="Close-up render of the LaB C60 cassette and its reel hubs" loading="lazy">
@@ -4600,28 +4586,6 @@ function startShow(p,origin){
   }
 
   if(p.show==='3d'){
-    for(const shot of pin.querySelectorAll('.garage-shot')){
-      const v=shot.querySelector('video'),button=shot.querySelector('button');
-      if(!v||!button)continue;
-      let hold=false,live=true;
-      const play=()=>v.play().catch(()=>{if(live)button.textContent='Play shot'});
-      const io=new IntersectionObserver(([entry])=>{
-        if(!live)return;
-        if(entry.intersectionRatio<.52){v.pause();return}
-        if(!v.ended&&!hold)play()
-      },{root:proj,threshold:.52});
-      io.observe(shot);
-      v.addEventListener('playing',()=>{v.classList.add('has-frame');button.textContent='Pause'});
-      v.addEventListener('pause',()=>{button.textContent=v.ended?'Replay':'Play shot'});
-      v.addEventListener('ended',()=>{button.textContent='Replay'});
-      button.addEventListener('click',()=>{
-        if(!v.paused&&!v.ended){hold=true;v.pause();return}
-        if(v.ended)v.currentTime=0;
-        hold=false;play();
-      });
-      cleanups.push(()=>{live=false;io.disconnect();v.pause()});
-    }
-
     const views=[
       ['news-anchor','ANCHOR DESK','Wide Blender render of the Ballcap News anchor desk and video wall'],
       ['news-control','CONTROL ROOM','Blender render of the control room with multiview monitors'],

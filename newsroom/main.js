@@ -4,7 +4,7 @@ import {MeshoptDecoder} from '/light-loft/vendor/meshopt_decoder.module.js';
 const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('#scene'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,low=innerWidth<=700,params=new URLSearchParams(location.search);
 const trackMode=params.get('track')==='1'&&window.parent!==window;let trackProgress=0,trackMesh=false;
 const entries=[
- {id:'garage',screen:'NR_TV_10_Screen',name:'The Garage',type:'01 / Environment & camera',img:'/a/3d/lm3-garage-rackfocus-clean.webp',video:'/a/3d/lm3-garage-rackfocus-clean.mp4',copy:'A lived-in garage, carefully lit and framed. The moving rack focus shows the detail of an actual Blender scene.'},
+ {id:'house',screen:'NR_TV_10_Screen',name:'Day and night',type:'01 / Lighting study',img:'/a/3d/house-day.webp',copy:'A 1980s ranch house on a fall street, lit for night and for daylight. This is the daylight setup.'},
  {id:'cabin',screen:'NR_TV_11_Screen',name:'The Cabin',type:'02 / Environment lighting',img:'/a/3d/cabin-room.webp',copy:'A warm cabin interior. Timber, surface detail, and practical lighting make the space feel inhabited.'},
  {id:'loft',screen:'NR_TV_12_Screen',name:'Light Loft',type:'03 / Interactive lighting',img:'/light-loft/poster.jpg',href:'/light-loft/',label:'Open Light Loft',copy:'The public interactive lighting studio: actual daylight, movable fixtures, camera and shutter, in one realistic loft.'},
  {id:'splitbone',screen:'NR_TV_00_Screen',name:'Splitbone',type:'04 / Website concept',img:'/a/3d/splitbone-room.webp',video:'/a/3d/splitbone-room.mp4',copy:'A modeled recording space from an unlaunched website concept. Pine-lined room, equipment and mixing desk.'},

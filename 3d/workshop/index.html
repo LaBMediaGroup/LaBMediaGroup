@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3D Workshop · Preview | LaB Media</title>
-<meta name="description" content="Explore original LaB Media 3D work: LaBcoon’s animation and skeleton, a studio camera model and rendered garage camera moves. A work-in-development showcase.">
+<meta name="description" content="Explore original LaB Media 3D work: LaBcoon’s animation and skeleton, a studio camera model and hard-surface props. A work-in-development showcase.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://labmedia.work/3d/workshop/">
 <meta property="og:title" content="3D Workshop · LaB Media"><meta property="og:description" content="Explore real model geometry, animation, rigging and camera studies. In-development portfolio preview."><meta property="og:image" content="https://labmedia.work/pond/labcoon/v2/meet.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -172,8 +172,7 @@ body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 <nav aria-label="Projects">
 <button data-i="0" aria-pressed="true"><b>01</b>LaBcoon</button>
 <button data-i="1" aria-pressed="false"><b>02</b>Studio cam</button>
-<button data-i="2" aria-pressed="false"><b>03</b>Garage</button>
-<button data-i="3" aria-pressed="false"><b>04</b>Props</button>
+<button data-i="3" aria-pressed="false"><b>03</b>Props</button>
 </nav>
 <a href="/#say-hi" id="say">Say hi <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </header>
@@ -235,9 +234,7 @@ const works=[
  {title:'Studio cam',type:'Hard-surface modeling',glyph:'M3 6h13v12H3z M16 10l6-4v12l-6-4z',
  copy:'Camera one from Ballcap News. Orbit the pedestal or move in close to the operator’s controls.',link:['Enter the studio','newsroom/?force3d=1'],poster:'/a/3d/news-anchor.webp',
  clips:{arc:'Orbit',detail:'Close-up'}},
- {title:'Garage',type:'Environment & camera',glyph:'M3 3h18v18H3z M3 8h18 M3 16h18 M8 3v5m8-5v5 M8 16v5m8-5v5',
- copy:'Follow the focus from the motorcycle to the sunset, or take the low shot across the floor.',link:['More scenes','3d/?view=stills#more'],poster:'/a/3d/lm3-garage-rackfocus-clean.webp',
- clips:{'rackfocus-clean':'Rack focus','floor-push':'Floor push'}},
+ null, // 2 was the garage; its shots are off the site until the scene comes back
  {title:'Analog 70',type:'Hard-surface prop',glyph:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22',
  copy:'70s tube VU meter deck with baked brushed champagne aluminum, dark anthracite chassis, and rear RCA I/O.',link:['Before & After bench','3d/review/'],poster:'/3d/review/assets/img/w023-after.jpg',
  clips:{w023:'Analog 70',w026:'C72 Tape',w017:'Jerry Can',p008:'C-Stand',p006:'Fresnel',w016:'Utility Can'}}
@@ -542,11 +539,6 @@ function setClip(name,first=false){
    loadProp(name).then(loaded=>{if(tok!==propToken||i!==3)return;group=loaded;note('');reset();z=1;if(live){draw(0);draw(0);request()}}).catch(()=>{if(tok===propToken)note('Could not load prop')});
   }
  }
- else{
-  duration=name==='floor-push'?2.75:5;
-  const base='/a/3d/lm3-garage-'+name;
-  film.poster=base+'.webp';if(film.getAttribute('src')!==base+'.mp4')film.src=base+'.mp4';else film.currentTime=0;film.playbackRate=speed;
- }
  if(frozen&&first)time=clamp(Number(query.get('t'))||0,0,duration);
  else if(first&&i===0)time=1.1;
  if(i===2&&time)film.currentTime=time;
@@ -560,10 +552,10 @@ function setClean(on){
 function poster(){
  live=false;playing=false;film.pause();film.hidden=true;
  $('#media').hidden=false;$('#poster').hidden=false;$('#poster').src=works[i].poster;
- $('#poster').alt=['LaBcoon at the pond','Ballcap News anchor studio','The Garage'][i];
+ $('#poster').alt=['LaBcoon at the pond','Ballcap News anchor studio','','Analog 70 tube deck'][i];
  document.body.classList.add('still','dark');
  for(const el of [stage,modes,joint,$('.transport'),$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
- $('#copy').textContent=['Still from the pond.','Still from the anchor studio.','Still from the Garage.'][i]+(stills?'':' The interactive view is unavailable.');
+ $('#copy').textContent=['Still from the pond.','Still from the anchor studio.','','Still from the prop bench.'][i]+(stills?'':' The interactive view is unavailable.');
  note('')
 }
 async function openProject(n,first=false){
@@ -598,7 +590,6 @@ async function openProject(n,first=false){
   if(i!==2)init();
   const loading=Promise.resolve(i===0?(actor||character()):i===1?(camModel||cameraModel()):i===3?loadProp(Object.keys(data.clips)[0]):null).catch(error=>({error}));
   // Lift the iris into a labeled stage if a cold model fetch takes time.
-  if(i===2){film.poster=data.poster;film.src='/a/3d/lm3-garage-rackfocus-clean.mp4'}
   if(renderer)renderer.clear();
   if(animate)await cover(false);
   group=await loading;if(group?.error)throw group.error;
