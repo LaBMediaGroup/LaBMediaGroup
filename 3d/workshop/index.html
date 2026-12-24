@@ -164,6 +164,24 @@ body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media(max-width:360px){#clip-menu button{font-size:.72em}}
 @media(max-height:560px) and (min-width:601px){#clip-menu button{min-height:38px}.preview-tag{font-size:.66em;margin-top:3px}}
+/* one piece after another: every piece already on this page, in order */
+.hop,#play{flex:none}
+.hop{background:var(--accent);color:var(--ink);width:max(44px,3em);height:max(44px,3em);border-radius:50%}
+#play{background:#ffffff1c;color:var(--paper)}
+#where{white-space:nowrap;font-weight:550;font-size:.95em;font-variant-numeric:tabular-nums}
+.turns #time,.turns .transport .pick{display:none}
+.still .transport>:not(.hop):not(#where){display:none}.still .transport{justify-content:space-between}
+body[data-piece="w026"]{--soft:#f9e8da;--base:#cb947a;--hue:#e0b197}
+body[data-piece="w017"]{--soft:#edf3e3;--base:#87a783;--hue:#aec7a7}
+body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--hue:#a8cbd7}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ .transport{grid-template-columns:44px 44px 1fr auto auto 44px;gap:0 .7em;padding-inline:.75em}
+ .track{grid-area:2/1/3/-1}#time{display:none}
+ .turns .transport{grid-template-columns:44px 44px 1fr 44px}.turns #where{justify-self:end}
+ .still .transport{display:flex;padding-block:.6em}
+ #intro{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+}
+@media(max-width:375px){.transport{gap:0 .45em}.transport .pick:last-of-type{padding-left:.5em}#where{font-size:.86em}}
 </style>
 </head>
 <body data-work="0">
@@ -184,7 +202,7 @@ body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 <h1>LaBcoon</h1>
 <p id="copy">A 71-joint rig moves everything from his eyelids to the tip of his tail.</p>
 </div></article>
-<div id="stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to orbit. Plus and minus zoom. Home resets the view.">
+<div id="stage" tabindex="0" role="group" aria-label="Drag, or hold Shift and use the arrow keys, to orbit. Plus and minus zoom. Home resets the view. The left and right arrow keys change the piece.">
 <canvas id="scene"></canvas><canvas id="overlay"></canvas>
 </div>
 <div class="line" id="hint"><svg viewBox="0 0 24 24"><path d="M7 8C-3 10 0 17 12 17s15-7 5-9M9 14l3 3-3 3M12 4v6"/></svg>Drag to orbit</div>
@@ -205,12 +223,15 @@ body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 </main>
 <div id="bottom">
 <div id="clip-menu" role="group" aria-label="Select a LaBcoon animation"></div>
-<div class="transport" role="group" aria-label="Playback">
+<div class="transport" role="group" aria-label="Playback and pieces">
+<button class="hop" id="prev" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
 <button id="play" aria-label="Pause"></button>
 <label class="pick"><span id="take">Wave</span><svg viewBox="0 0 24 24"><path d="M5 9 12 16 19 9"/></svg><select id="clips" aria-label="Choose animation"></select></label>
 <div class="track"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek and pause"></div>
 <output id="time" aria-live="off"></output>
 <label class="pick"><span id="rate">1×</span><svg viewBox="0 0 24 24"><path d="M5 9 12 16 19 9"/></svg><select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></label>
+<output id="where" aria-live="off"></output>
+<button class="hop" id="next" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 <footer><div>Bobby Baldwin &nbsp;/&nbsp; LaB Media</div><div class="actions"><a id="credits" href="/3d/workshop/credits.html" target="_blank" rel="noopener">Credits</a><a id="related" href="/explore.html">Visit the pond ↗</a></div></footer>
 </div>
@@ -248,6 +269,9 @@ const propSpecs={
  p006:{title:'Fresnel',copy:'Studio Fresnel back light with 7-ring stepped optical glass lens, hemmed barn doors, and rear DMX/PowerCON panel.',url:'/3d/review/assets/models/p006-after.glb'},
  w016:{title:'Utility Can',copy:'Commercial heavy-duty utility bin on a 4-caster twist-lock dolly with ergonomic molded rim handles and HDPE grain.',url:'/3d/review/assets/models/w016-after.glb'}
 };
+// Every piece on this page, in order. Add one here and the arrows, count, keys and swipe pick it up.
+const pieces=[[0,'','labcoon'],[1,'','studio-cam'],[3,'w023','analog-70'],[3,'w026','c72-tape'],[3,'w017','jerry-can'],[3,'p008','c-stand'],[3,'p006','fresnel'],[3,'w016','utility-can']];
+let at=0,waiting=null;
 const propCache=new Map();
 const props={peek:['Card'],pull:['Block','Cap'],inspect:['Cap'],ocarina:['Ocarina']};
 const clamp=T.MathUtils.clamp, v=()=>new T.Vector3(), PI=Math.PI;
@@ -521,8 +545,24 @@ function reset(){
  az=i===1?2.18:(i===3?.55:.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
 }
 let propToken=0;
+// playback waits for the piece to arrive; the next and previous arrows never do
+function hold(on){for(const e of $('.transport').children)if(!e.matches('.hop,#where'))e.inert=on}
+function mark(){
+ if(waiting!==null)return;
+ const k=i===3?clip:'';at=Math.max(0,pieces.findIndex(([n,c])=>n===i&&(!c||c===k)));
+ $('#where').textContent=(at+1)+' of '+pieces.length;document.body.dataset.piece=pieces[at][1]||pieces[at][2];
+ history.replaceState(null,'',location.pathname+location.search+(at?'#'+pieces[at][2]:''))
+}
+// quick presses while a piece is still arriving: remember only the last one
+async function go(k){
+ k=(k+pieces.length)%pieces.length;
+ if(busy){waiting=k;at=k;$('#where').textContent=(k+1)+' of '+pieces.length;return}
+ at=k;const [n,c]=pieces[k];
+ if(n===i&&live&&c)setClip(c);else if(n!==i||c!==(i===3?clip:''))await openProject(n,false,c);
+}
+function hop(d){if($('#return').hidden)go(at+d)}
 function setClip(name,first=false){
- clip=name;select.value=name;$('#take').textContent=works[i].clips[name];
+ clip=name;mark();select.value=name;$('#take').textContent=works[i].clips[name];
  all('#clip-menu button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===name)));
  time=0;intro=first&&!reduced.matches&&!frozen&&playing&&i!==2?1:0;
  if(i===0){
@@ -552,15 +592,15 @@ function setClean(on){
 }
 function poster(){
  live=false;playing=false;film.pause();film.hidden=true;
- $('#media').hidden=false;$('#poster').hidden=false;$('#poster').src=works[i].poster;
- $('#poster').alt=['LaBcoon at the pond','Ballcap News anchor studio','','Analog 70 tube deck'][i];
+ $('#media').hidden=false;$('#poster').hidden=false;$('#poster').src=i===3?'/3d/review/assets/img/'+clip+'-after.jpg':works[i].poster;
+ $('#poster').alt=['LaBcoon at the pond','Ballcap News anchor studio','',$('h1').textContent][i];
  document.body.classList.add('still','dark');
- for(const el of [stage,modes,joint,$('.transport'),$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
+ for(const el of [stage,modes,joint,$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
  $('#copy').textContent=['Still from the pond.','Still from the anchor studio.','','Still from the prop bench.'][i]+(stills?'':' The interactive view is unavailable.');
- note('')
+ hold(false);note('')
 }
-async function openProject(n,first=false){
- if(busy||(!first&&n===i))return;busy=true;
+async function openProject(n,first=false,start=''){
+ if(busy||(!first&&n===i&&!start))return;busy=true;
  const iris=$('#aperture'),animate=!first&&!reduced.matches&&!stills;
  const cover=async close=>{
   if(!animate)return;
@@ -571,25 +611,26 @@ async function openProject(n,first=false){
   if(!close)iris.style.display='none'
  };
  await cover(true);live=false;film.pause();setClean(false);prev=0;wipe=null;mode=0;markMode(0);
- i=n;document.body.dataset.work=n;document.body.classList.toggle('dark',n===2);document.body.classList.remove('still');
+ i=n;clip=start||Object.keys(works[n].clips)[0];mark();document.body.classList.toggle('turns',n===3);document.body.dataset.work=n;document.body.classList.toggle('dark',n===2);document.body.classList.remove('still');
  const data=works[n];if(n===2)duration=5;$('h1').textContent=data.title;$('#category').innerHTML=icon(data.glyph)+data.type;
- $('#copy').textContent=data.copy;$('#related').href='/'+data.link[1];$('#related').textContent=data.link[0]+' ↗';
+ $('#copy').textContent=data.copy;$('#related').href='/'+data.link[1];
+ if(n===3){$('h1').textContent=propSpecs[clip].title;$('#copy').textContent=propSpecs[clip].copy}$('#related').textContent=data.link[0]+' ↗';
  $('#credits').hidden=false;$('#poster').hidden=true;$('#media').hidden=film.hidden=$('#expand').hidden=n!==2;
  all('[data-i]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.i===i));
  (portrait.matches?$('main'):$('article')).append(modes,$('#expand'));
  for(const el of [stage,modes,$('.tools'),$('#hint')])el.hidden=n===2;
- $('.transport').hidden=false;$('.transport').inert=true;
+ $('.transport').hidden=false;hold(true);
  $('[data-mode="3"]').hidden=i!==0;
  select.replaceChildren(...Object.entries(data.clips).map(([k,label])=>new Option(label,k)));
  const clipMenu=$('#clip-menu');clipMenu.replaceChildren();clipMenu.hidden=!(n===0||n===3);clipMenu.inert=true;
  if(n===0||n===3)for(const [k,label] of Object.entries(data.clips)){const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.clip=k;button.setAttribute('aria-pressed','false');button.onclick=()=>{if(live&&!busy)setClip(k)};clipMenu.append(button)}
  $('#take').textContent=select.selectedOptions[0].text;
  $('#clips').setAttribute('aria-label',['Choose animation','Choose camera move','Choose shot','Choose prop'][n]);
- note('Loading '+data.title+'…');reset();z=1;intro=0;
+ note('Loading '+$('h1').textContent+'…');reset();z=1;intro=0;
  try{
   if(stills){poster();return}
   if(i!==2)init();
-  const loading=Promise.resolve(i===0?(actor||character()):i===1?(camModel||cameraModel()):i===3?loadProp(Object.keys(data.clips)[0]):null).catch(error=>({error}));
+  const loading=Promise.resolve(i===0?(actor||character()):i===1?(camModel||cameraModel()):i===3?loadProp(clip):null).catch(error=>({error}));
   // Lift the iris into a labeled stage if a cold model fetch takes time.
   if(renderer)renderer.clear();
   if(animate)await cover(false);
@@ -597,11 +638,11 @@ async function openProject(n,first=false){
   if(i===0)actor=group;if(i===1)camModel=group;
   live=true;resize();
   $('[data-mode="0"] span').textContent=i===0&&actor.fur?'Fur':'Material';
-  setClip(Object.keys(data.clips)[0],true);
+  setClip(clip,true);
   if(i!==2){draw(0);draw(0)}
-  note('');$('.transport').inert=false;$('#clip-menu').inert=false;
+  note('');hold(false);$('#clip-menu').inert=false;
  }catch(e){console.warn('Viewer fallback',e);poster()}
- finally{if(iris.style.display==='block')await cover(false);busy=false;document.body.dataset.ready=String(i)}
+ finally{if(iris.style.display==='block')await cover(false);busy=false;document.body.dataset.ready=String(i);if(waiting!==null){const k=waiting;waiting=null;mark();go(k)}}
 }
 function orbit(dx,dy){
  if(!live||i===2)return;
@@ -633,6 +674,7 @@ stage.onpointerup=e=>{
 };
 stage.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
 stage.onkeydown=e=>{
+ if(e.key.startsWith('Arrow')&&!e.shiftKey&&/Left|Right/.test(e.key))return;
  const keys={ArrowLeft:()=>orbit(-.2,0),ArrowRight:()=>orbit(.2,0),ArrowDown:()=>orbit(0,-.1),ArrowUp:()=>orbit(0,.1),Home:reset,'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25),' ':()=>play.click()};
  if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
 };
@@ -665,6 +707,19 @@ if(query.has('qa'))window.inspectWork=()=>({
  size:camModel?.size.toArray(),min:camModel?.min.toArray(),lens:camModel?.root.getObjectByName('StudioCam_1_Lens')?.getWorldPosition(v()).toArray(),
  held:film.paused,videoTime:film.currentTime,meshes:group?.meshes.length
 });
-openProject(0,true);
+$('#prev').onclick=()=>hop(-1);$('#next').onclick=()=>hop(1);
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.target.matches?.('input,select'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hop(e.key==='ArrowRight'?1:-1)}
+});
+// swipe the title for the next piece; swiping the model turns it
+{const zone=$('#intro');let s=null;
+ zone.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary)return;s=[e.clientX,e.clientY,e.timeStamp];try{zone.setPointerCapture(e.pointerId)}catch{}});
+ const end=e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1],q=Math.abs(x)/Math.max(1,e.timeStamp-s[2]);s=null;
+  if(e.type==='pointerup'&&Math.abs(x)>Math.abs(y)*1.3&&(Math.abs(x)>70||Math.abs(x)>24&&q>.35))hop(x<0?1:-1)};
+ zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end)}
+const named=()=>pieces.find(p=>p[2]===location.hash.slice(1));
+addEventListener('hashchange',()=>{const p=named();if(p)go(pieces.indexOf(p))});
+{const [n,c]=named()||pieces[0];openProject(n,true,c)}
 </script>
 </body></html>
