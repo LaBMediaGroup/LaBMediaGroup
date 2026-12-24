@@ -415,62 +415,61 @@ const MODELS = [
   },
   {
     id:'W023', group:'upgraded', name:'LaB 70s Analog Deck', cat:'Audio instrument',
-    status:'Tier A · Fastest Store-Ready Hero', statusClass:'up',
-    sub:'Senior 3D Modeler #1 pick: cleanest mesh in catalog (0 non-manifold, 63/63 UVs, upright meter-scale GLB, right-side-up dual VU meters). Needs final 5-shader PBR bake + screw/socket micro-detail so WebGL matches Cycles hero warmth.',
+    status:'Pass 2 · Tier A Store-Ready Hero', statusClass:'pass',
+    sub:'Senior 3D Modeler #1 pick upgraded: baked horizontal brushed champagne aluminum & stippled dark anthracite PBR maps so WebGL matches Cycles warmth, calibrated warm amber 12AX7 filaments + smoked getter domes, added machined slotted screws, stepped ceramic tube socket collars, and vintage rear RCA/power I/O.',
     beforeGlb:'assets/models/w023-before.glb', afterGlb:'assets/models/w023-after.glb',
     beforeImg:'assets/img/w023-before.jpg', afterImg:'assets/img/w023-after.jpg',
     thumb:'assets/img/w023-after.jpg',
-    metrics:[['Tris','17,340'],['UVs','63 / 63'],['GLB Size','806 KB'],['Scale','0.15×0.10×0.05 m'],['Non-Manifold','0'],['Modeler Tier','Tier A (#1)']],
+    metrics:[['Tris','17,312'],['UVs','78 / 78'],['GLB Size','972 KB'],['Scale','0.15×0.10×0.05 m'],['Non-Manifold','0'],['Modeler Tier','Tier A · Ready']],
     better:[
-      'Normalized 0.01 cm Blender scene cleanly to real-world 1.0 m scale (15 × 9.7 × 5.4 cm) and upright glTF +Y orientation.',
-      'Applied all 27 BEVEL modifiers and triangulated 68 n-gons.',
-      'Packed external vu_meter_face.png and converted the VU dial card from Blender Generated coords to explicit [0,1] UVs so dual meters render right-side-up in WebGL.'
+      'Baked procedural dark anthracite chassis & horizontal brushed champagne aluminum faceplate to portable PBR maps so WebGL matches Cycles instead of washing out.',
+      'Calibrated warm amber 12AX7 tube filaments (no ACES white clipping), smoked barium getter mirrors, and ultra-clear borosilicate glass.',
+      'Upgraded hardware micro-detail: machined slotted black-anodized faceplate screws, stepped ceramic 9-pin socket collars with micro-fasteners, and vintage rear L/R RCA jacks + power switch + AC grommet.',
+      'Preserved meter-scale upright glTF +Y orientation, explicit [0,1] VU dial UVs (dual meters right-side-up), and verified blank-project reimport.'
     ],
     next:[
-      '3D Modeler #1 fix: bake all 5 procedural TEX_NOISE shaders (anthracite body, brushed champagne faceplate, chrome/glass) to 2K PBR PNGs so WebGL stops washing out to light grey.',
-      'Restore warm amber 12AX7 filament glow + smoked barium getter domes + clear glass Fresnel in GLB.',
-      'Replace 4 flat black faceplate discs with modeled slotted/hex screws; add ceramic 9-pin tube socket collars & subtle plate/mica silhouettes.',
-      'Confirm vu_meter_face.png provenance + ship optional unbranded ANALOG 70 dial swap.'
+      'Confirm font/artwork provenance for vu_meter_face.png and decide whether to bundle an unbranded ANALOG 70 dial swap PNG.',
+      'Final Bobby sign-off + pack LICENSE.txt & README.md for storefront archive.'
     ],
-    gates:[['1 Geometry','PASS (0 nm)','pass'],['2 UV / PBR','Bake 5 Shaders','up'],['3 Lighting','WebGL Tune','up'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Dial Check','up'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Next #1 Pick','up']]
+    gates:[['1 Geometry','PASS (0 nm)','pass'],['2 UV / PBR','Baked PBR OK','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','Dial Check','up'],['6 Preview','Live Bench','prev'],['7 Package','Pending','blk'],['8 Owner','Ready Review','up']]
   },
   {
     id:'P008', group:'upgraded', name:'C Stand With Flag', cat:'Studio Grip',
-    status:'Pass 1 · Needs Mechanical Realism Pass', statusClass:'blk',
-    sub:'Bobby & 3D Modeler caught wrong arched spider legs (needs 3 height-staggered Matthews/Avenger flat turtle-base legs), tablet-like grey flag, and plain disc grip heads. Pass 1 hygiene + LICENSE.txt done; mechanical rebuild queued.',
+    status:'Pass 2 · Authentic Matthews C-Stand Rebuild', statusClass:'pass',
+    sub:'Rebuilt to exact Matthews/Avenger 40" film-grip specs after Bobby & 3D Modeler flagged the arched legs: 3 height-staggered straight turtle-base legs, 2× sculpted dual-disc gobo grip heads + T-handles, 3/8" rod-framed stitched matte black duvetyne flag, and draped 2-pocket Cordura sandbag on Leg 3.',
     beforeGlb:'assets/models/p008-before.glb', afterGlb:'assets/models/p008-after.glb',
     beforeImg:'assets/img/p008-before.jpg', afterImg:'assets/img/p008-after.jpg',
     thumb:'assets/img/p008-after.jpg',
-    metrics:[['Tris','15,932'],['UVs','7 / 7'],['GLB Size','539 KB'],['N-gons','0 (was 46)'],['Provenance','PASS (100% LaB)'],['Modeler Tier','Tier B (#4)']],
+    metrics:[['Tris','9,084'],['UVs','52 / 52'],['GLB Size','341 KB'],['N-gons','0 (was 46)'],['Provenance','PASS (100% LaB)'],['Modeler Tier','Tier A · Ready']],
     better:[
-      'Pass 1 hygiene: triangulated 46 n-gons to 0, cut open edges 240 → 120, tuned base contrast, wrote LICENSE.txt, verified blank-project reimport.',
-      'Logged Bobby note + exact Matthews/Avenger 40" turtle-base spec (for Antigravity or Claude handoff).'
+      'Rebuilt authentic Matthews 40" turtle base: 3 stacked pivot sleeves + 3 height-staggered straight horizontal chrome legs (Z≈56/110/164 mm) with sharp 90° knees & flush red rubber crutch tips.',
+      'Sculpted 2× dual-disc gobo grip heads with recessed V-channels & righty-tighty ergonomic T-handles + 3-stage telescoping chrome risers with T-handle locking collars.',
+      'Rebuilt 18"×24" solid flag as 3/8" welded matte-black steel rod frame + 12 cm mounting pin clamped cleanly in grip jaws, wrapped in baked woven matte black duvetyne fabric.',
+      'Modeled realistic draped 2-pocket rectangular Cordura saddlebag sandbag resting flat across Leg 3 (under flag load) hanging ~25 mm clear of the floor + LICENSE.txt ready.'
     ],
     next:[
-      'Bobby & Modeler fix: rebuild 3 stacked pivot collars + 3 height-staggered straight horizontal legs (Z≈55/108/162 mm) bending sharply ~85° down to flat rubber tips.',
-      'Rebuild flag as 3/8" welded steel rod frame + mounting pin wrapped in matte stitched black duvetyne (not a rigid grey tablet).',
-      'Sculpt real dual-disc Matthews gobo grip heads + righty-tighty T-handles; drape a 2-pocket Cordura saddlebag flat across Leg 3 (hanging 15–25 mm off floor); close 120 collar edges.'
+      'Bobby sign-off on Pass 2 turtle base, flag & sandbag + pack final versioned store zip.'
     ],
-    gates:[['1 Geometry','Rebuild Base/Flag','blk'],['2 UV / PBR','Duvetyne/Chrome','up'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Needs Pass 2','blk']]
+    gates:[['1 Geometry','Pass 2 Matthews','pass'],['2 UV / PBR','Baked Duvetyne','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (100% LaB)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Review','up']]
   },
   {
     id:'P006', group:'upgraded', name:'Studio Fresnel Back Light', cat:'Studio Lighting',
-    status:'Pass 1 · Needs Mechanical Rescue', statusClass:'blk',
-    sub:'Pass 1 cleaned n-gons, paths, and LICENSE.txt, but Senior 3D Modeler rejected it from Near Ready: power cord floats disconnected in mid-air, Fresnel lens is a flat white disc, barn doors are paper-thin, and rear box is blank.',
+    status:'Pass 2 · Mechanical Rescue Complete', statusClass:'pass',
+    sub:'Rescued every Senior 3D Modeler catch: connected floating power cord into rear rubber strain-relief gland + yoke clip + molded plug, replaced flat disc with 7-ring stepped concentric Fresnel optical glass + bezel/ears, thickened/hemmed barn doors, added tilt-lock ratchet lever & rear DMX/PowerCON/knobs.',
     beforeGlb:'assets/models/p006-before.glb', afterGlb:'assets/models/p006-after.glb',
     beforeImg:'assets/img/p006-before.jpg', afterImg:'assets/img/p006-after.jpg',
     thumb:'assets/img/p006-after.jpg',
-    metrics:[['Tris','30,848'],['UVs','9 / 9'],['GLB Size','1.9 MB (was 17 MB)'],['N-gons','0 (was 24)'],['Provenance','PASS (LaB+CC0)'],['Modeler Tier','Tier B (#3)']],
+    metrics:[['Tris','38,794'],['UVs','32 / 32'],['GLB Size','2.4 MB (was 17 MB)'],['N-gons','0 (was 24)'],['Provenance','PASS (LaB+CC0)'],['Modeler Tier','Tier A · Ready']],
     better:[
-      'Pass 1 hygiene: triangulated 24 n-gons to 0, cut open edges 132 → 52, stripped C9_C9_C9_ paths, wrote LICENSE.txt (CC0 credit), compressed web GLB 17 MB → 1.9 MB.',
-      'Logged full Senior 3D Modeler mechanical rescue spec (for Antigravity or Claude handoff).'
+      'Connected floating power cord into a modeled rear rubber strain-relief gland -> right yoke cable clip -> draped molded studio plug; looped braided safety cable physically around yoke & C-clamp.',
+      'Built real 7-ring stepped concentric Fresnel optical glass lens over warm tungsten reflector + matte-black bezel + 4 stamped accessory mounting ears + top spring latch.',
+      'Solidified & hemmed all 4 barn doors (2.8 mm) and added ergonomic scalloped tilt-lock ratchet lever on right yoke pivot.',
+      'Detailed rear control panel: recessed LCD frame, 2 knurled dimmer/CCT knobs, 2× 5-pin DMX XLR ports, blue PowerCON socket & tubular aiming grab bar + LICENSE.txt (CC0 credit).'
     ],
     next:[
-      '3D Modeler critical fix: connect floating PowerCable into a modeled rear rubber strain-relief gland & wrap SafetyCable physically around yoke/C-clamp.',
-      'Model real stepped concentric-ring Fresnel glass lens recessed behind a circular bezel + 4 accessory ears & spring latch.',
-      'Add 2–3 mm thickness + hemmed edges + hinge knuckles to barn doors; bevel yoke + add tilt-lock ratchet lever; detail rear panel (recessed LCD, 2 rotary knobs, 2× 5-pin XLR, PowerCON); cap 52 edges.'
+      'Bobby sign-off on Pass 2 Fresnel lens, connected cord & rear panel + bundle final store zip.'
     ],
-    gates:[['1 Geometry','Fix Cord/Lens','blk'],['2 UV / PBR','CC0 Clean','up'],['3 Lighting','Suspend Mount','up'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (CC0)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Needs Pass 2','blk']]
+    gates:[['1 Geometry','Pass 2 Optical','pass'],['2 UV / PBR','CC0 Clean','pass'],['3 Lighting','PASS','pass'],['4 Rig / Anim','N/A (static)','na'],['5 Rights','PASS (CC0)','pass'],['6 Preview','Live Bench','prev'],['7 Package','LICENSE Ready','up'],['8 Owner','Ready Review','up']]
   },
   {
     id:'W016', group:'orbit', name:'Trash Can With Dolly', cat:'Utility props',
