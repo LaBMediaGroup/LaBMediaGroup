@@ -2,8 +2,9 @@
 (()=>{
 const N=520,INTRO=48,$=s=>document.querySelector(s),B=document.body,S=[...document.querySelectorAll('section')],stops=S.slice(1).map(s=>+s.dataset.at);
 const q=new URLSearchParams(location.search).get('view'),net=navigator.connection||{};
-const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||/(^|-)[23]g$/.test(net.effectiveType||'');
 const kind=()=>innerWidth/innerHeight>.95?'d':'p';
+/* Chrome sometimes labels a good line 3g, so on wide screens only 2g gets the stills */
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||(kind()==='d'?/2g$/:/(^|-)[23]g$/).test(net.effectiveType||'');
 if(q==='stills'||(quiet&&q!=='motion')){
   B.classList.add('stills');const k=kind();
   S.forEach((s,i)=>{const im=new Image;im.alt='';im.decoding='async';if(i>1)im.loading='lazy';im.src=`/3d/hub/still/${k}${s.dataset.still}.webp`;s.prepend(im)});

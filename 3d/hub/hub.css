@@ -10,7 +10,7 @@ header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:ce
 header a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;font-weight:750}header .end{margin-left:auto;font-weight:600}
 .night header{color:var(--paper)}
 #stage{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden}
-#view{width:100%;height:100%;display:block;background:url(/3d/hub/still/p048.webp?v=2) center/cover}
+#view{width:100%;height:100%;display:block;background:url(/3d/hub/still/p048.webp?v=3) center/cover}
 #stage i{position:absolute;inset:0;opacity:0;pointer-events:none}
 #shade{background:linear-gradient(0deg,#10140ce0,#10140c9c 24%,transparent 52%)}#paper{background:var(--paper)}
 #track{position:relative}
@@ -35,7 +35,7 @@ section p{margin-top:.75em;max-width:21em;font-size:1.12em;line-height:1.38;lett
 #end nav{display:flex;flex-wrap:wrap;gap:.1em 1.8em}#end nav a,#end nav button{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
 #end small{display:block;font-size:.82em;margin-top:1em;max-width:36em;opacity:.74}
 @media(hover:hover){a:not(#door):hover,button:hover{opacity:.7}#door:hover b{transform:translate(-50%,-50%) scale(1.05)}}
-@media(min-width:800px){h1,h2{font-size:min(7.250vw,14vh)}section{right:auto;max-width:46vw}section:first-child{justify-content:flex-start;top:clamp(90px,17vh,200px)}section:not(:first-child){bottom:clamp(100px,15vh,190px)}#view{background-image:url(/3d/hub/still/d048.webp)}#step{bottom:clamp(28px,5vh,70px)}#shade{background:linear-gradient(38deg,#10140ccf,#10140c70 28%,transparent 52%)}}
+@media(min-width:800px){h1,h2{font-size:min(7.250vw,14vh)}section{right:auto;max-width:46vw}section:first-child{justify-content:flex-start;top:clamp(90px,17vh,200px)}section:not(:first-child){bottom:clamp(100px,15vh,190px)}#view{background-image:url(/3d/hub/still/d048.webp?v=3)}#step{bottom:clamp(28px,5vh,70px)}#shade{background:linear-gradient(38deg,#10140ccf,#10140c70 28%,transparent 52%)}}
 @media(max-height:480px){h1,h2{font-size:44px}section{max-width:52vw}section:not(:first-child){bottom:74px}section p{font-size:1em;margin-top:.4em}#step{bottom:10px}}
 /* stills: one picture per stop, nothing moves */
 .stills #stage,.stills #step{display:none}

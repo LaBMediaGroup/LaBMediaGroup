@@ -2,11 +2,12 @@
 (()=>{
 const N=520,INTRO=48,$=s=>document.querySelector(s),B=document.body,S=[...document.querySelectorAll('section')],stops=S.slice(1).map(s=>+s.dataset.at);
 const q=new URLSearchParams(location.search).get('view'),net=navigator.connection||{};
-const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||/(^|-)[23]g$/.test(net.effectiveType||'');
 const kind=()=>innerWidth/innerHeight>.95?'d':'p';
+/* Chrome sometimes labels a good line 3g, so on wide screens only 2g gets the stills */
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||(kind()==='d'?/2g$/:/(^|-)[23]g$/).test(net.effectiveType||'');
 if(q==='stills'||(quiet&&q!=='motion')){
   B.classList.add('stills');const k=kind();
-  S.forEach((s,i)=>{const im=new Image;im.alt='';im.decoding='async';if(i>1)im.loading='lazy';im.src=`/3d/hub/still/${k}${s.dataset.still}.webp?v=2`;s.prepend(im)});
+  S.forEach((s,i)=>{const im=new Image;im.alt='';im.decoding='async';if(i>1)im.loading='lazy';im.src=`/3d/hub/still/${k}${s.dataset.still}.webp?v=3`;s.prepend(im)});
   $('#mode').textContent='Use motion';$('#mode').href='?view=motion';$('#again').onclick=()=>scrollTo(0,0);return}
 history.scrollRestoration='auto';const door=window.door,END=door.END;B.classList.add('moving');
 /* stops get more scroll than the trips between them */
@@ -18,7 +19,7 @@ const toY=f=>knots[Math.min(knots.length-1,Math.max(0,Math.round(f)-INTRO))];
 /* The journey comes as two small tracks: a light one that loads first and always keeps up, and a sharp one laid over it in short pieces.
    Browsers that can't play them this way get the picture-by-picture version (frames.js). */
 let dead=false,K=kind(),T=null,gen=0;const PER=2,HOLD=/Apple/.test(navigator.vendor);
-function plain(why){if(dead)return;dead=true;gen++;if(T)for(const t of [T.l,T.h])t.stop();console.info('hub: pictures',why||'');const s=document.createElement('script');s.src='/3d/hub/frames.js?v=2';document.body.append(s)}
+function plain(why){if(dead)return;dead=true;gen++;if(T)for(const t of [T.l,T.h])t.stop();console.info('hub: pictures',why||'');const s=document.createElement('script');s.src='/3d/hub/frames.js?v=3';document.body.append(s)}
 if(!self.VideoDecoder||!self.EncodedVideoChunk||q==='frames')return plain();
 class Track{
   constructor(name,m,n,gop,keep){Object.assign(this,{name,m,n,gop,keep});this.parts=Array(m.parts);this.asked=new Set;this.got=0;this.pic=new Map;this.done=new Set;this.busy=-1;this.bad=0;this.per=m.step/gop;
@@ -27,7 +28,7 @@ class Track{
   out(v){const f=Math.round(v.timestamp/1e4);if(this.dead||!this.want?.has(Math.floor(f/this.gop)))return v.close();
     if(HOLD)return this.put(f,v);createImageBitmap(v).then(b=>{v.close();this.dead?b.close():this.put(f,b)},()=>v.close())}
   put(f,b){this.pic.get(f)?.close();this.pic.set(f,b);dirty=true}
-  async part(p){this.asked.add(p);const g=gen;for(let k=0;k<7;k++){try{const r=await fetch(`/3d/hub/v2/${K}/${this.name}${String(p).padStart(3,'0')}.bin`);if(!r.ok)throw 0;const b=await r.arrayBuffer();if(g!==gen)return;
+  async part(p){this.asked.add(p);const g=gen;for(let k=0;k<7;k++){try{const r=await fetch(`/3d/hub/v2/${K}/${this.name}${String(p).padStart(3,'0')}.bin?v=3`);if(!r.ok)throw 0;const b=await r.arrayBuffer();if(g!==gen)return;
         const v=new DataView(b),a=[];for(let o=0;o<b.byteLength;){const n=v.getUint32(o);a.push(new Uint8Array(b,o+4,n));o+=4+n}this.parts[p]=a;this.got++;dirty=true;return}
       catch{if(g!==gen)return;await new Promise(r=>setTimeout(r,400*(k+1)))}}this.asked.delete(p)}
   has(g){return!!this.parts[Math.floor(g/this.per)]}
@@ -46,9 +47,9 @@ class Track{
   stop(){this.dead=true;try{this.dec?.close()}catch{}for(const b of this.pic.values())b.close();this.pic.clear();this.parts=[]}
 }
 const LAST=(N-1)*PER;
-const READY='p'; /* add p and d once their sharp sets are in */
+const READY='pd'; /* which sharp sets are in: p upright, d wide */
 async function load(){const g=++gen;if(!READY.includes(K))return plain('wide set not in yet');if(T)for(const t of [T.l,T.h])t.stop();T=null;let m;
-  for(let k=0;;k++){try{const r=await fetch(`/3d/hub/v2/${K}/info.json?v=2`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
+  for(let k=0;;k++){try{const r=await fetch(`/3d/hub/v2/${K}/info.json?v=3`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
   if(g!==gen)return;const t={l:new Track('l',m.l,m.n,m.gop,3),h:new Track('h',m.h,m.n,m.gop,1)};
   try{for(const x of [t.l,t.h])if(!(await VideoDecoder.isConfigSupported(x.cfg)).supported)return plain('format')}catch(e){return plain(e)}
   if(g!==gen||dead)return;T=t;SW=m.h.w;SH=m.h.h;size();
@@ -85,7 +86,7 @@ function tick(now){if(dead)return;const dt=Math.min(60,now-last)/16.7;last=now;
   if(intro){const ready=T&&T.l.pic.size>0&&T.l.got>0;if(ready)tl||=now;
     if(scrollY>10)intro=false;else if(ready&&(T.h.got>4||now-tl>1800)){t0||=now;const u=Math.min(1,(now-t0)/4600);goal=INTRO*(1-Math.pow(1-u,2.2));cur=goal;dirty=true;if(u===1)intro=false}else goal=cur=0}
   /* once the thumb is still, rest on one whole picture so it is as sharp as it gets */
-  else if(inn===null&&!jump&&now-moved>140)goal=goal>457?Math.round(goal):Math.round(goal*PER)/PER;
+  else if(inn===null&&!jump&&now-moved>140)goal=Math.round(goal*PER)/PER;
   const was=cur,d=goal-cur;if(Math.abs(d)>.01){cur+=d*(1-Math.pow(.80,dt));dirty=true;if(Math.abs(d)>.3)dir=Math.sign(d)}else if(cur!==goal){cur=goal;dirty=true}
   speed=Math.abs(cur-was)*PER/Math.max(dt,.3);
   if(dirty){dirty=false;if(T){const x=Math.min(LAST,cur*PER);T.l.near(x,dir,true);if(T)T.h.near(x,dir,speed<5);if(T&&W&&!dead)paint(x,dt)}if(!dead)words(cur)}
