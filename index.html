@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09" id="theme-meta">
 <title>LaB Media — Bobby Baldwin, Shelby Township</title>
-<script>/* A reload plays the beaker; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=3" data-hold><\/script>')</script>
+<script>/* A reload plays the first-visit opening; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=4" data-hold><\/script>')</script>
 <meta name="description" content="Custom websites, films and tools by Bobby Baldwin at LaB Media in Shelby Township, Michigan.">
 <meta property="og:title" content="LaB Media">
 <meta property="og:description" content="Custom websites, films and tools by Bobby Baldwin in Shelby Township, Michigan.">
@@ -87,6 +87,12 @@ body.wide #view{cursor:default}
 .sb-case-deck .rec-disc.is-arriving{visibility:hidden}
 .tile.txt{display:grid;place-items:center;font-family:var(--serif);font-style:italic}
 .t-hi{background:#e8e3d8;color:#17150f;font-size:min(30vw,180px)}
+.hi-typing{position:relative}
+.hi-typing i{font:inherit;opacity:0}
+.hi-typing u{display:inline-block;width:0;height:1px;vertical-align:baseline}
+.hi-typing b{position:absolute;left:0;top:.26em;width:.055em;height:.68em;background:#ffd23a;opacity:0}
+.hi-typing b.on{animation:hi-pen .42s steps(1) both}
+@keyframes hi-pen{0%{opacity:1}36%{opacity:0}72%{opacity:1}}
 .t-3d{
   background:#0e0d16;
   background-image:
@@ -1378,7 +1384,7 @@ body:has(.proj.case-ab.open) #pscrim{opacity:0!important}
 body:has(.cta.inproj) #lab-reload{visibility:hidden}
 #lab-reload-scene{position:fixed;inset:0;z-index:60;isolation:isolate;overflow:hidden;display:grid;place-items:center;pointer-events:auto;color:#f1e9d9}
 #lab-reload-scene[hidden]{display:none}
-/* Reset: one press of the shutter. Reloads have their own, in /shutter.js. The gate sits exactly where build() puts the frame, so the brackets never move. */
+/* Reset: one press of the shutter. Reloads play the first-visit opening, from /shutter.js. The gate sits exactly where build() puts the frame, so the brackets never move. */
 #lab-reload-scene:not([hidden]){display:block}
 .lr-dark{position:absolute;inset:0;background:#0b0a09;will-change:transform}
 .lr-gate{--gw:min(76vw,540px);--gh:min(calc(var(--gw)*.8),50%);position:absolute;left:calc(50% - var(--gw)/2);width:var(--gw);height:var(--gh);top:47%;transform:translateY(-50%)}
@@ -1880,9 +1886,9 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
   root.classList.add('lab-brand-running');
   // Immediate skip on user input, never leave a broken splash in front of working controls.
   const options={capture:true,signal:listener.signal};
-  addEventListener('keydown',e=>{gate.finish();e.stopImmediatePropagation();if(e.key!=='Tab')e.preventDefault();},options);
+  addEventListener('keydown',e=>{gate.skipped=true;gate.finish();e.stopImmediatePropagation();if(e.key!=='Tab')e.preventDefault();},options);
   addEventListener('pointerdown',e=>{if(!e.target.closest?.('#lab-brand-entry'))return;e.stopImmediatePropagation();},options);
-  addEventListener('click',e=>{if(e.target.closest?.('#lab-brand-entry')){gate.finish();e.stopImmediatePropagation();e.preventDefault();}},options);
+  addEventListener('click',e=>{if(e.target.closest?.('#lab-brand-entry')){gate.skipped=true;gate.finish();e.stopImmediatePropagation();e.preventDefault();}},options);
   addEventListener('pagehide',gate.finish,options);
   reduced.addEventListener('change',gate.finish,options);
   timer=setTimeout(gate.finish,2450);
@@ -3027,6 +3033,7 @@ function build(){
     if(cast)wallCasts.set(i,cast);
   });
   updateActiveTile(cur);
+  hiArm?.();
 }
 
 const fc=()=>({x:F.l+F.w/2,y:F.t+F.h/2});
@@ -5464,7 +5471,7 @@ function fpKey(e){
 const labReset=$('#lab-reload'), lrScene=$('#lab-reload-scene');
 const navWasReload=(performance.getEntriesByType?.('navigation')[0]?.type==='reload'||performance.navigation?.type===1);
 const lrDark=lrScene.querySelector('.lr-dark');
-let lrBusy=false,lrTimer=0,lrGuard=0,lrToken=0,lrAnimations=[],lrFocusRaf=0;
+let hiArm=null,lrBusy=false,lrTimer=0,lrGuard=0,lrToken=0,lrAnimations=[],lrFocusRaf=0;
 const lrCalm=()=>reduce||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate;
 try{sessionStorage.setItem('lab.pageSize',document.scripts[document.scripts.length-1].textContent.length)}catch(_){}
 function lrHome(){
@@ -5511,10 +5518,47 @@ function lrPending(){
   const pics=[...(isOpen?pin:wf).querySelectorAll('img')].filter(seen);
   return [pics.length+1,pics.filter(i=>i.complete).length+(document.fonts?.status==='loading'?0:1)];
 }
+// Once per opening, first visit or reload: a cursor types "hi." on the middle tile and becomes its period.
+// The letters keep their places the whole time; anything you do shows the finished word. Returns the start, or nothing when there is nobody to see it.
+function hiType(){
+  if(lrCalm()||location.hash||history.state?.labProject)return;
+  const stop=new AbortController(),timers=[];let over=false,started=false,word,plain,h,i,dot,pen;
+  // A resize rebuilds the wall (Safari sends one while it loads): set up again, or leave the new, finished word alone.
+  hiArm=()=>{
+    if(started){done();return}
+    word=wf.querySelector('[data-wall-handoff="greeting"]');plain=word.textContent;
+    word.classList.add('hi-typing');word.innerHTML='<i>h</i><i>i</i><i>.</i><b aria-hidden="true"></b>';
+    [h,i,dot]=word.querySelectorAll('i');pen=word.querySelector('b');
+  };
+  const done=()=>{if(over)return;over=true;hiArm=null;stop.abort();timers.forEach(clearTimeout);word.classList.remove('hi-typing');word.textContent=plain};
+  const at=(ms,f)=>timers.push(setTimeout(()=>{if(!over)f()},ms));
+  const move=e=>{pen.style.left=e.offsetLeft+e.offsetWidth+parseFloat(getComputedStyle(word).fontSize)*.07+'px'};
+  // Where the period's ink really sits, from the font itself.
+  const land=()=>{
+    const css=getComputedStyle(word),ink=document.createElement('canvas').getContext('2d');ink.font=`${css.fontStyle} ${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+    const m=ink.measureText('.'),mark=document.createElement('u');dot.before(mark);const base=mark.offsetTop+mark.offsetHeight;mark.remove();
+    const l=dot.offsetLeft-m.actualBoundingBoxLeft,w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,t=base-m.actualBoundingBoxAscent,g=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+    const a=pen.animate([{left:pen.offsetLeft+'px',top:pen.offsetTop+'px',width:pen.offsetWidth+'px',height:pen.offsetHeight+'px',borderRadius:'1px'},
+      {left:l+'px',top:t+'px',width:w+'px',height:g+'px',borderRadius:'50%',background:'#ffd23a',offset:.62},
+      {left:l+'px',top:t+'px',width:w+'px',height:g+'px',borderRadius:'50%',background:css.color}],{duration:380,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+    a.finished.then(done,()=>{});
+  };
+  ['pointerdown','keydown','wheel','pagehide'].forEach(e=>addEventListener(e,done,{capture:true,passive:true,signal:stop.signal}));
+  hiArm();
+  return skipped=>{
+    started=true;
+    if(skipped||lrCalm()||isOpen||zoomedOut||cur!==4){done();return}
+    if(over)return;
+    pen.classList.add('on');
+    at(420,()=>{pen.classList.remove('on');pen.style.opacity=1;h.style.opacity=1;move(h)});
+    at(590,()=>{i.style.opacity=1;move(i)});
+    at(800,land);at(2500,done);
+  };
+}
 // A reload is behind /shutter.js. Tell it how far along things are, and let it open as soon as the picture is there.
 function lrArrive(){
-  const shutter=window.labShutter,t0=performance.now();if(!shutter)return;
-  if(!lrCalm())shutter.onopen=()=>{if(!isOpen)lrFocus()};
+  const shutter=window.labShutter,t0=performance.now();if(!shutter||shutter.over)return;
+  const type=hiType();if(type)shutter.onopen=type;
   const look=()=>{
     const [all,done]=lrPending(),waited=performance.now()-t0;
     shutter.progress(.6+.4*done/all);
@@ -5575,7 +5619,10 @@ function init(){
   };
   if(reduce){setTimeout(showHint,600);return}
   // The macro-logo overlay owns first-entry motion. Do not start the previous camera tour underneath it.
-  if(window.labBrandEntry?.active) document.addEventListener('lab-brand-finish',()=>setTimeout(showHint,250),{once:true});
+  if(window.labBrandEntry?.active){
+    const type=hiType();
+    document.addEventListener('lab-brand-finish',()=>{type?.(labBrandEntry.skipped);setTimeout(showHint,250)},{once:true});
+  }
   else setTimeout(showHint,400);
 }
 
