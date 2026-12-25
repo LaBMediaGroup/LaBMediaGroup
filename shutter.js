@@ -85,7 +85,7 @@
 
     const duration = 1850;
     let { width, height, ratio } = plan, elapsed = 0, previousTime = 0, previousDrive = .465, previousP = 0;
-    let image = null, ready = false, over = false, held = 0;
+    let image = null, ready = false, over = false, held = 0, bare = false;
 
     function draw(t, dt) {
       const mobile = width<=720, sloshEnd = mobile?.716:.67;
@@ -180,7 +180,8 @@
       const first = !previousTime, gone = first ? 0 : Math.max(0,now-previousTime);
       previousTime = now;
       // Wait for the wordmark before its letters, and for the page before the fade.
-      const stop = !image ? .775 : !ready ? .85 : 1;
+      if (!image && ready && held > 600) bare = true;   // a ready page never waits long for the letters: the beaker finishes without them
+      const stop = !image && !bare ? .775 : !ready ? .85 : 1;
       const next = Math.min(elapsed+gone,Math.max(elapsed,stop*duration));
       held = next === elapsed ? held+gone : 0;
       elapsed = next;
