@@ -3,8 +3,8 @@
 const N=520,INTRO=48,$=s=>document.querySelector(s),B=document.body,S=[...document.querySelectorAll('section')],stops=S.slice(1).map(s=>+s.dataset.at);
 const q=new URLSearchParams(location.search).get('view'),net=navigator.connection||{};
 const kind=()=>innerWidth/innerHeight>.95?'d':'p';
-/* Chrome sometimes labels a good line 3g, so on wide screens only 2g gets the stills */
-const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||(kind()==='d'?/2g$/:/(^|-)[23]g$/).test(net.effectiveType||'');
+/* Chrome sometimes labels a good line 3g, so only 2g gets the stills */
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||/2g$/.test(net.effectiveType||'');
 if(q==='stills'||(quiet&&q!=='motion')){
   B.classList.add('stills');const k=kind();
   S.forEach((s,i)=>{const im=new Image;im.alt='';im.decoding='async';if(i>1)im.loading='lazy';im.src=`/3d/hub/still/${k}${s.dataset.still}.webp?v=3`;s.prepend(im)});
@@ -19,7 +19,7 @@ const toY=f=>knots[Math.min(knots.length-1,Math.max(0,Math.round(f)-INTRO))];
 /* The journey comes as two small tracks: a light one that loads first and always keeps up, and a sharp one laid over it in short pieces.
    Browsers that can't play them this way get the picture-by-picture version (frames.js). */
 let dead=false,K=kind(),T=null,gen=0;const PER=2,HOLD=/Apple/.test(navigator.vendor);
-function plain(why){if(dead)return;dead=true;gen++;if(T)for(const t of [T.l,T.h])t.stop();console.info('hub: pictures',why||'');const s=document.createElement('script');s.src='/3d/hub/frames.js?v=3';document.body.append(s)}
+function plain(why){if(dead)return;dead=true;gen++;if(T)for(const t of [T.l,T.h])t.stop();console.info('hub: pictures',why||'');const s=document.createElement('script');s.src='/3d/hub/frames.js?v=4';document.body.append(s)}
 if(!self.VideoDecoder||!self.EncodedVideoChunk||q==='frames')return plain();
 class Track{
   constructor(name,m,n,gop,keep){Object.assign(this,{name,m,n,gop,keep});this.parts=Array(m.parts);this.asked=new Set;this.got=0;this.pic=new Map;this.done=new Set;this.busy=-1;this.bad=0;this.per=m.step/gop;
