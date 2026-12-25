@@ -6,7 +6,7 @@ const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData
 const kind=()=>innerWidth/innerHeight>.95?'d':'p';
 if(q==='stills'||(quiet&&q!=='motion')){
   B.classList.add('stills');const k=kind();
-  S.forEach((s,i)=>{const im=new Image;im.alt='';im.decoding='async';if(i>1)im.loading='lazy';im.src=`/3d/hub/still/${k}${s.dataset.still}.webp`;s.prepend(im)});
+  S.forEach((s,i)=>{const im=new Image;im.alt='';im.decoding='async';if(i>1)im.loading='lazy';im.src=`/3d/hub/still/${k}${s.dataset.still}.webp?v=2`;s.prepend(im)});
   $('#mode').textContent='Use motion';$('#mode').href='?view=motion';$('#again').onclick=()=>scrollTo(0,0);return}
 history.scrollRestoration='auto';const door=window.door,END=door.END;B.classList.add('moving');
 /* stops get more scroll than the trips between them */
@@ -46,7 +46,7 @@ class Track{
   stop(){this.dead=true;try{this.dec?.close()}catch{}for(const b of this.pic.values())b.close();this.pic.clear();this.parts=[]}
 }
 const LAST=(N-1)*PER;
-const READY=''; /* add p and d once their sharp sets are in */
+const READY='p'; /* add p and d once their sharp sets are in */
 async function load(){const g=++gen;if(!READY.includes(K))return plain('wide set not in yet');if(T)for(const t of [T.l,T.h])t.stop();T=null;let m;
   for(let k=0;;k++){try{const r=await fetch(`/3d/hub/v2/${K}/info.json?v=2`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
   if(g!==gen)return;const t={l:new Track('l',m.l,m.n,m.gop,3),h:new Track('h',m.h,m.n,m.gop,1)};
@@ -85,7 +85,7 @@ function tick(now){if(dead)return;const dt=Math.min(60,now-last)/16.7;last=now;
   if(intro){const ready=T&&T.l.pic.size>0&&T.l.got>0;if(ready)tl||=now;
     if(scrollY>10)intro=false;else if(ready&&(T.h.got>4||now-tl>1800)){t0||=now;const u=Math.min(1,(now-t0)/4600);goal=INTRO*(1-Math.pow(1-u,2.2));cur=goal;dirty=true;if(u===1)intro=false}else goal=cur=0}
   /* once the thumb is still, rest on one whole picture so it is as sharp as it gets */
-  else if(inn===null&&!jump&&now-moved>140)goal=Math.round(goal*PER)/PER;
+  else if(inn===null&&!jump&&now-moved>140)goal=goal>457?Math.round(goal):Math.round(goal*PER)/PER;
   const was=cur,d=goal-cur;if(Math.abs(d)>.01){cur+=d*(1-Math.pow(.80,dt));dirty=true;if(Math.abs(d)>.3)dir=Math.sign(d)}else if(cur!==goal){cur=goal;dirty=true}
   speed=Math.abs(cur-was)*PER/Math.max(dt,.3);
   if(dirty){dirty=false;if(T){const x=Math.min(LAST,cur*PER);T.l.near(x,dir,true);if(T)T.h.near(x,dir,speed<5);if(T&&W&&!dead)paint(x,dt)}if(!dead)words(cur)}

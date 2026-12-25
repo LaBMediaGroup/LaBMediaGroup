@@ -10,7 +10,7 @@ header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:ce
 header a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;font-weight:750}header .end{margin-left:auto;font-weight:600}
 .night header{color:var(--paper)}
 #stage{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden}
-#view{width:100%;height:100%;display:block;background:url(/3d/hub/still/p048.webp) center/cover}
+#view{width:100%;height:100%;display:block;background:url(/3d/hub/still/p048.webp?v=2) center/cover}
 #stage i{position:absolute;inset:0;opacity:0;pointer-events:none}
 #shade{background:linear-gradient(0deg,#10140ce0,#10140c9c 24%,transparent 52%)}#paper{background:var(--paper)}
 #track{position:relative}
