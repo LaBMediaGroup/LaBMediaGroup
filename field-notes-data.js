@@ -70,12 +70,12 @@
     {
       id: 'lab-films-trail-dead',
       url: 'portfolio.html#horror',
-      title: 'Trail Dead (2025) : Horror Film Roulette Winner',
+      title: 'Trail-Dead (2025), Horror Film Roulette Winner',
       tags: 'trail dead horror film roulette winner best editing 2025 bobby al al sr dad 2 days 3 person crew deadline slasher who shot who edited watch video player youtube',
-      note: 'Production notes for Trail Dead (2025).',
-      answer: 'Trail Dead (2025) won Best Editing at Horror Film Roulette 2025. Al spun the roulette wheel at the kickoff event drawing the constraints. The entire crew was just three people: Bobby, Al, and Al’s dad (Al Sr.). They co-directed, co-wrote, and both acted. Shot in 2 days and edited by Al in 2 days straight through to the deadline. Bobby calls the win ironic: "the award went to the thing we had the least time for."\n\nWatch Trail Dead on YouTube:\nhttps://www.youtube.com/watch?v=rtEs8chuDlM',
+      note: 'Production notes for Trail-Dead (2025).',
+      answer: 'Trail-Dead (2025) won Best Editing at Horror Film Roulette 2025. Al spun the roulette wheel at the kickoff event drawing the constraints. The entire crew was just three people: Bobby, Al, and Al’s dad (Al Sr.). They co-directed, co-wrote, and both acted. Shot in 2 days and edited by Al in 2 days straight through to the deadline. Bobby calls the win ironic: "the award went to the thing we had the least time for."\n\nWatch Trail-Dead on YouTube:\nhttps://www.youtube.com/watch?v=rtEs8chuDlM',
       sources: [
-        { title: 'Trail Dead : The Reel', url: 'portfolio.html#horror', note: 'Film breakdown & BTS' },
+        { title: 'Trail-Dead on the reel', url: 'portfolio.html#horror', note: 'Film breakdown & BTS' },
         { title: 'Watch on YouTube', url: 'https://www.youtube.com/watch?v=rtEs8chuDlM', note: 'YouTube video' }
       ]
     },

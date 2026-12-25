@@ -683,7 +683,7 @@ test('each film has a vertical stop and playback returns to it after rotation', 
     await page.route('**/world.js*',route=>route.abort());
     await page.goto(baseURL+'/field.html#films');
     await page.waitForSelector('#loader.done',{state:'attached'});
-    const titles=['Gone','Scattered','Trail Dead','Lookout','It’s a Boy','MOZ Interiors','Anthony Brass'];
+    const titles=['Gone','Scattered','Trail-Dead','Lookout','It’s a Boy','MOZ Interiors','Anthony Brass'];
     const marks=page.locator('#films,.film-stop');
     assert.equal(await marks.count(),titles.length);
     for(let i=0;i<titles.length;i++){
@@ -704,7 +704,7 @@ test('each film has a vertical stop and playback returns to it after rotation', 
       Math.abs(document.querySelector('[data-film="lookout"]').getBoundingClientRect().top)<2);
     assert.equal(await page.locator('#filmTitle').textContent(),'Lookout');
     await page.keyboard.press('ArrowLeft');
-    await page.waitForFunction(()=>document.querySelector('#filmTitle').textContent==='Trail Dead');
+    await page.waitForFunction(()=>document.querySelector('#filmTitle').textContent==='Trail-Dead');
   } finally {await page.close();}
 });
 

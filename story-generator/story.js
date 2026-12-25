@@ -123,7 +123,7 @@ function openLegacy(){if(!location.hash.startsWith('#b='))return false;
  const parts=location.hash.slice(3).split('.'),found={};
  for(let i=0;i<fields.length;i++){const [k,,pool]=fields[i],arr=data[pool]||[],part=parts[i];
  if(!part)continue;const lines=arr.map(entryText);if(k==='place'&&found.concept){const setting=conceptSetting(found.concept);if(setting)lines.push(setting)}
- let match=lines.find(x=>hashText(x)===part);
+ let match=lines.find(x=>hashText(x)===part)||(typeof rewordedIdeas!=='undefined'&&lines.includes(rewordedIdeas[part])?rewordedIdeas[part]:undefined);
  if(!match&&part.startsWith('~')&&part.length<=2400){const words=new Map();for(const line of lines)for(const word of line.split(/\s+/))words.set(hashText(word),word);const tokens=part.slice(1).split('-').map(x=>words.get(x));if(tokens.every(Boolean))match=tokens.join(' ')}
  if(match)found[k]=match}
  if(!found.concept){status('This legacy link could not be opened. Your work is unchanged.',true);return false}

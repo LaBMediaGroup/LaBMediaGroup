@@ -32,7 +32,7 @@
       line: 'One building. No way out.', cred: [['Festival', 'Horror Film Roulette XIII'], ['Premiere', 'Senate Theater, Detroit']], links: [['Behind the film ↗', '/portfolio.html']] },
     { type: 'Film', id: 'scattered', title: 'Scattered', year: '2026', img: '/assets/scattered-still.webp', vid: '/pond/film-clips/scattered.mp4', full: '/videos/scattered-48hfp-2026.mp4', w: '#2a1d14', tag: '48 hours',
       line: 'Shot and cut in a weekend. Uploaded with six minutes left.', cred: [['Festival', 'Detroit 48HFP 2026'], ['Awards', 'Best Use of Character · 3rd Best Film']], links: [['Watch ↗', 'https://www.youtube.com/watch?v=bwmKomu0xPo']] },
-    { type: 'Film', id: 'trail', title: 'Trail Dead', year: '2025', img: '/assets/trail.webp', vid: '/pond/film-clips/trail.mp4', full: '/pond/film-full/trail.mp4', w: '#14231a', tag: 'Horror',
+    { type: 'Film', id: 'trail', title: 'Trail-Dead', year: '2025', img: '/assets/trail.webp', vid: '/pond/film-clips/trail.mp4', full: '/pond/film-full/trail.mp4', w: '#14231a', tag: 'Horror',
       line: 'A bike ride, and a camera that seems to be haunted.', cred: [['Festival', 'Horror Film Roulette 2025'], ['Award', 'Best Editing']], links: [['Watch ↗', 'https://www.youtube.com/watch?v=rtEs8chuDlM']] },
     { type: 'Film', id: 'lookout', title: 'Lookout', year: '2025', img: '/assets/lookout.webp', vid: '/pond/film-clips/lookout.mp4', full: '/pond/film-full/lookout.mp4', w: '#2b2218', tag: 'Comedy',
       line: 'Joining the gym was easy. Cancelling is another story.', cred: [['Festival', 'The Comedy Roll 2025'], ['Result', 'Top 25']], links: [['Watch ↗', 'https://www.youtube.com/watch?v=G0zfFWwQuZA']] },

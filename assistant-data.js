@@ -40,7 +40,7 @@ var LAB_ASSISTANT_KNOWLEDGE = {
       tags:'music video band rehearsal live performance detroit video watch youtube player',
       summary:'A live-session music video built around raw rehearsal energy and minimal interference.',
       videoUrl:'https://www.youtube.com/watch?v=ZXYtZmIRiRI' },
-    { title:'Trail Dead', url:'portfolio.html#horror', year:'2025', filmed:'September 20–29, 2025', kind:'Short film · Horror',
+    { title:'Trail-Dead', url:'portfolio.html#horror', year:'2025', filmed:'September 20–29, 2025', kind:'Short film · Horror',
       tags:'horror timed competition horror film roulette award editing 51 days video watch youtube player',
       summary:'A timed-competition horror short built largely in the cut; it won Best Editing at Horror Film Roulette 2025.',
       videoUrl:'https://www.youtube.com/watch?v=rtEs8chuDlM' },

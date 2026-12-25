@@ -60,7 +60,7 @@ window.LAB_WORK = {
   {
    "type": "Film",
    "id": "trail",
-   "title": "Trail Dead",
+   "title": "Trail-Dead",
    "year": "2025",
    "img": "/assets/trail.webp",
    "vid": "/pond/film-clips/trail.mp4",
