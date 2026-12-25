@@ -1,103 +1,167 @@
-/* The reload shutter, for every page on labmedia.work.
+/* The reload beaker, for every page on labmedia.work.
    Each page has one line after its <title> that loads this file only when the page is being reloaded, so ordinary visits never fetch it.
-   The page you had is a frame of film with the page's name on it. It winds on by one, then the shutter opens on the fresh page.
-   Reduce Motion: the frame holds still and fades. A tap or a key opens it early. Nothing here loops. */
+   It is the beaker from the first-visit opening, whole from the first frame: a small knock, the liquid swings, and you go through the glass into the page.
+   Long wait: the liquid settles, and only moves again when more of the page has really arrived. Nothing here loops.
+   Reduce Motion: the beaker holds still and fades. A tap or a key opens it early. */
 (() => {
   'use strict';
   const me = document.currentScript, root = document.documentElement;
   if (window.top !== window || !Element.prototype.animate || !root.attachShadow) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hold = me.hasAttribute('data-hold');           // the home page says when it is ready
-  let no = 1;
-  try { no = +sessionStorage.getItem('lab.frameNo') || 1; sessionStorage.setItem('lab.frameNo', no + 1); } catch {}
+  const SLOSH = calm ? 480 : 500, DIVE = calm ? 260 : 330;
+
+  // The logo's own drawing, in its 1165 x 498 space. The liquid is the same as in beaker-water.js, which is a module and would arrive too late here.
+  const GLASS = 'M567.5 81V173L428 402C406 446 420 471 463 471H777C825 471 840 445 814 401L675.5 173V81';
+  const RIM = 'M548 24H693C733 24 733 80.5 693 80.5H548C506 80.5 506 24 548 24Z', TICKS = 'M568 109H601M568 137H593M568 165H605';
+  const water = { surge: 0, velocity: 0, front: 0, wall: 0 };
+  function step(time) {
+    for (let left = time; left > 0; left -= 1 / 120) {
+      const dt = Math.min(left, 1 / 120);
+      water.velocity += (-72 * water.surge - 7.8 * water.velocity) * dt;
+      water.surge += water.velocity * dt;
+      water.front += (water.surge - water.front) * (1 - Math.exp(-dt / .078));
+      water.wall += (water.front - water.wall) * (1 - Math.exp(-dt / .102));
+    }
+  }
+  function surface() {
+    const body = Math.tanh(water.surge), wall = Math.tanh(water.wall), lead = Math.tanh(2.4 * (water.surge - water.front)), trail = Math.tanh(3.2 * (water.front - water.wall));
+    const push = Math.max(0, body), up = Math.max(0, wall), back = Math.max(0, -body);
+    const ld = 25 * push - 29 * back, rd = -35 * up + 21 * Math.max(0, -wall), rx = 691 + rd * 87 / 144;
+    const sx = 569 + 39 * push - 9 * back, sy = 307 + 19 * push - 40 * back - 13 * lead, cx = 546 + 11 * push + 3 * back, cy = 310 + ld - 19 * back;
+    const ty = 36 * (sy - cy) / (sx - cx), hx = 638 + 14 * push - 24 * back, hy = 231 - 28 * up + 51 * back;
+    const q1x = (sx + 36 + hx) / 2, q1y = (sy + ty + hy) / 2, q2x = (hx + rx) / 2, q2y = (hy + 260 + rd) / 2, dx = 19 * trail, dy = -23 * trail;
+    const ax = (sx + 18 + q1x) / 2 + dx, ay = (sy + ty / 2 + q1y) / 2 + dy, bx = (q1x + q2x) / 2 + dx, by = (q1y + q2y) / 2 + dy;
+    return `M590 439H472Q438 439 460 403L${524 - ld * 64 / 105} ${298 + ld}Q${cx} ${cy} ${sx} ${sy}C${sx + 18} ${sy + ty / 2} ${ax} ${ay} ${(ax + bx) / 2} ${(ay + by) / 2}C${bx} ${by} ${q2x} ${q2y} ${rx} ${260 + rd}L778 404Q798 440 766 440L646 439H590`;
+  }
 
   const host = document.createElement('lab-shutter');
   host.setAttribute('aria-hidden', 'true');
   host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483646;display:block;overflow:hidden;touch-action:none;cursor:default';
-  const line = n => `<div class="line"><span>LAB MEDIA</span><span class="no">${n}</span></div>`;
-  const ticks = Array.from({ length: 10 }, (_, i) => `<i${i % 3 ? '' : ' class="maj"'}></i>`).join('');
   host.attachShadow({ mode: 'open' }).innerHTML = `<style>
 @media print{:host{display:none!important}}
-.dark,.gate{position:absolute}
-.dark{inset:0;background:#0b0a09;will-change:transform,opacity}
-/* same place as the finder frame on the home page */
-.gate{--w:min(76vw,540px);left:calc(50% - var(--w)/2);width:var(--w);height:min(calc(var(--w)*.8),50%);top:47%;transform:translateY(-50%)}
-.film{position:absolute;inset:0;overflow:hidden;border-radius:4px}
-.strip{position:absolute;left:0;right:0;top:-100%;height:200%;will-change:transform}
-.new,.old{position:absolute;left:0;right:0;height:50%}
-.new{top:0;background:#1b1410}.old{top:50%;background:#e8e3d8;color:#14120e}
-.name{position:absolute;inset:0 26px 22px;display:grid;place-items:center;text-align:center;font:italic 400 clamp(34px,min(11vw,9vh),76px)/1 Newsreader,"Instrument Serif",Instrument,Georgia,serif;letter-spacing:-.03em}
-.name.hi{font-size:calc(var(--w)*.4);letter-spacing:-.06em}
-.line{position:absolute;left:0;right:0;bottom:0;height:22px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;background:#0d0a08;color:#eda13c;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em}
-.no::before{content:"";display:inline-block;margin-right:5px;border-left:6px solid;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
-.perf{position:absolute;top:0;width:20px;height:100%}.perf.r{right:0}
-.mark{position:absolute;width:24px;height:24px;border:2px solid #ffd23a}
-.a{left:1px;top:1px;border-right:0;border-bottom:0}.b{right:1px;top:1px;border-left:0;border-bottom:0}.c{left:1px;bottom:1px;border-right:0;border-top:0}.d{right:1px;bottom:1px;border-left:0;border-top:0}
-.ev{position:absolute;left:50%;top:calc(100% + 26px);width:min(180px,46vw);transform:translateX(-50%);opacity:0}
-.t{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:14px}
-.t i{width:1px;height:5px;background:rgba(239,233,222,.4)}.t i.maj{height:10px;background:rgba(239,233,222,.8)}
-.t b{position:absolute;bottom:0;left:0;width:2px;height:14px;margin-left:-1px;background:#ffd23a;transition:left .16s linear}
-.n{display:flex;justify-content:space-between;margin:5px -8px 0;font:10px/1 ui-monospace,Menlo,monospace;color:#efe9de}.n span{width:16px;text-align:center;opacity:.7}
-</style><div class="dark"><div class="gate"><div class="film"><div class="strip"><div class="new">${line(no + 1)}</div><div class="old"><div class="name"></div>${line(no)}</div>${['', ' r'].map(c => `<svg class="perf${c}" width="20" height="100%"><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h20v20H0z" fill="#0d0a08"/><rect x="5" y="4" width="10" height="12" rx="2.5" fill="#d9d0bb"/></pattern></defs><rect width="20" height="100%" fill="url(#p)"/></svg>`).join('')}</div></div><div class="ev"><div class="t">${ticks}<b></b></div><div class="n"><span>-3</span><span>-2</span><span>-1</span><span>0</span></div></div></div></div><div class="gate"><i class="mark a"></i><i class="mark b"></i><i class="mark c"></i><i class="mark d"></i></div>`;
+.dive,.dark,.plug,.beaker,.beaker svg,.cell,canvas{position:absolute}
+.dive{inset:0;will-change:transform}
+.dark{left:0;top:0;fill:#101311}
+.plug{background:#101311;will-change:opacity}
+.beaker{will-change:transform,opacity}
+.beaker svg{inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.cell{overflow:hidden}
+canvas{left:0;top:0;transform-origin:0 0;will-change:transform}
+</style><div class="dive"><svg class="dark"><path fill-rule="evenodd"/></svg><div class="plug"></div><div class="beaker"><svg viewBox="407 4 430 480"><path stroke-width="20.5" d="${GLASS}${RIM}"/><path stroke-width="14" d="${TICKS}"/></svg><div class="cell"><canvas></canvas></div></div></div>`;
   const $ = s => host.shadowRoot.querySelector(s);
-  const name = $('.name');
-  name.textContent = me.dataset.name || 'hi.';
-  name.classList.toggle('hi', name.textContent === 'hi.');
+  const dive = $('.dive'), beaker = $('.beaker'), cell = $('.cell'), strip = $('canvas');
   root.append(host);
 
-  let opening = null, opensAt = 0, ready = false, t0 = 0, p = 0;
-  const set = v => { p = Math.max(p, Math.min(1, v)); $('.t b').style.left = p * 100 + '%'; };
-  const gone = () => { removeEventListener('keydown', skip, true); host.remove(); };
+  // The beaker sits in the middle. PX,PY is the point in the body of the glass that you go through.
+  const CX = 622, CY = 244, PX = 622, PY = 350, CELL = [422, 168, 384, 290];
+  let W, H, s;
+  const box = (e, x, y, w, h) => { e.style.cssText += `;left:${x}px;top:${y}px;width:${w}px;height:${h}px`; };
+  function place() {
+    W = innerWidth; H = innerHeight; s = Math.min(W * .58 / 430, H * .42 / 468, .8);
+    const X = x => W / 2 + (x - CX) * s, Y = y => H / 2 + (y - CY) * s, drop = (PY - CY) * s;
+    const dark = $('.dark');
+    box(dark, 0, 0, W, H + drop + 2);
+    dark.firstChild.setAttribute('d', `M${(CX - W / 2 / s) - 9} ${(CY - H / 2 / s) - 9}h${W / s + 18}v${(H + drop) / s + 22}h${-W / s - 18}z${GLASS}Z`);
+    dark.firstChild.setAttribute('transform', `translate(${X(0)} ${Y(0)}) scale(${s})`);
+    box($('.plug'), X(405), Y(70), 432 * s, 412 * s);
+    box(beaker, X(407), Y(4), 430 * s, 480 * s);
+    beaker.style.transformOrigin = '50% 97%';
+    box(cell, (CELL[0] - 407) * s, (CELL[1] - 4) * s, CELL[2] * s, CELL[3] * s);
+    dive.style.transformOrigin = `${X(PX)}px ${Y(PY)}px`;
+  }
+  place();
 
-  // One frame on: a beat to see what you had, the wind, and it seats.
-  const BEAT = calm ? 0 : 120, WIND = calm ? 480 : 400, SEAT = 50;
-  const wind = $('.strip').animate(
-    calm ? [{ opacity: 1 }, { opacity: 1 }] : [{ transform: 'translateY(0)' }, { transform: 'translateY(50%)' }],
-    { duration: WIND, delay: BEAT, fill: 'both', easing: 'cubic-bezier(.5,0,.15,1)' });
-  // Only a real wait brings out the light meter, and only where there is something true for it to show.
-  if (hold) $('.ev').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 900, fill: 'both' });
+  // The first swing is drawn ahead as a strip of frames and played by the compositor, so it keeps moving while a 3D page is busy starting up.
+  const ratio = Math.min(2, 1.15 / s), N = calm ? 1 : 36, COLS = 6;
+  const cw = Math.ceil(CELL[2] * s * ratio), ch = Math.ceil(CELL[3] * s * ratio), ink = strip.getContext('2d');
+  function draw(col, row) {
+    ink.setTransform(1, 0, 0, 1, 0, 0);
+    ink.clearRect(col * cw, row * ch, cw, ch);
+    ink.setTransform(s * ratio, 0, 0, s * ratio, col * cw - CELL[0] * s * ratio, row * ch - CELL[1] * s * ratio);
+    ink.lineWidth = 20; ink.lineCap = ink.lineJoin = 'round'; ink.strokeStyle = '#fff';
+    ink.stroke(new Path2D(surface()));
+  }
+  strip.width = cw * Math.min(N, COLS); strip.height = ch * Math.ceil(N / COLS);
+  strip.style.width = strip.width / ratio + 'px';
+  const frames = [];
+  for (let i = 0; i < N; i++) {
+    if (i === 1) water.velocity = 16;
+    if (i) step(1 / 60);
+    draw(i % COLS, i / COLS | 0);
+    const transform = `translate(${-(i % COLS) * cw / ratio}px,${-(i / COLS | 0) * ch / ratio}px)`;
+    frames.push({ transform, offset: i / N }, { transform, offset: (i + 1) / N });
+  }
+  const clock = calm ? null : strip.animate(frames, { duration: N * 1000 / 60, fill: 'both' });
+  if (!calm) beaker.animate(
+    [0, -7, -4.2, 2.6, 1.4, -.7, 0].map(a => ({ transform: `rotate(${a}deg)`, easing: 'ease-in-out' })), { duration: SLOSH - 20, fill: 'both' });
 
-  // The opening is booked ahead with a delay, so the browser runs it on time even while a 3D page is busy starting up.
-  function open(wait) {
+  let opening = null, opensAt = 0, ready = false, t0 = 0;
+  const began = performance.now();
+  const gone = () => { removeEventListener('keydown', skip, true); removeEventListener('resize', place); host.remove(); };
+
+  // A real wait: carry the same water on from its last drawn frame, and nudge it when something arrives.
+  let live = 0, amount = 0, nudged = 0, progress = 0, told = 0;
+  const wait = calm ? 0 : setTimeout(() => {
+    if (opening) return;
+    clock.cancel(); draw(0, 0); live = nudged = performance.now();
+    const flow = now => {
+      if (opening && now > opensAt) return;
+      const n = document.getElementsByTagName('*').length;
+      if (now - nudged > 520 && (n > amount + 12 || progress > told + .03)) { water.velocity += 6; nudged = now; amount = n; told = progress; }
+      step(Math.min(.05, Math.max(0, (now - live) / 1000))); live = now;
+      draw(0, 0);
+      requestAnimationFrame(flow);
+    };
+    requestAnimationFrame(flow);
+  }, N * 1000 / 60);
+
+  // The way through is booked ahead with a delay, so the browser runs it on time even while the page is busy.
+  function open(delay) {
     if (opening) opening.forEach(a => a.cancel());
-    const o = { duration: calm ? 260 : 240, delay: wait, fill: 'both', easing: calm ? 'linear' : 'cubic-bezier(.45,0,.6,1)' };
-    opening = [
-      $('.dark').animate(calm ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'none' }, { transform: 'translateY(100%)' }], o),
-      host.shadowRoot.lastElementChild.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], o)];
-    opensAt = performance.now() + wait;
+    const o = { duration: DIVE, delay, fill: 'both' };
+    if (calm) opening = [host.animate([{ opacity: 1 }, { opacity: 0 }], o)];
+    else {
+      // How far in until the glass is wider than the window.
+      const zoom = 1.06 * Math.max((W / 2 + .609 * H / 2) / (161.8 - 10), H / 2 / (461 - PY)) / s, rise = -(PY - CY) * s;
+      const way = Array.from({ length: 13 }, (_, i) => {
+        const t = i / 12, e = t * t * (2.2 - 1.2 * t);
+        return { transform: `translate(0,${rise * Math.min(1, t * 1.6)}px) scale(${Math.pow(zoom, e)})` };
+      });
+      opening = [
+        dive.animate(way, o),
+        $('.plug').animate([{ opacity: 1 }, { opacity: 0, offset: .34 }, { opacity: 0 }], o),
+        beaker.animate([{ opacity: 1 }, { opacity: 1, offset: .42 }, { opacity: 0, offset: .82 }, { opacity: 0 }], o)];
+    }
+    opensAt = performance.now() + delay;
     const mine = opening;
-    opening[1].finished.then(gone, () => {});
+    opening[0].finished.then(gone, () => {});
     setTimeout(() => {
       if (mine !== opening) return;
       host.style.pointerEvents = 'none';
       try { api.onopen && api.onopen(); } catch {}
-    }, wait);
-    setTimeout(() => { if (mine === opening) gone(); }, wait + 700);
+    }, delay);
+    setTimeout(() => { if (mine === opening) gone(); }, delay + DIVE + 460);
   }
   function skip() { if (!opening || performance.now() < opensAt) open(0); }
   const api = window.labShutter = {
     onopen: null,
-    progress: set,
+    progress(v) { progress = Math.max(progress, Math.min(1, v)); },
     ready() {
       if (ready) return;
-      ready = true; set(1);
-      if (!opening) open(Math.max(0, BEAT + WIND + SEAT - (wind.currentTime || 0)));
+      ready = true;
+      if (!opening) open(Math.max(0, SLOSH - (clock ? clock.currentTime || (live ? SLOSH : 0) : performance.now() - began)));
     },
   };
   host.addEventListener('pointerdown', skip);
   addEventListener('keydown', skip, true);
+  addEventListener('resize', place);
 
-  let size = 0; try { size = +sessionStorage.getItem('lab.pageSize') || 0; } catch {}
   const watch = now => {
     if (opening) return;
     t0 ||= now;
     const body = document.body, loading = document.readyState === 'loading';
-    if (hold) {
-      // How much of the page's main script has streamed in, against its length last time.
-      const s = body && document.scripts[document.scripts.length - 1];
-      let n = 0; if (s && !s.src) for (const c of s.childNodes) n += c.length || 0;
-      if (loading) set(body ? .15 + .45 * (size ? Math.min(1, n / size) : 0) : 0);
-    } else if (!loading || (now - t0 > 1200 && body && body.scrollHeight > innerHeight / 2) || now - t0 > 4000) { api.ready(); return; }
+    if (!hold && (!loading || (now - t0 > 1200 && body && body.scrollHeight > innerHeight / 2) || now - t0 > 4000)) { api.ready(); return; }
     requestAnimationFrame(watch);
   };
   requestAnimationFrame(watch);
