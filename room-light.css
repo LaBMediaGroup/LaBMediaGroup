@@ -8,7 +8,7 @@ header{height:58px;border-bottom:1px solid var(--ink)}
 a{color:inherit;text-underline-offset:.2em}
 .brand{display:flex;align-items:center;gap:6px;font:26px/1 LabCondensed,sans-serif;text-decoration:none}
 .brand img{object-fit:contain;filter:brightness(0)}
-header>a:last-child,footer a{display:inline-flex;align-items:center;min-height:44px}
+header>.brand{margin-right:auto}header>a:not(.brand),footer a{display:inline-flex;align-items:center;min-height:44px}
 h1,h2,p,figure{margin:0}
 .intro{align-items:end;padding:26px 0 12px;border-bottom:3px solid var(--ink)}
 h1{font:clamp(64px,10vw,132px)/.85 LabCondensed,sans-serif}

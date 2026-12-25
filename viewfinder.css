@@ -14,7 +14,7 @@ dialog{max-height:min(88dvh,680px);width:min(530px,calc(100vw - 22px));padding:1
 @media(max-width:340px){.aimbar{flex-wrap:wrap}.meter h2{font-size:53px}.mark{gap:5px}.shoot-key{max-width:49%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
-.command{display:block}.command nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.command{display:block}.command nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.say-key{display:flex;align-items:center;white-space:nowrap;text-decoration:none}
 .shot-ab{position:absolute;z-index:3;right:18px;bottom:75px;display:flex;flex-wrap:wrap;justify-content:end;gap:4px;max-width:54%;text-align:right}
 .shot-ab button{min-height:44px;min-width:44px;padding:0 8px;border:1px solid #d5bb736f;background:#111b20eb;color:#ffdf84;border-radius:3px;font-size:13px;font-weight:650}
 .shot-ab button[aria-pressed=true]{background:#ffdb78;color:#222013}
