@@ -1,43 +1,33 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3D Work | LaB Media</title>
-<script>/* A reload plays the shutter; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=2" data-name="3D Work"><\/script>')</script><meta name="description" content="Stand inside a newsroom built in Blender by Bobby Baldwin, look around, and tune the video wall to a cabin, a recording studio and more 3D work.">
-<meta name="theme-color" content="#101213"><link rel="canonical" href="https://labmedia.work/3d/">
-<meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="Stand inside a newsroom built in Blender, then tune the video wall to more 3D work."><meta property="og:image" content="https://labmedia.work/a/3d/news-floor.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/edition/beaker-arrival.svg"><link rel="preload" as="image" href="/a/3d/news-floor.webp">
-<link rel="stylesheet" href="style.css?v=7">
-<script type="importmap">{"imports":{"three":"/studio/vendor/three/three.module.js","three/addons/":"/studio/vendor/three/addons/"}}</script>
-<script type="module" src="room.js?v=5"></script><script defer src="page.js?v=6"></script>
-<noscript><style>.hud,.look,#spin-view,.play,#scene,.skip{display:none!important}</style></noscript></head>
+<script>/* A reload plays the first-visit opening; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=4"><\/script>')</script>
+<meta name="description" content="One little world made from LaB Media's own 3D models. Scroll to look around.">
+<link rel="canonical" href="https://labmedia.work/3d/">
+<meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="One little world made from our own 3D models. Scroll to look around."><meta property="og:image" content="https://labmedia.work/3d/hub/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a5d8e3">
+<link rel="icon" href="/edition/beaker-arrival.svg">
+<link rel="stylesheet" href="/3d/hub/hub.css?v=1">
+</head>
 <body>
-<a class="skip" href="#channels">Skip to the channels</a>
-<header class="bar"><a href="/" aria-label="Back to the viewfinder"><svg viewBox="0 0 14 12" width="15" height="13" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Viewfinder</a><a class="mark workshop-link" href="/3d/workshop/" aria-label="Open the 3D Workshop">3D<span>/</span>Workshop <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/#say-hi">Say hi</a></header>
-<main id="top">
-<section class="set" id="set" aria-label="Ballcap News newsroom, a 3D set you can look around">
- <img class="poster" id="poster" src="/a/3d/news-floor.webp" width="1320" height="743" alt="The Ballcap News newsroom, rendered in Blender: rows of desks with live monitors, ring lights overhead and a six-screen video wall" fetchpriority="high">
- <canvas id="scene" tabindex="0" aria-label="3D newsroom. Drag or use the arrow keys to look around. Choose a channel below to go to a screen."></canvas>
- <div class="shade" aria-hidden="true"></div>
- <div class="intro" id="intro"><h1>3D Work.</h1><p>This newsroom was modeled and lit in Blender. Look around, pick a channel, or open the Workshop to explore models and animation.</p></div>
- <p class="load" id="load" role="status"></p>
- <div class="hud" id="hud">
-  <div class="card" id="card" hidden><div><h2 id="card-name"></h2><p id="card-copy"></p></div><div class="card-acts" id="card-acts"></div></div>
-  <div class="look" role="group" aria-label="Places to stand" id="spots"></div>
-  <div class="channels" id="channels" role="group" aria-label="Video wall channels" tabindex="-1"></div>
- </div>
-</section>
-
-<section class="props" id="props" aria-labelledby="props-title">
- <div class="props-stage" id="spin" tabindex="0" role="slider" aria-label="Turn the Deck90" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 degrees"><img id="spin-pic" src="/a/3d/spin/deck90/s-00.webp" srcset="/a/3d/spin/deck90/s-00.webp 720w, /a/3d/spin/deck90/l-00.webp 1280w" sizes="(max-width:900px) 100vw, 1280px" alt="The LaB Deck90, a cream cassette recorder with a tape behind a clear door" width="1280" height="960" loading="lazy"><canvas id="spin-view" width="1280" height="960" aria-hidden="true"></canvas></div>
- <div class="props-words"><h2 id="props-title">The Props.</h2><p id="spin-copy">A LaB cassette recorder, with a tape in it. Drag to turn it.</p><div class="look" role="group" aria-label="Choose a prop" id="spin-pick"><button type="button" data-prop="deck90" aria-pressed="true">Deck90</button><button type="button" data-prop="can" aria-pressed="false">Trash can</button><button type="button" data-prop="jerry" aria-pressed="false">Jerry can</button></div></div>
-</section>
-
-<section class="small" id="more" aria-label="More 3D work">
- <figure id="cabin"><div class="pic"><video data-src="/a/3d/cabin-dolly.mp4" poster="/a/3d/cabin-room.webp" muted playsinline preload="none" width="768" height="432" aria-label="Slow push into a firelit log cabin"></video><button class="play" type="button" aria-label="Play the cabin shot"></button></div><figcaption><b>The Cabin</b> Lit by a lantern and a fire.</figcaption></figure>
- <figure id="splitbone"><div class="pic"><video data-src="/a/3d/splitbone-room.mp4" poster="/a/3d/splitbone-room.webp" muted playsinline preload="none" width="960" height="640" aria-label="Camera pass through a wood-lined recording studio"></video><button class="play" type="button" aria-label="Play the Splitbone shot"></button></div><figcaption><b>Splitbone</b> A recording studio, for a site concept.</figcaption></figure>
- <figure id="lighting"><div class="pic compare" id="compare"><img src="/a/3d/house-night.webp" alt="A 1980s ranch house at night" width="1200" height="675" loading="lazy"><img class="day" src="/a/3d/house-day.webp" alt="The same house in daylight" width="1200" height="675" loading="lazy"><input type="range" id="sun" min="0" max="100" value="50" aria-label="Slide from night to day"></div><figcaption><b>Day and night</b> Same house. Drag the sun.</figcaption></figure>
- <figure id="prop"><div class="pic"><img src="/a/3d/cassette.webp" alt="Close view of the LaB C60 cassette, showing its reels and screws" width="960" height="720" loading="lazy"></div><figcaption><b>LaB C60</b> A tape, down to the screws.</figcaption></figure>
-</section>
-<footer class="end"><p>Modeled, lit and filmed in Blender by Bobby Baldwin. Some textures and plants are CC0 from ambientCG and Poly Haven.</p><nav aria-label="Keep going"><a href="/3d/workshop/">Open the 3D Workshop</a><a href="#top">Back to the newsroom</a><a href="/3d/?view=stills">Use stills</a><a href="/light-loft/">Open Light Loft</a><a href="/#say-hi">Tell me about your project</a></nav></footer>
+<header><i id="sky"></i><a href="/"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8"/></svg>LaB Media</a><span>3D work</span><a class="end" href="/3d/workshop/">Workshop</a></header>
+<main>
+<div id="stage" aria-hidden="true"><canvas id="view"></canvas><i id="shade"></i><i id="paper"></i></div>
+<div id="track">
+<section data-a="0" data-b="58" data-still="048"><h1>A little world we&nbsp;built</h1><p>Every stop is one of our own 3D models. Scroll to look around.</p></section>
+<section data-a="84" data-b="134" data-at="112" data-still="112"><h2>Newsroom</h2><p>We built the whole Ballcap News set: desk, video wall, lights and cameras.</p></section>
+<section data-a="156" data-b="208" data-at="182" data-still="182"><h2>Camera jib</h2><p>We built it with its own rig, so it booms, swings and pans like the real thing.</p></section>
+<section data-a="230" data-b="294" data-at="262" data-still="262"><h2>Deck90</h2><p>A tape recorder we built down to the last screw.</p></section>
+<section data-a="316" data-b="390" data-at="380" data-still="384"><h2>Ranch house</h2><p>We built this 1980s house inside and out, so the roof comes off.</p></section>
+<section data-a="414" data-b="460" data-at="452" data-still="452"><h2>The cabin</h2><p>We built it log by log, around a fire.</p></section>
+<section data-a="480" data-b="507" data-at="497" data-still="497" class="shop"><h2>Workshop</h2><p>Go in and turn the models yourself.</p><a href="/3d/workshop/">Open the door<svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h11M7.5 1.2 12.4 6l-4.9 4.800"/></svg></a></section>
+</div>
+<nav id="step" aria-label="Stops"><button id="prev" aria-label="Previous stop"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.800"/></svg></button><span id="count" aria-live="polite">Start</span><button id="next" aria-label="Next stop"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h11M7.5 1.2 12.4 6l-4.9 4.800"/></svg></button></nav>
 </main>
+<footer id="end"><a class="door" href="/3d/workshop/">Step into the Workshop<svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h11M7.5 1.2 12.4 6l-4.9 4.800"/></svg></a><p>Spin the models, see the animation and look at how they were made.</p><nav aria-label="Keep going"><button id="again">Back to the island</button><a href="/light-loft/">Light Loft</a><a href="/#say-hi">Tell me about your project</a><a id="mode" href="?view=stills">Use stills</a></nav><small>Modeled, lit and rendered in Blender. Some textures and plants are CC0 from ambientCG and Poly Haven.</small></footer>
+<script src="/3d/hub/hub.js?v=1"></script>
+<noscript><link rel="stylesheet" href="/3d/hub/still.css"></noscript>
 </body></html>
