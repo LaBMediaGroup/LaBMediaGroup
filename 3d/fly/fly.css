@@ -49,3 +49,41 @@ h2{font-size:clamp(50px,13.600vw,72px);line-height:.94;letter-spacing:-.05em;fon
 @media(max-width:385px){#prev:not([hidden])+#next i{width:44px}}
 @media(max-width:345px){#prev:not([hidden])+#next i{display:none}#prev:not([hidden])+#next{padding-left:14px}}
 @media(max-width:410px){#prev:not([hidden])+#next b{font-size:16px}#prev:not([hidden])+#next{gap:8px;padding-right:12px}}
+/* Take the tour */
+#tour{position:fixed;z-index:7;display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 1.05em 0 .9em;border-radius:3em;background:var(--paper);color:var(--ink);font-weight:700;letter-spacing:-.02em;top:var(--ty,20vh);right:var(--tr,var(--g));transform:translateY(-100%)}
+#tour[hidden]{display:none}#tour svg{fill:currentColor;stroke:none;width:.95em;height:.95em}.flying #tour{visibility:hidden}
+.touring #tour{visibility:visible;top:calc(env(safe-area-inset-top) + 60px);right:var(--g);transform:none;padding:0 1.05em;background:#fff9efe6}
+@media(max-width:799px){#tiles b{font-size:clamp(19px,5.5vw,23px)}#tiles button:first-of-type b{font-size:clamp(24px,7vw,30px)}}
+@media(max-width:799px) and (max-height:600px){#tiles b{font-size:17px}}
+
+/* Dot: compact screens browse the same real storyboard as a scrollable wall. Each scene leads into the actual continuous move. */
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+[hidden]{display:none!important}
+#tiles .here small:before{content:none}
+#tiles .visited small,#tiles .here small{color:#fff9ef;background:#28232cd9;border-radius:4px;padding:.18em .4em}
+#tour,.touring #tour{top:calc(env(safe-area-inset-top) + 60px);right:var(--g);transform:none;background:#fff9efe6;color:var(--ink)}
+#stopPicker{position:fixed;z-index:7;top:calc(env(safe-area-inset-top) + 60px);left:var(--g);max-width:calc(100vw - var(--g) * 2 - 145px)}
+#stopPicker select{font:600 14px/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:44px;max-width:100%;color:var(--paper);background:#242028e8;border:1px solid #fff9ef60;border-radius:999px;padding:0 10px}
+#tourFinish{position:fixed;z-index:8;top:calc(env(safe-area-inset-top) + 116px);left:var(--g);right:var(--g);max-width:480px;background:var(--paper);color:var(--ink);padding:16px;border-radius:12px;box-shadow:0 8px 30px #0005}
+#tourFinish b{font-size:1.2em}#tourFinish p{font-size:15px;margin-top:4px}#tourFinish nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#tourFinish a,#tourFinish button{border:1px solid #26222b44;border-radius:6px;min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;font-weight:650}#tourFinish a{background:var(--ink);color:var(--paper)}
+@media(max-width:799px),(max-height:600px){
+ html:has(.wall.compact-wall){overflow:auto;overscroll-behavior:contain}
+ .compact-wall.wall #stage{visibility:hidden}.compact-wall.wall #track,.compact-wall.wall #end{display:none}
+ .compact-wall.wall header{background:#16141a;gap:10px;font-size:clamp(14px,3.6vw,18px);padding-bottom:8px}.compact-wall.wall header:before{display:none}
+ .compact-wall.wall #tour{top:calc(env(safe-area-inset-top) + 64px)}
+ .compact-wall.wall #tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:calc(env(safe-area-inset-top) + 120px) 5px calc(env(safe-area-inset-bottom) + 20px);position:relative}
+ .compact-wall.wall #tiles button{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:130px;aspect-ratio:1.12;overflow:hidden;background:linear-gradient(0deg,#0c0a0ef0,#0c0a0e55 45%,transparent 75%),var(--wall-img) var(--wall-focus,center)/cover no-repeat;padding:12px;justify-content:flex-end}
+ .compact-wall.wall #tiles button:first-child,.compact-wall.wall #tiles button:last-child{grid-column:1/-1;min-height:150px;aspect-ratio:2.2}
+ .compact-wall.wall #tiles button:last-child{background:linear-gradient(0deg,#0c0a0ed0,#0c0a0e3b 60%,transparent),var(--wall-img) var(--wall-focus,center)/cover;color:var(--paper)}
+ .compact-wall.wall #tiles b{font-size:clamp(19px,5.8vw,32px);overflow-wrap:anywhere;line-height:1.06;text-wrap:balance}.compact-wall.wall #tiles button:first-child b,.compact-wall.wall #tiles button:last-child b{font-size:clamp(24px,7vw,34px)}.compact-wall.wall #tiles small{display:block;font-size:12px;line-height:1.1;max-width:none}
+ .compact-wall:not(.wall) #tiles{display:none}
+ .compact-wall.wall:has(#tour[hidden]) #tiles{padding-top:calc(env(safe-area-inset-top) + 66px)}
+}
+@media(max-height:600px) and (min-width:600px){.compact-wall.wall #tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.compact-wall.wall #tiles button:first-child,.compact-wall.wall #tiles button:last-child{grid-column:span 2;min-height:130px;aspect-ratio:2.2}.compact-wall.wall #tiles b{font-size:21px}.compact-wall.wall #tiles button:first-child b,.compact-wall.wall #tiles button:last-child b{font-size:25px}}
+@media(max-width:345px){#tour,.touring #tour{font-size:13px;min-width:116px;padding-inline:12px}#stopPicker{max-width:calc(100vw - var(--g)*2 - 125px)}#stopPicker select{font-size:12px;max-width:100%}}
+@media(prefers-reduced-motion:reduce){#tourFinish{animation:none!important}.compact-wall.wall #tiles button{transition:none}}
+
+#previewLabel{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 110px);left:var(--g);padding:5px 9px;background:#201c25db;border-radius:4px;color:#fff9ef;font-size:12px;letter-spacing:.01em;pointer-events:none}#scaleNote{position:fixed;left:var(--g);right:var(--g);bottom:calc(var(--b) + 94px);max-width:460px;z-index:3;color:#fff9ef;background:#16141abf;padding:12px 14px;border-radius:8px;pointer-events:none}#scaleNote b{font-size:1.3em}#scaleNote p{font-size:14px;margin-top:4px}@media(max-height:480px){#previewLabel{top:calc(env(safe-area-inset-top) + 110px)}#scaleNote{max-width:45vw;bottom:80px}}
+
+@media(min-width:800px) and (min-height:601px){#tiles b{max-width:100%;overflow-wrap:anywhere;line-height:1.13}}
+#stopPicker select{height:44px;line-height:normal;-webkit-appearance:none;appearance:none;padding-right:28px;background:#242028e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff9ef' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center}

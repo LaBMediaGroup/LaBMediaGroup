@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3D Work | LaB Media</title>
 <script>/* A reload plays the first-visit opening; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=4"><\/script>')</script>
-<meta name="description" content="Fly through LaB Media's own 3D models: a newsroom, a ranch house, a cabin, a tape recorder and the Workshop.">
+<meta name="description" content="Fly through LaB Media's own 3D models: a newsroom, its cameras and desks, a ranch house, a cabin, tape recorders and the Workshop.">
 <link rel="canonical" href="https://labmedia.work/3d/">
 <meta property="og:title" content="3D Work · LaB Media"><meta property="og:description" content="Fly through our own 3D models, one scene into the next."><meta property="og:image" content="https://labmedia.work/3d/fly/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://labmedia.work/3d/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16141a">
 <link rel="icon" href="/edition/beaker-arrival.svg">
-<link rel="stylesheet" href="/3d/fly/fly.css?v=3">
+<link rel="stylesheet" href="/3d/fly/fly.css?v=5">
 <link rel="prefetch" href="/3d/workshop/">
 </head>
 <body class="wall">
@@ -18,8 +18,13 @@
 <main>
 <div id="stage" aria-hidden="true"><canvas id="view"></canvas><i id="shade"></i></div>
 <div id="track"></div>
+<button id="tour" type="button" aria-pressed="false" hidden></button>
+<div id="stopPicker" hidden><label for="sceneSelect" class="sr-only">Jump to a scene</label><select id="sceneSelect" aria-label="Jump to a scene"></select></div>
+<section id="tourFinish" hidden aria-label="Tour complete"><b>Tour complete.</b><p>Explore the models in the Workshop, or revisit a scene.</p><nav><a href="/3d/workshop/">Open Workshop</a><button id="tourMap" type="button">Back to Map</button></nav></section>
 <nav id="tiles" aria-label="Map of every piece"></nav>
 <div id="words"></div>
+<span id="previewLabel" hidden>Clay preview · materials pending</span>
+<section id="scaleNote" hidden><b>Three desks, one studio.</b><p>Pulling back shows the actual floor and camera rigs.</p></section>
 <nav id="bar" aria-label="Fly">
 <button id="map" aria-label="Open the map"><span id="mini"></span><b>Map</b></button>
 <button id="prev" aria-label="Previous scene"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8"/></svg></button>
@@ -29,5 +34,5 @@
 </main>
 <footer id="end"><nav aria-label="Keep going"><button id="again">Back to the map</button><a href="/light-loft/">Light Loft</a><a href="/#say-hi">Tell me about your project</a><a id="mode" href="?view=stills">Use stills</a></nav><small>Modeled, lit and rendered in Blender. Some textures and plants are CC0 from ambientCG and Poly Haven.</small></footer>
 <noscript><p id="nojs">This page needs JavaScript to fly. <a href="/3d/workshop/">Go to the Workshop</a> or <a href="/">back to LaB Media</a>.</p></noscript>
-<script src="/3d/fly/fly.js?v=3"></script>
+<script src="/3d/fly/fly.js?v=5"></script>
 </body></html>
