@@ -254,6 +254,7 @@ header,main,#bottom{min-width:0}
  #category .capability{font-size:.76em}
 }
 @media(max-width:350px){#category{gap:.45em}#category .capability{padding-left:.45em}}
+#clip-menu .scriber-exhibit{min-height:44px;padding:5px 10px;font-size:.86em;font-weight:750;border-radius:9px;white-space:nowrap;background:#241e29;color:#ffdf96;border:1px solid #241e29;text-align:center;scroll-snap-align:center}#clip-menu .scriber-exhibit:focus-visible{outline-offset:2px}@media(max-width:760px){#clip-menu .scriber-exhibit{flex:0 0 auto;min-width:140px;font-size:.86em;padding:0 12px}}
 </style>
 </head>
 <body data-work="0">
@@ -803,8 +804,9 @@ function place(){
  if(g===placed)return;placed=g;
  all('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
  const list=g?pieces.filter(p=>p[3]===g).map(p=>[p[1],works[p[0]].clips[p[1]]]):Object.entries(works[0].clips),menu=$('#clip-menu');
- menu.style.setProperty('--n',list.length);menu.setAttribute('aria-label',g?'Choose a piece in '+groups[g].type:'Select a LaBcoon animation');
- menu.replaceChildren(...list.map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.clip=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(live&&!busy)setClip(k)};return b}))
+ menu.style.setProperty('--n',list.length+(g===3?1:0));menu.setAttribute('aria-label',g?'Choose a piece in '+groups[g].type:'Select a LaBcoon animation');
+ menu.replaceChildren(...list.map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.clip=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(live&&!busy)setClip(k)};return b}));
+ if(g===3){const a=document.createElement('a');a.href='/3d/workshop/scriber/';a.className='scriber-exhibit';a.textContent='Scriber G·FLOW ↗';a.setAttribute('aria-label','Inspect Scriber G·FLOW pen');menu.prepend(a)}
 }
 // quick presses while a piece is still arriving: remember only the last one
 async function go(k){
