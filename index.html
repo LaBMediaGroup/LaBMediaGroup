@@ -1354,6 +1354,39 @@ body:has(.proj.case-ab.open) #pscrim{opacity:0!important}
 .dots button i{display:block}
 .dots button:focus-visible{outline:2px solid #ffd23a;border-radius:3px}
 
+/* ---- the unlisted tenth frame: Opal Dynamics, one step right of "say hi" ---- */
+.opal-tile{position:absolute;overflow:hidden;border-radius:8px;display:grid;place-items:center;opacity:0;background:#080a09 radial-gradient(75% 65% at 50% 50%,#26301f,#11150f 58%,#080a09)}
+.opal-tile img{display:block;width:79%;height:auto;filter:drop-shadow(0 0 5px #f1c86859) drop-shadow(0 0 22px #f1c86833)}
+.opal-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(#0000 0 2px,#0000002e 2px 4px);box-shadow:inset 0 0 70px #000c}
+.opal-static{position:fixed;z-index:2;pointer-events:none;opacity:0;background-size:192px 192px;image-rendering:pixelated;border-radius:8px 0 0 8px;-webkit-mask-image:linear-gradient(90deg,#000 25%,#0000);mask-image:linear-gradient(90deg,#000 25%,#0000)}
+.opal-door{position:fixed;z-index:14;left:50%;bottom:calc(120px + var(--sab));transform:translateX(-50%);min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#efe9de;color:#17150f;font:600 15px/1.2 var(--sans);white-space:nowrap}
+.opal-door:not(:focus-visible):not([data-revealed="true"]){width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+.opal-door:focus-visible{outline:2px solid #ffd23a;outline-offset:3px}
+body.wide .opal-door:not(:focus-visible){width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:520px) and (min-width:620px){.opal-door{top:calc(10px + var(--sat));bottom:auto;padding-inline:10px;font-size:13px}body.opal-frame #lline{margin-inline-end:18px}}
+body.opal-frame .exp .meter{column-gap:4px;letter-spacing:0}
+body.opal-frame #m-ev{margin-inline-start:3px}
+.opal-pop{box-sizing:border-box;width:min(calc(100% - 24px),470px);max-height:calc(100% - 24px - var(--sat) - var(--sab));margin:auto;padding:0;border:0;border-radius:11px;overflow:auto;overscroll-behavior:contain;background:#f5f0e5;color:#17150f;box-shadow:0 14px 50px #0008}
+.opal-pop:focus{outline:none}
+.opal-pop::backdrop{background:#080a09b8}
+.opal-pop-sign{display:grid;place-items:center;padding:26px 24px;background:#080a09 radial-gradient(75% 90% at 50% 50%,#26301f,#11150f 58%,#080a09)}
+.opal-pop-sign img{display:block;width:min(100%,330px);height:auto;filter:drop-shadow(0 0 5px #f1c86859)}
+.opal-pop-text{padding:22px 24px 14px}
+.opal-pop h2{margin:0;font:700 27px/1.1 var(--sans);letter-spacing:-.035em}
+.opal-pop p{margin:10px 0 0;font:400 17px/1.5 var(--sans)}
+.opal-pop-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.opal-pop-go>*{flex:1 1 auto;display:grid;place-items:center;min-height:48px;padding:0 20px;border:2px solid #17150f;border-radius:999px;background:none;color:#17150f;font:700 16px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.opal-pop-go a{background:#17150f;color:#f5f0e5}
+.opal-pop-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;margin-top:8px;font:500 14px/1.4 var(--sans);color:#5d5546}
+.opal-pop-foot a{display:inline-flex;align-items:center;min-height:44px;color:#17150f;text-underline-offset:4px}
+.opal-pop :is(a,button):focus-visible{outline:3px solid #a86a00;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .opal-pop[open]{animation:opal-pop .34s var(--cam)}
+  .opal-pop[open]::backdrop{animation:opal-dim .28s ease-out}
+}
+@keyframes opal-pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes opal-dim{from{opacity:0}}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .ssa-case-pen{opacity:1}
@@ -1924,6 +1957,8 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 </div>
 
 <div class="dots" id="dots" role="group" aria-label="Choose a Viewfinder frame"></div>
+<div class="opal-static" id="opalStatic" aria-hidden="true"></div>
+<button type="button" class="opal-door" id="opalDoor" aria-haspopup="dialog">One more frame: Opal Dynamics</button>
 <div class="exp">
   <span class="meter">
     <span class="mm" id="m-mm">50mm</span>
@@ -1953,6 +1988,16 @@ html.lab-brand-running #lab-brand-entry{display:block;position:fixed;inset:0;z-i
 <div class="pscrim" id="pscrim" aria-hidden="true"></div>
 <button class="back-top" id="backTop" type="button" aria-label="Back to viewfinder" hidden>← Back</button>
 <button class="backb" id="backb" type="button">← Back to viewfinder</button>
+
+<dialog class="opal-pop" id="opalPop" tabindex="-1" aria-labelledby="opalTitle" aria-describedby="opalAbout">
+  <div class="opal-pop-sign"><img src="/a/opal/capsule.webp" width="760" height="220" alt="Opal Dynamics" loading="lazy"></div>
+  <div class="opal-pop-text">
+    <h2 id="opalTitle">Opal Dynamics isn’t real.</h2>
+    <p id="opalAbout">We made the company up for our short film Gone, then built its archive so you could look around inside it: old staff mail, recordings and a few locked files.</p>
+    <div class="opal-pop-go"><a id="opalEnter" href="https://bcp.labmedia.work/opal-dynamics/" target="_blank" rel="noopener" aria-describedby="opalTab">Enter Opal Dynamics</a><button type="button" id="opalNo">Not now</button></div>
+    <div class="opal-pop-foot"><a href="https://bcp.labmedia.work/films/gone/" target="_blank" rel="noopener">See the film, Gone</a><span id="opalTab">Opens in a new tab</span></div>
+  </div>
+</dialog>
 
 <div class="fp" id="fp" role="dialog" aria-modal="true" aria-labelledby="fpTitle" hidden>
   <div class="fp-top">
@@ -2102,6 +2147,10 @@ const tileAt=(col,row)=>SLOT.findIndex(c=>c.row===row&&col>=c.col&&col<c.col+c.w
 // Real pixel sizes of the wall's photo tiles, so the browser knows each shape before the file arrives (#561).
 const PHOTO_WH={moz:[1000,562],ab:[900,600],'3d':[1440,810],photography:[1000,800],photo:[1000,820]};
 const byK=k=>P.find(p=>p.k===k);
+// The unlisted tenth frame, one step right of "say hi". Kept out of P and ORDER, so the dots, See all and the addresses still count nine.
+const OPAL=ORDER.length, OPAL_BY=ORDER.indexOf('say');
+const OPAL_FRAME={n:'Opal Dynamics',d:'Unlisted frame',c:'#0b0a09',exp:{iso:1600,f:1.8,sh:50,lv:.12}};
+const frameAt=i=>i===OPAL?OPAL_FRAME:byK(ORDER[i]);
 // Each project has its own address, so one can be shared: labmedia.work/#moz
 const ADDRESS={sb:'sweet-babe',sw:'sideways',moz:'moz',ab:'anthony-brass',hi:'about',photo:'playground',say:'say-hi'};
 const projectAddress=k=>ADDRESS[k]?location.pathname+location.search+'#'+ADDRESS[k]:'';
@@ -2249,6 +2298,7 @@ let ox=0, oy=0, camX=0, camY=0, camS=1;
 let vx=0, vy=0, cur=4;
 let panRaf=0, followRaf=0, zoomRaf=0, zringT=0;
 let zoomedOut=false, zooming=false, isOpen=false, openedFrom='wall', openIdx=4;
+let opalC={x:0,y:0}, opalTiles=[];
 let closingProject=false, projectGeneration=0, pendingProject=null, projectHistoryBack=false;
 
 // ---- optical filter & live auto-exposure meter state
@@ -2290,10 +2340,10 @@ function updateMeterTarget(){
   let wSum=0, logIsoSum=0, fSum=0, shSum=0, lvSum=0;
   // distance in tile steps on each axis, so neighbours above and below (closer in px) don't bleed more than side ones
   const falloff=.31, sx=tw+gap, sy=th+gap;
-  for(let i=0;i<centers.length;i++){
-    const nx=(centers[i].x+ox-c.x)/sx, ny=(centers[i].y+oy-c.y)/sy, d2=nx*nx+ny*ny;
+  for(let i=0;i<=OPAL;i++){
+    const q=centerOf(i),nx=(q.x+ox-c.x)/sx, ny=(q.y+oy-c.y)/sy, d2=nx*nx+ny*ny;
     const w=Math.exp(-d2/(2*falloff*falloff));
-    const ex=byK(ORDER[i]).exp;
+    const ex=frameAt(i).exp;
     wSum+=w;
     logIsoSum+=w*Math.log2(ex.iso);
     fSum+=w*ex.f;
@@ -3004,6 +3054,12 @@ function build(){
   wb.innerHTML=html(false);
   wf.innerHTML=html(true);
   frontTiles=[...wf.children];
+  const say9=tilePos[OPAL_BY];
+  opalC={x:centers[OPAL_BY].x+tw+gap,y:centers[OPAL_BY].y};
+  opalTiles=[wb,wf].map(w=>{
+    w.insertAdjacentHTML('beforeend',`<div class="opal-tile" style="left:${say9.x+tw+gap}px;top:${say9.y}px;width:${tw}px;height:${th}px"><img src="/a/opal/capsule.webp" width="760" height="220" alt="" decoding="async" draggable="false"></div>`);
+    return w.lastElementChild;
+  });
   ORDER.forEach((key,i)=>{
     if(!byK(key).cast)return;
     const pair=[wf,wb].map(w=>w.querySelector(`[data-i="${i}"] .sideways-cast`)).filter(Boolean);
@@ -3015,7 +3071,8 @@ function build(){
 }
 
 const fc=()=>({x:F.l+F.w/2,y:F.t+F.h/2});
-const targetFor=i=>{const c=fc();return{x:c.x-centers[i].x,y:c.y-centers[i].y}};
+const centerOf=i=>i===OPAL?opalC:centers[i];
+const targetFor=i=>{const c=fc(),q=centerOf(i);return{x:c.x-q.x,y:c.y-q.y}};
 
 function setApertureGeometry(p){
   // p=0 -> tight 50mm viewfinder frame, p=1 -> wide 24mm full-wall frame
@@ -3039,6 +3096,10 @@ function renderWall(x,y,s){
   const tr=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
   wb.style.transform=tr;
   wf.style.transform=tr;
+  // Opal only shows as the lens comes off "say hi" toward it, never from the other frames or in See all
+  const c=fc(), near=Math.max(0,1-Math.abs((c.x-x)/s-opalC.x)/(tw+gap))*Math.max(0,1-Math.abs((c.y-y)/s-opalC.y)/(th+gap));
+  const o=Math.min(1,near*1.6).toFixed(3);
+  opalTiles.forEach(t=>{if(t.style.opacity!==o)t.style.opacity=o});
 }
 
 function clearWideReactions(){frontTiles.forEach(e=>e.classList.remove('hover-react','key-react'))}
@@ -3057,8 +3118,9 @@ let labelTimer=0;
 function setCurrent(i,force){
   if(i===cur&&!force)return;
   cur=i;
-  const t=byK(ORDER[i]);
+  const t=frameAt(i);
   updateActiveTile(i);
+  opalCue(i);
   document.documentElement.style.setProperty('--tint',t.c);
   clearTimeout(labelTimer);
   if(force){
@@ -3075,14 +3137,95 @@ function setCurrent(i,force){
   },130);
 }
 
-function nearestTo(x,y){
+function nearestTo(x,y,listed){
   const c=fc();let best=0,bd=1e9;
   for(let i=0;i<centers.length;i++){
     const d=Math.hypot(centers[i].x+x-c.x,centers[i].y+y-c.y);
     if(d<bd){bd=d;best=i}
   }
+  // Opal counts only along the bottom row, so running off the edge anywhere else still lands where it always did
+  if(!listed&&best===OPAL_BY&&Math.abs(opalC.x+x-c.x)<(tw+gap)/2)best=OPAL;
   return best;
 }
+// how much further the wall may slide left on the bottom row, to reach Opal
+function opalRoom(y){
+  const off=Math.abs(centers[OPAL_BY].y+y-fc().y)/(th+gap);
+  return (tw+gap)*Math.max(0,Math.min(1,(.5-off)/.25));
+}
+
+// ---- the hint: rest on "say hi" and the finder picks up a little static from past the edge
+const opalStatic=$('#opalStatic'), opalPop=$('#opalPop'), opalDoor=$('#opalDoor');
+let opalT=0, opalAnims=[];
+function opalQuiet(){clearTimeout(opalT);opalAnims.forEach(a=>a.cancel());opalAnims=[];opalStatic.style.opacity=''}
+function opalCue(i){
+  opalQuiet();
+  const revealed=i===OPAL;
+  opalDoor.dataset.revealed=String(revealed);
+  opalDoor.textContent=revealed?'Open Opal Dynamics':'One more frame: Opal Dynamics';
+  document.body.classList.toggle('opal-frame',revealed);
+  if(i===OPAL_BY)opalT=setTimeout(opalHint,1100,3);
+}
+function opalHint(left){
+  if(cur!==OPAL_BY||left<1)return;
+  // busy: try again later without using up a turn
+  if(isOpen||zooming||zoomedOut||dragging||down||document.hidden||lrBusy||!frame.classList.contains('lock')){opalT=setTimeout(opalHint,1200,left);return}
+  if(!opalStatic.style.backgroundImage){
+    const n=document.createElement('canvas');n.width=n.height=96;
+    const g=n.getContext('2d'),d=g.createImageData(96,96);
+    for(let p=0;p<d.data.length;p+=4){const v=Math.random()*255;d.data[p]=v;d.data[p+1]=v;d.data[p+2]=v*.92;d.data[p+3]=255}
+    g.putImageData(d,0,0);opalStatic.style.backgroundImage=`url(${n.toDataURL()})`;
+  }
+  const c=fc(), l=c.x+tw/2+gap*.4, w=Math.max(12,Math.min(W-l,190));
+  Object.assign(opalStatic.style,{left:l+'px',top:c.y-th/2+'px',width:w+'px',height:th+'px'});
+  if(lrCalm()){opalStatic.style.opacity='.16';return}
+  opalAnims=[
+    opalStatic.animate([0,.5,.12,.62,0,.34,.05,.5,0].map(opacity=>({opacity})),{duration:760,easing:'steps(2,end)'}),
+    opalStatic.animate([[0,0],[-61,37],[23,-82],[71,55],[-38,14],[12,-47]].map(([x,y])=>({backgroundPosition:`${x}px ${y}px`})),{duration:300,iterations:3,easing:'steps(1,end)'})
+  ];
+  // the lens loses it for a moment, then finds focus again
+  const t0=performance.now(),step=now=>{
+    const t=(now-t0)/620;
+    if(cur!==OPAL_BY||isOpen||zooming||dragging||down||!frame.classList.contains('lock'))return;
+    setFocus(t<1?1.8*Math.sin(Math.PI*t):0);
+    if(t<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  opalT=setTimeout(opalHint,7500,left-1);
+}
+
+let opalClosing=false;
+function openOpal(){
+  if(isOpen||closingProject||opalPop.open||opalClosing)return;
+  opalQuiet();buzz();shutterSound();
+  opalDoor.focus({preventScroll:true});
+  opalPop.showModal();opalPop.scrollTop=0;opalPop.focus({preventScroll:true});
+}
+function closeOpal(immediate=false){
+  if(!opalPop.open||opalClosing)return;
+  opalClosing=true;
+  if(immediate||lrCalm()){opalPop.close();return}
+  const a=opalPop.animate([{},{opacity:0,transform:'translateY(8px)'}],{duration:150,easing:'ease-in',fill:'forwards'});
+  const end=()=>{if(opalPop.open)opalPop.close();a.cancel()};
+  a.onfinish=end;setTimeout(()=>{if(a.playState==='running')end()},400);
+}
+let opalPress=false;
+opalPop.addEventListener('pointerdown',e=>{opalPress=e.target===opalPop});
+opalPop.addEventListener('click',e=>{
+  if(e.target===opalPop){if(opalPress)closeOpal();opalPress=false;return}
+  if(e.target.closest('#opalNo'))closeOpal();
+  else if(e.target.closest('a[href]'))closeOpal(true); // both links open a new tab; returning lands on the frame
+});
+opalPop.addEventListener('close',()=>{
+  opalClosing=false;
+  if(cur===OPAL&&!isOpen)opalDoor.focus({preventScroll:true});
+});
+opalPop.addEventListener('cancel',e=>{e.preventDefault();closeOpal()});
+opalPop.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeOpal()}else if(e.key==='Tab')trapTab(e,opalPop)});
+opalDoor.addEventListener('click',()=>{
+  if(isOpen||zooming)return;
+  if(zoomedOut){setZoom(false,OPAL);openOpal();return}
+  goto(OPAL,openOpal);
+});
 
 function applyPan(){
   renderWall(ox,oy,1);
@@ -3236,6 +3379,7 @@ function hitTileAt(clientX,clientY){
     const p=tilePos[i];
     if(wx>=p.x&&wx<=p.x+p.w&&wy>=p.y&&wy<=p.y+p.h)return i;
   }
+  if(!zoomedOut&&cur===OPAL_BY&&Math.abs(wx-opalC.x)<=tw/2&&Math.abs(wy-opalC.y)<=th/2)return OPAL;
   return -1;
 }
 
@@ -3305,8 +3449,8 @@ view.addEventListener('pointermove',e=>{
   if(!dragging)return;
   const b=bounds();
   const rb=(v,lo,hi)=>v<lo?lo-(lo-v)*.42:v>hi?hi+(v-hi)*.42:v;
-  gx=rb(down.ox+dx,b.minX,b.maxX);
   gy=rb(down.oy+dy,b.minY,b.maxY);
+  gx=rb(down.ox+dx,b.minX-opalRoom(gy),b.maxX);
   const n=performance.now(), dt=Math.max(1,n-last.t);
   // smoothed so one jittery move event doesn't decide the flick
   vx=vx*.45+(e.clientX-last.x)/dt*16*.55;
@@ -3320,7 +3464,7 @@ window.addEventListener('pointerdown',()=>{pendingTouchOpen=null},{capture:true,
 window.addEventListener('click',e=>{
   const p=pendingTouchOpen;if(!p)return;pendingTouchOpen=null;
   if(!e.isTrusted||e.detail===0||e.pointerType&&e.pointerType!=='touch'||performance.now()-p.t>400||Math.hypot(e.clientX-p.x,e.clientY-p.y)>18)return;
-  if(e.target.closest?.('#proj')){e.preventDefault();e.stopImmediatePropagation()}
+  if(e.target.closest?.('#proj,#opalPop')){e.preventDefault();e.stopImmediatePropagation()}
 },true);
 function onPointerEnd(e){
   pointers.delete(e.pointerId);
@@ -3348,6 +3492,10 @@ function onPointerEnd(e){
   }
 
   if(!wasDrag){
+    // A tap on the unlisted sliver is a discovery gesture, not an opening gesture.
+    // Include the hinted static strip (in the gutter just before the actual frame).
+    const c=fc();
+    if(cur===OPAL_BY&&e.clientX>=c.x+tw/2+gap*.4&&Math.abs(e.clientY-c.y)<=th/2){goto(OPAL);return}
     const insideFrame=e.clientX>=F.l&&e.clientX<=F.l+F.w&&e.clientY>=F.t&&e.clientY<=F.t+F.h;
     if(insideFrame){
       rememberTouchOpen(e);openProject(cur,'wall');
@@ -3363,7 +3511,15 @@ function onPointerEnd(e){
   // where the wall would coast to with this much speed; a hard flick can cross more than one tile
   let i=nearestTo(ox+vx*24,oy+vy*24);
   const startI=nearestTo(d.ox,d.oy);
-  if(Math.hypot(vx,vy)>9){
+  const fast=Math.hypot(vx,vy)>9, side=Math.abs(vx)>=Math.abs(vy);
+  if(startI===OPAL){
+    if(i===OPAL&&fast&&side&&vx>0)i=OPAL_BY;
+    goto(i);return;
+  }
+  // past the last tile: a flick from "say hi", or a drag that really got there. A long coast from elsewhere stops at "say hi".
+  if((startI===OPAL_BY&&fast&&side&&vx<0&&!(vy>0&&vy/-vx>.5))||nearestTo(ox,oy)===OPAL&&!(fast&&vx>0)){goto(OPAL);return}
+  if(i===OPAL)i=nearestTo(ox+vx*24,oy+vy*24,true);
+  if(fast){
     const {col,row:rw,w:cells}=SLOT[startI];
     const ax=Math.abs(vx), ay=Math.abs(vy);
     // within ~27° of a diagonal the flick means both axes, so it can reach a corner tile
@@ -3421,10 +3577,19 @@ addEventListener('keydown',e=>{
     return;
   }
   // Enter on a focused control belongs to that control, not to "open the frame"
-  if(e.key==='Enter'&&e.target.closest&&e.target.closest('button,a,input,textarea'))return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('button,a,input,textarea'))return;
   if(e.key==='Escape'&&zoomedOut){setZoom(false);return}
   if(e.key==='z'||e.key==='Z'){setZoom(!zoomedOut);return}
   if(zoomedOut)return;
+  if(cur===OPAL){
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+      e.preventDefault();
+      const {col,row}=SLOT[OPAL_BY],target=e.key==='ArrowLeft'?OPAL_BY:tileAt(col,row-1);
+      goto(target,()=>{if(document.activeElement===opalDoor)$('#dots button[data-i="'+target+'"]').focus({preventScroll:true})});
+    }else if(e.key==='Enter'||e.key===' '){e.preventDefault();openOpal()}
+    return;
+  }
+  if(cur===OPAL_BY&&e.key==='ArrowRight'){e.preventDefault();goto(OPAL,()=>opalDoor.focus({preventScroll:true}));return}
   const {col,row:rw,w:cells}=SLOT[cur];
   const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(m){
@@ -5086,7 +5251,9 @@ function openThreeWorlds(idx,src){
  const leave=()=>{if(left)return;left=true;go()};layer.animate([{clipPath:from},{clipPath:to}],opts).finished.then(leave,leave);img.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],opts);setTimeout(leave,480);
 }
 function openProject(idx,src,restore=null){
+  if(idx===OPAL){openOpal();return}
   if(isOpen||closingProject)return;
+  if(opalPop.open)opalPop.close();
   clearWideReactions();
   const tileData=byK(ORDER[idx]);
   const p=restore?.key&&byK(restore.key)|| (tileData.same?byK(tileData.same):tileData);
