@@ -16,8 +16,8 @@ const front=n=>n<=FR||n>=V-FR;
 export async function load(first,changed){
  const info=await(await fetch(HERE+'info.json'+Q)).json(),raw=new Map(),pic=new Map(),wait=new Map();let clock=0,dead=false;
  // files stay packed; only the few pictures near the view are opened, so a phone keeps its memory
- const LIMIT={s:26,b:3,p:7};
- const get=k=>{if(!raw.has(k))raw.set(k,fetch(HERE+k.replace(/(.)(.*)/,'$1/$2')+'.webp'+Q).then(r=>{if(!r.ok)throw Error(k);return r.blob()}).catch(e=>{raw.delete(k);throw e}));return raw.get(k)};
+ const LIMIT={s:26,b:3,p:10},got=new Set(),pair=n=>front(n)?[id('s',n),id('p',n)]:[id('s',n)];
+ const get=k=>{if(!raw.has(k))raw.set(k,fetch(HERE+k.replace(/(.)(.*)/,'$1/$2')+'.webp'+Q).then(r=>{if(!r.ok)throw Error(k);return r.blob()}).then(b=>{got.add(k);return b}).catch(e=>{raw.delete(k);throw e}));return raw.get(k)};
  const open=k=>{if(pic.has(k)){const p=pic.get(k);p.t=++clock;return Promise.resolve(p)}if(!wait.has(k))wait.set(k,get(k).then(b=>createImageBitmap(b)).then(i=>{const p={i,t:++clock};pic.set(k,p);const mine=[...pic].filter(([x])=>x[0]===k[0]);if(mine.length>LIMIT[k[0]]){const[o,q]=mine.sort((a,b)=>a[1].t-b[1].t)[0];pic.delete(o);q.i.close()}return p}).finally(()=>wait.delete(k)));return wait.get(k)};
  const id=(t,n)=>t+String(n).padStart(3,'0'),have=(t,n)=>{const p=pic.get(id(t,n));if(p)p.t=++clock;return p?.i};
  const m=machine(),ease={};let at=first,last=-1,still=0,rate=0,lt=0;
@@ -31,11 +31,13 @@ export async function load(first,changed){
   step(dt){m.step(dt);let on=m.busy;const to=(k,v,r)=>{const d=v-(ease[k]??0);ease[k]=Math.abs(d)<.01?v:(ease[k]??0)+d*(1-Math.exp(-dt*r));if(Math.abs(d)>=.01)on=true};
    for(const k of KEYS)to(k,+m.down(k),34);to('HEADS',+m.engaged,20);to('LAMP',+m.lamp,30);to('SPEED',+m.slow,24);to('RESET',+(m.tap.RESET>0),34);
    rate=dt?Math.abs(m.take-lt)/dt:rate;lt=m.take;return on},
+ // how many of the next views (up to 12) have arrived whole; asks for them first, before the quiet lanes get there
+ ahead(){let n=0,run=true;for(let q=1;q<=16;q++){const L=pair((at+q)%V);for(const k of L)get(k).catch(()=>{});if(run&&q<=12&&L.every(k=>got.has(k)))n++;else run=false}return n},
   settled(){return at===last&&!!have('b',at)},
   draw(c,angle,x,y,k,dt){const n=((Math.round(angle*90/Math.PI)%V)+V)%V,way=n===at?0:(n-at+V)%V<V/2?1:-1;at=n;still=n===last?still+dt:0;last=n;
-   open(id('s',n)).then(p=>p.t===clock&&changed()).catch(()=>{});for(let q=1;q<=(way?5:1);q++){open(id('s',(n+q*(way||1)+V)%V)).catch(()=>{})}
+   open(id('s',n)).then(p=>p.t===clock&&changed()).catch(()=>{});for(let q=1;q<=(way?5:1);q++){const j=(n+q*(way||1)+V)%V;open(id('s',j)).catch(()=>{});if(q<4&&front(j))open(id('p',j)).catch(()=>{})}
    if(still>.12&&!have('b',n))open(id('b',n)).then(changed).catch(()=>{});if(front(n)&&!have('p',n))open(id('p',n)).then(changed).catch(()=>{});
-   let v=n,i=have('b',n)||have('s',n);for(let d=1;!i&&d<60;d++)for(const e of[-d,d])if(!i&&(i=have('s',(n+e+V)%V)))v=(n+e+V)%V;if(!i)return;
+   const whole=v=>(!front(v)||have('p',v))&&(have('b',v)||have('s',v));let v=n,i=whole(n);for(let d=1;!i&&d<9;d++)for(const e of[-d,d])if(!i&&(i=whole((n+e+V)%V)))v=(n+e+V)%V;if(!i)i=have('b',n)||have('s',n);for(let d=1;!i&&d<60;d++)for(const e of[-d,d])if(!i&&(i=have('s',(n+e+V)%V)))v=(n+e+V)%V;if(!i)return;
    c.save();c.translate(x+(CX-W/2)*k,y+(CY-H/2)*k);c.scale(k,k);c.imageSmoothingQuality='high';c.drawImage(i,0,0,792,1424);
    const a=front(v)&&have('p',v),I=info[v];if(a&&I){const S=shape(v),[dx,dy,dw,dh,rx,ry,rw,rh,cx,cy,cw,ch]=I,cell=(P,al,sx,sy,sw,sh,X,Y)=>{if(al<=0)return;c.save();fill(c,P);c.clip();c.globalAlpha=Math.min(1,al);c.drawImage(a,sx,sy,sw,sh,X,Y,sw,sh);c.restore()};
     for(const[k,P]of[...Object.entries(S.part),...Object.entries(S.key)])cell(P,ease[k]||0,0,0,dw,dh,dx,dy);

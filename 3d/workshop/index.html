@@ -190,7 +190,7 @@ body:is([data-piece="cam1"],[data-piece="jib"],[data-piece="p008"],[data-piece="
 .dark .transport{background:#0e0b0ee6}.dark .hop{color:var(--ink)}
 body[data-work="2"] .transport .pick:last-of-type{display:none}
 .clean #clip-menu{display:none}
-body:is([data-piece="cam1"],[data-piece="jib"]) :is(.modes,#related){display:none}
+body:is([data-piece="cam1"],[data-piece="jib"],[data-piece="w016"]) #related{display:none}
 @media(prefers-reduced-motion:reduce){#shots img{transition:none}}
 @media(max-width:1060px) and (min-width:761px){nav{gap:1.1em;font-size:.94em}.brand span{display:none}nav{left:52%}}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
@@ -198,7 +198,7 @@ body:is([data-piece="cam1"],[data-piece="jib"]) :is(.modes,#related){display:non
  nav button b{display:none}nav{gap:.25em;font-size:.94em;letter-spacing:-.035em}
  #shots img.plan{object-position:50% 50%;padding:0}
  body[data-work="2"] .transport{grid-template-columns:44px 44px 1fr auto 44px}
- body:is([data-piece="cam1"],[data-piece="jib"]) #hint{bottom:5px}body:is([data-piece="cam1"],[data-piece="jib"]) .tools{flex-direction:row;bottom:4px}
+ body:is([data-piece="cam1"],[data-piece="jib"],[data-piece="w016"]) .tools{flex-direction:row;bottom:calc(54px + 1.6dvh)}body:is([data-piece="cam1"],[data-piece="jib"],[data-piece="w016"]) #hint{bottom:calc(64px + 1.6dvh)}
 }
 @media(max-width:375px){nav{font-size:.86em}}@media(max-width:340px){nav{font-size:.8em}}
 @media(max-height:560px) and (min-width:601px){nav{gap:1em}#shots img.plan{padding:50px 0 142px}}
@@ -206,10 +206,13 @@ body:is([data-piece="cam1"],[data-piece="jib"]) :is(.modes,#related){display:non
 #keys{position:absolute;inset:0;pointer-events:none}
 #keys button{position:absolute;opacity:0;padding:0;border:0;background:none;pointer-events:none}
 #keys button:focus-visible{opacity:1;color:transparent;outline:3px solid var(--ink);outline-offset:2px;border-radius:5px}
-body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"],[data-piece="w026"]) :is(.modes,#related){display:none}
-@media(max-width:760px) and (orientation:portrait),(max-width:600px){body[data-piece="w028"] #hint{white-space:normal;width:7.6em;line-height:1.25;bottom:16px}body[data-piece="w025"] #hint{white-space:normal;flex-direction:column;align-items:flex-start;gap:4px;width:4.8em;line-height:1.25;bottom:36%}body:is([data-piece="w023"],[data-piece="w026"]) #hint{bottom:5px}body:is([data-piece="w023"],[data-piece="w026"]) .tools{flex-direction:row;bottom:4px}}
+body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"],[data-piece="w026"]) #related{display:none}
+body:is([data-look="1"],[data-look="2"]) #keys{display:none}body:is([data-look="1"],[data-look="2"]) #looks{visibility:hidden}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){body[data-piece="w028"] #hint{white-space:normal;width:7.6em;line-height:1.25;bottom:calc(64px + 1.6dvh)}body[data-piece="w025"] #hint{white-space:normal;flex-direction:column;align-items:flex-start;gap:4px;width:4.8em;line-height:1.25;bottom:36%}body:is([data-piece="w023"],[data-piece="w026"]) #hint{bottom:calc(64px + 1.6dvh)}body:is([data-piece="w023"],[data-piece="w026"]) .tools{flex-direction:row;bottom:calc(54px + 1.6dvh)}}
 @media(max-width:375px){.transport{gap:0 .45em}.transport .pick:last-of-type{padding-left:.5em}#where{font-size:.86em}}
+@media(max-height:560px) and (min-width:601px){.modes{margin-top:.5em}.modes button{flex-direction:row;min-height:36px;padding:0 .8em;gap:.4em}.modes svg{width:1.3em;height:1.3em}body[data-piece="w026"] #looks{margin-top:0}body[data-piece="w026"] h1{font-size:40px}}
 /* the C72's ten looks */
+@media(min-width:761px) and (max-height:1000px){body[data-piece="w026"] #hint{display:none}}
 body:not([data-piece="w026"]) #looks,.clean #looks{display:none}
 #looks{pointer-events:auto;margin-top:1.5em;width:min(100%,23.5em)}
 #looks .say{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:44px}
@@ -226,7 +229,7 @@ body:not([data-piece="w026"]) #looks,.clean #looks{display:none}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  #looks{width:auto;margin:0 var(--g) 1dvh;z-index:2}
  #looks .row{grid-template-columns:repeat(10,minmax(0,1fr));gap:0;margin:0 -6px}
- body[data-piece="w026"] .tools,body[data-piece="w026"] #hint{bottom:calc(92px + 1.4dvh)}
+ body[data-piece="w026"] .tools,body[data-piece="w026"] #hint{bottom:calc(150px + 2.8dvh)}
  #looks .row button{min-height:44px;padding:4px}
 }
 @media(max-height:710px) and (max-width:600px){body[data-piece="w026"] :is(.tools,#hint){display:none}#looks{margin-top:-10px}}
@@ -341,7 +344,7 @@ const propSpecs={
  w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
  p008:{title:'C-Stand',copy:'40-inch studio C-stand with height-staggered turtle-base legs, rod-framed duvetyne flag, and draped Cordura sandbag.',url:'/3d/review/assets/models/p008-after.glb'},
  p006:{title:'Fresnel',copy:'Studio Fresnel back light with 7-ring stepped optical glass lens, hemmed barn doors, and rear DMX/PowerCON panel.',url:'/3d/review/assets/models/p006-after.glb'},
- w016:{title:'Utility Can',copy:'Commercial heavy-duty utility bin on a 4-caster twist-lock dolly with ergonomic molded rim handles and HDPE grain.',url:'/3d/review/assets/models/w016-after.glb'},
+ w016:{title:'Utility Can',copy:'A 32 gallon can on a twist-lock dolly, rebuilt from photos at real size, with hooded handles and tabs that hold the bag.',pictures:true,poster:'/3d/workshop/can/poster.jpg'},
  w028:{title:'MEMO90',copy:'A pocket recorder for microcassettes, made up by us. Press its keys: the tape runs, the counter counts and REC lights up.',pictures:true,poster:'/3d/workshop/memo90/poster.jpg'},
  w025:{title:'Transport90',copy:'The insides of a cassette deck, made up by us. Press the keys and watch it work, then turn it round to see the belt and flywheel.',pictures:true,poster:'/3d/workshop/transport90/poster.jpg'}
 };
@@ -443,8 +446,8 @@ let turned=null;
 const memo=()=>i===3&&group?.memo||null;
 // size: how tall the real thing is, mm; block: a plain box that stands in for it, only to cast its shadow (width, height, depth, middle height, middle depth); wide: room it needs side to side
 const keyed={
- w028:{at:'/3d/workshop/memo90/memo90.js?v=1',az:-.35,size:149.5,block:[68,148,26,74.3,-13],wide:.8},
- w025:{at:'/3d/workshop/transport90/transport90.js?v=2',az:-PI/10,size:168,block:[128,142,14,96,0],base:[136,9.5,48,4.75,3],wide:1.16}
+ w028:{at:'/3d/workshop/memo90/memo90.js?v=2',az:-.35,size:149.5,block:[68,148,26,74.3,-13],wide:.8},
+ w025:{at:'/3d/workshop/transport90/transport90.js?v=3',az:-PI/10,size:168,block:[128,142,14,96,0],base:[136,9.5,48,4.75,3],wide:1.16}
 };
 async function loadMemo(key){
  const q=keyed[key],kit=await import(q.at),first=((Math.round(q.az*90/PI)%180)+180)%180, tape=await kit.load(first,request);
@@ -469,6 +472,8 @@ async function loadDeck(key){
 // CAM 1 and the jib, the same way. crop, frame, mid and el are the numbers their pictures were made with (metres, degrees);
 // see: how much room it needs, up and down then across; up: how far the view climbs as you zoom in; shade: plain shapes that only cast its shadow
 const gear={
+ w016:{at:'/3d/workshop/can/',crop:[396, 152, 1008, 1271],frame:1,mid:.41,el:12,sharp:9,az:.55,long:.7875,see:[1.02,1],up:.35,
+  shade:[['c',.25,.6,0,.45,0],['c',.2,.1,0,.08,0]]},
  cam1:{at:'/3d/workshop/cam1/',crop:[271,109,1258,1391],frame:2.25,mid:.87,el:10,sharp:9,az:PI/4,long:1.54,see:[2.2,1.95],up:.95,
   shade:[['c',.42,.2,0,.1,0],['b',.17,1,.17,.6,0],['c',.33,.04,0,1.1,0],['b',.34,.36,1.15,1.36,-.2]]},
  jib:{at:'/3d/workshop/jib/',crop:[90,278,1620,1082],frame:4.2,mid:1.22,el:10,sharp:9,az:.3*PI,long:4.35,see:[3.35,4.75],up:.45,
@@ -511,14 +516,33 @@ function drawDeck(dt){
  camera.zoom=see/tall;camera.updateProjectionMatrix();
  const d=kit.DIST*k,c=Math.cos(kit.EL),mid=kit.MID*k+lift;camera.position.set(Math.sin(angle)*c*d,mid+Math.sin(kit.EL)*d,Math.cos(angle)*c*d);camera.lookAt(0,mid,0);camera.updateMatrixWorld();
  group.key.position.copy(group.keyAt).applyAxisAngle(camera.up,angle);
- ctx.clearRect(0,0,W,H);renderer.clear();wipe=null;pass(0);
+ ctx.clearRect(0,0,W,H);renderer.clear();wiping(dt);pass(0);
  camera.zoom=1;camera.updateProjectionMatrix();
- group.pics.draw(ctx,angle,W/2,H/2+lift*c*H*see/tall/(kit.FRAME*k),H*see/tall/kit.H,dt);
- if(kit.STEP&&!group.pics.settled())request()
+ const cy=H/2+lift*c*H*see/tall/(kit.FRAME*k);paint(()=>group.pics.draw(ctx,angle,W/2,cy,H*see/tall/kit.H,dt),angle,W/2,cy,H*see/tall/1500);
+ if(kit.STEP&&!calm())request()
 }
+// Clay and Wire for the pieces made of pictures: where those pictures are, and their crop
+const altLooks={"cam1":["/3d/workshop/cam1/m/",[272,111,1255,1389]],"jib":["/3d/workshop/jib/m/",[92,280,1616,1078]],"w023":["/3d/workshop/deck70/m/",[134,192,1531,1239]],"w025":["/3d/workshop/transport90/m/",[387,111,1025,1364]],"w026":["/3d/workshop/c72/m/",[244,289,1311,1077]],"w028":["/3d/workshop/memo90/m/",[530,74,740,1376]],"w016":["/3d/workshop/can/m/",[397,154,1005,1266]]};
+async function pictured(key){
+ const[a,{looks}]=await Promise.all([gear[key]?loadGear(key):key==='w023'?loadDeck(key):key==='w026'?loadTape(key):loadMemo(key),import('/3d/workshop/looks.js?v=1')]);
+ a.alt??=looks(...altLooks[key],request);return a
+}
+// the finished picture, or its clay or wire twin from the same camera. k is the size of one step in an 1800 by 1500 picture
+function paint(finished,angle,x,y,k){
+ const one=n=>{if(!n||!group.alt?.draw(ctx,n===1?'c':'w',angle,x,y,k))finished()};
+ if(!wipe)return one(mode);
+ const at=W*(.5-.5*Math.cos(PI*wipe.t));
+ for(const[n,a,b]of[[wipe.from,at,W],[mode,0,at]]){if(b-a<.01)continue;ctx.save();ctx.beginPath();ctx.rect(a,0,b-a,H);ctx.clip();one(n);ctx.restore()}
+ if(wipe.t<1){ctx.fillStyle='#fff9df';ctx.fillRect(at-1,H*.04,2,H*.88)}else wipe=null
+}
+// a turn made of pictures eases in as they arrive, and slows if they fall behind, so nothing on it flickers
+let glide=0;
+function steady(dt){const g=i===3?mode&&!wipe&&group?.alt||memo():null;if(!g?.ahead)return 1;const n=g.ahead();glide+=(Math.min(1,n/8)-glide)*(1-Math.exp(-dt*5));return Math.min(glide,n/3)}
+const wiping=dt=>{if(wipe)wipe.t=Math.min(1,wipe.t+dt/.72)};
+const calm=()=>mode&&!wipe&&group.alt?group.alt.settled():(memo()||group.pics).settled();
 async function loadProp(key){
  if(propCache.has(key))return propCache.get(key);
- if(propSpecs[key].pictures)return gear[key]?loadGear(key):key==='w023'?loadDeck(key):key==='w026'?loadTape(key):loadMemo(key);
+ if(propSpecs[key].pictures)return pictured(key);
  const [{RoomEnvironment}]=await Promise.all([import('three/addons/environments/RoomEnvironment.js')]);
  const g=await new GLTFLoader().loadAsync(propSpecs[key].url);
  const raw=g.scene;
@@ -556,7 +580,7 @@ function setJoint(name){
 }
 picker.onchange=()=>setJoint(picker.value);
 function markMode(n){
- joint.hidden=n!==3;all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===n))}
+ joint.hidden=n!==3;document.body.dataset.look=n;if(n&&i===3){group?.pics?.stop?.();$('#flash').setAttribute('aria-pressed','false')}if(i===3&&keyed[clip])$('#hint span').textContent=n?'Drag to orbit':'Press the keys, drag to turn';all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===n))}
 function pass(n){
  for(const [o,orig] of group.meshes)o.material=matSet[n]||orig;
  if(group.fur)group.fur.visible=n===0;
@@ -619,13 +643,13 @@ function drawMemo(dt){
  // it comes to rest on the nearest angle that has a sharp picture
  if(memoKit.STEP&&home===null&&!playing&&!pts.size&&!intro){const spin=2*PI*time/duration,want=Math.round((az+spin)/memoKit.STEP)*memoKit.STEP-spin;idle+=dt;if(idle>.25&&Math.abs(want-az)>.002){home=want;idle=0}}else idle=0;
  z+=(targetZ-z)*(reduced.matches?1:1-Math.exp(-dt*11));if(Math.abs(targetZ-z)<.001)z=targetZ;
- const e=ease0**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(portrait.matches?1.33:1.46,group.wide/camera.aspect)*z*(1+.23*e),see=memoKit.FRAME*k;
+ const e=ease0**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(portrait.matches?1.44:1.46,group.wide/camera.aspect)*z*(1+.23*e),see=memoKit.FRAME*k;
  camera.zoom=see/tall;camera.updateProjectionMatrix();
  const d=memoKit.DIST*k,c=Math.cos(memoKit.EL);camera.position.set(Math.sin(angle)*c*d,memoKit.MID*k+Math.sin(memoKit.EL)*d,Math.cos(angle)*c*d);camera.lookAt(0,memoKit.MID*k,0);camera.updateMatrixWorld();
  group.key.position.copy(group.keyAt).applyAxisAngle(camera.up,angle);
- ctx.clearRect(0,0,W,H);renderer.clear();wipe=null;pass(0);
+ ctx.clearRect(0,0,W,H);renderer.clear();wiping(dt);pass(0);
  camera.zoom=1;camera.updateProjectionMatrix();
- t.draw(ctx,angle,W/2,H/2,H*see/tall/(memoKit.PX||1600),dt);placeKeys()
+ paint(()=>t.draw(ctx,angle,W/2,H/2,H*see/tall/(memoKit.PX||1600),dt),angle,W/2,H/2,H*see/tall/1500);placeKeys()
 }
 let home=null,idle=0;
 function draw(dt){
@@ -702,8 +726,8 @@ function tick(now){
  const dt=prev?Math.min(.08,(now-prev)/1000):0;prev=now;
  if(i===2){if(playing){time=(time+dt)%duration;show()}}
  else{
-  if(playing&&!(i===3&&group?.pics?.hold))time=(time+dt*speed)%duration;
-  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen,playing,pts.size>0,home!==null)||!group.pics.settled()||home!==null;else tapeOn=false;
+  if(playing&&!(i===3&&group?.pics?.hold))time=(time+dt*speed*steady(dt))%duration;
+  if(memo())tapeOn=memo().step(dt)||!calm()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen,playing,pts.size>0,home!==null)||!calm()||home!==null;else tapeOn=false;
   draw(dt)
  }
  timeline();
@@ -750,7 +774,7 @@ function memoUI(on){
  // it stands still so the keys are easy to press; the turning button still turns it
  if(on&&turned===null){turned=playing;playing=false}
  if(!on&&turned!==null){playing=turned;turned=null;home=null;stage.style.cursor=''}
- $('#keys').hidden=!on;$('#hint span').textContent=on?'Press the keys, drag to turn':'Drag to orbit'
+ $('#keys').hidden=!on;$('#hint span').textContent=on&&!mode?'Press the keys, drag to turn':'Drag to orbit'
 }
 function memoReady(){const t=group?.memo;if(t&&!t.begun){t.begun=true;if(!reduced.matches&&!frozen)t.m.press('PLAY')}}
 function setClip(name,first=false){
@@ -839,7 +863,7 @@ function orbit(dx,dy){
  home=null;intro=0;az+=dx;el=clamp(el+dy,.015,1.05);request()
 }
 // the recorder's keys: a press that doesn't turn into a drag
-const tapeAt=e=>{const t=memo();if(!t||!live)return null;const b=stage.getBoundingClientRect();return t.hit(e.clientX-b.left,e.clientY-b.top,e.pointerType==='mouse'?2:9)};
+const tapeAt=e=>{const t=memo();if(!t||!live||mode)return null;const b=stage.getBoundingClientRect();return t.hit(e.clientX-b.left,e.clientY-b.top,e.pointerType==='mouse'?2:9)};
 function pressKey(k){const t=memo();if(!t||!live)return;if(!t.front){az+=2*PI*time/duration;time=0;playing=false;home=keyed[clip].az;sync()}t.m.press(k);request()}
 {const NAMES={REC:'Record',PLAY:'Play',STOP:'Stop',REW:'Rewind',FFWD:'Fast forward',PAUSE:'Pause',SPEED:'Tape speed',RESET:'Reset counter'};
  for(const k in NAMES){const b=document.createElement('button');b.type='button';b.dataset.key=k;b.setAttribute('aria-label',NAMES[k]);b.onclick=()=>pressKey(k);$('#keys').append(b)}}
@@ -894,7 +918,7 @@ reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;wipe=nu
 canvas.addEventListener('webglcontextlost',()=>{if(i!==2)poster()});
 const portrait=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:600px)');
 portrait.onchange=()=>{(portrait.matches?$('main'):$('article')).append(modes,$('#looks'),$('#expand'));resize()};
-if(query.has('qa'))window.inspectWork=()=>({tape:memo()?.stats,deck:i===3?group?.pics?.stats:undefined,turning:playing&&!!memo(),keyBox:k=>memo()?.box(k),
+if(query.has('qa'))window.inspectWork=()=>({tape:memo()?.stats,deck:i===3?group?.pics?.stats:undefined,alt:i===3?group?.alt?.stats:undefined,turning:playing&&!!memo(),keyBox:k=>memo()?.box(k),
  live,i,mode,playing,time,duration,az,el,z,clip,frame,wipe:!!wipe,ready:!busy,view:camera.position.toArray(),
  hand:actor?.root.getObjectByName('LeftHand').getWorldPosition(v()).toArray(),
  selected,joints:actor?.bones.length,strands:actor?.fur?.geometry.instanceCount,

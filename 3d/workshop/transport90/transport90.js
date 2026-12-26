@@ -28,8 +28,8 @@ export async function load(first,changed){
   fly:[disc(G.CAP,22.1,-12.5,-6.5)],wheel:[[...disc(G.FF,19.4,-8.6,-6.8),...disc(G.FF1,19.4,-8.6,-6.8)]],belt,pulley:[disc(G.MO,5,-12.2,-7)],reset:[RESET]};
  const shapes=new Map(),shape=n=>{if(!shapes.has(n)){const g=lens(n,CX,CY),o={};for(const k in OUTLINE)o[k]=Array.isArray(OUTLINE[k])?OUTLINE[k].map(P=>hull(P.map(g))):Object.fromEntries(Object.entries(OUTLINE[k]).map(([a,P])=>[a,hull(P.map(g))]));shapes.set(n,o)}return shapes.get(n)};
  // files stay packed; only the few near the view are opened, so a phone keeps its memory
- const LIMIT={s:22,q:9,b:2,p:2};
- const get=k=>{if(!raw.has(k))raw.set(k,fetch(HERE+k[0]+'/'+k.slice(1)+'.webp'+Q).then(r=>{if(!r.ok)throw Error(k);return r.blob()}).catch(e=>{raw.delete(k);throw e}));return raw.get(k)};
+ const LIMIT={s:22,q:9,b:2,p:2},got=new Set(),pair=n=>[id('s',n),id('q',n)];
+ const get=k=>{if(!raw.has(k))raw.set(k,fetch(HERE+k[0]+'/'+k.slice(1)+'.webp'+Q).then(r=>{if(!r.ok)throw Error(k);return r.blob()}).then(b=>{got.add(k);return b}).catch(e=>{raw.delete(k);throw e}));return raw.get(k)};
  const open=k=>{if(pic.has(k)){const p=pic.get(k);p.t=++clock;return Promise.resolve(p)}if(!wait.has(k))wait.set(k,get(k).then(b=>createImageBitmap(b)).then(i=>{const p={i,t:++clock};pic.set(k,p);const mine=[...pic].filter(([x])=>x[0]===k[0]);if(mine.length>LIMIT[k[0]]){const[o,q]=mine.sort((a,b)=>a[1].t-b[1].t)[0];pic.delete(o);q.i.close()}return p}).finally(()=>wait.delete(k)));return wait.get(k)};
  const id=(t,n)=>t+String(n).padStart(3,'0'),have=(t,n)=>{const p=pic.get(id(t,n));if(p)p.t=++clock;return p?.i};
  const m=machine(),ease={};let at=first,last=-1,still=0,dts=1/60;
@@ -43,11 +43,13 @@ export async function load(first,changed){
  return{m,memo:true,front:true,get view(){return at},
   step(dt){m.step(dt);if(dt)dts=dts*.8+dt*.2;let on=m.busy;const to=(k,v,r)=>{const o=ease[k]??0,d=v-o;ease[k]=Math.abs(d)<.01?v:o+d*(1-Math.exp(-dt*r));if(Math.abs(d)>=.01)on=true};
    for(const k of KEYS)to(k,+m.down(k),30);to('BRIDGE',+m.engaged,16);to('IDLER',+m.engaged,18);to('FF',+(m.mode==='ff'),18);to('REV',+(m.mode==='rew'),18);return on},
+ // how many of the next views (up to 12) have arrived whole; asks for them first, before the quiet lanes get there
+ ahead(){let n=0,run=true;for(let q=1;q<=16;q++){const L=pair((at+q)%V);for(const k of L)get(k).catch(()=>{});if(run&&q<=12&&L.every(k=>got.has(k)))n++;else run=false}return n},
   settled(){return at%3===0&&at===last&&!!have('b',at)&&!!have('p',at)},
   draw(c,angle,x,y,k,dt){const n=mod(Math.round(angle*90/Math.PI),V),way=n===at?0:mod(n-at,V)<V/2?1:-1;at=n;if(near(n,first)>3)rest();still=n===last?still+dt:0;last=n;
    for(const t of'sq'){if(!pic.has(id(t,n)))open(id(t,n)).then(changed).catch(()=>{});for(let j=1;j<=(way?t==='s'?5:3:1);j++)open(id(t,mod(n+j*(way||1),V))).catch(()=>{})}
    if(still>.12&&n%3===0)for(const t of'bp')if(!have(t,n))open(id(t,n)).then(changed).catch(()=>{});
-   let v=n,i=have('b',n)||have('s',n);for(let d=1;!i&&d<60;d++)for(const e of[-d,d])if(!i&&(i=have('s',mod(n+e,V))))v=mod(n+e,V);if(!i)return;
+   const whole=v=>(have('q',v)||have('p',v))&&(have('b',v)||have('s',v));let v=n,i=whole(n);for(let d=1;!i&&d<9;d++)for(const e of[-d,d])if(!i&&(i=whole(mod(n+e,V))))v=mod(n+e,V);if(!i)i=have('b',n)||have('s',n);for(let d=1;!i&&d<60;d++)for(const e of[-d,d])if(!i&&(i=have('s',mod(n+e,V))))v=mod(n+e,V);if(!i)return;
    c.save();c.translate(x+(CX-W/2)*k,y+(CY-H/2)*k);c.scale(k,k);c.imageSmoothingQuality='high';c.drawImage(i,0,0,CW,CH);
    let a=have('p',v),z=1;if(!a){a=have('q',v);z=.5}const I=info.v[v];
    if(a&&I){const O=shape(v),// each patch replaces what is under it, holes included: cut it out, then add the pictures in their shares, which come to exactly one
