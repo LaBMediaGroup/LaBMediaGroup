@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3D Workshop · Preview | LaB Media</title>
 <script>/* A reload plays the shutter; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=2" data-name="3D Workshop"><\/script>')</script>
-<meta name="description" content="Explore original LaB Media 3D work: LaBcoon’s animation and skeleton, a studio camera model and hard-surface props. A work-in-development showcase.">
+<meta name="description" content="Explore original LaB Media 3D work: LaBcoon’s animation and skeleton, film gear, audio gear, props and full scenes. A work-in-development showcase.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://labmedia.work/3d/workshop/">
-<meta property="og:title" content="3D Workshop · LaB Media"><meta property="og:description" content="Explore real model geometry, animation, rigging and camera studies. In-development portfolio preview."><meta property="og:image" content="https://labmedia.work/pond/labcoon/v2/meet.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="3D Workshop · LaB Media"><meta property="og:description" content="LaBcoon, film gear, audio gear, props and full scenes, all built in 3D. In-development portfolio preview."><meta property="og:image" content="https://labmedia.work/pond/labcoon/v2/meet.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffda87">
 <link rel="icon" href="/edition/beaker-arrival.svg">
 <script type="importmap">{"imports":{"three":"/pond/vendor/three/three.module.js","three/addons/":"/pond/vendor/three/addons/"}}</script>
@@ -16,7 +16,6 @@
 *{box-sizing:border-box}
 :root{--ink:#241e29;--paper:#fff9ef;--g:clamp(22px,4.2vw,132px);--size:clamp(15px,1.18vw,25px);font:var(--size)/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
 body{margin:0;background:#f8c365;--accent:#ffce6e;--soft:#ffecba;--base:#f3b952;--hue:#f8c365}
-body[data-work="1"]{--accent:#a8daeb;--soft:#ecf6f3;--base:#7fa8b9;--hue:#a8cbd7}
 body[data-work="2"],body.still{--accent:#ffd17d;--soft:#332b28;--base:#171317;--hue:#171317;color:var(--paper)}
 body[data-work="3"]{--accent:#ffd17d;--soft:#ece7dc;--base:#8c9188;--hue:#b4b7af}
 [hidden]{display:none!important}
@@ -44,7 +43,7 @@ main{position:relative;min-height:0;display:flex;align-items:center}
 #stage{position:absolute;inset:0 0 0 34%;touch-action:none;cursor:grab;outline-offset:-4px}
 #stage:active{cursor:grabbing}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#media,#film,#poster,#scrim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#media,#shots,#shots img,#poster,#scrim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #media{z-index:-1;background:#191617}
 #scrim{background:linear-gradient(90deg,#100d12dc,transparent 64%),linear-gradient(0deg,#100d12a8,transparent 36%,transparent 78%,#100d1299)}
 article{position:relative;z-index:1;margin-left:calc(var(--g) * 1.45);max-width:36vw;pointer-events:none;transform:translateY(-3%)}
@@ -89,7 +88,7 @@ footer a{font-weight:500;text-decoration:underline;text-underline-offset:.23em}
 #aperture{position:absolute;z-index:5;inset:0;background:var(--ink);pointer-events:none;display:none}
 #return{position:absolute;right:var(--g);top:1.5em;z-index:4;padding:0 1em;background:#121018aa;border-radius:2em}
 .clean header,.clean article,.clean footer,.clean #scrim,.clean #expand{visibility:hidden}
-.clean #film{object-fit:contain}
+.clean #shots img{object-fit:contain}
 .clean #media{bottom:auto;height:calc(100% - 17vh)}
 .still #app{grid-template-rows:auto 1fr auto}
 .still #bottom{background:linear-gradient(transparent,#16131a)}
@@ -150,14 +149,14 @@ footer{font-size:.75em;height:calc(46px + env(safe-area-inset-bottom));padding-b
 @media(max-height:710px) and (orientation:portrait){.line{font-size:.8em}h1,body:not([data-work="0"]) h1{font-size:38px}p{font-size:.89em}main{padding-top:6px}.dark #media{top:31%;height:45%}.still #media{height:60%}.dark #expand{min-height:38px}.tools{gap:3px}}
 
 .preview-tag{display:inline-block;font-weight:650;font-size:.68em;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;margin-top:.8em;padding:.36em .62em;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:999px}
-#clip-menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:0 var(--g) 10px}
-body[data-work="3"] #clip-menu{grid-template-columns:repeat(8,minmax(0,1fr))}
+#clip-menu{display:grid;grid-template-columns:repeat(var(--n,10),minmax(0,1fr));gap:6px;margin:0 var(--g) 10px}
+body:not([data-work="0"]) #clip-menu{grid-template-columns:repeat(var(--n),minmax(0,15em))}
 #clip-menu button{min-width:0;min-height:44px;font-weight:650;font-size:.86em;padding:5px 4px;letter-spacing:-.015em;border:1px solid #241e2950;border-radius:9px;background:#fff9ef40;color:var(--ink);line-height:1.05;text-align:center}
 #clip-menu button[aria-pressed=true]{background:var(--ink);color:var(--soft);border-color:var(--ink)}
 #clip-menu button:focus-visible{outline-offset:2px}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  #clip-menu{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 var(--g) 7px}
- body[data-work="3"] #clip-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body:not([data-work="0"]) #clip-menu{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
  #clip-menu button{font-size:.79em;min-height:44px;border-radius:6px;padding:3px 1px}
  .preview-tag{font-size:10px;margin-top:4px}
  body[data-work="0"] #intro h1{margin-block:.07em .06em}
@@ -175,7 +174,7 @@ body[data-piece="w026"]{--soft:#f9e8da;--base:#cb947a;--hue:#e0b197}
 body[data-piece="w017"]{--soft:#edf3e3;--base:#87a783;--hue:#aec7a7}
 body[data-piece="w025"]{--soft:#f1f4f9;--base:#8799b8;--hue:#b7c4d9}
 body[data-piece="w028"]{--soft:#f3f0f6;--base:#a79cba;--hue:#cbc3d8}
-body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--hue:#a8cbd7}
+body:is([data-piece="cam1"],[data-piece="jib"],[data-piece="p008"],[data-piece="p006"]){--soft:#ecf6f3;--base:#7fa8b9;--hue:#a8cbd7}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  .transport{grid-template-columns:44px 44px 1fr auto auto 44px;gap:0 .7em;padding-inline:.75em}
  .track{grid-area:2/1/3/-1}#time{display:none}
@@ -183,6 +182,26 @@ body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--
  .still .transport{display:flex;padding-block:.6em}
  #intro{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 }
+/* full scenes: pictures of each room, one dissolving into the next */
+#shots img{opacity:0;transition:opacity .9s ease}#shots img.on{opacity:1}
+#shots img.plan{object-fit:contain;object-position:76% 50%;padding:calc(clamp(72px,10vh,152px) + 8px) 0 calc(clamp(76px,10vh,156px) + clamp(48px,7vh,92px) + 72px)}
+.dark main{cursor:pointer}
+.dark #clip-menu button{color:var(--paper);background:#17131799;border-color:#fff6}.dark #clip-menu button[aria-pressed=true]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.dark .transport{background:#0e0b0ee6}.dark .hop{color:var(--ink)}
+body[data-work="2"] .transport .pick:last-of-type{display:none}
+.clean #clip-menu{display:none}
+body:is([data-piece="cam1"],[data-piece="jib"]) :is(.modes,#related){display:none}
+@media(prefers-reduced-motion:reduce){#shots img{transition:none}}
+@media(max-width:1060px) and (min-width:761px){nav{gap:1.1em;font-size:.94em}.brand span{display:none}nav{left:52%}}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ #intro{pointer-events:auto}
+ nav button b{display:none}nav{gap:.25em;font-size:.94em;letter-spacing:-.035em}
+ #shots img.plan{object-position:50% 50%;padding:0}
+ body[data-work="2"] .transport{grid-template-columns:44px 44px 1fr auto 44px}
+ body:is([data-piece="cam1"],[data-piece="jib"]) #hint{bottom:5px}body:is([data-piece="cam1"],[data-piece="jib"]) .tools{flex-direction:row;bottom:4px}
+}
+@media(max-width:375px){nav{font-size:.86em}}@media(max-width:340px){nav{font-size:.8em}}
+@media(max-height:560px) and (min-width:601px){nav{gap:1em}#shots img.plan{padding:50px 0 142px}}
 /* the recorder: real buttons for the keyboard and screen readers, laid over its keys; taps go through to the picture */
 #keys{position:absolute;inset:0;pointer-events:none}
 #keys button{position:absolute;opacity:0;padding:0;border:0;background:none;pointer-events:none}
@@ -197,13 +216,15 @@ body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"],[data-piece=
 <header>
 <div class="brand"><a href="/3d/" aria-label="Back to 3D Work" title="Back to 3D Work"><svg class="back-arrow" viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.2 1.6 6l4.9 4.8"/></svg><img src="/edition/beaker-arrival.svg" alt="">LaB Media</a><span>3D Workshop</span></div>
 <nav aria-label="Projects">
-<button data-i="0" aria-pressed="true"><b>01</b>LaBcoon</button>
-<button data-i="1" aria-pressed="false"><b>02</b>Studio cam</button>
-<button data-i="3" aria-pressed="false"><b>03</b>Props</button>
+<button data-g="0" aria-pressed="true"><b>01</b>LaBcoon</button>
+<button data-g="1" aria-pressed="false"><b>02</b>Film gear</button>
+<button data-g="2" aria-pressed="false"><b>03</b>Audio gear</button>
+<button data-g="3" aria-pressed="false"><b>04</b>Props</button>
+<button data-g="4" aria-pressed="false"><b>05</b>Full scenes</button>
 </nav>
 <a href="/#say-hi" id="say">Say hi <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </header>
-<div id="media" hidden><img id="poster" alt=""><video id="film" playsinline muted loop hidden></video><div id="scrim"></div></div>
+<div id="media" hidden><img id="poster" alt=""><div id="shots"></div><div id="scrim"></div></div>
 <main>
 <article><div id="intro" aria-live="polite">
 <div class="line" id="category">Character animation</div><span class="preview-tag">In development · Portfolio preview</span>
@@ -254,7 +275,7 @@ import {loadFur,makeFur} from '/pond/labcoon/v2/fur.js';
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const stage=$('#stage'), canvas=$('#scene'), overlay=$('#overlay'), ctx=overlay.getContext('2d'),
- film=$('#film'), seek=$('#seek'), select=$('#clips'), modes=$('.modes'), play=$('#play'), status=$('#status'),
+ seek=$('#seek'), select=$('#clips'), modes=$('.modes'), play=$('#play'), status=$('#status'),
  reduced=matchMedia('(prefers-reduced-motion: reduce)'), mobile=matchMedia('(max-width:760px)'),
  query=new URLSearchParams(location.search), frozen=query.has('t'), stills=query.get('view')==='stills';
 const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
@@ -262,15 +283,35 @@ const works=[
  {title:'LaBcoon',type:'Character animation',glyph:'M2 13 7 8 12 13 17 8 22 13 17 18 12 13 7 18Z',
  copy:$('#copy').textContent,link:['Visit the pond','explore.html'],poster:'/pond/labcoon/v2/meet.jpg',
  clips:{wave:'Wave',walk:'Walk',scurry:'Scurry',listen:'Listen',peek:'Peek',pull:'Pull',inspect:'Inspect',ocarina:'Ocarina',shake:'Shake',idle:'Stand'}},
- {title:'Studio cam',type:'Hard-surface modeling',glyph:'M3 6h13v12H3z M16 10l6-4v12l-6-4z',
- copy:'Camera one from Ballcap News. Orbit the pedestal or move in close to the operator’s controls.',link:['Enter the studio','newsroom/?force3d=1'],poster:'/a/3d/news-anchor.webp',
- clips:{arc:'Orbit',detail:'Close-up'}},
- null, // 2 was the garage; its shots are off the site until the scene comes back
+ null, // 1 was the old studio camera; the rebuilt one is a turning piece now
+ {title:'Newsroom',type:'Full scene',glyph:'M3 20V9l9-6 9 6v11z M9 20v-7h6v7',copy:'',link:['Take the 3D tour','3d/'],poster:'/3d/workshop/scenes/floor-studio.webp',
+ clips:{floor:'Newsroom',garage:'Garage',cabin:'Cabin',house:'Ranch house'}},
  {title:'Analog 70',type:'Hard-surface prop',glyph:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22',
  copy:'A 70s tube deck, made up by us: glowing tubes, two moving VU meters, a brushed champagne front and phono jacks round the back.',link:['Before & After bench','3d/review/'],poster:'/3d/workshop/deck70/poster.jpg',
- clips:{w023:'Analog 70',w026:'C72 Tape',w017:'Jerry Can',p008:'C-Stand',p006:'Fresnel',w016:'Utility Can',w028:'MEMO90',w025:'Transport90'}}
+ clips:{cam1:'CAM 1',jib:'Camera Jib',p008:'C-Stand',p006:'Fresnel',w023:'Analog 70',w026:'C72 Tape',w028:'MEMO90',w025:'Transport90',w017:'Jerry Can',w016:'Utility Can'}}
 ];
+// The names on top, in order
+const groups=[
+ {type:'Character animation'},
+ {type:'Film gear',glyph:'M3 6h13v12H3z M16 10l6-4v12l-6-4z'},
+ {type:'Audio gear',glyph:'M2 5h20v14H2z M10 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0z M18 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0z M7 19l1.5-3h7L17 19'},
+ {type:'Props',glyph:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22'},
+ {type:'Full scenes',glyph:'M3 20V9l9-6 9 6v11z M9 20v-7h6v7'}
+];
+// Full scenes: finished pictures of each place. [file, name, 'plan' for the one drawn from above]
+const sceneSpecs={
+ floor:{title:'Newsroom',copy:'Ballcap News, the whole floor: studio, newsroom, control room, lobby and everything between.',link:['Enter the studio','/newsroom/?force3d=1'],
+  shots:[['floor-studio','Studio'],['floor-plan','Whole floor','plan'],['floor-newsroom','Newsroom'],['floor-control','Control room'],['floor-hall','Hallway'],['floor-lobby','Lobby'],['floor-meeting','Meeting room']]},
+ garage:{title:'The Garage',copy:'Brick, wood and warm light. The wall unit, its shelves and the gear in it are the newest part, and the room is still being built.',
+  shots:[['garage-wall','Wall unit'],['garage-room','Under the lamp'],['garage-front','Straight on'],['garage-shelf','Records and amp']]},
+ cabin:{title:'The Cabin',copy:'Hand-cut logs, lit by a fire, a lantern and one candle.',link:['Take the 3D tour','/3d/'],
+  shots:[['cabin-room','Whole room'],['cabin-hearth','Fireplace'],['cabin-lantern','Lantern'],['cabin-table','Table']]},
+ house:{title:'Ranch House',copy:'An 80s ranch, outside and in, from an autumn afternoon to lamps on at night.',link:['Take the 3D tour','/3d/'],
+  shots:[['house-day','Afternoon'],['house-night','Night'],['house-front','Front room'],['house-family','Family room']]}
+};
 const propSpecs={
+ cam1:{title:'CAM 1',copy:'The Ballcap News studio camera, rebuilt at real size: prompter, zoom and focus grips, and every plug where it belongs.',pictures:true,poster:'/3d/workshop/cam1/poster.jpg'},
+ jib:{title:'The Jib',copy:'A 14 foot camera arm on a rolling tripod, with weights at one end, a remote head at the other and the operator’s monitor between.',pictures:true,poster:'/3d/workshop/jib/poster.jpg'},
  w023:{title:'Analog 70',copy:'A 70s tube deck, made up by us: glowing tubes, two moving VU meters, a brushed champagne front and phono jacks round the back.',pictures:true,poster:'/3d/workshop/deck70/poster.jpg'},
  w026:{title:'C72 Tape',copy:'A 72 minute cassette, made up by us. Turn it round: side B has its own label, and you can see right through the window.',pictures:true,poster:'/3d/workshop/c72/poster.jpg'},
  w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
@@ -281,14 +322,20 @@ const propSpecs={
  w025:{title:'Transport90',copy:'The insides of a cassette deck, made up by us. Press the keys and watch it work, then turn it round to see the belt and flywheel.',pictures:true,poster:'/3d/workshop/transport90/poster.jpg'}
 };
 // Every piece on this page, in order. Add one here and the arrows, count, keys and swipe pick it up.
-const pieces=[[0,'','labcoon'],[1,'','studio-cam'],[3,'w023','analog-70'],[3,'w026','c72-tape'],[3,'w017','jerry-can'],[3,'p008','c-stand'],[3,'p006','fresnel'],[3,'w016','utility-can'],[3,'w028','memo90'],[3,'w025','transport90']];
+// [kind (0 LaBcoon, 2 scene, 3 turning piece), which one, its link, its group]
+const pieces=[[0,'','labcoon',0],
+ [3,'cam1','cam-1',1],[3,'jib','camera-jib',1],[3,'p008','c-stand',1],[3,'p006','fresnel',1],
+ [3,'w023','analog-70',2],[3,'w026','c72-tape',2],[3,'w028','memo90',2],[3,'w025','transport90',2],
+ [3,'w017','jerry-can',3],[3,'w016','utility-can',3],
+ [2,'floor','newsroom',4],[2,'garage','garage',4],[2,'cabin','cabin',4],[2,'house','ranch-house',4]];
+const moved={'studio-cam':'cam-1'}; // old links
 let at=0,waiting=null;
 const propCache=new Map();
 const props={peek:['Card'],pull:['Block','Cap'],inspect:['Cap'],ocarina:['Ocarina']};
 const clamp=T.MathUtils.clamp, v=()=>new T.Vector3(), PI=Math.PI;
 let i=0, mode=0, wipe=null, busy=false, playing=!reduced.matches&&!frozen, live=false,
  clip='wave',duration=3,time=0,speed=1,az=0,el=.11,z=1,targetZ=1,intro=0,
- W=1,H=1,dpr=1,renderer,actor,camModel,group,frame=0,prev=0;
+ W=1,H=1,dpr=1,renderer,actor,group,frame=0,prev=0;
 const camera=new T.PerspectiveCamera(24,1,.03,30);
 const stageColors=[0xfff9f0,0xf7faff,0xfff9f0,0xfff8ee];
 const clay=new T.MeshStandardMaterial({color:0xe7ded1,roughness:.85,side:T.DoubleSide});
@@ -367,19 +414,6 @@ async function character(){
  }
  return a
 }
-async function cameraModel(){
- const [{MeshoptDecoder},{RoomEnvironment}]=await Promise.all([import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/environments/RoomEnvironment.js')]);
- const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/newsroom/anchor-web.glb');
- const root=g.scene.getObjectByName('RIG_StudioCam_1');
- root.removeFromParent();root.position.set(0,0,0);root.rotation.set(0,0,0);
- const a=studio(root,1), box=new T.Box3().setFromObject(root,true);
- a.floor.position.y=box.min.y-.001;a.ring.position.y=box.min.y;
- a.center=box.getCenter(v());a.size=box.getSize(v());a.min=box.min;
- const pmrem=new T.PMREMGenerator(renderer),env=new RoomEnvironment();
- a.env=pmrem.fromScene(env,.04);pmrem.dispose();env.dispose();
- a.scene.environment=a.env.texture;a.scene.environmentIntensity=.7;
- return a
-}
 // The recorder is made of rendered pictures, not a model file. The stage, its ring and its shadow are the same as every other piece.
 let turned=null;
 const memo=()=>i===3&&group?.memo||null;
@@ -408,6 +442,21 @@ async function loadDeck(key){
  const a=studio(root,3);a.floor.position.y=-.001;a.ring.position.y=0;a.meshes=[];a.pics=pics;a.kit=deckKit;a.unit=k;a.keyAt=a.key.position.clone();
  propCache.set(key,a);return a
 }
+// CAM 1 and the jib, the same way. crop, frame, mid and el are the numbers their pictures were made with (metres, degrees);
+// see: how much room it needs, up and down then across; up: how far the view climbs as you zoom in; shade: plain shapes that only cast its shadow
+const gear={
+ cam1:{at:'/3d/workshop/cam1/',crop:[271,109,1258,1391],frame:2.25,mid:.87,el:10,sharp:9,az:PI/4,long:1.54,see:[2.2,1.95],up:.95,
+  shade:[['c',.42,.2,0,.1,0],['b',.17,1,.17,.6,0],['c',.33,.04,0,1.1,0],['b',.34,.36,1.15,1.36,-.2]]},
+ jib:{at:'/3d/workshop/jib/',crop:[90,278,1620,1082],frame:4.2,mid:1.22,el:10,sharp:9,az:.3*PI,long:4.35,see:[3.35,4.75],up:.45,
+  shade:[['c',.05,1.05,0,.5,1.04],['b',.1,.14,4.3,1.6,-.05,.26],['c',.14,.24,0,.12,1.6],['c',.14,.24,-.52,.12,.72],['c',.14,.24,.52,.12,.72],['b',.24,.3,.4,1.65,-2.95]]}
+};
+async function loadGear(key){
+ const q=gear[key],{piece}=await import('/3d/workshop/turn.js?v=1'),kit=piece(q),pics=await kit.load(q.az,request),k=1.18/q.long,unseen=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),root=new T.Group();
+ kit.fit=a=>Math.max(1.25,1.62/a)/(k*Math.max(q.see[0],q.see[1]/a));
+ for(const[t,w,h,...e]of q.shade){const[d,y,z,tip]=t==='c'?[0,e[1],e[2]]:e,o=new T.Mesh(t==='c'?new T.CylinderGeometry(w*k,w*k,h*k,24):new T.BoxGeometry(w*k,h*k,d*k),unseen);o.position.set(t==='c'?e[0]*k:0,y*k,z*k);o.rotation.x=tip||0;root.add(o)}
+ const a=studio(root,3);Object.assign(a,{meshes:[],pics,kit,unit:k,keyAt:a.key.position.clone()});a.floor.position.y=-.001;a.ring.position.y=0;
+ propCache.set(key,a);return a
+}
 // the C72 cassette, the same way
 const TAPE_AZ=-24*PI/180;
 async function loadTape(key){
@@ -425,18 +474,18 @@ function drawDeck(dt){
  }
  intro=Math.max(0,intro-dt/1.05);
  z+=(targetZ-z)*(reduced.matches?1:1-Math.exp(-dt*11));if(Math.abs(targetZ-z)<.001)z=targetZ;
- const e=intro**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(1.25,1.62/camera.aspect)*z*(1+.23*e),see=kit.FRAME*k;
+ const e=intro**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(1.25,1.62/camera.aspect)*z*(1+.23*e),see=kit.FRAME*k*(kit.fit?.(camera.aspect)||1),lift=(kit.UP||0)*k*Math.max(0,1-z);
  camera.zoom=see/tall;camera.updateProjectionMatrix();
- const d=kit.DIST*k,c=Math.cos(kit.EL),mid=kit.MID*k;camera.position.set(Math.sin(angle)*c*d,mid+Math.sin(kit.EL)*d,Math.cos(angle)*c*d);camera.lookAt(0,mid,0);camera.updateMatrixWorld();
+ const d=kit.DIST*k,c=Math.cos(kit.EL),mid=kit.MID*k+lift;camera.position.set(Math.sin(angle)*c*d,mid+Math.sin(kit.EL)*d,Math.cos(angle)*c*d);camera.lookAt(0,mid,0);camera.updateMatrixWorld();
  group.key.position.copy(group.keyAt).applyAxisAngle(camera.up,angle);
  ctx.clearRect(0,0,W,H);renderer.clear();wipe=null;pass(0);
  camera.zoom=1;camera.updateProjectionMatrix();
- group.pics.draw(ctx,angle,W/2,H/2,H*see/tall/kit.H,dt);
+ group.pics.draw(ctx,angle,W/2,H/2+lift*c*H*see/tall/(kit.FRAME*k),H*see/tall/kit.H,dt);
  if(kit.STEP&&!group.pics.settled())request()
 }
 async function loadProp(key){
  if(propCache.has(key))return propCache.get(key);
- if(propSpecs[key].pictures)return key==='w023'?loadDeck(key):key==='w026'?loadTape(key):loadMemo(key);
+ if(propSpecs[key].pictures)return gear[key]?loadGear(key):key==='w023'?loadDeck(key):key==='w026'?loadTape(key):loadMemo(key);
  const [{RoomEnvironment}]=await Promise.all([import('three/addons/environments/RoomEnvironment.js')]);
  const g=await new GLTFLoader().loadAsync(propSpecs[key].url);
  const raw=g.scene;
@@ -561,11 +610,6 @@ function draw(dt){
    const s=actor.key.shadow;
    if(s.map){u.shMap.value=s.map.texture;u.shMat.value.copy(s.matrix);u.shOn.value=1}
   }
- }else if(i===1){
-  const r=time/duration, detail=clip==='detail';
-  focus.copy(group.center);y=group.center.y-.065;size=group.size.y*1.28;width=Math.max(2.1,group.size.z*1.3);
-  if(detail){angle=az-2.18+1.04*Math.cos(2*PI*r);push=.51+.065*Math.sin(2*PI*r);tilt+=.16}
-  else angle+=2*PI*r;
  }else{
   const r=time/duration;
   focus.copy(group.center);y=group.center.y;
@@ -597,16 +641,33 @@ function draw(dt){
   if(wipe.t===1)wipe=null
  }else pass(mode);
 }
+const SHOT=6;let shotAt=-1;
+function lay(name){
+ const L=sceneSpecs[name].shots;shotAt=-1;duration=L.length*SHOT;
+ $('#shots').replaceChildren(...L.map(([f,label,kind])=>{const m=new Image();m.alt=sceneSpecs[name].title+': '+label;m.decoding='async';if(kind)m.className=kind;m.dataset.at='/3d/workshop/scenes/'+f+'.webp?v=1';return m}));
+ select.replaceChildren(...L.map(([,label],n)=>new Option(label,n)));show()
+}
+function show(){
+ const L=sceneSpecs[clip].shots,n=Math.min(L.length-1,Math.floor(time/SHOT)),all=[...$('#shots').children];if(n===shotAt)return;shotAt=n;
+ const get=m=>{if(!m.src)m.src=m.dataset.at;return m.decode()};
+ // the old picture stays until the new one is ready
+ const on=()=>{if(shotAt!==n||!all[n].isConnected)return;all.forEach((m,k)=>{m.classList.toggle('on',k===n);m.ariaHidden=String(k!==n)});note('');get(all[(n+1)%L.length]).catch(()=>{})};
+ get(all[n]).then(on,()=>{if(shotAt===n&&all[n].isConnected)note('Could not load this picture')});
+ select.value=n;$('#take').textContent=L[n][1]
+}
+function toShot(n){const m=sceneSpecs[clip].shots.length;time=((n+m)%m)*SHOT+.001;show();timeline();request()}
+$('main').onclick=e=>{if(i!==2||!live||busy||e.target.closest('button,a,#intro'))return;const b=e.currentTarget.getBoundingClientRect();toShot(shotAt+(e.clientX<b.left+b.width/3?-1:1))};
 function timeline(){
  const pos=Math.min(1,time/duration)||0;
  seek.value=Math.round(pos*1000);$('.track').style.setProperty('--pct',pos*100+'%');
  $('#time').innerHTML=time.toFixed(2)+'<span> / '+duration.toFixed(2)+'s</span>';
- seek.setAttribute('aria-valuetext',time.toFixed(2)+' seconds of '+duration.toFixed(2))
+ if(i===2){const L=sceneSpecs[clip].shots;$('#time').textContent='Picture '+(shotAt+1)+' of '+L.length;seek.setAttribute('aria-valuetext',L[Math.max(0,shotAt)][1])}
+ else seek.setAttribute('aria-valuetext',time.toFixed(2)+' seconds of '+duration.toFixed(2))
 }
 function tick(now){
  frame=0;if(!live||document.hidden)return;
  const dt=prev?Math.min(.08,(now-prev)/1000):0;prev=now;
- if(i===2){if(!film.seeking)time=film.currentTime||0}
+ if(i===2){if(playing){time=(time+dt)%duration;show()}}
  else{
   if(playing)time=(time+dt*speed)%duration;
   if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen)||!group.pics.settled()||home!==null;else tapeOn=false;
@@ -620,30 +681,36 @@ function request(){if(!frame&&live&&!document.hidden)frame=requestAnimationFrame
 function sync(){
  play.innerHTML=icon(playing?'M6 4h4v16H6z M14 4h4v16h-4z':'M6 3 21 12 6 21Z');
  play.setAttribute('aria-label',playing?'Pause':'Play');
- if(i===2){
-  if(playing&&live&&!document.hidden)film.play().catch(e=>{if(e.name!=='AbortError'){playing=false;sync()}});
-  else film.pause()
- }
  request()
 }
 function reset(){
- home=null;az=i===1?2.18:(i===3?(keyed[clip]?keyed[clip].az:clip==='w023'?DECK_AZ:clip==='w026'?TAPE_AZ:.55):.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
+ home=null;az=(i===3?(gear[clip]?gear[clip].az:keyed[clip]?keyed[clip].az:clip==='w023'?DECK_AZ:clip==='w026'?TAPE_AZ:.55):.35);el=i===3?.22:.106;targetZ=1;request()
 }
 let propToken=0;
 // playback waits for the piece to arrive; the next and previous arrows never do
 function hold(on){for(const e of $('.transport').children)if(!e.matches('.hop,#where'))e.inert=on}
 function mark(){
  if(waiting!==null)return;
- const k=i===3?clip:'';at=Math.max(0,pieces.findIndex(([n,c])=>n===i&&(!c||c===k)));
- $('#where').textContent=(at+1)+' of '+pieces.length;document.body.dataset.piece=pieces[at][1]||pieces[at][2];
+ const k=i>1?clip:'';at=Math.max(0,pieces.findIndex(([n,c])=>n===i&&(!c||c===k)));
+ $('#where').textContent=(at+1)+' of '+pieces.length;document.body.dataset.piece=pieces[at][1]||pieces[at][2];place();
  history.replaceState(null,'',location.pathname+location.search+(at?'#'+pieces[at][2]:''))
+}
+// the name on top, the line over the title and the row of names all follow the piece
+let placed=-1;
+function place(){
+ const g=pieces[at][3];if(g===placed)return;placed=g;
+ all('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
+ $('#category').innerHTML=icon(groups[g].glyph||works[0].glyph)+groups[g].type;
+ const list=g?pieces.filter(p=>p[3]===g).map(p=>[p[1],works[p[0]].clips[p[1]]]):Object.entries(works[0].clips),menu=$('#clip-menu');
+ menu.style.setProperty('--n',list.length);menu.setAttribute('aria-label',g?groups[g].type:'Select a LaBcoon animation');
+ menu.replaceChildren(...list.map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.clip=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(live&&!busy)setClip(k)};return b}))
 }
 // quick presses while a piece is still arriving: remember only the last one
 async function go(k){
  k=(k+pieces.length)%pieces.length;
  if(busy){waiting=k;at=k;$('#where').textContent=(k+1)+' of '+pieces.length;return}
  at=k;const [n,c]=pieces[k];
- if(n===i&&live&&c)setClip(c);else if(n!==i||c!==(i===3?clip:''))await openProject(n,false,c);
+ if(n===i&&live&&c)setClip(c);else if(n!==i||c!==(i>1?clip:''))await openProject(n,false,c);
 }
 function hop(d){if($('#return').hidden)go(at+d)}
 function memoUI(on){
@@ -661,7 +728,7 @@ function setClip(name,first=false){
   for(const [o] of actor.meshes)if(['Block','Cap','Card','Ocarina'].includes(o.name))o.visible=!!props[name]?.includes(o.name);
   actor.mixer.stopAllAction();actor.action=actor.actions[name].reset().play();
   duration=actor.action.getClip().duration;actor.fur?.userData.snap()
- }else if(i===1){duration=clip==='detail'?7:14;reset();z=1}
+ }else if(i===2){const q=sceneSpecs[name],a=$('#related');$('h1').textContent=q.title;$('#copy').textContent=q.copy;a.hidden=!q.link;if(q.link){a.textContent=q.link[0]+' ↗';a.href=q.link[1]}lay(name)}
  else if(i===3){
   duration=12;
   const spec=propSpecs[name];
@@ -674,7 +741,6 @@ function setClip(name,first=false){
  }
  if(frozen&&first)time=clamp(Number(query.get('t'))||0,0,duration);
  else if(first&&i===0)time=1.1;
- if(i===2&&time)film.currentTime=time;
  timeline();sync()
 }
 function setClean(on){
@@ -683,12 +749,12 @@ function setClean(on){
  if(i===2){if(on)$('#return').focus();else if(!busy)$('#expand').focus()}
 }
 function poster(){
- live=false;playing=false;film.pause();film.hidden=true;
- $('#media').hidden=false;$('#poster').hidden=false;memoUI(false);$('#poster').src=i===3?propSpecs[clip].poster||'/3d/review/assets/img/'+clip+'-after.jpg':works[i].poster;
- $('#poster').alt=['LaBcoon at the pond','Ballcap News anchor studio','',$('h1').textContent][i];
+ live=false;playing=false;$('#shots').replaceChildren();
+ $('#media').hidden=false;$('#poster').hidden=false;memoUI(false);$('#poster').src=i===2?'/3d/workshop/scenes/'+sceneSpecs[clip].shots[0][0]+'.webp?v=1':i===3?propSpecs[clip].poster||'/3d/review/assets/img/'+clip+'-after.jpg':works[i].poster;
+ $('#poster').alt=i?$('h1').textContent:'LaBcoon at the pond';
  document.body.classList.add('still','dark');
  for(const el of [stage,modes,joint,$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
- $('#copy').textContent=['Still from the pond.','Still from the anchor studio.','','Still from the prop bench.'][i]+(stills?'':' The interactive view is unavailable.');
+ $('#copy').textContent=(i?'A still of this piece.':'Still from the pond.')+(stills?'':' The interactive view is unavailable.');
  hold(false);note('')
 }
 async function openProject(n,first=false,start=''){
@@ -702,32 +768,30 @@ async function openProject(n,first=false,start=''){
   await effect.finished;iris.style.clipPath=close?'circle(115% at 67% 46%)':'none';effect.cancel();
   if(!close)iris.style.display='none'
  };
- await cover(true);live=false;memoUI(false);film.pause();setClean(false);prev=0;wipe=null;mode=0;markMode(0);
+ await cover(true);live=false;memoUI(false);setClean(false);prev=0;wipe=null;mode=0;markMode(0);
  i=n;clip=start||Object.keys(works[n].clips)[0];mark();document.body.classList.toggle('turns',n===3);document.body.dataset.work=n;document.body.classList.toggle('dark',n===2);document.body.classList.remove('still');
- const data=works[n];if(n===2)duration=5;$('h1').textContent=data.title;$('#category').innerHTML=icon(data.glyph)+data.type;
+ const data=works[n];$('h1').textContent=data.title;
  $('#copy').textContent=data.copy;$('#related').href='/'+data.link[1];
- if(n===3){$('h1').textContent=propSpecs[clip].title;$('#copy').textContent=propSpecs[clip].copy}$('#related').textContent=data.link[0]+' ↗';
- $('#credits').hidden=false;$('#poster').hidden=true;$('#media').hidden=film.hidden=$('#expand').hidden=n!==2;
- all('[data-i]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.i===i));
+ const spec=(n===3?propSpecs:n===2?sceneSpecs:{})[clip];if(spec){$('h1').textContent=spec.title;$('#copy').textContent=spec.copy}$('#related').hidden=false;$('#shots').replaceChildren();$('#related').textContent=data.link[0]+' ↗';
+ $('#credits').hidden=false;$('#poster').hidden=true;$('#media').hidden=$('#expand').hidden=n!==2;
  (portrait.matches?$('main'):$('article')).append(modes,$('#expand'));
  for(const el of [stage,modes,$('.tools'),$('#hint')])el.hidden=n===2;
  $('.transport').hidden=false;hold(true);
  $('[data-mode="3"]').hidden=i!==0;
  select.replaceChildren(...Object.entries(data.clips).map(([k,label])=>new Option(label,k)));
- const clipMenu=$('#clip-menu');clipMenu.replaceChildren();clipMenu.hidden=!(n===0||n===3);clipMenu.inert=true;
- if(n===0||n===3)for(const [k,label] of Object.entries(data.clips)){const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.clip=k;button.setAttribute('aria-pressed','false');button.onclick=()=>{if(live&&!busy)setClip(k)};clipMenu.append(button)}
+ $('#clip-menu').hidden=false;$('#clip-menu').inert=true;
  $('#take').textContent=select.selectedOptions[0].text;
- $('#clips').setAttribute('aria-label',['Choose animation','Choose camera move','Choose shot','Choose prop'][n]);
+ $('#clips').setAttribute('aria-label',['Choose animation','','Choose picture','Choose piece'][n]);
  note('Loading '+$('h1').textContent+'…');reset();z=1;intro=0;
  try{
   if(stills){poster();return}
   if(i!==2)init();
-  const loading=Promise.resolve(i===0?(actor||character()):i===1?(camModel||cameraModel()):i===3?loadProp(clip):null).catch(error=>({error}));
+  const loading=Promise.resolve(i===0?(actor||character()):i===3?loadProp(clip):null).catch(error=>({error}));
   // Lift the iris into a labeled stage if a cold model fetch takes time.
   if(renderer)renderer.clear();
   if(animate)await cover(false);
   group=await loading;if(group?.error)throw group.error;
-  if(i===0)actor=group;if(i===1)camModel=group;
+  if(i===0)actor=group;
   live=true;resize();
   $('[data-mode="0"] span').textContent=i===0&&actor.fur?'Fur':'Material';
   setClip(clip,true);
@@ -738,7 +802,7 @@ async function openProject(n,first=false,start=''){
 }
 function orbit(dx,dy){
  if(!live||i===2)return;
- if((i===1||i===3)&&playing){playing=false;sync()}
+ if(i===3&&playing){playing=false;sync()}
  home=null;intro=0;az+=dx;el=clamp(el+dy,.015,1.05);request()
 }
 // the recorder's keys: a press that doesn't turn into a drag
@@ -748,7 +812,7 @@ function pressKey(k){const t=memo();if(!t||!live)return;if(!t.front){az+=2*PI*ti
  for(const k in NAMES){const b=document.createElement('button');b.type='button';b.dataset.key=k;b.setAttribute('aria-label',NAMES[k]);b.onclick=()=>pressKey(k);$('#keys').append(b)}}
 function placeKeys(){const t=memo();for(const b of $('#keys').children){const q=t.box(b.dataset.key);b.hidden=b.dataset.key==='SPEED'&&t.m.slow===undefined;if(q)Object.assign(b.style,{left:stage.offsetLeft+q[0]+'px',top:stage.offsetTop+q[1]+'px',width:q[2]+'px',height:q[3]+'px'});if(b.dataset.key!=='RESET')b.setAttribute('aria-pressed',String(b.dataset.key==='SPEED'?!!t.m.slow:t.m.down(b.dataset.key)))}}
 let held=null;
-function zoom(f){targetZ=clamp(targetZ*f,i&&clip==='detail' ? .8 : .49,1.6);request()}
+function zoom(f){targetZ=clamp(targetZ*f,gear[clip]?.32:.49,1.6);request()}
 let press;
 const pts=new Map();
 stage.onpointerdown=e=>{held=pts.size||e.button?null:tapeAt(e);if(held){memo().m.tap[held]=.12;request()}press=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
@@ -779,23 +843,20 @@ stage.onkeydown=e=>{
  const keys={ArrowLeft:()=>orbit(-.2,0),ArrowRight:()=>orbit(.2,0),ArrowDown:()=>orbit(0,-.1),ArrowUp:()=>orbit(0,.1),Home:reset,'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25),' ':()=>play.click()};
  if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
 };
-$('#plus').onclick=()=>zoom(.78);$('#minus').onclick=()=>zoom(1.28);$('#reset').onclick=()=>{reset();if(i===1){time=0;timeline()}};
-all('[data-i]').forEach(b=>b.onclick=()=>openProject(+b.dataset.i));
+$('#plus').onclick=()=>zoom(.78);$('#minus').onclick=()=>zoom(1.28);$('#reset').onclick=()=>{reset()};
+all('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(pieces[at][3]!==g)go(pieces.findIndex(p=>p[3]===g))});
 all('[data-mode]').forEach(b=>b.onclick=()=>{
  if(!live||i===2||mode===+b.dataset.mode)return;
  wipe=reduced.matches?null:{from:mode,t:0};mode=+b.dataset.mode;markMode(mode);
  actor?.fur?.userData.snap();request()
 });
 play.onclick=()=>{playing=!playing;if(!playing)intro=0;sync()};
-select.onchange=()=>setClip(select.value);
-$('#speed').onchange=e=>{speed=+e.target.value;film.playbackRate=speed;$('#rate').textContent=e.target.selectedOptions[0].text};
-seek.oninput=()=>{playing=false;intro=0;time=duration*seek.value/1000;if(i===2)film.currentTime=time;actor?.fur?.userData.snap();timeline();sync()};
-film.onloadedmetadata=()=>{duration=film.duration;film.playbackRate=speed;timeline()};
-film.onseeked=()=>request();
-film.onerror=()=>{if(i===2)poster()};
+select.onchange=()=>i===2?toShot(+select.value):setClip(select.value);
+$('#speed').onchange=e=>{speed=+e.target.value;$('#rate').textContent=e.target.selectedOptions[0].text};
+seek.oninput=()=>{playing=false;intro=0;time=duration*seek.value/1000;if(i===2){time=Math.min(time,duration-.01);show()}actor?.fur?.userData.snap();timeline();sync()};
 $('#expand').onclick=()=>setClean(true);$('#return').onclick=()=>setClean(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#return').hidden)setClean(false)});
-document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden){cancelAnimationFrame(frame);frame=0;film.pause()}else sync()});
+document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden){cancelAnimationFrame(frame);frame=0}else sync()});
 reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;wipe=null;intro=0;sync()}});
 canvas.addEventListener('webglcontextlost',()=>{if(i!==2)poster()});
 const portrait=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:600px)');
@@ -805,8 +866,7 @@ if(query.has('qa'))window.inspectWork=()=>({tape:memo()?.stats,deck:i===3?group?
  hand:actor?.root.getObjectByName('LeftHand').getWorldPosition(v()).toArray(),
  selected,joints:actor?.bones.length,strands:actor?.fur?.geometry.instanceCount,
  props:actor?.meshes.filter(([o])=>o.visible&&['Card','Block','Cap','Ocarina'].includes(o.name)).map(([o])=>o.name),
- size:camModel?.size.toArray(),min:camModel?.min.toArray(),lens:camModel?.root.getObjectByName('StudioCam_1_Lens')?.getWorldPosition(v()).toArray(),
- held:film.paused,videoTime:film.currentTime,meshes:group?.meshes.length
+ shot:shotAt,shots:$('#shots .on')?.naturalWidth,meshes:group?.meshes.length
 });
 $('#prev').onclick=()=>hop(-1);$('#next').onclick=()=>hop(1);
 document.addEventListener('keydown',e=>{
@@ -819,7 +879,7 @@ document.addEventListener('keydown',e=>{
  const end=e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1],q=Math.abs(x)/Math.max(1,e.timeStamp-s[2]);s=null;
   if(e.type==='pointerup'&&Math.abs(x)>Math.abs(y)*1.3&&(Math.abs(x)>70||Math.abs(x)>24&&q>.35))hop(x<0?1:-1)};
  zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end)}
-const named=()=>pieces.find(p=>p[2]===location.hash.slice(1));
+const named=()=>{const h=location.hash.slice(1);return pieces.find(p=>p[2]===(moved[h]||h))};
 addEventListener('hashchange',()=>{const p=named();if(p)go(pieces.indexOf(p))});
 {const [n,c]=named()||pieces[0];openProject(n,true,c)}
 </script>
