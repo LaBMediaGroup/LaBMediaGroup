@@ -107,16 +107,6 @@ body.wide #view{cursor:default}
   text-shadow:5px 5px 0 #2a2350;
 }
 .t-say{background:#ff5b5b;color:#17150f;font-size:min(20vw,130px)}
-.t-photo{background:#1d2425;color:#eee9dc}
-.tile.t-photo .pg-wall{transform:scale(1.10)}
-.pg-wall{display:grid;gap:clamp(5px,1.2vw,16px);justify-items:center;width:88%;line-height:1;text-align:center;pointer-events:none}
-.pg-letters{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.5vw,8px);perspective:500px}
-.pg-letters i{display:grid;place-items:center;width:clamp(24px,6vw,75px);aspect-ratio:.82;font:700 clamp(20px,5vw,60px)/1 var(--sans);font-style:normal;color:#151d1c;transition:transform .32s cubic-bezier(.18,.75,.24,1)}
-.pg-letters i:nth-child(1){background:#e6c581;transform:rotate(-9deg)}.pg-letters i:nth-child(2){background:#e47850;transform:translateY(8%) rotate(6deg)}
-.pg-letters i:nth-child(3){background:#e5e0d1;transform:translateY(-7%) rotate(-5deg)}.pg-letters i:nth-child(4){background:#9cbb9a;transform:rotate(9deg)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body:not(.wide) .t-photo:hover .pg-letters i,body:not(.wide) .t-photo:focus-visible .pg-letters i{transform:translateY(0) rotate(0)}}
-.pg-wall strong{font:700 clamp(15px,3.5vw,42px)/1 var(--sans);letter-spacing:-.055em;color:#f4eee0}
-.pg-wall small{font:500 clamp(8px,1vw,12px)/1.1 var(--mono);color:#e3d8c3}
 .case-playground .in{max-width:960px}
 .pg{font-family:var(--sans);margin-top:24px;color:#171d19;display:grid;gap:22px}
 .pg p,.pg h3,.pg h4{margin:0}
@@ -174,7 +164,7 @@ body.wide #view{cursor:default}
 .pg-replay-mode{font:600 13px/1.42 var(--sans)!important;padding:9px 11px;background:#e3dbc8;border-left:3px solid #7d7254;color:#26392e}
 .pg-replay{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 14px;background:#263c30;color:#fff8e8!important;border-radius:5px;text-decoration:none;font:750 15px/1.3 var(--sans)}
 @media(max-width:600px){.pg{gap:18px}.pg-resident{max-width:324px}.pg-pop{padding:15px}}
-@media(prefers-reduced-motion:reduce){.pg-letters i,.pg-tool,.pg-tool img,.pg-coon-tail,.pg-coon-head,.pg-coon-ear,.pg-coon-paw,.pg-coon-spine,.pg-coon-eye,.pg-resident *{animation:none!important;transition:none!important}.pg-tool:hover img,.pg-tool:focus-visible img{transform:none}.pg-resident[data-pose] .pg-coon-head{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.pg-tool,.pg-tool img,.pg-coon-tail,.pg-coon-head,.pg-coon-ear,.pg-coon-paw,.pg-coon-spine,.pg-coon-eye,.pg-resident *{animation:none!important;transition:none!important}.pg-tool:hover img,.pg-tool:focus-visible img{transform:none}.pg-resident[data-pose] .pg-coon-head{transform:none!important}}
 
 
 /* Meet LaBcoon — the newly approved V2 concept, not the older world mesh. */
@@ -1402,15 +1392,11 @@ body.wide #wf .tile.key-react{outline:calc(var(--tile-ring,5px)*1.25) solid #f8e
  }
  body.wide #wf .tile.record-tile:is(.hover-react,.key-react) .record-tile-face{transform:translate(-50%,-50%) rotate(10deg) scale(1.035)}
  body.wide #wf .tile.cast-tile:is(.hover-react,.key-react) .sideways-cast{transform:translateY(-.85%) scale(1.025)}
- body.wide #wf .tile:is([data-i="2"],[data-i="6"]):is(.hover-react,.key-react) .wall-handoff-photo{transform:scale(1.045)}
+ body.wide #wf .tile:is([data-i="2"],[data-i="6"],[data-i="7"]):is(.hover-react,.key-react) .wall-handoff-photo{transform:scale(1.045)}
  body.wide #wf .tile[data-i="3"]:is(.hover-react,.key-react) .wall-handoff-photo{transform:scale(1.045) rotate(.75deg)}
  body.wide #wf .tile[data-i="5"]:is(.hover-react,.key-react) .wall-handoff-photo{transform:translate(1%,-1%) scale(1.045)}
  body.wide #wf .tile.t-hi:is(.hover-react,.key-react) [data-wall-handoff=greeting]{transform:translateY(-4%) rotate(-4deg) scale(1.025)}
  body.wide #wf .tile.t-say:is(.hover-react,.key-react) [data-wall-handoff=contact]{transform:translateY(-3%) rotate(-3deg) scale(1.03)}
- body.wide #wf .tile.t-photo:is(.hover-react,.key-react) .pg-letters i{transform:translateY(-5%) rotate(0deg)}
- body.wide #wf .tile.t-photo .pg-letters i:nth-child(2){transition-delay:18ms}
- body.wide #wf .tile.t-photo .pg-letters i:nth-child(3){transition-delay:36ms}
- body.wide #wf .tile.t-photo .pg-letters i:nth-child(4){transition-delay:54ms}
 }
 
 /* First-visit viewfinder reveal, contained in the frame. */
@@ -2080,7 +2066,7 @@ const P=[
   },
   {
     k:'photo', n:'Playground', d:'Interactive experiments', c:'#e8e3d8',
-    txt:'<span class="pg-wall" aria-hidden="true"><span class="pg-letters"><i>p</i><i>l</i><i>a</i><i>y</i></span><strong>ground</strong><small>Things I built to explore</small></span>', cls:'t-photo',
+    img:'a/playground/den/tile.webp', // LaBcoon in the round door of his den, taken from the live room
     exp:{iso:200,f:4.5,sh:250,lv:.72},
     meta:['Playable experiments','Built at LaB Media'],
     line:'LaBcoon’s den. Everything in here works, so touch something.',
@@ -2114,7 +2100,7 @@ const ORDER=['sb','sw','moz','ab','hi','3d','photography','photo','say'],SPAN={}
 const SLOT=[];ORDER.reduce((n,k,i)=>{const w=SPAN[k]||1;SLOT[i]={col:n%3,row:Math.floor(n/3),w};return n+w},0);
 const tileAt=(col,row)=>SLOT.findIndex(c=>c.row===row&&col>=c.col&&col<c.col+c.w);
 // Real pixel sizes of the wall's photo tiles, so the browser knows each shape before the file arrives (#561).
-const PHOTO_WH={moz:[1000,562],ab:[900,600],'3d':[1440,810],photography:[1000,800]};
+const PHOTO_WH={moz:[1000,562],ab:[900,600],'3d':[1440,810],photography:[1000,800],photo:[1000,820]};
 const byK=k=>P.find(p=>p.k===k);
 // Each project has its own address, so one can be shared: labmedia.work/#moz
 const ADDRESS={sb:'sweet-babe',sw:'sideways',moz:'moz',ab:'anthony-brass',hi:'about',photo:'playground',say:'say-hi'};
@@ -3006,7 +2992,7 @@ function build(){
     centers[i]={x:x+tileW/2,y:y+th/2};
     const label=t.wn||(t.k==='hi'?'About me':t.n);
     const cls=`tile${t.txt!==undefined?' txt '+t.cls:''}${t.cast?' cast-tile':''}${t.k==='sb'?' record-tile':''}${t.k==='3d'?' three-tile':''}`;
-    const photo=['3d','moz','ab','photography'].includes(t.k);
+    const photo=['3d','moz','ab','photography','photo'].includes(t.k);
     const bg=t.img&&t.k!=='sb'&&!photo?`background-image:url(${t.img});`:'';
     const vinyl=t.k==='sb'?`<img class="record-tile-face" src="${t.img}" width="344" height="344" alt="" draggable="false">`:
       photo?`<img class="wall-handoff-photo" data-wall-handoff="picture" src="${t.wall||t.img}" width="${PHOTO_WH[t.k][0]}" height="${PHOTO_WH[t.k][1]}" decoding="async"${front&&t.k==='ab'?' fetchpriority="high"':''} alt="" draggable="false">`:'';
