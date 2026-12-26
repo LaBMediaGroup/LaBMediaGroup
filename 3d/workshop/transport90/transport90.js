@@ -1,7 +1,7 @@
 // The Transport90 in the Workshop: Blender pictures, 180 round the turn, with the works drawn live over them.
 // From the front: keys, head bridge, idlers, gears, spindles, counter. From the back: motor pulley, belt, flywheel, rubber wheel. Edge-on, only the keys and bridge.
 import {machine,KEYS} from './machine.js';
-const V=180,FR=33,RR=32,HERE=new URL('.',import.meta.url).href,Q='?v=1',W=1240,H=1480,TAU=Math.PI*2,UP=.101;
+const V=180,FR=33,RR=32,HERE=new URL('.',import.meta.url).href,Q='?v=2',W=1240,H=1480,TAU=Math.PI*2,UP=.101;
 export const FOV=24,EL=Math.PI/18,FRAME=.212,MID=.079,DIST=FRAME/(2*Math.tan(FOV*Math.PI/360)),PX=H,STEP=Math.PI/30;   // sharp pictures every 6 degrees; it settles onto the nearest
 const front=n=>Math.min(n,V-n)<=FR,rear=n=>Math.abs(n-90)<=RR,HX=21.25,THROW=14*Math.PI/180;
 const box=(x0,x1,y0,y1,z0,z1)=>[x0,x1].flatMap(x=>[y0,y1].flatMap(y=>[z0,z1].map(z=>[x,y,z])));
@@ -22,7 +22,7 @@ export async function load(first,changed){
  // outlines of every moving part, in millimetres
  const belt=(()=>{const a=G.CAP,b=G.MO,ra=21.2,rb=3.8,d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(...d),t=Math.atan2(d[1],d[0]),g=Math.acos((ra-rb)/L);return[1,-1].map(s=>{const w=t+s*g,c=[Math.cos(w),Math.sin(w)];return[-1.1,1.1].flatMap(e=>[[a,ra],[b,rb]].flatMap(([p,r])=>[-11.1,-8.9].map(z=>[p[0]+c[0]*(r+e),p[1]+c[1]*(r+e),z])))})})();
  const OUTLINE={cap:CAPS,nose:NOSE,bridge:BRIDGE,tab:TAB,ring:[HX,-HX].map(x=>disc([x,0],14.7,1.1,3.1)),table:[HX,-HX].map(x=>disc([x,0],11.8,3.4,5.1)),spin:[HX,-HX].map(x=>disc([x,0],4.7,5,18.3)),
-  idler:[[...disc(G.IDL,5.6,1,4.9),...disc([G.IDL[0]+2.4,G.IDL[1]-.7],5.6,1,4.9)]],lever:[[...disc(G.FF,5,0,1.2),...disc(G.PVF,4.4,0,2.4)],[...disc(G.PVF,4.4,0,2.4),...disc([G.PVF[0]+15,G.PVF[1]+9.5],3,0,3)],box(G.PVF[0]+12,G.PVF[0]+28.5,G.PVF[1]+7.4,G.PVF[1]+13.6,.4,3.1)],
+  idler:[[...disc(G.IDL,5.6,1,4.9),...disc([G.IDL[0]+2.4,G.IDL[1]-.7],5.6,1,4.9)]],lever:[[...disc(G.FF,5,0,1.2),...disc(G.PVF,4.4,0,2.4)],[...disc(G.PVF,4.4,0,2.4),...disc([G.PVF[0]+15,G.PVF[1]+9.5],3,0,3.3),...disc([G.PVF[0]+14.06,G.PVF[1]+11],3,0,3.3)],box(G.PVF[0]+12,G.PVF[0]+28.5,G.PVF[1]+7.4,G.PVF[1]+13.6,.4,3.9)],
   wind:[[...disc(G.FF,6.9,1,4.4),...disc(G.FF1,6.9,1,4.4)],[...disc(G.REV,4.2,1,5.5),...disc([G.REV[0]+1.4,G.REV[1]+1.6],4.4,1,5.5)],[...disc(G.FF,3,4,5.7),...disc(G.FF1,3,4,5.7),...disc(G.REV,3.4,4,5.5)]],
   drum:[-40.2,-33.6,-27].map(x=>across([0,50],x-2.65,x+2.65,8.1,12)),worm:[disc(G.WXY,4.4,4,7.6),disc(G.WXY,2.5,7,16.4),across([0,50],-19.8,-17,6.1,12)],motor:[disc(G.MO,2.1,25.4,28.3)],
   fly:[disc(G.CAP,22.1,-12.5,-6.5)],wheel:[[...disc(G.FF,19.4,-8.6,-6.8),...disc(G.FF1,19.4,-8.6,-6.8)]],belt,pulley:[disc(G.MO,5,-12.2,-7)],reset:[RESET]};

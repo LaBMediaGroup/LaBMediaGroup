@@ -386,7 +386,7 @@ const memo=()=>i===3&&group?.memo||null;
 // size: how tall the real thing is, mm; block: a plain box that stands in for it, only to cast its shadow (width, height, depth, middle height, middle depth); wide: room it needs side to side
 const keyed={
  w028:{at:'/3d/workshop/memo90/memo90.js?v=1',az:-.35,size:149.5,block:[68,148,26,74.3,-13],wide:.8},
- w025:{at:'/3d/workshop/transport90/transport90.js?v=1',az:-PI/10,size:168,block:[128,142,14,96,0],base:[136,9.5,48,4.75,3],wide:1.16}
+ w025:{at:'/3d/workshop/transport90/transport90.js?v=2',az:-PI/10,size:168,block:[128,142,14,96,0],base:[136,9.5,48,4.75,3],wide:1.16}
 };
 async function loadMemo(key){
  const q=keyed[key],kit=await import(q.at),first=((Math.round(q.az*90/PI)%180)+180)%180, tape=await kit.load(first,request);
