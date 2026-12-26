@@ -266,11 +266,11 @@ const works=[
  clips:{arc:'Orbit',detail:'Close-up'}},
  null, // 2 was the garage; its shots are off the site until the scene comes back
  {title:'Analog 70',type:'Hard-surface prop',glyph:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22',
- copy:'A 70s tube deck, made up by us: glowing tubes, two VU meters, a brushed champagne front and phono jacks round the back.',link:['Before & After bench','3d/review/'],poster:'/3d/workshop/deck70/poster.jpg',
+ copy:'A 70s tube deck, made up by us: glowing tubes, two moving VU meters, a brushed champagne front and phono jacks round the back.',link:['Before & After bench','3d/review/'],poster:'/3d/workshop/deck70/poster.jpg',
  clips:{w023:'Analog 70',w026:'C72 Tape',w017:'Jerry Can',p008:'C-Stand',p006:'Fresnel',w016:'Utility Can',w028:'MEMO90'}}
 ];
 const propSpecs={
- w023:{title:'Analog 70',copy:'A 70s tube deck, made up by us: glowing tubes, two VU meters, a brushed champagne front and phono jacks round the back.',pictures:true,poster:'/3d/workshop/deck70/poster.jpg'},
+ w023:{title:'Analog 70',copy:'A 70s tube deck, made up by us: glowing tubes, two moving VU meters, a brushed champagne front and phono jacks round the back.',pictures:true,poster:'/3d/workshop/deck70/poster.jpg'},
  w026:{title:'C72 Tape',copy:'Precision LaB C72 cassette with concentric ferric tape reels, clear polystyrene window, and lower magnetic tape ribbon.',url:'/3d/review/assets/models/w026-after.glb'},
  w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
  p008:{title:'C-Stand',copy:'40-inch studio C-stand with height-staggered turtle-base legs, rod-framed duvetyne flag, and draped Cordura sandbag.',url:'/3d/review/assets/models/p008-after.glb'},
@@ -394,7 +394,7 @@ const MEMO_AZ=-.35,DECK_AZ=-.5;
 // the Analog 70 is pictures too. Plain shapes stand in for it, only to cast its shadow
 let deckKit;
 async function loadDeck(key){
- deckKit??=await import('/3d/workshop/deck70/deck70.js?v=1');
+ deckKit??=await import('/3d/workshop/deck70/deck70.js?v=2');
  const pics=await deckKit.load(DECK_AZ,request),k=1.18/deckKit.SIZE[0],unseen=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),root=new T.Group();
  const add=(g,x,y,z)=>{const o=new T.Mesh(g,unseen);o.position.set(x*k,y*k,z*k);root.add(o)};
  add(new T.BoxGeometry(.144*k,.05*k,.1*k),0,.031,.002);add(new T.BoxGeometry(.156*k,.06*k,.004*k),0,.0335,.0505);
@@ -586,7 +586,7 @@ function tick(now){
  if(i===2){if(!film.seeking)time=film.currentTime||0}
  else{
   if(playing)time=(time+dt*speed)%duration;
-  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else tapeOn=i===3&&!!group.pics&&!playing&&!group.pics.settled();
+  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen)||!group.pics.settled();else tapeOn=false;
   draw(dt)
  }
  timeline();
