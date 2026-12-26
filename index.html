@@ -4506,7 +4506,7 @@ const SOCIAL=[
 ];
 function socialHTML(){
   return `<section class="soc" aria-labelledby="socTitle">
-    <div class="soc-head"><h3 id="socTitle">Elsewhere</h3><a class="soc-mail" href="mailto:${MAIL[0]}@${MAIL[1]}.${MAIL[2]}">Email me</a></div>
+    <div class="soc-head"><h3 id="socTitle">Elsewhere</h3><a class="soc-mail" href="mailto:${MAIL[0]}@labmedia.work">Email me</a></div>
     <ul>${SOCIAL.map(([k,url,name,at,more])=>`<li><a href="${url}" target="_blank" rel="noopener"><span class="soc-logo" aria-hidden="true">${SOC_LOGO[k]}</span><b>${name}${more?`<span class="os-vh">${more}</span>`:''}${OS_OUT}</b> <small>${at}</small></a></li>`).join('')}</ul>
   </section>`;
 }
