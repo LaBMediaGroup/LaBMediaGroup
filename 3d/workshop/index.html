@@ -8,7 +8,7 @@
 <meta name="description" content="Explore original LaB Media 3D work: LaBcoon’s animation and skeleton, film gear, audio gear, props and full scenes. A work-in-development showcase.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://labmedia.work/3d/workshop/">
-<meta property="og:title" content="3D Workshop · LaB Media"><meta property="og:description" content="LaBcoon, film gear, audio gear, props and full scenes, all built in 3D. In-development portfolio preview."><meta property="og:image" content="https://labmedia.work/pond/labcoon/v2/meet.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="3D Workshop · LaB Media"><meta property="og:description" content="LaBcoon, film gear, audio gear, props and full scenes, all built in 3D. In-development portfolio preview."><meta property="og:image" content="https://labmedia.work/pond/labcoon/v3/meet.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffda87">
 <link rel="icon" href="/edition/beaker-arrival.svg">
 <script type="importmap">{"imports":{"three":"/pond/vendor/three/three.module.js","three/addons/":"/pond/vendor/three/addons/"}}</script>
@@ -237,6 +237,22 @@ body:not([data-piece="w026"]) #looks,.clean #looks{display:none}
 @media(max-height:710px) and (max-width:600px){body[data-piece="w026"] :is(.tools,#hint){display:none}#looks{margin-top:-10px}}
 @media(max-height:760px) and (min-width:761px){#looks{margin-top:.7em}#looks .row button{min-height:44px;padding:4px}#looks i{max-width:52px}}
 @media(max-height:560px) and (min-width:601px){body[data-piece="w026"] #copy{display:none}#looks{margin-top:.2em;width:24.5em}#looks .row{grid-template-columns:repeat(10,1fr);margin-top:0}#looks .row button{padding:2px;min-height:36px}#look{font-size:1.05em}#flash{min-height:36px}#looks .say{min-height:36px}}
+/* Mobile piece rail: thumb-size cards rather than squeezing every name into a row. */
+#app{grid-template-columns:minmax(0,1fr)}
+header,main,#bottom{min-width:0}
+#app.clean #clip-menu{display:none}
+#category{flex-wrap:wrap;row-gap:3px}
+#category .capability{font-size:.78em;font-weight:650;letter-spacing:0;opacity:.86;white-space:nowrap;border-left:1px solid currentColor;padding-left:.65em}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px),(max-width:950px) and (max-height:560px){
+ body:not([data-work="0"]) #clip-menu{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:thin;gap:6px;min-width:0;padding:4px 3px 5px;touch-action:pan-x pan-y;scroll-padding-inline:3px}
+ body:not([data-work="0"]) #clip-menu button{font-size:.86em;letter-spacing:0;flex:0 0 auto;min-height:44px;min-width:84px;padding:0 .9em;scroll-snap-align:center;white-space:nowrap;border-radius:9px;touch-action:pan-x pan-y}
+ body:not([data-work="0"]) #clip-menu button:focus-visible{outline-offset:-3px}
+ body:not([data-work="0"]) #clip-menu[data-more="left"]{mask-image:linear-gradient(90deg,transparent,#000 9px)}
+ body:not([data-work="0"]) #clip-menu[data-more="right"]{mask-image:linear-gradient(90deg,#000 calc(100% - 9px),transparent)}
+ body:not([data-work="0"]) #clip-menu[data-more="both"]{mask-image:linear-gradient(90deg,transparent,#000 9px,#000 calc(100% - 9px),transparent)}
+ #category .capability{font-size:.76em}
+}
+@media(max-width:350px){#category{gap:.45em}#category .capability{padding-left:.45em}}
 </style>
 </head>
 <body data-work="0">
@@ -300,7 +316,7 @@ body:not([data-piece="w026"]) #looks,.clean #looks{display:none}
 <noscript>Enable JavaScript to explore the models. <a href="/3d/?view=stills">View the stills</a></noscript>
 <script type="module">import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadFur,makeFur} from '/pond/labcoon/v2/fur.js';
+import {loadFur,makeFur} from '/pond/labcoon/v3/fur.js';
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const stage=$('#stage'), canvas=$('#scene'), overlay=$('#overlay'), ctx=overlay.getContext('2d'),
@@ -310,7 +326,7 @@ const stage=$('#stage'), canvas=$('#scene'), overlay=$('#overlay'), ctx=overlay.
 const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 const works=[
  {title:'LaBcoon',type:'Character animation',glyph:'M2 13 7 8 12 13 17 8 22 13 17 18 12 13 7 18Z',
- copy:$('#copy').textContent,link:['Visit the pond','explore.html'],poster:'/pond/labcoon/v2/meet.jpg',
+ copy:$('#copy').textContent,link:['Visit the pond','explore.html'],poster:'/pond/labcoon/v3/meet.jpg',
  clips:{wave:'Wave',walk:'Walk',scurry:'Scurry',listen:'Listen',peek:'Peek',pull:'Pull',inspect:'Inspect',ocarina:'Ocarina',shake:'Shake',idle:'Stand'}},
  null, // 1 was the old studio camera; the rebuilt one is a turning piece now
  {title:'Newsroom',type:'Full scene',glyph:'M3 20V9l9-6 9 6v11z M9 20v-7h6v7',copy:'',link:['Take the 3D tour','3d/'],poster:'/3d/workshop/scenes/floor-studio.webp',
@@ -358,6 +374,15 @@ const pieces=[[0,'','labcoon',0],
  [3,'w023','analog-70',2],[3,'w026','c72-tape',2],[3,'w028','memo90',2],[3,'w025','transport90',2],[3,'w024','deck90',2],
  [3,'w017','jerry-can',3],[3,'w016','utility-can',3],
  [2,'floor','newsroom',4],[2,'garage','garage',4],[2,'cabin','cabin',4],[2,'house','ranch-house',4]];
+// Capabilities explain the visible controls, never imply the turntables are downloadable geometry.
+const capability={
+ labcoon:'10 moves · Rig',cam1:'Turn · Clay / Wire',jib:'Turn · Clay / Wire',
+ p008:'Orbit · Clay / Wire',p006:'Orbit · Clay / Wire',
+ w023:'Moving meters',w026:'10 tape looks',
+ w028:'Working keys',w025:'Working keys',w024:'Turn · Clay / Wire',
+ w017:'Turn · Clay / Wire',w016:'Turn · Clay / Wire',
+ floor:'7 room views',garage:'4 room views',cabin:'4 room views',house:'4 room views'
+};
 const moved={'studio-cam':'cam-1'}; // old links
 let at=0,waiting=null;
 const propCache=new Map();
@@ -423,8 +448,8 @@ function studio(root,index){
 }
 async function character(){
  const phone=mobile.matches||matchMedia('(pointer:coarse)').matches;
- const [g,hair]=await Promise.all([new GLTFLoader().loadAsync('/pond/labcoon/v2/labcoon-v2.glb'),
- loadFur('/pond/labcoon/v2/'+(phone?'fur-phone.bin':'fur.bin')).catch(()=>null)]);
+ const [g,hair]=await Promise.all([new GLTFLoader().loadAsync('/pond/labcoon/v3/labcoon-v3.glb'),
+ loadFur('/pond/labcoon/v3/'+(phone?'fur-phone.bin':'fur.bin')).catch(()=>null)]);
  const a=studio(g.scene,0);
  a.mixer=new T.AnimationMixer(a.root);a.body=a.root.getObjectByName('Body');a.bones=a.body.skeleton.bones;
  const positions=a.body.geometry.attributes.position;
@@ -761,12 +786,20 @@ function mark(){
 }
 // the name on top, the line over the title and the row of names all follow the piece
 let placed=-1;
+function updateRailEdges(){const m=$('#clip-menu');if(!m.clientWidth)return;const a=m.scrollLeft>3,b=m.scrollLeft+m.clientWidth<m.scrollWidth-3;m.dataset.more=a?(b?'both':'left'):(b?'right':'none')}
+function centerRail(){const m=$('#clip-menu'),b=m.querySelector('[aria-pressed="true"]');if(i!==0&&b&&m.scrollWidth>m.clientWidth){
+ const mbox=m.getBoundingClientRect(),bbox=b.getBoundingClientRect();m.scrollTo({left:m.scrollLeft+bbox.left-mbox.left+(bbox.width-mbox.width)/2,behavior:'auto'})
+ }updateRailEdges()}
+$('#clip-menu').addEventListener('scroll',updateRailEdges,{passive:true});
+new ResizeObserver(()=>centerRail()).observe($('#clip-menu'));
 function place(){
- const g=pieces[at][3];if(g===placed)return;placed=g;
+ const g=pieces[at][3],p=pieces[at],key=p[1]||p[2];
+ // Always refresh the per-piece cue, even when the group stays selected.
+ $('#category').innerHTML=icon(groups[g].glyph||works[0].glyph)+groups[g].type+'<span class="capability">'+capability[key]+'</span>';
+ if(g===placed)return;placed=g;
  all('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
- $('#category').innerHTML=icon(groups[g].glyph||works[0].glyph)+groups[g].type;
  const list=g?pieces.filter(p=>p[3]===g).map(p=>[p[1],works[p[0]].clips[p[1]]]):Object.entries(works[0].clips),menu=$('#clip-menu');
- menu.style.setProperty('--n',list.length);menu.setAttribute('aria-label',g?groups[g].type:'Select a LaBcoon animation');
+ menu.style.setProperty('--n',list.length);menu.setAttribute('aria-label',g?'Choose a piece in '+groups[g].type:'Select a LaBcoon animation');
  menu.replaceChildren(...list.map(([k,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.clip=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(live&&!busy)setClip(k)};return b}))
 }
 // quick presses while a piece is still arriving: remember only the last one
@@ -787,6 +820,7 @@ function memoReady(){const t=group?.memo;if(t&&!t.begun){t.begun=true;if(!reduce
 function setClip(name,first=false){
  clip=name;mark();memoUI(i===3&&!!keyed[name]);select.value=name;$('#take').textContent=works[i].clips[name];
  all('#clip-menu button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===name)));
+ requestAnimationFrame(centerRail);
  time=0;intro=first&&!reduced.matches&&!frozen&&playing&&i!==2?1:0;
  if(i===0){
   for(const [o] of actor.meshes)if(['Block','Cap','Card','Ocarina'].includes(o.name))o.visible=!!props[name]?.includes(o.name);
@@ -819,6 +853,7 @@ function poster(){
  document.body.classList.add('still','dark');
  for(const el of [stage,modes,$('#looks'),joint,$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
  $('#copy').textContent=(i?'A still of this piece.':'Still from the pond.')+(stills?'':' The interactive view is unavailable.');
+ const cap=$('#category .capability');if(cap)cap.textContent='Still preview';
  hold(false);note('')
 }
 async function openProject(n,first=false,start=''){
