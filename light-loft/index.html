@@ -12,7 +12,7 @@
 <link rel="icon" href="../golden-hour-loft/assets/mark.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
-<link rel="stylesheet" href="loft.css?v=20261226modes1">
+<link rel="stylesheet" href="loft.css?v=20261226finish4">
 <script type="importmap">{"imports":{"three":"../studio/vendor/three/three.module.js","three/addons/":"../studio/vendor/three/addons/"}}</script>
 <script src="sun-calc.js"></script>
 <style>svg.arr-out{width:.66em;height:.66em;margin-left:.32em;flex:none;display:inline-block;vertical-align:.02em}.chev svg.arr-out,.watch-arrow svg.arr-out{margin-left:0}</style></head>
@@ -27,7 +27,7 @@
   <button id="mon" class="mon" aria-label="Look through the camera"><span>Your camera</span></button>
 </main>
 <header>
-  <div class="head-brand"><a class="back" href="/#playground" aria-label="Back to LaB Viewfinder, Playground"><b aria-hidden="true">←</b> Back</a><h1><span>LaB · Scene 01</span> Lighting Lab</h1></div>
+  <div class="head-brand"><a class="back" href="/#playground" aria-label="Back to LaB Viewfinder, Playground"><b aria-hidden="true">←</b> Back</a><h1>Lighting Lab</h1></div>
   <nav class="tool-modes" aria-label="Choose a lighting tool">
     <button type="button" data-tool-select="golden" aria-pressed="false"><span class="mode-icon" aria-hidden="true">☀</span><span>Golden Hour<small>Sun &amp; time</small></span></button>
     <button type="button" data-tool-select="room" aria-pressed="false"><span class="mode-icon" aria-hidden="true">◐</span><span>Room Light<small>Studio rigs</small></span></button>
@@ -37,25 +37,25 @@
 </header>
 <button id="shoot" class="shoot" aria-label="Take the picture"><i></i></button>
 <div id="strip" class="strip" aria-label="Your pictures"></div>
-<section id="card" class="card" aria-live="off"></section>
+
 <section id="tray" aria-label="Lighting controls">
-  <div class="drawer-head"><span id="mode-label">Light Loft</span><span id="drawer-state" aria-live="off">One room · one setup</span><button id="controls-toggle" type="button" aria-expanded="false" aria-controls="drawer-details"><span id="controls-text">Controls</span><b aria-hidden="true">▴</b></button></div>
+  <div class="drawer-head"><span id="mode-label">Light Loft</span><span id="drawer-state" aria-live="off">One room · one setup</span><button id="controls-toggle" type="button" aria-expanded="false" aria-controls="drawer-details"><span id="controls-text">Settings</span><b aria-hidden="true">▴</b></button><button type="button" id="drawer-more" aria-controls="day-tiles">Daylight settings ↓</button></div>
   <div id="drawer-details" class="drawer-details">
   <div class="workshop-head">
     <div class="scene-state"><span class="scene-label"><i aria-hidden="true"></i> Loft <small>Scene 01</small></span><span id="workshop-state">One room · one setup</span></div>
     <nav class="tabs" role="group" aria-label="Light Loft controls"><div class="primary-modes" role="group" aria-label="Lighting tools"><button data-t="sun" aria-controls="daylight-panel" aria-pressed="true"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Daylight</button><button data-t="lights" aria-controls="studio-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 9H2zM10 13v8M6 21h8"/></svg><span class="wide">Studio</span><span class="ph">Lights</span></button></div><div class="utility-modes" role="group" aria-label="Workshop utilities"><button data-t="shot" aria-label="Camera settings" aria-controls="camera-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg>Camera</button><button data-t="looks" aria-controls="setups-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Setups</button></div></nav>
-    <div id="rig-actions" class="rig-actions sun-actions" role="group" aria-label="Shared lighting controls"><button type="button" id="blind-toggle" aria-pressed="false">Close blinds</button><button type="button" id="blackout">Blackout</button><button type="button" id="restore-lights" hidden>Restore lights</button></div>
+    <div id="rig-actions" class="rig-actions sun-actions" role="group" aria-label="Shared lighting controls"><button type="button" id="blind-toggle" aria-pressed="false">Close blinds</button><button type="button" id="blackout">All lights off</button><button type="button" id="restore-lights" hidden>Restore lights</button></div>
   </div>
-  <div class="p lights" id="studio-panel" data-p="lights"><div class="mode-caption">Choose a light to enable it; drag to position it.</div><div id="chips" class="chips" role="group" aria-label="Studio fixtures"></div></div>
+  <div class="p lights" id="studio-panel" data-p="lights"><div class="mode-caption">Select a fixture, then adjust or drag it in the room.</div><div class="compact-light"><label for="fixture-select" class="compact-fixture-label">Fixture</label><select id="fixture-select" aria-label="Select studio fixture"></select><button id="compact-light-toggle" type="button" aria-pressed="false">Off</button></div><div id="chips" class="chips" role="group" aria-label="Studio fixtures"></div></div>
   <div class="p camera-panel" id="camera-panel" data-p="shot"><div class="mode-caption">Adjust the camera or change the subject.</div><div id="camera-chips" class="chips" role="group" aria-label="Camera and subject"></div></div>
   <div class="p looks" id="setups-panel" data-p="looks"><div class="mode-caption">Choose a setup to intentionally change the lighting.</div><div id="looks" class="chips" role="group" aria-label="Setups"></div></div>
   <div class="p sun" id="daylight-panel" data-p="sun">
     <div class="clock"><output id="time">5:20 PM</output><span id="say"></span><span id="sun-position" class="sun-position"></span><span id="sun-phase" class="sun-phase"></span><div class="day-shortcuts"><button type="button" id="day-now" aria-label="Use current Michigan date and time">Now</button><button type="button" id="day-plan" class="day-plan-entry" aria-haspopup="dialog">Date &amp; light windows<svg class="arr-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.6 2H10v6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></div>
-    <div class="day-stack"><div class="window-strip"><span class="window-label">Window faces</span><div id="face-main" role="group" aria-label="Window compass direction"><button type="button" data-face="0" aria-label="North-facing window">N</button><button type="button" data-face="90" aria-label="East-facing window">E</button><button type="button" data-face="180" aria-label="South-facing window">S</button><button type="button" data-face="270" aria-label="West-facing window">W</button></div><button type="button" id="face-detail" aria-haspopup="dialog" aria-label="Adjust bearing"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M14 2v3M14 23v3M2 14h3M23 14h3" stroke="currentColor"/><path id="face-needle-small" d="M14 5 18 17 14 15 10 17Z" fill="currentColor"/></svg><span id="face-bearing">232° SW</span></button></div><div class="day"><canvas id="sky" aria-hidden="true"></canvas><input id="min" type="range" min="0" max="1439" step="1" aria-label="Time of day"><button id="play" class="play" aria-label="Play the day" aria-pressed="false"><i></i></button></div><div class="ph day-ends" id="day-ends"><span></span><span></span></div><div id="window-light-status" class="window-light-status"> </div></div>
+    <div class="day-stack"><div class="window-strip"><span class="window-label">Window faces</span><div id="face-main" role="group" aria-label="Window compass direction"><button type="button" data-face="0" aria-label="North-facing window">N</button><button type="button" data-face="90" aria-label="East-facing window">E</button><button type="button" data-face="180" aria-label="South-facing window">S</button><button type="button" data-face="270" aria-label="West-facing window">W</button></div><button type="button" id="face-detail" aria-haspopup="dialog" aria-label="Adjust bearing"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M14 2v3M14 23v3M2 14h3M23 14h3" stroke="currentColor"/><path id="face-needle-small" d="M14 5 18 17 14 15 10 17Z" fill="currentColor"/></svg><span id="face-bearing">232° SW</span></button></div><div id="timeline-dock" class="timeline-dock"><div id="dock-readout" class="dock-readout"></div><div id="dock-window" class="dock-window"></div><div id="dock-more" class="dock-more"></div><div class="timeline-heading"><strong>Sun path</strong><span>Drag the marker to change the light</span></div><div class="day"><canvas id="sky" aria-hidden="true"></canvas><input id="min" type="range" min="0" max="1439" step="1" aria-label="Time of day"><button id="play" class="play" aria-label="Play the day" aria-pressed="false"><i></i></button></div><div class="ph day-ends" id="day-ends"><span></span><span></span></div></div><div id="window-light-status" class="window-light-status"> </div></div>
     <div class="ph tiles" id="day-tiles" role="group" aria-label="Daylight options"><button type="button" data-q="blinds"></button><button type="button" data-q="sky"></button><button type="button" data-q="window" aria-haspopup="dialog"></button><button type="button" data-q="date" aria-haspopup="dialog"></button></div>
-    <div class="when"><div id="dates" class="seg" role="group" aria-label="Date"></div><div id="skies" class="seg" role="group" aria-label="Sky"></div></div>
+    <div class="when"><div class="control-title date-caption">Season</div><div id="dates" class="seg" role="group" aria-label="Date"></div><div class="control-title sky-caption">Sky conditions</div><div id="skies" class="seg" role="group" aria-label="Sky"></div></div>
   </div>
-  </div><!-- drawer-details -->
+  <section id="card" class="card" aria-live="off"></section><div class="workspace-footer"><button id="cred" class="cred">Credits &amp; scene notes</button><span>Real-time 3D · Michigan solar model</span></div></div><!-- drawer-details -->
 </section>
 <dialog id="mode-intro" aria-labelledby="intro-title" aria-describedby="intro-summary">
   <div class="intro-top"><span id="intro-kicker">01 / LIGHTING LAB</span><button type="button" id="intro-close" aria-label="Close how to use this tool">×</button></div>
@@ -77,9 +77,9 @@
 <div class="face-dialog-actions"><button type="button" id="face-default" class="btn">Original loft · 232° SW</button><button type="button" id="face-done" class="btn hot">Done</button></div>
 <p class="day-plan-note">Bearing is clockwise from true north. The sun path is calculated for the chosen Michigan location and date; rotating the window changes the room's lighting, not the sun's real-world position.</p></dialog>
 <dialog id="credits"><h2>Made with</h2><div id="credtext"></div><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
-<button id="cred" class="cred">Credits</button>
+
 <div id="load"><div><p>The Light Loft</p><i><b id="bar"></b></i><span id="lmsg">Opening the blinds</span></div></div>
 <noscript><p style="position:fixed;inset:40% 20px auto;color:#efe9de">This room needs JavaScript. The <a style="color:inherit" href="/sun.html?legacy=1">sun planner</a> and <a style="color:inherit" href="/room-light.html?legacy=1">room light guide</a> have the same ideas in words and pictures.</p></noscript>
-<script type="module" src="main.js?v=20261226modes1"></script>
+<script type="module" src="main.js?v=20261226finish4"></script>
 </body>
 </html>
