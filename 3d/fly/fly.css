@@ -45,3 +45,6 @@ h2{font-size:clamp(50px,13.600vw,72px);line-height:.94;letter-spacing:-.05em;fon
 #end{position:relative;z-index:4;background:var(--paper);color:var(--ink);padding:26px var(--g) calc(env(safe-area-inset-bottom) + 28px)}.wall #end,.flying #end{visibility:hidden}
 #end nav{display:flex;flex-wrap:wrap;gap:.1em 1.8em}#end nav a,#end nav button{min-height:44px;display:inline-flex;align-items:center;font-weight:650}#end small{display:block;font-size:max(14px,.82em);margin-top:1em;max-width:36em;opacity:.78}
 #nojs{position:fixed;inset:auto var(--g) 40px;z-index:9}#nojs a{text-decoration:underline}
+@media(max-width:799px){#next svg{flex:none}#prev:not([hidden])+#next i{width:56px}}
+@media(max-width:385px){#prev:not([hidden])+#next i{width:44px}}
+@media(max-width:345px){#prev:not([hidden])+#next i{display:none}#prev:not([hidden])+#next{padding-left:14px}}

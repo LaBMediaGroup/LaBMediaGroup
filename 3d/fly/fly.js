@@ -5,22 +5,24 @@ const BASE='/3d/fly/',$=s=>document.querySelector(s),B=document.body;
 const kind=()=>innerWidth/innerHeight>.95?'d':'p';let K=kind();
 /* arr..rest is the little move that finishes as you land. fx, fy: what to keep in view while it is a window */
 const P=[
- {id:'newsroom',name:'Newsroom',text:'We built the whole Ballcap News set. The camera jib booms and swings on its own rig.',arr:{p:14,d:14},rest:{p:46,d:46},on:{p:[38,76],d:[38,76]},f:{p:[.5,.66],d:[.5,.6]}},
- {id:'house',name:'Ranch house',text:'A 1980s house, built inside and out. Night falls, then you go in the window.',arr:{p:150,d:150},rest:{p:172,d:172},on:{p:[160,214],d:[160,214]},f:{p:[.62,.46],d:[.6,.55]}},
- {id:'cabin',name:'The cabin',text:'Built log by log, around a fire.',arr:{p:326,d:374},rest:{p:352,d:398},on:{p:[336,396],d:[384,418]},f:{p:[.5,.56],d:[.62,.6]}},
- {id:'deck90',name:'Deck90',text:'A tape recorder, modeled down to the last screw.',arr:{p:424,d:424},rest:{p:446,d:468},on:{p:[436,999],d:[450,999]},f:{p:[.5,.5],d:[.45,.6]}},
+ {id:'newsroom',name:'Newsroom',text:'We built the whole Ballcap News set.',arr:{p:14,d:14},rest:{p:46,d:46},on:{p:[38,66],d:[38,66]},f:{p:[.5,.66],d:[.5,.6]}},
+ {id:'jib',name:'Camera jib',text:'It booms and swings on its own rig. In clay while we finish it.',arr:{p:102,d:102},rest:{p:128,d:128},on:{p:[114,152],d:[114,152]},f:{p:[.5,.46],d:[.5,.5]}},
+ {id:'camera',name:'The camera',text:'Lens, cables and all. Next stop is the studio screen behind it.',arr:{p:166,d:166},rest:{p:188,d:188},on:{p:[174,214],d:[174,214]},f:{p:[.5,.5],d:[.5,.5]}},
+ {id:'house',name:'Ranch house',text:'A 1980s house, built inside and out. Night falls, then you go in the window.',arr:{p:316,d:316},rest:{p:338,d:338},on:{p:[326,380],d:[326,380]},f:{p:[.62,.46],d:[.6,.55]}},
+ {id:'cabin',name:'The cabin',text:'Built log by log, around a fire.',arr:{p:492,d:540},rest:{p:518,d:564},on:{p:[502,562],d:[550,584]},f:{p:[.5,.56],d:[.62,.6]}},
+ {id:'deck90',name:'Deck90',text:'A tape recorder, modeled down to the last screw.',arr:{p:590,d:590},rest:{p:612,d:634},on:{p:[602,1165],d:[616,1165]},f:{p:[.5,.5],d:[.45,.6]}},
  {id:'workshop',name:'Workshop',href:'/3d/workshop/',light:true,side:.16,f:{p:[.5,.42],d:[.5,.42]}}];
-const S=P.filter(p=>!p.href),rest=k=>S[k].rest[K],arr=k=>S[k].arr[K],N=478,GOP=10;
+const S=P.filter(p=>!p.href),rest=k=>S[k].rest[K],arr=k=>S[k].arr[K],N=644,GOP=10;
 /* where each window sits on the wall, in parts of the screen */
-const LAY={p:[[0,0,1,.33],[0,.33,.56,.27],[0,.6,1,.22],[.56,.33,.44,.27],[0,.82,1,.18]],d:[[0,0,.58,.58],[.58,0,.42,.42],[0,.58,.58,.42],[.58,.42,.42,.32],[.58,.74,.42,.26]]};
+const LAY={p:[[0,0,1,.27],[0,.27,.5,.18],[.5,.27,.5,.18],[0,.45,.56,.21],[0,.66,1,.18],[.56,.45,.44,.21],[0,.84,1,.16]],d:[[0,0,.5,.58],[.5,0,.25,.33],[.75,0,.25,.33],[.5,.33,.5,.34],[0,.58,.5,.42],[.5,.67,.25,.33],[.75,.67,.25,.33]]};
 const q=new URLSearchParams(location.search).get('view'),net=navigator.connection||{};
 let still=q==='stills'||(q!=='motion'&&(matchMedia('(prefers-reduced-motion: reduce)').matches||net.saveData||/2g$/.test(net.effectiveType||'')))||!self.VideoDecoder||!self.EncodedVideoChunk;
-const cl=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const cl=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,glide=u=>1-Math.pow(1-Math.pow(u,1.6),2.4)/* gets going, then a long settle */,io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 
 /* ---------- pictures ---------- */
-const imgs={},src=(k,f)=>`${BASE}s/${k}${String(f).padStart(3,'0')}.webp?v=1`;
+const imgs={},src=(k,f)=>`${BASE}s/${k}${String(f).padStart(3,'0')}.webp?v=2`;
 function pic(u){if(!imgs[u]){const i=imgs[u]=new Image;i.decoding='async';i.onload=()=>{i.ok=true;dirty=true};i.src=u}return imgs[u]}
-const wallPic=i=>pic(P[i].href?BASE+'s/workshop.webp?v=1':src(K,arr(i))),restPic=i=>pic(src(K,rest(i)));
+const wallPic=i=>pic(P[i].href?BASE+'s/workshop.webp?v=2':src(K,arr(i))),restPic=i=>pic(src(K,rest(i)));
 
 /* ---------- two tracks: a light one that loads first and keeps up, a sharp one laid over it ---------- */
 let T=null,gen=0;const HOLD=/Apple/.test(navigator.vendor);
@@ -31,7 +33,7 @@ class Track{
   out(v){const f=Math.round(v.timestamp/1e4);if(this.dead||!this.want?.has(Math.floor(f/GOP)))return v.close();
     if(HOLD)return this.put(f,v);createImageBitmap(v).then(b=>{v.close();this.dead?b.close():this.put(f,b)},()=>v.close())}
   put(f,b){this.pic.get(f)?.close();this.pic.set(f,b);dirty=true}
-  async part(p){this.asked.add(p);const g=gen;for(let k=0;k<7;k++){try{const r=await fetch(`${BASE}v/${K}/${this.name}${String(p).padStart(3,'0')}.bin?v=1`);if(!r.ok)throw 0;const b=await r.arrayBuffer();if(g!==gen)return;
+  async part(p){this.asked.add(p);const g=gen;for(let k=0;k<7;k++){try{const r=await fetch(`${BASE}v/${K}/${this.name}${String(p).padStart(3,'0')}.bin?v=2`);if(!r.ok)throw 0;const b=await r.arrayBuffer();if(g!==gen)return;
         const v=new DataView(b),a=[];for(let o=0;o<b.byteLength;){const n=v.getUint32(o);a.push(new Uint8Array(b,o+4,n));o+=4+n}this.parts[p]=a;this.got++;dirty=true;return}
       catch{if(g!==gen)return;await new Promise(r=>setTimeout(r,400*(k+1)))}}this.asked.delete(p)}
   has(g){return!!this.parts[Math.floor(g/this.per)]}
@@ -50,7 +52,7 @@ class Track{
 }
 function plain(why){if(still)return;still=true;gen++;console.info('fly: stills',why||'');if(T)for(const t of [T.l,T.h])t.stop();T=null;track();if(mode==='scene'){at=near(cur);cur=rest(at)}dirty=true}
 async function load(){if(still)return;const g=++gen;if(T)for(const t of [T.l,T.h])t.stop();T=null;let m;
-  for(let k=0;;k++){try{const r=await fetch(`${BASE}v/${K}/info.json?v=1`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
+  for(let k=0;;k++){try{const r=await fetch(`${BASE}v/${K}/info.json?v=2`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
   if(g!==gen)return;const t={l:new Track('l',m.l,3),h:new Track('h',m.h,1)};
   try{for(const x of [t.l,t.h])if(!(await VideoDecoder.isConfigSupported(x.cfg)).supported)return plain('format')}catch(e){return plain(e)}
   if(g!==gen||still)return;T=t;dirty=true;
@@ -69,7 +71,7 @@ const near=f=>S.reduce((b,_,k)=>Math.abs(rest(k)-f)<Math.abs(rest(b)-f)?k:b,0);
 
 /* ---------- drawing ---------- */
 const cv=$('#view'),cx=cv.getContext('2d',{alpha:false}),shade=$('#shade');
-let mode='wall',cur=46,at=0,z=0,who=0,dir=1,dirty=true,last=0,W=0,H=0,D=1,SW=0,SH=0,jump=null,fly=null,speed=0,sharp=0,moved=0,touch=false,trav=1,fade=null,hot=-1;const zoom=P.map(()=>0);
+let mode='wall',cur=46,at=0,z=0,who=0,dir=1,dirty=true,last=0,W=0,H=0,D=1,SW=0,SH=0,jump=null,fly=null,speed=0,sharp=0,moved=0,touch=false,trav=1,fade=null,hot=-1,vel=0;const zoom=P.map(()=>0);
 function size(){const r=$('#stage').getBoundingClientRect();SW=r.width;SH=r.height;D=Math.min(devicePixelRatio||1,3,2600/Math.max(SW,SH));const w=Math.round(SW*D),h=Math.round(SH*D);if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}dirty=true;lay()}
 let R=[];
 /* the wall fills what you can see; the bottom row runs on under a phone's toolbar */
@@ -115,7 +117,7 @@ function dive(i){if(mode!=='wall')return;who=i;hot=-1;if(P[i].href){fly={t:now()
 function leave(u){const a=document.createElement('a');a.href=u;document.body.append(a);a.click();a.remove();setTimeout(()=>{z=0;fly=null;set('wall')},700)}
 function go(k){if(mode!=='scene')return;if(k<0)return open();if(k>=S.length){leave(P.at(-1).href);return}
   if(still){fade={t:now(),from:restPic(near(cur))};cur=rest(k);at=k;bar(true);dirty=true;return}
-  const y=toY(rest(k)),df=Math.abs(rest(k)-cur);trav=Math.sign(rest(k)-cur)||1;jump={t:now(),a:scrollY,b:y,d:Math.min(4600,1100+df*16)}}
+  const y=toY(rest(k)),df=Math.abs(rest(k)-cur);trav=Math.sign(rest(k)-cur)||1;jump={t:now(),a:scrollY,b:y,d:Math.min(8500,900+df*32)}}
 /* where Next leads from here, mid-trip or not */
 const ahead=()=>{const k=near(cur);return rest(k)>cur+3&&mode==='scene'&&!still?k:k+1},behind=()=>{const k=near(cur);return rest(k)<cur-3&&!still?k:k-1};
 
@@ -128,11 +130,13 @@ function tick(t){const dt=Math.min(60,t-last)/16.7;last=t;const was=cur;
       else if(u===1){const g=fly.go;fly=null;leave(g)}}
     else{z=1-io(u);if(!fly.far)cur=mix(fly.a,fly.b,cl(0,.8,u));if(u===1){z=0;fly=null;set('wall');if(keys)tiles[who].focus({preventScroll:true})}}}
   else if(mode==='scene'&&!still){
-    if(jump){const u=Math.min(1,(t-jump.t)/jump.d);scrollTo(0,mix(jump.a,jump.b,io(u)));if(u===1)jump=null}
+    if(jump){const u=Math.min(1,(t-jump.t)/jump.d);scrollTo(0,mix(jump.a,jump.b,glide(u)));if(u===1)jump=null}
     /* left between two scenes: carry on the way you were going */
     else if(!touch&&moved&&t-moved>420){moved=0;const f=toFrame(scrollY),k=near(f);if(Math.abs(rest(k)-f)>14){const L=S.map((_,k)=>k).filter(k=>trav>0?rest(k)>f:rest(k)<f);const to=trav>0?L[0]:L.at(-1);if(to!==undefined)go(to)}}
     let goal=toFrame(scrollY);if(!jump&&t-moved>140)goal=Math.round(goal);const d=goal-cur;
-    if(Math.abs(d)>.01){cur+=d*(1-Math.pow(jump?.55:.8,dt));dirty=true;if(Math.abs(d)>.3)dir=trav=Math.sign(d)}else if(cur!==goal){cur=goal;dirty=true}}
+    if(Math.abs(d)>.02||Math.abs(vel)>.02){/* the camera has weight: it leans into a move, has a top speed and settles, however fast the finger was */
+      const top=1.5,want=Math.max(-top,Math.min(top,d*.09));vel+=(want-vel)*(1-Math.pow(.7,dt));cur=Math.min(knots.at(-1)[1],Math.max(knots[0][1],cur+vel*dt));dirty=true;if(Math.abs(d)>.3)dir=trav=Math.sign(d)}else if(cur!==goal){cur=goal;vel=0;dirty=true}}
+  else vel=0;
   zoom.forEach((v,i)=>{const g=hot===i&&mode==='wall'&&!still?1:0;if(Math.abs(g-v)>.002){zoom[i]=v+(g-v)*(1-Math.pow(.86,dt));dirty=true}});
   speed=Math.abs(cur-was)/Math.max(dt,.3);
   if(dirty){dirty=false;if(T&&(mode!=='wall')){T.l.near(cur,dir,true);if(T)T.h.near(cur,dir,speed<5)}if(W)paint(dt);text();bar()}
