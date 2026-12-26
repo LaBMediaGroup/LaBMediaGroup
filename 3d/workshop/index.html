@@ -170,7 +170,7 @@ body:not([data-work="0"]) #clip-menu{grid-template-columns:repeat(var(--n),minma
 #where{white-space:nowrap;font-weight:550;font-size:.95em;font-variant-numeric:tabular-nums}
 .turns #time,.turns .transport .pick{display:none}
 .still .transport>:not(.hop):not(#where){display:none}.still .transport{justify-content:space-between}
-body[data-piece="w026"]{--soft:#f9e8da;--base:#cb947a;--hue:#e0b197}
+body[data-piece="w026"]{--soft:var(--tape-soft,#d6ece7);--base:var(--tape-base,#74aca8);--hue:var(--tape-hue,#a9d1cc)}
 body[data-piece="w017"]{--soft:#edf3e3;--base:#87a783;--hue:#aec7a7}
 body[data-piece="w025"]{--soft:#f1f4f9;--base:#8799b8;--hue:#b7c4d9}
 body[data-piece="w028"]{--soft:#f3f0f6;--base:#a79cba;--hue:#cbc3d8}
@@ -209,6 +209,29 @@ body:is([data-piece="cam1"],[data-piece="jib"]) :is(.modes,#related){display:non
 body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"],[data-piece="w026"]) :is(.modes,#related){display:none}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){body[data-piece="w028"] #hint{white-space:normal;width:7.6em;line-height:1.25;bottom:16px}body[data-piece="w025"] #hint{white-space:normal;flex-direction:column;align-items:flex-start;gap:4px;width:4.8em;line-height:1.25;bottom:36%}body:is([data-piece="w023"],[data-piece="w026"]) #hint{bottom:5px}body:is([data-piece="w023"],[data-piece="w026"]) .tools{flex-direction:row;bottom:4px}}
 @media(max-width:375px){.transport{gap:0 .45em}.transport .pick:last-of-type{padding-left:.5em}#where{font-size:.86em}}
+/* the C72's ten looks */
+body:not([data-piece="w026"]) #looks,.clean #looks{display:none}
+#looks{pointer-events:auto;margin-top:1.5em;width:min(100%,23.5em)}
+#looks .say{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:44px}
+#look{font-size:1.25em;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+#flash{font-size:.88em;padding:0 .95em 0 .7em;min-height:44px;gap:.3em;border-radius:3em;border:1px solid #241e2966;white-space:nowrap}
+#flash[aria-pressed=true]{background:var(--ink);color:var(--soft);border-color:var(--ink)}
+#looks .row{display:grid;grid-template-columns:repeat(5,1fr);gap:.2em;margin:.35em -.3em 0}
+#looks .row button{min-height:48px;padding:5px;border-radius:9px}
+#looks .row button:hover{opacity:1}#looks .row button:hover i{transform:translateY(-2px)}
+#looks .row button:focus-visible{outline-offset:-2px}
+#looks i{position:relative;display:block;width:100%;max-width:62px;aspect-ratio:1.57;border-radius:4px;background:linear-gradient(var(--b),var(--b)) 50% 34%/84% 58% no-repeat,var(--a);box-shadow:0 0 0 1px #241e2959}
+#looks i:after{content:"";position:absolute;left:25%;right:25%;top:30%;height:24%;border-radius:9px;background:radial-gradient(circle at 18% 50%,#fff 0 22%,transparent 26%),radial-gradient(circle at 82% 50%,#fff 0 22%,transparent 26%),#241e29}
+#looks button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--soft),0 0 0 4.5px var(--ink)}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ #looks{width:auto;margin:0 var(--g) 1dvh;z-index:2}
+ #looks .row{grid-template-columns:repeat(10,minmax(0,1fr));gap:0;margin:0 -6px}
+ body[data-piece="w026"] .tools,body[data-piece="w026"] #hint{bottom:calc(92px + 1.4dvh)}
+ #looks .row button{min-height:44px;padding:4px}
+}
+@media(max-height:710px) and (max-width:600px){body[data-piece="w026"] :is(.tools,#hint){display:none}#looks{margin-top:-10px}}
+@media(max-height:760px) and (min-width:761px){#looks{margin-top:.7em}#looks .row button{min-height:44px;padding:4px}#looks i{max-width:52px}}
+@media(max-height:560px) and (min-width:601px){body[data-piece="w026"] #copy{display:none}#looks{margin-top:.2em;width:24.5em}#looks .row{grid-template-columns:repeat(10,1fr);margin-top:0}#looks .row button{padding:2px;min-height:36px}#look{font-size:1.05em}#flash{min-height:36px}#looks .say{min-height:36px}}
 </style>
 </head>
 <body data-work="0">
@@ -241,6 +264,7 @@ body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"],[data-piece=
 <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
 <button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
 </div>
+<div id="looks" role="group" aria-label="Tape looks"><div class="say"><b id="look">Clear</b><button id="flash" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Flash through</button></div><div class="row"></div></div>
 <div class="modes" role="group" aria-label="Model view">
 <button data-mode="0" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 9q2-3 5-3M6 18q11 0 12-12M10 20q10-2 10-10"/></svg><span>Fur</span></button>
 <button data-mode="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22"/><path fill="currentColor" d="M12 12 21 7V17L12 22Z"/></svg>Clay</button>
@@ -313,7 +337,7 @@ const propSpecs={
  cam1:{title:'CAM 1',copy:'The Ballcap News studio camera, rebuilt at real size: prompter, zoom and focus grips, and every plug where it belongs.',pictures:true,poster:'/3d/workshop/cam1/poster.jpg'},
  jib:{title:'The Jib',copy:'A 14 foot camera arm on a rolling tripod, with weights at one end, a remote head at the other and the operator’s monitor between.',pictures:true,poster:'/3d/workshop/jib/poster.jpg'},
  w023:{title:'Analog 70',copy:'A 70s tube deck, made up by us: glowing tubes, two moving VU meters, a brushed champagne front and phono jacks round the back.',pictures:true,poster:'/3d/workshop/deck70/poster.jpg'},
- w026:{title:'C72 Tape',copy:'A 72 minute cassette, made up by us. Turn it round: side B has its own label, and you can see right through the window.',pictures:true,poster:'/3d/workshop/c72/poster.jpg'},
+ w026:{title:'C72 Tape',copy:'A 72 minute cassette, made up by us, in ten looks. Pick one, or let them flash by. Turn it round for side B.',pictures:true,poster:'/3d/workshop/c72/poster.jpg?v=2'},
  w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
  p008:{title:'C-Stand',copy:'40-inch studio C-stand with height-staggered turtle-base legs, rod-framed duvetyne flag, and draped Cordura sandbag.',url:'/3d/review/assets/models/p008-after.glb'},
  p006:{title:'Fresnel',copy:'Studio Fresnel back light with 7-ring stepped optical glass lens, hemmed barn doors, and rear DMX/PowerCON panel.',url:'/3d/review/assets/models/p006-after.glb'},
@@ -460,21 +484,30 @@ async function loadGear(key){
 // the C72 cassette, the same way
 const TAPE_AZ=-24*PI/180;
 async function loadTape(key){
- const kit=await import('/3d/workshop/c72/c72.js?v=1'),pics=await kit.load(TAPE_AZ,request),k=1.18/kit.SIZE[0],unseen=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),root=new T.Group();
+ const kit=await import('/3d/workshop/c72/c72.js?v=2'),pics=await kit.load(TAPE_AZ,request),k=1.18/kit.SIZE[0],unseen=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),root=new T.Group();
  for(const[w,h,d]of[[.098,.0638,.0087],[.0675,.016,.012]]){const o=new T.Mesh(new T.BoxGeometry(w*k,h*k,d*k),unseen);o.position.y=h*k/2;root.add(o)}
  const a=studio(root,3);a.floor.position.y=-.001;a.ring.position.y=0;a.meshes=[];a.pics=pics;a.kit=kit;a.unit=k;a.keyAt=a.key.position.clone();
- propCache.set(key,a);return a
+ propCache.set(key,a);tapeLooks(pics);return a
+}
+// the row of little tapes: pick a look, or let them flash by
+function tapeLooks(pics){
+ const row=$('#looks .row'),flash=$('#flash'),show=()=>flash.setAttribute('aria-pressed',String(pics.auto));
+ row.replaceChildren(...pics.looks.map((l,n)=>{const b=document.createElement('button');b.type='button';b.title=l.name;b.setAttribute('aria-label',l.name);b.style.cssText='--a:'+l.chip[0]+';--b:'+l.chip[1];b.innerHTML='<i></i>';b.onclick=()=>{pics.pick(n);show();request()};return b}));
+ flash.hidden=reduced.matches||frozen;
+ flash.onclick=()=>{if(pics.auto)pics.stop();else{pics.flash();playing=true;home=null}show();sync()};
+ pics.onlook(n=>{const l=pics.looks[n];$('#look').textContent=l.name;[...row.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));['soft','base','hue'].forEach((v,k)=>document.body.style.setProperty('--tape-'+v,l.room[k]))});show()
 }
 function drawDeck(dt){
  const kit=group.kit,k=group.unit;
  // the C72 comes to rest on the nearest angle that has a sharp picture
  if(kit.STEP){
+  if(group.pics.face){group.pics.face=false;home=TAPE_AZ-2*PI*time/duration}
   if(home!==null){const d=Math.atan2(Math.sin(home-az),Math.cos(home-az));az+=d*(reduced.matches?1:1-Math.exp(-dt*7));if(Math.abs(d)<.004){az=home;home=null}}
   else if(!playing&&!pts.size&&!intro){const spin=2*PI*time/duration,want=Math.round((az+spin)/kit.STEP)*kit.STEP-spin;idle+=dt;if(idle>.2&&Math.abs(want-az)>.002){home=want;idle=0}}else idle=0;
  }
  intro=Math.max(0,intro-dt/1.05);
  z+=(targetZ-z)*(reduced.matches?1:1-Math.exp(-dt*11));if(Math.abs(targetZ-z)<.001)z=targetZ;
- const e=intro**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(1.25,1.62/camera.aspect)*z*(1+.23*e),see=kit.FRAME*k*(kit.fit?.(camera.aspect)||1),lift=(kit.UP||0)*k*Math.max(0,1-z);
+ const e=intro**3,angle=az+2*PI*time/duration+.46*e,tall=(kit.LOOKS&&portrait.matches?Math.max(innerHeight>710?1.28:1.06,1.5/camera.aspect):Math.max(1.25,1.62/camera.aspect))*z*(1+.23*e),see=kit.FRAME*k*(kit.fit?.(camera.aspect)||1),lift=(kit.UP||0)*k*Math.max(0,1-z);
  camera.zoom=see/tall;camera.updateProjectionMatrix();
  const d=kit.DIST*k,c=Math.cos(kit.EL),mid=kit.MID*k+lift;camera.position.set(Math.sin(angle)*c*d,mid+Math.sin(kit.EL)*d,Math.cos(angle)*c*d);camera.lookAt(0,mid,0);camera.updateMatrixWorld();
  group.key.position.copy(group.keyAt).applyAxisAngle(camera.up,angle);
@@ -669,8 +702,8 @@ function tick(now){
  const dt=prev?Math.min(.08,(now-prev)/1000):0;prev=now;
  if(i===2){if(playing){time=(time+dt)%duration;show()}}
  else{
-  if(playing)time=(time+dt*speed)%duration;
-  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen)||!group.pics.settled()||home!==null;else tapeOn=false;
+  if(playing&&!(i===3&&group?.pics?.hold))time=(time+dt*speed)%duration;
+  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen,playing,pts.size>0,home!==null)||!group.pics.settled()||home!==null;else tapeOn=false;
   draw(dt)
  }
  timeline();
@@ -730,7 +763,7 @@ function setClip(name,first=false){
   duration=actor.action.getClip().duration;actor.fur?.userData.snap()
  }else if(i===2){const q=sceneSpecs[name],a=$('#related');$('h1').textContent=q.title;$('#copy').textContent=q.copy;a.hidden=!q.link;if(q.link){a.textContent=q.link[0]+' ↗';a.href=q.link[1]}lay(name)}
  else if(i===3){
-  duration=12;
+  duration=name==='w026'?9:12;
   const spec=propSpecs[name];
   if(spec){$('h1').textContent=spec.title;$('#copy').textContent=spec.copy;$('#related').href='/3d/review/#'+name.toUpperCase();}
   if(propCache.has(name)){group=propCache.get(name);memoReady();reset();z=1;if(live){draw(0);draw(0)}}
@@ -753,7 +786,7 @@ function poster(){
  $('#media').hidden=false;$('#poster').hidden=false;memoUI(false);$('#poster').src=i===2?'/3d/workshop/scenes/'+sceneSpecs[clip].shots[0][0]+'.webp?v=1':i===3?propSpecs[clip].poster||'/3d/review/assets/img/'+clip+'-after.jpg':works[i].poster;
  $('#poster').alt=i?$('h1').textContent:'LaBcoon at the pond';
  document.body.classList.add('still','dark');
- for(const el of [stage,modes,joint,$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
+ for(const el of [stage,modes,$('#looks'),joint,$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
  $('#copy').textContent=(i?'A still of this piece.':'Still from the pond.')+(stills?'':' The interactive view is unavailable.');
  hold(false);note('')
 }
@@ -774,8 +807,8 @@ async function openProject(n,first=false,start=''){
  $('#copy').textContent=data.copy;$('#related').href='/'+data.link[1];
  const spec=(n===3?propSpecs:n===2?sceneSpecs:{})[clip];if(spec){$('h1').textContent=spec.title;$('#copy').textContent=spec.copy}$('#related').hidden=false;$('#shots').replaceChildren();$('#related').textContent=data.link[0]+' ↗';
  $('#credits').hidden=false;$('#poster').hidden=true;$('#media').hidden=$('#expand').hidden=n!==2;
- (portrait.matches?$('main'):$('article')).append(modes,$('#expand'));
- for(const el of [stage,modes,$('.tools'),$('#hint')])el.hidden=n===2;
+ (portrait.matches?$('main'):$('article')).append(modes,$('#looks'),$('#expand'));
+ for(const el of [stage,modes,$('#looks'),$('.tools'),$('#hint')])el.hidden=n===2;
  $('.transport').hidden=false;hold(true);
  $('[data-mode="3"]').hidden=i!==0;
  select.replaceChildren(...Object.entries(data.clips).map(([k,label])=>new Option(label,k)));
@@ -860,7 +893,7 @@ document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden){can
 reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;wipe=null;intro=0;sync()}});
 canvas.addEventListener('webglcontextlost',()=>{if(i!==2)poster()});
 const portrait=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:600px)');
-portrait.onchange=()=>{(portrait.matches?$('main'):$('article')).append(modes,$('#expand'));resize()};
+portrait.onchange=()=>{(portrait.matches?$('main'):$('article')).append(modes,$('#looks'),$('#expand'));resize()};
 if(query.has('qa'))window.inspectWork=()=>({tape:memo()?.stats,deck:i===3?group?.pics?.stats:undefined,turning:playing&&!!memo(),keyBox:k=>memo()?.box(k),
  live,i,mode,playing,time,duration,az,el,z,clip,frame,wipe:!!wipe,ready:!busy,view:camera.position.toArray(),
  hand:actor?.root.getObjectByName('LeftHand').getWorldPosition(v()).toArray(),
