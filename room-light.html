@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f0e7">
 <title>Room Light · LaB Media</title>
+<script>/* Use the shared 3D lighting lab, or retain the original tool with ?legacy=1. */
+if(!new URLSearchParams(location.search).has('legacy')&&'WebGL2RenderingContext'in window){const u=new URL('/light-loft/',location.origin);u.search=location.search;u.searchParams.set('mode','room-light');location.replace(u)};</script>
 <script>/* A reload plays the first-visit opening; an ordinary visit loads nothing. */if((performance.getEntriesByType('navigation')[0]||{}).type==='reload')document.write('<script src="/shutter.js?v=4"><\/script>')</script>
 <meta name="description" content="A practical lighting field guide for filmmakers. Compare interview looks, walk through lighting setups, and explore tools for shaping light on location.">
 <meta property="og:type" content="website">

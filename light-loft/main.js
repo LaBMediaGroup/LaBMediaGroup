@@ -16,7 +16,7 @@ const LOOKS={
 function apply(a,b){for(const k in b)b[k]&&typeof b[k]==='object'?apply(a[k],b[k]):a[k]=b[k]}
 const S=base();apply(S,LOOKS['Golden hour']);let sel=null,E,raf=0,tween=null,playing=0,shots=[],mode='room',lastStudio='board',lastCamera='cam';
 const copy=o=>JSON.parse(JSON.stringify(o));
-const phone=()=>innerWidth<=820||(innerHeight<=480&&innerWidth<=1000&&innerWidth>innerHeight);
+const phone=()=>innerWidth<=900||(innerHeight<=480&&innerWidth<=1000&&innerWidth>innerHeight);
 
 /* ---------- share links ---------- */
 const enc=s=>btoa(JSON.stringify([s.date.slice(5),s.min|0,s.sky[0],s.subject[0],s.turn|0,+s.window.on,+s.lamps.on,...['soft','spot','board'].map(k=>[+s[k].on,...['x','z','h','p','k','size','beam'].map(q=>s[k][q]===undefined?0:+(+s[k][q]).toFixed(2))]),s.board.side[0],...['x','z','h','lens','f','ev','wb'].map(q=>+(+s.cam[q]).toFixed(2)), +s.cam.tall,s.date,s.place,s.outside,s.window.facing])).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
@@ -66,7 +66,57 @@ $('#plan-time').onchange=e=>{if(!/^\d{2}:\d{2}$/.test(e.target.value)){e.target.
 $('#plan-location').onchange=e=>{if(!PLACES[e.target.value])return;halt();stop();S.place=e.target.value;sky();go();paintDayPlan()};
 $('#plan-outside').onchange=e=>{if(!['auto','fall','snow'].includes(e.target.value))return;halt();stop();S.outside=e.target.value;S.view=outsideView(S);sky();go();paintDayPlan()};
 $('#plan-windows').onclick=e=>{const b=e.target.closest('[data-phase]');if(!b||b.disabled)return;const p=phases[+b.dataset.phase],m=p&&phaseMid(realDay(),p);if(!Number.isFinite(m))return;halt();stop();S.min=m;sky();go();$('#day-planner').close()};
-const link=s=>location.origin+location.pathname+'#'+enc(s)+(s.subject==='product'?'.P':'');
+const toolSlug={golden:'golden-hour',room:'room-light',loft:'light-loft'};
+const fromURL=()=>({golden:'golden','golden-hour':'golden',room:'room','room-light':'room',loft:'loft','light-loft':'loft'})[new URLSearchParams(location.search).get('mode')]||'loft';
+let tool=fromURL(),lastLoftTab='sun',introReturn=null;
+const link=s=>location.origin+location.pathname+'?mode='+toolSlug[tool]+'#'+enc(s)+(s.subject==='product'?'.P':'');
+const introCopy={
+ golden:{n:'01',title:'Golden Hour',summary:'See how real daylight moves through the loft, then plan a shoot around it.',steps:[['Slide the sun','Drag the time bar from dawn to dusk. Watch the shadows move across the same room.'],['Plan the window','Choose a date, Michigan location and window bearing to see the real sun path and light windows.'],['Explore the light','Change clear or overcast conditions or close the blinds. Use a view button to inspect the light.']],guide:'/sun.html?legacy=1'},
+ room:{n:'02',title:'Room Light',summary:'Build a lighting setup with actual fixtures in the same three-dimensional loft.',steps:[['Choose a fixture','Tap Softbox, Spot or Bounce to turn it on and select its controls.'],['Place the light','Switch to Above for a floor plan view; drag the fixture or its yellow label. Arrow keys also move it.'],['Shape your scene','Expand Controls to adjust power, height, color and beam. Switch to Room or Shot to see the result.']],guide:'/room-light.html?legacy=1'},
+ loft:{n:'03',title:'Light Loft',summary:'The full lighting workshop: sunlight, studio fixtures and a camera, together in one room.',steps:[['Work across tools','Choose Daylight, Studio, Camera or Setups in Controls. All three lighting tools share this exact scene.'],['Frame your shot','Room, Above and Shot views let you move lights, position the camera and choose a lens.'],['Take a picture','Use the shutter to save an image or copy a link to re-open your lighting setup.']],guide:'/light-loft/credits.html'}
+};
+function storageGet(k){try{return sessionStorage.getItem(k)}catch{return null}}
+function storageSet(k,v){try{sessionStorage.setItem(k,v)}catch{}}
+function showIntro(force=false){
+ const k='loft-intro-v1:'+tool,d=$('#mode-intro'),c=introCopy[tool];
+ if(!force&&(storageGet('loft-intro-v1:skip')||storageGet(k)))return;
+ if(!E?.S||d.open||document.querySelector('dialog[open]'))return;
+ introReturn=document.activeElement instanceof HTMLElement&&document.activeElement!==body?document.activeElement:$('#mode-help');
+ $('#intro-kicker').textContent=c.n+' / LIGHTING LAB';
+ $('#intro-title').textContent=c.title;
+ $('#intro-summary').textContent=c.summary;
+ $('#intro-steps').innerHTML=c.steps.map(([n,txt],i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><div><strong>'+n+'</strong><p>'+txt+'</p></div></li>').join('');
+ $('#intro-legacy').href=c.guide;$('#intro-legacy').textContent=tool==='loft'?'Scene credits ↗':'Original field guide ↗';
+ $('#intro-skip').checked=!!storageGet('loft-intro-v1:skip');
+ d.showModal();storageSet(k,'1');
+}
+$('#intro-close').onclick=$('#intro-done').onclick=()=>$('#mode-intro').close();
+$('#intro-skip').onchange=e=>{if(e.target.checked)storageSet('loft-intro-v1:skip','1');else try{sessionStorage.removeItem('loft-intro-v1:skip')}catch{}};
+$('#mode-intro').addEventListener('close',()=>{introReturn?.focus({preventScroll:true});introReturn=null});
+$('#mode-intro').onclick=e=>{if(e.target!==$('#mode-intro'))return;const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()};
+$('#mode-help').onclick=()=>showIntro(true);
+function setControls(expanded){
+ body.dataset.controls=expanded?'expanded':'collapsed';
+ $('#controls-toggle').setAttribute('aria-expanded',String(expanded));
+ $('#controls-text').textContent=expanded?'Hide controls':'Controls';
+ if(E?.S){sky();layout();over()}
+}
+$('#controls-toggle').onclick=()=>setControls(body.dataset.controls!=='expanded');
+function setTool(t,{initial=false,prompt=true}={}){
+ if(!introCopy[t]||!E?.S)return;
+ if(t===tool&&!initial)return;
+ if(tool==='loft'&&!initial)lastLoftTab=body.dataset.tab;
+ tool=t;body.dataset.tool=t;
+ $$('.tool-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.toolSelect===t)));
+ $('#mode-label').textContent=introCopy[t].title;
+ document.title=introCopy[t].title+' · LaB Media';
+ const url=new URL(location.href);url.searchParams.set('mode',toolSlug[t]);history.replaceState(history.state,'',url);
+ tab(t==='golden'?'sun':t==='room'?'lights':lastLoftTab);
+ $('#hint').textContent=t==='golden'?'Slide the sun. Drag to inspect the daylight.':t==='room'?'Choose a light; use Above to move it.':'Drag to look around. Choose Daylight or Studio below.';
+ if(!initial)hush();
+ go();if(prompt)showIntro();
+}
+$$('.tool-modes button').forEach(b=>b.onclick=()=>setTool(b.dataset.toolSelect));
 
 /* ---------- words ---------- */
 const hhmm=m=>{m=Math.round(m)%1440;const h=m/60|0;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
@@ -142,7 +192,7 @@ function sunReadout(){
   $('#restore-lights').hidden=!savedLights;
   const live=lightKeys.filter(k=>k!=='window'&&S[k].on).map(k=>NAMES[k]);
   const rig='Blinds '+(S.window.on?'open':'closed')+' · '+(live.length?live.join(', '):'No studio lights');
-  const state=$('#workshop-state');if(state.textContent!==rig)state.textContent=rig;
+  const state=$('#workshop-state');if(state.textContent!==rig)state.textContent=rig;const ds=$('#drawer-state'),text=tool==='golden'&&p?p.name+' · '+phaseRange(d,p):rig;if(ds.textContent!==text)ds.textContent=text;
 }
 $('#blind-toggle').onclick=()=>{if(E?.S){hush();toggle('window')}};
 $('#blackout').onclick=()=>{
@@ -157,7 +207,7 @@ $('#restore-lights').onclick=()=>{
 $('#card').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;stop();const w=$('#card').dataset.k,o=w==='subject'?S:S[w],v=+e.target.value;if('on'in o&&!o.on&&w!=='subject'){o.on=true;chips();const s=$('#card .sw');s&&s.setAttribute('aria-checked',true)}o[k]=k==='f'?Tf(v):v;const [,a,b,,f]=F[k];e.target.style.setProperty('--v',(v-a)/(b-a)*100+'%');e.target.parentNode.querySelector('output').textContent=k==='f'?'f/'+(o.f<10?o.f.toFixed(1):Math.round(o.f)):f(v);go()});
 $('#card').addEventListener('click',e=>{const w=$('#card').dataset.k;if(e.target.matches('.sw'))return toggle(w);const b=e.target.closest('[data-s]');if(!b)return;const {s,v}=b.dataset;if(s==='side')S.board.side=v;if(s==='tall'){S.cam.tall=v==='true';layout()}if(s==='fc'){E.fc=+v;if(+v&&mode!=='shot')view('shot')}if(s==='subject')S.subject=v;card();go()});
 function toggle(k){if(k==='lamps')eveningLamps='yours';stop();S[k].on=!S[k].on;chips();card();go()}
-function pick(k){if(!k){sel=null;chips();card();over();return}sel=k;if(k==='cam'||k==='subject'){lastCamera=k;tab('shot',true)}else if(lightKeys.includes(k)){lastStudio=k;tab('lights',true)}else{chips();card();over()}}
+function pick(k){if(tool==='golden'||(tool==='room'&&!lightKeys.includes(k)))k=null;if(!k){sel=null;chips();card();over();return}sel=k;if(k==='cam'||k==='subject'){lastCamera=k;tab('shot',true)}else if(lightKeys.includes(k)){lastStudio=k;tab('lights',true)}else{chips();card();over()}}
 
 /* ---------- chips, setups, dates ---------- */
 function chips(){
@@ -165,7 +215,7 @@ function chips(){
  $('#chips').innerHTML=lightKeys.map(k=>'<button data-l="'+k+'" class="'+(S[k].on?'on':'')+' '+(selected===k?'sel':'')+'" aria-pressed="'+(selected===k)+'" aria-label="'+NAMES[k]+', '+(S[k].on?'on, select controls':selected===k?'off, controls selected':'off, turn on and select controls')+'"><i aria-hidden="true"></i><span>'+NAMES[k]+'</span><small>'+(S[k].on?'On':'Off')+'</small></button>').join('')+(phone()?(()=>{const dark=lightKeys.every(k=>!S[k].on),back=dark&&savedLights;return'<button data-all="'+(back?'back':'off')+'" class="all" '+(dark&&!back?'disabled':'')+'><i aria-hidden="true"></i><span>'+(back?'Bring back':'All off')+'</span></button>'})():'');
  $('#camera-chips').innerHTML=['cam','subject'].map(k=>'<button data-camera-control="'+k+'" class="'+(lastCamera===k?'sel':'')+'" aria-pressed="'+(lastCamera===k)+'">'+NAMES[k]+'</button>').join('');
 }
-$('#chips').addEventListener('click',e=>{const all=e.target.closest('button')?.dataset.all;if(all){$(all==='back'?'#restore-lights':'#blackout').click();$('#chips .all')?.focus({preventScroll:true});return}const k=e.target.closest('button')?.dataset.l;if(!lightKeys.includes(k))return;hush();const prev=lightKeys.includes(sel)?sel:lastStudio;if(!S[k].on&&prev!==k)S[k].on=true;sel=lastStudio=k;chips();card();go();$('#chips [data-l='+k+']')?.focus({preventScroll:true})});
+$('#chips').addEventListener('click',e=>{const all=e.target.closest('button')?.dataset.all;if(all){$(all==='back'?'#restore-lights':'#blackout').click();$('#chips .all')?.focus({preventScroll:true});return}const k=e.target.closest('button')?.dataset.l;if(!lightKeys.includes(k))return;hush();const prev=lightKeys.includes(sel)?sel:lastStudio;if(!S[k].on)S[k].on=true;sel=lastStudio=k;chips();card();go();$('#chips [data-l='+k+']')?.focus({preventScroll:true})});
 $('#camera-chips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.cameraControl;if(!['cam','subject'].includes(k))return;sel=lastCamera=k;chips();card();over();$('#camera-chips [data-camera-control='+k+']')?.focus({preventScroll:true})});
 const LOOKNOTE={'Golden hour':'Low warm sun','Window light':'Soft and natural','Soft interview':'Flattering, for talking','Half and half':'One side bright, one dark','Rim':'Glow around the edge','Blue hour':'Just after sunset'};
 $('#looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}"><span>${k}</span><small class="ph">${LOOKNOTE[k]||''}</small></button>`).join('');
@@ -201,14 +251,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E)run()})
 let skyKey='';function go(){E.apply(S);const key=[S.date,S.place,S.sky,S.window.facing,S.window.on].join('|');if(skyKey!==key){skyKey=key;sky();}const m=Math.round(S.min);$('#min').value=m;$('#min').setAttribute('aria-valuetext',hhmm(m));$('#time').textContent=hhmm(m);$('#say').textContent=say();sunReadout();lightReadout();over();run()}
 function layout(){if(!E)return;const st=$('#stage').getBoundingClientRect(),W=st.width,H=st.height,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt((E.phone?1.1e6:2.3e6)*Q/(W*H))),ph=phone(),as=S.cam.tall?.8:1.5;
   if(ph)document.documentElement.style.removeProperty('--dock');else document.documentElement.style.setProperty('--dock',Math.max(100,innerHeight-$('#tray').getBoundingClientRect().top-14)+'px');
-  const hd=$('header').getBoundingClientRect().height+6,top=ph?hd:82,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
-  E.shift=ph?[0,.06]:[0,.13];const mw=(ph?W*.30:264)*(S.cam.tall?.66:1),mh=mw/as,mx=W-mw-(ph?10:20),my=ph?hd:84;const m=$('#mon');Object.assign(m.style,{left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px'});const tight=H-bot<my+mh+42+320;if(!ph)Object.assign($('#card').style,{top:(mode==='shot'||tight?84:my+mh+42)+'px',right:(tight?(mode==='shot'?124:mw+36):20)+'px'});
+  const hd=$('header').getBoundingClientRect().height+6,top=hd,bot=ph?12:Math.max(170,innerHeight-$('#tray').getBoundingClientRect().top-22),L=ph?10:28,R=ph?10:(W>1100?300:120);let fw=W-L-R,fh=H-top-bot;fw/fh>as?fw=fh*as:fh=fw/as;const cx=ph?W/2:Math.max(L+fw/2,Math.min(W/2,W-R-fw/2)),x0=cx-fw/2,y0=top+(H-top-bot-fh)/2;
+  E.shift=ph?[0,.06]:[0,.13];const mw=(ph?W*.30:264)*(S.cam.tall?.66:1),mh=mw/as,mx=W-mw-(ph?10:20),my=hd;const m=$('#mon');Object.assign(m.style,{left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px'});const tight=H-bot<my+mh+42+320;if(!ph)Object.assign($('#card').style,{top:(mode==='shot'||tight?hd:my+mh+42)+'px',right:(tight?(mode==='shot'?124:mw+36):20)+'px'});
   E.layout(W,H,dpr,[x0/W,1-(y0+fh)/H,fw/W,fh/H],[mx,my,mw,mh]);over();run()}
 function view(v){const from={...E.orbit};E.mode=v==='shot'?'shot':'room';mode=v;body.dataset.mode=v;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
-  if(v==='shot'&&!phone()&&!sel){sel='cam';chips()}if(v==='shot'&&phone())tab('shot',true);card();layout();
+  if(v==='shot'&&!phone()&&!sel){sel='cam';chips()}if(v==='shot'&&phone()&&tool==='loft')tab('shot',true);card();layout();
   if(v!=='shot'){const ph=phone(),to=v==='above'?{yaw:0,pitch:84,dist:ph?14.5:11.5,x:.1,y:.6,z:0}:{yaw:30,pitch:9,dist:ph?6.6:6.4,x:ph?-.9:-.3,y:1.35,z:0};if(calm){Object.assign(E.orbit,to);E.touch();run();return}const t0=performance.now();const f=n=>{const a=clamp((n-t0)/800,0,1),e=1-(1-a)**3;for(const k in to)E.orbit[k]=from[k]+(to[k]-from[k])*e;E.touch();over();run();if(a<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else{E.touch();run()}}
 $$('.views button').forEach(b=>b.onclick=()=>{hush();view(b.dataset.view)});$('#mon').onclick=()=>{hush();view('shot')};
 function tab(t,quiet=false){
+ if(tool==='golden')t='sun';else if(tool==='room')t='lights';
  if(!['sun','lights','shot','looks'].includes(t))return;
  if(lightKeys.includes(sel))lastStudio=sel;
  if(['cam','subject'].includes(sel))lastCamera=sel;
@@ -229,7 +280,7 @@ const hush=()=>$('#hint').classList.add('off');
 const V3=(x,y,z)=>SPOT.clone().set(x,y,z);
 function over(){if(!E?.S)return;const k=sel,q=k==='cam'?S.cam:k==='subject'?{x:SPOT.x,z:SPOT.z,h:E.tgt.y+.22}:S[k],show=mode!=='shot'&&q&&'x'in q&&(q.on!==false);$('#ov').style.display=show?'':'none';$('#tag').hidden=!show;$('#lift').hidden=!show||k==='subject';if(!show)return;
   const R=k==='subject'?.34:.5,p=[];for(let i=0;i<40;i++){const a=i/40*6.283,s=E.screen(V3(q.x+Math.cos(a)*R,.01,q.z+Math.sin(a)*R));p.push(s.x.toFixed(1)+','+s.y.toFixed(1))}$('#ring').setAttribute('points',p.join(' '));$('#ring2').setAttribute('points',p.join(' '));
-  const b=E.screen(V3(q.x,.01,q.z)),t=E.screen(V3(q.x,q.h+(k==='subject'?.1:k==='cam'?.2:.42),q.z)),l=$('#stem');l.setAttribute('x1',t.x);l.setAttribute('x2',b.x);l.setAttribute('y1',t.y);l.setAttribute('y2',b.y);const H=E.H,W=E.W,tx=clamp(t.x,30,W-30),pip=phone()&&E.pipCss;let ty=clamp(t.y,phone()?$('header').offsetHeight+28:92,H-60);if(pip&&tx+24>pip[0]&&tx-24<pip[0]+pip[2]&&ty-24<pip[1]+pip[3])ty=pip[1]+pip[3]+28; // keep the height handle off the small camera picture
+  const b=E.screen(V3(q.x,.01,q.z)),t=E.screen(V3(q.x,q.h+(k==='subject'?.1:k==='cam'?.2:.42),q.z)),l=$('#stem');l.setAttribute('x1',t.x);l.setAttribute('x2',b.x);l.setAttribute('y1',t.y);l.setAttribute('y2',b.y);const H=E.H,W=E.W,tx=clamp(t.x,30,W-30),pip=phone()&&E.pipCss;let ty=clamp(t.y,$('header').offsetHeight+28,H-60);if(pip&&tx+24>pip[0]&&tx-24<pip[0]+pip[2]&&ty-24<pip[1]+pip[3])ty=pip[1]+pip[3]+28; // keep the height handle off the small camera picture
 
   // the shutter button always wins its corner: a label or handle that would land under it slides to its left
   const s0=$('#stage').getBoundingClientRect(),s1=$('#shoot').getBoundingClientRect(),clear=(x,y,w,h)=>{const l=s1.left-s0.left-8,r=s1.right-s0.left+8,u=s1.top-s0.top-8,d=s1.bottom-s0.top+8;return x+w>l&&x<r&&y+h>u&&y<d?l-w:x};
@@ -241,7 +292,7 @@ function put(k,x,z){const q=S[k];x=clamp(x,-2.8,3.2);z=clamp(z,-2.6,2.6);const g
 const C=$('#c'),P=new Map();let act=null;
 const at=e=>{const r=C.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 C.addEventListener('pointerdown',e=>{if(!E?.S)return;C.setPointerCapture(e.pointerId);const p=at(e);P.set(e.pointerId,p);if(P.size===2){const [a,b]=[...P.values()];act={t:'pinch',d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};return}if(P.size>2)return;stopLite();
-  const k=E.hit(...p,e.pointerType==='touch'?.16:.06);if(k&&mode!=='shot'&&k!=='subject')act={t:'move',k,p0:p};else if(k==='subject')act={t:'turn',p0:p,v:S.turn,k};else act={t:'look',p0:p,last:p};C.classList.add('grab')});
+  let k=E.hit(...p,e.pointerType==='touch'?.16:.06);if(tool==='golden'||(tool==='room'&&!lightKeys.includes(k)))k=null;if(k&&mode!=='shot'&&k!=='subject')act={t:'move',k,p0:p};else if(k==='subject')act={t:'turn',p0:p,v:S.turn,k};else act={t:'look',p0:p,last:p};C.classList.add('grab')});
 const stopLite=()=>{if(tween)stop()};
 C.addEventListener('pointermove',e=>{const p=at(e);if(!P.has(e.pointerId)){if(e.pointerType==='mouse'&&E?.S&&!raf){C.classList.toggle('over',!!E.hit(...p,.05))}return}const o=P.get(e.pointerId);P.set(e.pointerId,p);if(!act)return;const dx=p[0]-o[0],dy=p[1]-o[1];
   if(act.t==='pinch'&&P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];zoom(act.d/d);if(mode!=='shot')pan(m[0]-act.m[0],m[1]-act.m[1]);act.d=d;act.m=m;return}
@@ -255,7 +306,7 @@ function zoom(k){if(mode==='shot'){const q=S.cam,dx=q.x-SPOT.x,dz=q.z-SPOT.z,d=M
 function pan(dx,dy){const o=E.orbit,k=o.dist/E.H*.75,y=o.yaw*Math.PI/180;o.x=clamp(o.x-dx*k*Math.cos(y),-2.6,3);o.z=clamp(o.z+dx*k*Math.sin(y),-2.6,2.6);if(o.pitch>50){o.x=clamp(o.x-dy*k*Math.sin(y),-2.6,3);o.z=clamp(o.z-dy*k*Math.cos(y),-2.6,2.6)}else o.y=clamp(o.y+dy*k,.4,2.4);E.touch();over();run()}
 function around(a,h){const q=S.cam,dx=q.x-SPOT.x,dz=q.z-SPOT.z,d=Math.hypot(dx,dz),t=Math.atan2(dx,dz)+a*Math.PI/180;q.h=clamp(q.h+h,.55,2.35);put('cam',SPOT.x+Math.sin(t)*d,SPOT.z+Math.cos(t)*d);go()}
 C.addEventListener('wheel',e=>{e.preventDefault();stopLite();hush();if(e.shiftKey&&mode!=='shot')pan(-e.deltaX-e.deltaY,0);else zoom(Math.exp(clamp(e.deltaY,-60,60)*(e.ctrlKey?.012:.0022)))},{passive:false});
-C.addEventListener('dblclick',e=>{const k=E.hit(...at(e),.08);if(S[k]?.on!==undefined)toggle(k);if(k==='cam')view('shot')});
+C.addEventListener('dblclick',e=>{const k=E.hit(...at(e),.08);if(tool==='golden'||(tool==='room'&&!lightKeys.includes(k)))return;if(S[k]?.on!==undefined)toggle(k);if(k==='cam')view('shot')});
 { // height handle and name tag
   const L=$('#lift');let y0,h0;L.addEventListener('pointerdown',e=>{L.setPointerCapture(e.pointerId);y0=e.clientY;h0=S[sel].h});L.addEventListener('pointermove',e=>{if(!L.hasPointerCapture(e.pointerId))return;const q=S[sel],a=E.screen(V3(q.x,1,q.z)),b=E.screen(V3(q.x,2,q.z)),k=Math.max(40,a.y-b.y);q.h=clamp(h0-(e.clientY-y0)/k,...lim());card();go()});
   const lim=()=>sel==='cam'?[.55,2.35]:[.95,2.55];const nud=(e)=>{const q=S[sel],d=e.shiftKey?.25:.08,m={ArrowUp:[0,-d],ArrowDown:[0,d],ArrowLeft:[-d,0],ArrowRight:[d,0]}[e.key];return m};
@@ -280,16 +331,18 @@ $('#link').onclick=async()=>{const u=link(cur.state);try{await navigator.clipboa
 $('#cred').onclick=async()=>{const t=$('#credtext');if(!t.innerHTML)t.innerHTML=await(await fetch('credits.html')).text();$('#credits').showModal()};
 
 /* ---------- start ---------- */
-function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').innerHTML='This browser can’t open the 3D room.<br><br><a href="/sun.html">Sun planner</a> and <a href="/room-light.html">Room light guide</a> cover the same ideas.'}
+function fail(){const l=$('#load');l.querySelector('i').remove();$('#lmsg').innerHTML='This browser can’t open the 3D room.<br><br><a href="/sun.html?legacy=1">Sun planner</a> and <a href="/room-light.html?legacy=1">Room light guide</a> cover the same ideas.'}
 (async()=>{
   if(!document.createElement('canvas').getContext('webgl2'))return fail();
   const h=location.hash.slice(1).split('.'),s=h[0]&&dec(h[0]);if(s){if(h[1]==='P')s.subject='product';Object.assign(S,s)}
-  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec,tab};
+  else if(tool==='golden'){const q=new URLSearchParams(location.search),d=q.get('date'),m=q.get('minute');if(validDate(d))S.date=d;if(m!==null&&Number.isFinite(+m))S.min=clamp(Math.round(+m),0,1439);if(PLACES[q.get('place')])S.place=q.get('place');S.view=outsideView(S)}
+
+  E=new Engine(C,q=>{$('#bar').style.transform=`scaleX(${q})`;if(q>.75)$('#lmsg').textContent='Setting up the lights'});window.LOFT={E,S,view,go,pick,glide,LOOKS,realDay,phaseMid,phases,link,dec,tab,setTool,setControls,showIntro};
   try{await E.init()}catch(x){console.error(x);return fail()}
   E.wake=run;C.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#load').classList.remove('off');$('#lmsg').innerHTML='The room fell asleep. <a href="">Open it again</a>'});
-  const home=()=>{const ph=phone();$('#plan-location').options[0].text=ph?'Shelby Twp, MI':'Shelby Township, MI';$('#hint').textContent=ph?'Slide the sun to change the light. Drag the room to look around.':'Drag to look around. Choose Daylight or Studio below to light the same room.';
+  const home=()=>{const ph=phone();$('#plan-location').options[0].text=ph?'Shelby Twp, MI':'Shelby Township, MI';
     if(ph){$('.face-visual').after($('#face-main'));$('.day-plan-fields').after($('#dates'));$('#setups-panel').append($('#cred'))}else{$('.window-strip').insertBefore($('#face-main'),$('#face-detail'));$('.when').prepend($('#dates'));body.insertBefore($('#cred'),$('#load'))}};
   const ro=()=>{home();phone()&&$('#card').parentNode!==$('#tray')?$('#tray').append($('#card')):!phone()&&$('#card').parentNode!==body&&body.insertBefore($('#card'),$('#tray'));chips();card();sky();layout()};
-  tab('sun');E.apply(S);view(s?'shot':'room');Object.assign(E.orbit,phone()?{x:-.9,dist:6.6}:{});ro();go();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(ro,80)}).observe($('#stage'));addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(ro,80)});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#load').classList.add('off')));window.LOFT.ready=1;
+  setControls(!phone());E.apply(S);setTool(tool,{initial:true,prompt:false});view(s?'shot':tool==='room'?'above':'room');ro();go();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(ro,80)}).observe($('#stage'));addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(ro,80)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#load').classList.add('off');window.LOFT.ready=1;showIntro();}));
 })();

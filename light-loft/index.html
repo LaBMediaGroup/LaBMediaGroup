@@ -12,32 +12,38 @@
 <link rel="icon" href="../golden-hour-loft/assets/mark.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
-<link rel="stylesheet" href="loft.css?v=20261223d">
+<link rel="stylesheet" href="loft.css?v=20261226modes1">
 <script type="importmap">{"imports":{"three":"../studio/vendor/three/three.module.js","three/addons/":"../studio/vendor/three/addons/"}}</script>
 <script src="sun-calc.js"></script>
 <style>svg.arr-out{width:.66em;height:.66em;margin-left:.32em;flex:none;display:inline-block;vertical-align:.02em}.chev svg.arr-out,.watch-arrow svg.arr-out{margin-left:0}</style></head>
-<body data-mode="room" data-tab="sun">
-<a class="skip" href="#tray">Skip to the controls</a>
+<body data-mode="room" data-tab="sun" data-tool="loft" data-controls="collapsed">
+<a class="skip" href="#controls-toggle">Skip to the controls</a>
 <main id="stage">
   <canvas id="c" tabindex="0" aria-label="3D loft. Drag to look around, drag a light to move it. All of it can also be done with the controls below."></canvas>
   <svg id="ov" aria-hidden="true"><polygon id="ring"/><polygon id="ring2"/><line id="stem"/></svg>
   <button id="tag" class="tag" hidden></button>
   <button id="lift" class="lift" hidden aria-label="Height. Drag, or use up and down arrows"><i></i></button>
-  <p id="hint" class="hint">Drag to look around. Choose Daylight or Studio below to light the same room.</p>
+  <p id="hint" class="hint">Drag to look around. Choose one of the three lighting tools above.</p>
   <button id="mon" class="mon" aria-label="Look through the camera"><span>Your camera</span></button>
 </main>
 <header>
-  <a class="back" href="/#playground" aria-label="Back to LaB Viewfinder, Playground"><b aria-hidden="true">←</b> Back</a>
-  <h1>The Light Loft <span>Lighting workshop</span></h1>
-  <div class="views" role="group" aria-label="View"><button data-view="room" aria-pressed="true">Room</button><button data-view="above" aria-pressed="false">Above</button><button data-view="shot" aria-pressed="false" aria-label="Shot, look through the camera">Shot</button></div>
+  <div class="head-brand"><a class="back" href="/#playground" aria-label="Back to LaB Viewfinder, Playground"><b aria-hidden="true">←</b> Back</a><h1><span>LaB · Scene 01</span> Lighting Lab</h1></div>
+  <nav class="tool-modes" aria-label="Choose a lighting tool">
+    <button type="button" data-tool-select="golden" aria-pressed="false"><span class="mode-icon" aria-hidden="true">☀</span><span>Golden Hour<small>Sun &amp; time</small></span></button>
+    <button type="button" data-tool-select="room" aria-pressed="false"><span class="mode-icon" aria-hidden="true">◐</span><span>Room Light<small>Studio rigs</small></span></button>
+    <button type="button" data-tool-select="loft" aria-pressed="true"><span class="mode-icon" aria-hidden="true">⌑</span><span>Light Loft<small>Full workspace</small></span></button>
+  </nav>
+  <div class="head-actions"><div class="views" role="group" aria-label="View"><button data-view="room" aria-pressed="true">Room</button><button data-view="above" aria-pressed="false">Above</button><button data-view="shot" aria-pressed="false" aria-label="Shot, look through the camera">Shot</button></div><button type="button" id="mode-help" aria-label="Help with this lighting tool" aria-haspopup="dialog">?</button></div>
 </header>
 <button id="shoot" class="shoot" aria-label="Take the picture"><i></i></button>
 <div id="strip" class="strip" aria-label="Your pictures"></div>
 <section id="card" class="card" aria-live="off"></section>
 <section id="tray" aria-label="Lighting controls">
+  <div class="drawer-head"><span id="mode-label">Light Loft</span><span id="drawer-state" aria-live="off">One room · one setup</span><button id="controls-toggle" type="button" aria-expanded="false" aria-controls="drawer-details"><span id="controls-text">Controls</span><b aria-hidden="true">▴</b></button></div>
+  <div id="drawer-details" class="drawer-details">
   <div class="workshop-head">
     <div class="scene-state"><span class="scene-label"><i aria-hidden="true"></i> Loft <small>Scene 01</small></span><span id="workshop-state">One room · one setup</span></div>
-    <nav class="tabs" role="group" aria-label="Lighting workshop modes"><div class="primary-modes" role="group" aria-label="Lighting tools"><button data-t="sun" aria-controls="daylight-panel" aria-pressed="true"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Daylight</button><button data-t="lights" aria-controls="studio-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 9H2zM10 13v8M6 21h8"/></svg><span class="wide">Studio</span><span class="ph">Lights</span></button></div><div class="utility-modes" role="group" aria-label="Workshop utilities"><button data-t="shot" aria-label="Camera settings" aria-controls="camera-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg>Camera</button><button data-t="looks" aria-controls="setups-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Setups</button></div></nav>
+    <nav class="tabs" role="group" aria-label="Light Loft controls"><div class="primary-modes" role="group" aria-label="Lighting tools"><button data-t="sun" aria-controls="daylight-panel" aria-pressed="true"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Daylight</button><button data-t="lights" aria-controls="studio-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 9H2zM10 13v8M6 21h8"/></svg><span class="wide">Studio</span><span class="ph">Lights</span></button></div><div class="utility-modes" role="group" aria-label="Workshop utilities"><button data-t="shot" aria-label="Camera settings" aria-controls="camera-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg>Camera</button><button data-t="looks" aria-controls="setups-panel" aria-pressed="false"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Setups</button></div></nav>
     <div id="rig-actions" class="rig-actions sun-actions" role="group" aria-label="Shared lighting controls"><button type="button" id="blind-toggle" aria-pressed="false">Close blinds</button><button type="button" id="blackout">Blackout</button><button type="button" id="restore-lights" hidden>Restore lights</button></div>
   </div>
   <div class="p lights" id="studio-panel" data-p="lights"><div class="mode-caption">Choose a light to enable it; drag to position it.</div><div id="chips" class="chips" role="group" aria-label="Studio fixtures"></div></div>
@@ -49,7 +55,15 @@
     <div class="ph tiles" id="day-tiles" role="group" aria-label="Daylight options"><button type="button" data-q="blinds"></button><button type="button" data-q="sky"></button><button type="button" data-q="window" aria-haspopup="dialog"></button><button type="button" data-q="date" aria-haspopup="dialog"></button></div>
     <div class="when"><div id="dates" class="seg" role="group" aria-label="Date"></div><div id="skies" class="seg" role="group" aria-label="Sky"></div></div>
   </div>
+  </div><!-- drawer-details -->
 </section>
+<dialog id="mode-intro" aria-labelledby="intro-title" aria-describedby="intro-summary">
+  <div class="intro-top"><span id="intro-kicker">01 / LIGHTING LAB</span><button type="button" id="intro-close" aria-label="Close how to use this tool">×</button></div>
+  <h2 id="intro-title">Golden Hour</h2><p id="intro-summary"></p>
+  <ol id="intro-steps"></ol><p class="intro-note">One shared room. Changes to sunlight, fixtures and camera settings carry over as you switch tools.</p>
+  <label class="intro-opt"><input type="checkbox" id="intro-skip"> Don't show these automatically</label>
+  <div class="intro-actions"><a href="/sun.html?legacy=1" id="intro-legacy">Original field guide ↗</a><button type="button" id="intro-done" class="btn hot" autofocus>Got it</button></div>
+</dialog>
 <dialog id="print" aria-label="Your picture"><figure><div class="paper"><img id="shotimg" alt="The picture you just took"></div><figcaption id="cap"></figcaption></figure>
   <div class="acts"><a id="save" class="btn hot" download="light-loft.jpg">Save picture</a><button id="use" class="btn">Use this light</button><button id="link" class="btn">Copy link</button><button id="shut" class="btn">Close</button></div></dialog>
 <dialog id="day-planner" aria-labelledby="day-plan-title"><div class="day-plan-head"><div><p>Plan the real sunlight</p><h2 id="day-plan-title">Date &amp; light windows</h2></div><button type="button" id="day-plan-close" class="btn" aria-label="Close day planner">×</button></div>
@@ -65,7 +79,7 @@
 <dialog id="credits"><h2>Made with</h2><div id="credtext"></div><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
 <button id="cred" class="cred">Credits</button>
 <div id="load"><div><p>The Light Loft</p><i><b id="bar"></b></i><span id="lmsg">Opening the blinds</span></div></div>
-<noscript><p style="position:fixed;inset:40% 20px auto;color:#efe9de">This room needs JavaScript. The <a style="color:inherit" href="/sun.html">sun planner</a> and <a style="color:inherit" href="/room-light.html">room light guide</a> have the same ideas in words and pictures.</p></noscript>
-<script type="module" src="main.js?v=20261223d"></script>
+<noscript><p style="position:fixed;inset:40% 20px auto;color:#efe9de">This room needs JavaScript. The <a style="color:inherit" href="/sun.html?legacy=1">sun planner</a> and <a style="color:inherit" href="/room-light.html?legacy=1">room light guide</a> have the same ideas in words and pictures.</p></noscript>
+<script type="module" src="main.js?v=20261226modes1"></script>
 </body>
 </html>
