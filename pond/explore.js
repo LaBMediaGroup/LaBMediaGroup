@@ -19,11 +19,12 @@ import {makeFind, fieldFinds} from './field-finds.js?v=5';
 import {field as fieldSound, sfx, coon as coonSound} from './explore-audio.js?v=5';
 import {fieldLitter} from './field-litter.js?v=2';
 import {takePhoto} from './photo-mode.js?v=1';
-import {loadBody, V2} from './labcoon/v2/body.js?v=1';
+import {loadBody, V3} from './labcoon/v3/body.js?v=1';
 import {createMeet} from './meet.js?v=2';
 
-// His body: V2 (Dec 2026). To go back to the original raccoon, make this null; ?coon=v1 shows him on one visit.
-let SHAPE = new URLSearchParams(location.search).get('coon') === 'v1' ? null : V2, body = null;
+// His body: V3 (Dec 26 2026). To go back for everyone, set BODY to 'v2' or 'v1'; ?coon=v2 or ?coon=v1 shows an older him on one visit.
+const BODY = new URLSearchParams(location.search).get('coon') || 'v3';
+let SHAPE = BODY === 'v1' ? null : V3, body = null;
 const LAT = 42.67, LON = -83.03;
 const q = new URLSearchParams(location.search);
 const LIFE_SPEED = Math.min(8, Math.max(.25, +(q.get('speed') || 1)));
@@ -200,7 +201,8 @@ async function loadLabcoon() {
   if (SHAPE) {
     try {
       const pm = new THREE.PMREMGenerator(W.renderer), env = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
-      body = await loadBody({coon, W, env, coarse, displayEncode}); coon.root = body.root; W.scene.add(body.root, hemi, sun, sun.target, cap); cap.visible = false;
+      const older = async () => { const m = await import('./labcoon/v2/body.js?v=1'); SHAPE = m.V2; return m.loadBody({coon, W, env, coarse, displayEncode}); };
+      body = await (BODY === 'v2' ? older() : loadBody({coon, W, env, coarse, displayEncode, camera: W.camera}).catch(err => { console.warn('Explore: V3 body unavailable, using V2.', err.message); coon.envMats.length = 0; coon.actions = {}; return older(); })); coon.root = body.root; W.scene.add(body.root, hemi, sun, sun.target, cap); cap.visible = false;
     } catch (err) { console.warn('Explore: V2 body unavailable, using the original.', err.message); SHAPE = null; body = null; coon.envMats.length = 0; coon.actions = {}; }
   }
   if (!SHAPE) await loadOriginal();

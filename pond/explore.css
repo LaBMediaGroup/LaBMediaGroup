@@ -353,7 +353,7 @@ html.meeting #hud2{opacity:0;pointer-events:none;visibility:hidden}
 @media (max-aspect-ratio:21/20) and (max-height:700px){.meet figure{display:none}.meet .title{font-size:64px}.meet p.fine{margin-top:8px}.meet .go button{padding:15px 20px}}
 @media (min-width:1800px) and (min-height:900px){.meet .words{zoom:1.4}}
 @media (max-height:480px){.meet .title{font-size:64px;margin-bottom:6px}.meet p.lede{font-size:15px}.meet figure,.meet p.fine{display:none}.meet .go{margin-top:12px}.meet .words{bottom:16px;width:min(420px,48vw)}.waytip{bottom:auto;top:84px;left:auto;right:20px;translate:0 -8px;max-width:300px;font-size:15px}.waytip.on{translate:0 0}}
-.no-world .meet{background:#0b0f0e url(/pond/labcoon/v2/meet.jpg) 62% 40%/cover;overflow-y:auto}
+.no-world .meet{background:#0b0f0e url(/pond/labcoon/v3/meet.jpg) 62% 40%/cover;overflow-y:auto}
 .no-world .meet figure{display:block}
 .no-world .meet blockquote{font-size:18px}
 @media (max-aspect-ratio:21/20){.no-world .meet .words{position:relative;margin:46vh 0 40px;bottom:auto}}

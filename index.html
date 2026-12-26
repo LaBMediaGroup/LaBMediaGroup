@@ -3568,7 +3568,7 @@ function startPlayground(){
   dialog.addEventListener('close',()=>{meetClosing=false;if(!closing&&resident.isConnected&&proj.classList.contains('open'))coon.focus({preventScroll:true})});
   if(history.state?.labcoonMeet)openMeet(false);
   pin.querySelector('.pg-inline-back')?.addEventListener('click',()=>closeProject());
-  import('/a/playground/den/den.js?v=5').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startDen(resident.querySelector('.den'),{reduce,meet:()=>openMeet()})}).catch(()=>{});
+  import('/a/playground/den/den.js?v=6').then(m=>{if(!closing&&resident.isConnected)disposeActor=m.startDen(resident.querySelector('.den'),{reduce,meet:()=>openMeet()})}).catch(()=>{});
   cleanups.push(()=>{closing=true;disposeActor?.();if(dialog.open)dialog.close()});
 }
 // The source artwork is not redrawn. CSS/SVG isolate parts of the existing

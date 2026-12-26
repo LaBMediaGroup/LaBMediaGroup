@@ -83,13 +83,13 @@ export function startDen(den, {reduce, meet}) {
   const ro = new ResizeObserver(measure); ro.observe(den);
   // everything the room needs starts downloading at once, instead of one thing waiting for another
   function early(layout) {
-    const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches, him = '/pond/labcoon/v2/';
-    for (const [u, as] of [['/pond/vendor/three/three.module.js', 'mod'], ['/pond/vendor/three/three.core.js', 'mod'], [him + 'body.js?v=2', 'mod'], [`${HERE}${layout}.bin?v=${V}`, 'fetch'], ...['day', 'sun', 'lamp', 'bulbs', 'loft'].map(l => [`${HERE}${layout}-${l}.webp?v=${V}`, 'image']), ...['day', 'golden', 'night'].flatMap(l => [[`${HERE}pond-${l}.webp?v=${V}`, 'image'], [`${HERE}step-${l}.webp?v=${V}`, 'image']]), [him + 'labcoon-v2.glb?v=2', 'fetch'], [him + (small ? 'fur-phone.bin' : 'fur.bin'), 'fetch']]) { if (document.querySelector(`link[data-den="${u}"]`)) continue; const l = document.createElement('link'); if (as === 'mod') l.rel = 'modulepreload'; else { l.rel = 'preload'; l.as = as; if (as === 'fetch') l.crossOrigin = 'anonymous'; } if (u.startsWith(him) && as === 'fetch') l.fetchPriority = 'low'; l.href = u; l.dataset.den = u; document.head.append(l); }
+    const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches, him = '/pond/labcoon/v3/';
+    for (const [u, as] of [['/pond/vendor/three/three.module.js', 'mod'], ['/pond/vendor/three/three.core.js', 'mod'], [him + 'body.js?v=1', 'mod'], [him + 'life.js?v=1', 'mod'], [`${HERE}${layout}.bin?v=${V}`, 'fetch'], ...['day', 'sun', 'lamp', 'bulbs', 'loft'].map(l => [`${HERE}${layout}-${l}.webp?v=${V}`, 'image']), ...['day', 'golden', 'night'].flatMap(l => [[`${HERE}pond-${l}.webp?v=${V}`, 'image'], [`${HERE}step-${l}.webp?v=${V}`, 'image']]), [him + 'labcoon-v3.glb?v=1', 'fetch'], [him + (small ? 'fur-phone.bin' : 'fur.bin'), 'fetch']]) { if (document.querySelector(`link[data-den="${u}"]`)) continue; const l = document.createElement('link'); if (as === 'mod') l.rel = 'modulepreload'; else { l.rel = 'preload'; l.as = as; if (as === 'fetch') l.crossOrigin = 'anonymous'; } if (u.startsWith(him) && as === 'fetch') l.fetchPriority = 'low'; l.href = u; l.dataset.den = u; document.head.append(l); }
   }
   let run = 0;
   async function build() {
     const me = ++run, layout = narrow.matches ? 'tall' : 'wide'; hide(); room?.dispose(); room = null; den.classList.remove('live'); hots.hidden = true; btn.labcoon.hidden = true; clearInterval(timer);
-    const mod = reduce ? null : import(`./room.js?v=${V}`); mod?.catch(() => {}); if (mod) early(layout);
+    const mod = reduce ? null : import(`./room.js?v=6`); mod?.catch(() => {}); if (mod) early(layout);
     const r = await fetch(`${HERE}${layout}.json?v=${V}`); if (!r.ok) throw new Error('den layout'); const j = await r.json(); if (gone || me !== run) return; J = j; if (reduce) return picture();
     const fresh = canvas.cloneNode(); den.querySelector('canvas').replaceWith(fresh); fresh.hidden = false;
     const m = await mod, made = await m.startRoom({canvas: fresh, stage: den, layout, version: V, fromPond, onTap: (what, d) => { if (what === 'wind' && open === 'weather') { const el = tag.querySelector('.den-did'); el.textContent = TOOLS.weather.did(d); hang(); } }});

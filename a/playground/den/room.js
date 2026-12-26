@@ -2,7 +2,7 @@
    Every light in it was rendered as its own picture from the camera's own spot and laid back over the real shapes, so turning a
    lamp on here is just adding that picture in. LaBcoon himself is the pond's own body.js, used as he is. */
 import * as THREE from 'three';
-import {loadBody} from '/pond/labcoon/v2/body.js?v=2';
+import {loadBody} from '/pond/labcoon/v3/body.js?v=1';
 
 const HERE = '/a/playground/den/', V3 = THREE.Vector3, clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const LAMPS = ['day', 'sun', 'lamp', 'bulbs', 'loft'];
