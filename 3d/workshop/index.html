@@ -187,8 +187,8 @@ body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--
 #keys{position:absolute;inset:0;pointer-events:none}
 #keys button{position:absolute;opacity:0;padding:0;border:0;background:none;pointer-events:none}
 #keys button:focus-visible{opacity:1;color:transparent;outline:3px solid var(--ink);outline-offset:2px;border-radius:5px}
-body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"]) :is(.modes,#related){display:none}
-@media(max-width:760px) and (orientation:portrait),(max-width:600px){body[data-piece="w028"] #hint{white-space:normal;width:7.6em;line-height:1.25;bottom:16px}body[data-piece="w025"] #hint{white-space:normal;flex-direction:column;align-items:flex-start;gap:4px;width:4.8em;line-height:1.25;bottom:36%}body[data-piece="w023"] #hint{bottom:5px}body[data-piece="w023"] .tools{flex-direction:row;bottom:4px}}
+body:is([data-piece="w028"],[data-piece="w025"],[data-piece="w023"],[data-piece="w026"]) :is(.modes,#related){display:none}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){body[data-piece="w028"] #hint{white-space:normal;width:7.6em;line-height:1.25;bottom:16px}body[data-piece="w025"] #hint{white-space:normal;flex-direction:column;align-items:flex-start;gap:4px;width:4.8em;line-height:1.25;bottom:36%}body:is([data-piece="w023"],[data-piece="w026"]) #hint{bottom:5px}body:is([data-piece="w023"],[data-piece="w026"]) .tools{flex-direction:row;bottom:4px}}
 @media(max-width:375px){.transport{gap:0 .45em}.transport .pick:last-of-type{padding-left:.5em}#where{font-size:.86em}}
 </style>
 </head>
@@ -272,7 +272,7 @@ const works=[
 ];
 const propSpecs={
  w023:{title:'Analog 70',copy:'A 70s tube deck, made up by us: glowing tubes, two moving VU meters, a brushed champagne front and phono jacks round the back.',pictures:true,poster:'/3d/workshop/deck70/poster.jpg'},
- w026:{title:'C72 Tape',copy:'Precision LaB C72 cassette with concentric ferric tape reels, clear polystyrene window, and lower magnetic tape ribbon.',url:'/3d/review/assets/models/w026-after.glb'},
+ w026:{title:'C72 Tape',copy:'A 72 minute cassette, made up by us. Turn it round: side B has its own label, and you can see right through the window.',pictures:true,poster:'/3d/workshop/c72/poster.jpg'},
  w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
  p008:{title:'C-Stand',copy:'40-inch studio C-stand with height-staggered turtle-base legs, rod-framed duvetyne flag, and draped Cordura sandbag.',url:'/3d/review/assets/models/p008-after.glb'},
  p006:{title:'Fresnel',copy:'Studio Fresnel back light with 7-ring stepped optical glass lens, hemmed barn doors, and rear DMX/PowerCON panel.',url:'/3d/review/assets/models/p006-after.glb'},
@@ -408,8 +408,22 @@ async function loadDeck(key){
  const a=studio(root,3);a.floor.position.y=-.001;a.ring.position.y=0;a.meshes=[];a.pics=pics;a.kit=deckKit;a.unit=k;a.keyAt=a.key.position.clone();
  propCache.set(key,a);return a
 }
+// the C72 cassette, the same way
+const TAPE_AZ=-24*PI/180;
+async function loadTape(key){
+ const kit=await import('/3d/workshop/c72/c72.js?v=1'),pics=await kit.load(TAPE_AZ,request),k=1.18/kit.SIZE[0],unseen=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),root=new T.Group();
+ for(const[w,h,d]of[[.098,.0638,.0087],[.0675,.016,.012]]){const o=new T.Mesh(new T.BoxGeometry(w*k,h*k,d*k),unseen);o.position.y=h*k/2;root.add(o)}
+ const a=studio(root,3);a.floor.position.y=-.001;a.ring.position.y=0;a.meshes=[];a.pics=pics;a.kit=kit;a.unit=k;a.keyAt=a.key.position.clone();
+ propCache.set(key,a);return a
+}
 function drawDeck(dt){
- const kit=group.kit,k=group.unit;intro=Math.max(0,intro-dt/1.05);
+ const kit=group.kit,k=group.unit;
+ // the C72 comes to rest on the nearest angle that has a sharp picture
+ if(kit.STEP){
+  if(home!==null){const d=Math.atan2(Math.sin(home-az),Math.cos(home-az));az+=d*(reduced.matches?1:1-Math.exp(-dt*7));if(Math.abs(d)<.004){az=home;home=null}}
+  else if(!playing&&!pts.size&&!intro){const spin=2*PI*time/duration,want=Math.round((az+spin)/kit.STEP)*kit.STEP-spin;idle+=dt;if(idle>.2&&Math.abs(want-az)>.002){home=want;idle=0}}else idle=0;
+ }
+ intro=Math.max(0,intro-dt/1.05);
  z+=(targetZ-z)*(reduced.matches?1:1-Math.exp(-dt*11));if(Math.abs(targetZ-z)<.001)z=targetZ;
  const e=intro**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(1.25,1.62/camera.aspect)*z*(1+.23*e),see=kit.FRAME*k;
  camera.zoom=see/tall;camera.updateProjectionMatrix();
@@ -417,11 +431,12 @@ function drawDeck(dt){
  group.key.position.copy(group.keyAt).applyAxisAngle(camera.up,angle);
  ctx.clearRect(0,0,W,H);renderer.clear();wipe=null;pass(0);
  camera.zoom=1;camera.updateProjectionMatrix();
- group.pics.draw(ctx,angle,W/2,H/2,H*see/tall/kit.H,dt)
+ group.pics.draw(ctx,angle,W/2,H/2,H*see/tall/kit.H,dt);
+ if(kit.STEP&&!group.pics.settled())request()
 }
 async function loadProp(key){
  if(propCache.has(key))return propCache.get(key);
- if(propSpecs[key].pictures)return key==='w023'?loadDeck(key):loadMemo(key);
+ if(propSpecs[key].pictures)return key==='w023'?loadDeck(key):key==='w026'?loadTape(key):loadMemo(key);
  const [{RoomEnvironment}]=await Promise.all([import('three/addons/environments/RoomEnvironment.js')]);
  const g=await new GLTFLoader().loadAsync(propSpecs[key].url);
  const raw=g.scene;
@@ -594,7 +609,7 @@ function tick(now){
  if(i===2){if(!film.seeking)time=film.currentTime||0}
  else{
   if(playing)time=(time+dt*speed)%duration;
-  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen)||!group.pics.settled();else tapeOn=false;
+  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else if(i===3&&group.pics)tapeOn=group.pics.step(dt,reduced.matches||frozen)||!group.pics.settled()||home!==null;else tapeOn=false;
   draw(dt)
  }
  timeline();
@@ -612,7 +627,7 @@ function sync(){
  request()
 }
 function reset(){
- home=null;az=i===1?2.18:(i===3?(keyed[clip]?keyed[clip].az:clip==='w023'?DECK_AZ:.55):.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
+ home=null;az=i===1?2.18:(i===3?(keyed[clip]?keyed[clip].az:clip==='w023'?DECK_AZ:clip==='w026'?TAPE_AZ:.55):.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
 }
 let propToken=0;
 // playback waits for the piece to arrive; the next and previous arrows never do
