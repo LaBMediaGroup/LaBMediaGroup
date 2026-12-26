@@ -151,13 +151,13 @@ footer{font-size:.75em;height:calc(46px + env(safe-area-inset-bottom));padding-b
 
 .preview-tag{display:inline-block;font-weight:650;font-size:.68em;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;margin-top:.8em;padding:.36em .62em;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:999px}
 #clip-menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:0 var(--g) 10px}
-body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
+body[data-work="3"] #clip-menu{grid-template-columns:repeat(7,minmax(0,1fr))}
 #clip-menu button{min-width:0;min-height:44px;font-weight:650;font-size:.86em;padding:5px 4px;letter-spacing:-.015em;border:1px solid #241e2950;border-radius:9px;background:#fff9ef40;color:var(--ink);line-height:1.05;text-align:center}
 #clip-menu button[aria-pressed=true]{background:var(--ink);color:var(--soft);border-color:var(--ink)}
 #clip-menu button:focus-visible{outline-offset:2px}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  #clip-menu{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 var(--g) 7px}
- body[data-work="3"] #clip-menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-work="3"] #clip-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
  #clip-menu button{font-size:.79em;min-height:44px;border-radius:6px;padding:3px 1px}
  .preview-tag{font-size:10px;margin-top:4px}
  body[data-work="0"] #intro h1{margin-block:.07em .06em}
@@ -173,6 +173,7 @@ body[data-work="3"] #clip-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 .still .transport>:not(.hop):not(#where){display:none}.still .transport{justify-content:space-between}
 body[data-piece="w026"]{--soft:#f9e8da;--base:#cb947a;--hue:#e0b197}
 body[data-piece="w017"]{--soft:#edf3e3;--base:#87a783;--hue:#aec7a7}
+body[data-piece="w028"]{--soft:#f3f0f6;--base:#a79cba;--hue:#cbc3d8}
 body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--hue:#a8cbd7}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  .transport{grid-template-columns:44px 44px 1fr auto auto 44px;gap:0 .7em;padding-inline:.75em}
@@ -181,6 +182,12 @@ body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--
  .still .transport{display:flex;padding-block:.6em}
  #intro{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 }
+/* the recorder: real buttons for the keyboard and screen readers, laid over its keys; taps go through to the picture */
+#keys{position:absolute;inset:0;pointer-events:none}
+#keys button{position:absolute;opacity:0;padding:0;border:0;background:none;pointer-events:none}
+#keys button:focus-visible{opacity:1;color:transparent;outline:3px solid var(--ink);outline-offset:2px;border-radius:5px}
+body[data-piece="w028"] .modes,body[data-piece="w028"] #related{display:none}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){body[data-piece="w028"] #hint{white-space:normal;width:7.6em;line-height:1.25;bottom:16px}}
 @media(max-width:375px){.transport{gap:0 .45em}.transport .pick:last-of-type{padding-left:.5em}#where{font-size:.86em}}
 </style>
 </head>
@@ -205,7 +212,8 @@ body[data-piece="p008"],body[data-piece="p006"]{--soft:#ecf6f3;--base:#7fa8b9;--
 <div id="stage" tabindex="0" role="group" aria-label="Drag, or hold Shift and use the arrow keys, to orbit. Plus and minus zoom. Home resets the view. The left and right arrow keys change the piece.">
 <canvas id="scene"></canvas><canvas id="overlay"></canvas>
 </div>
-<div class="line" id="hint"><svg viewBox="0 0 24 24"><path d="M7 8C-3 10 0 17 12 17s15-7 5-9M9 14l3 3-3 3M12 4v6"/></svg>Drag to orbit</div>
+<div id="keys" role="group" aria-label="Recorder keys" hidden></div>
+<div class="line" id="hint"><svg viewBox="0 0 24 24"><path d="M7 8C-3 10 0 17 12 17s15-7 5-9M9 14l3 3-3 3M12 4v6"/></svg><span>Drag to orbit</span></div>
 <div class="tools">
 <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
 <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
@@ -259,7 +267,7 @@ const works=[
  null, // 2 was the garage; its shots are off the site until the scene comes back
  {title:'Analog 70',type:'Hard-surface prop',glyph:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22',
  copy:'70s tube VU meter deck with baked brushed champagne aluminum, dark anthracite chassis, and rear RCA I/O.',link:['Before & After bench','3d/review/'],poster:'/3d/review/assets/img/w023-after.jpg',
- clips:{w023:'Analog 70',w026:'C72 Tape',w017:'Jerry Can',p008:'C-Stand',p006:'Fresnel',w016:'Utility Can'}}
+ clips:{w023:'Analog 70',w026:'C72 Tape',w017:'Jerry Can',p008:'C-Stand',p006:'Fresnel',w016:'Utility Can',w028:'MEMO90'}}
 ];
 const propSpecs={
  w023:{title:'Analog 70',copy:'70s tube VU meter deck with baked brushed champagne aluminum, dark anthracite chassis, and rear RCA I/O.',url:'/3d/review/assets/models/w023-after.glb'},
@@ -267,10 +275,11 @@ const propSpecs={
  w017:{title:'Jerry Can',copy:'20 L NATO-pattern steel jerry can with triple lengthwise tubular handles, sloped shoulder, and cam-lock bayonet cap.',url:'/3d/review/assets/models/w017-after.glb'},
  p008:{title:'C-Stand',copy:'40-inch studio C-stand with height-staggered turtle-base legs, rod-framed duvetyne flag, and draped Cordura sandbag.',url:'/3d/review/assets/models/p008-after.glb'},
  p006:{title:'Fresnel',copy:'Studio Fresnel back light with 7-ring stepped optical glass lens, hemmed barn doors, and rear DMX/PowerCON panel.',url:'/3d/review/assets/models/p006-after.glb'},
- w016:{title:'Utility Can',copy:'Commercial heavy-duty utility bin on a 4-caster twist-lock dolly with ergonomic molded rim handles and HDPE grain.',url:'/3d/review/assets/models/w016-after.glb'}
+ w016:{title:'Utility Can',copy:'Commercial heavy-duty utility bin on a 4-caster twist-lock dolly with ergonomic molded rim handles and HDPE grain.',url:'/3d/review/assets/models/w016-after.glb'},
+ w028:{title:'MEMO90',copy:'A pocket recorder for microcassettes, made up by us. Press its keys: the tape runs, the counter counts and REC lights up.',pictures:true,poster:'/3d/workshop/memo90/poster.jpg'}
 };
 // Every piece on this page, in order. Add one here and the arrows, count, keys and swipe pick it up.
-const pieces=[[0,'','labcoon'],[1,'','studio-cam'],[3,'w023','analog-70'],[3,'w026','c72-tape'],[3,'w017','jerry-can'],[3,'p008','c-stand'],[3,'p006','fresnel'],[3,'w016','utility-can']];
+const pieces=[[0,'','labcoon'],[1,'','studio-cam'],[3,'w023','analog-70'],[3,'w026','c72-tape'],[3,'w017','jerry-can'],[3,'p008','c-stand'],[3,'p006','fresnel'],[3,'w016','utility-can'],[3,'w028','memo90']];
 let at=0,waiting=null;
 const propCache=new Map();
 const props={peek:['Card'],pull:['Block','Cap'],inspect:['Cap'],ocarina:['Ocarina']};
@@ -369,8 +378,22 @@ async function cameraModel(){
  a.scene.environment=a.env.texture;a.scene.environmentIntensity=.7;
  return a
 }
+// The recorder is made of rendered pictures, not a model file. The stage, its ring and its shadow are the same as every other piece.
+let memoKit,turned=null;
+const memo=()=>i===3&&group?.memo||null;
+async function loadMemo(key){
+ memoKit??=await import('/3d/workshop/memo90/memo90.js?v=1');
+ const first=((Math.round(MEMO_AZ*90/PI)%180)+180)%180, tape=await memoKit.load(first,request);
+ const k=1.18/.1495,block=new T.Mesh(new T.BoxGeometry(.068*k,.148*k,.026*k),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}));
+ block.position.set(0,.0743*k,-.013*k);
+ const root=new T.Group();root.add(block);const a=studio(root,3);
+ a.floor.position.y=-.001;a.ring.position.y=0;a.meshes=[];a.memo=tape;a.unit=k;a.keyAt=a.key.position.clone();
+ propCache.set(key,a);return a
+}
+const MEMO_AZ=-.35;
 async function loadProp(key){
  if(propCache.has(key))return propCache.get(key);
+ if(propSpecs[key].pictures)return loadMemo(key);
  const [{RoomEnvironment}]=await Promise.all([import('three/addons/environments/RoomEnvironment.js')]);
  const g=await new GLTFLoader().loadAsync(propSpecs[key].url);
  const raw=g.scene;
@@ -465,7 +488,21 @@ function ground(){
  actor.floor.position.y=y;
  actor.ring.position.y=seated?-.034:0
 }
+function drawMemo(dt){
+ const t=group.memo,k=group.unit,ease0=Math.max(0,intro-dt/1.05);intro=ease0;
+ if(home!==null){const d=Math.atan2(Math.sin(home-az),Math.cos(home-az));az+=d*(reduced.matches?1:1-Math.exp(-dt*7));if(Math.abs(d)<.01){az=home;home=null}}
+ z+=(targetZ-z)*(reduced.matches?1:1-Math.exp(-dt*11));if(Math.abs(targetZ-z)<.001)z=targetZ;
+ const e=ease0**3,angle=az+2*PI*time/duration+.46*e,tall=Math.max(portrait.matches?1.33:1.46,.8/camera.aspect)*z*(1+.23*e),see=memoKit.FRAME*k;
+ camera.zoom=see/tall;camera.updateProjectionMatrix();
+ const d=memoKit.DIST*k,c=Math.cos(memoKit.EL);camera.position.set(Math.sin(angle)*c*d,memoKit.MID*k+Math.sin(memoKit.EL)*d,Math.cos(angle)*c*d);camera.lookAt(0,memoKit.MID*k,0);camera.updateMatrixWorld();
+ group.key.position.copy(group.keyAt).applyAxisAngle(camera.up,angle);
+ ctx.clearRect(0,0,W,H);renderer.clear();wipe=null;pass(0);
+ camera.zoom=1;camera.updateProjectionMatrix();
+ t.draw(ctx,angle,W/2,H/2,H*see/tall/1600,dt);placeKeys()
+}
+let home=null;
 function draw(dt){
+ if(memo())return drawMemo(dt);
  let y=.402,size=1.032,width=1.04,angle=az,tilt=el,focus=new T.Vector3(),push=0;
  if(i===0){
   actor.action.time=Math.min(time,duration-.00001);actor.mixer.update(0);actor.root.updateMatrixWorld(true);ground();
@@ -526,11 +563,13 @@ function tick(now){
  if(i===2){if(!film.seeking)time=film.currentTime||0}
  else{
   if(playing)time=(time+dt*speed)%duration;
+  if(memo())tapeOn=memo().step(dt)||!memo().settled()||home!==null;else tapeOn=false;
   draw(dt)
  }
  timeline();
- if(playing||wipe||intro>0||z!==targetZ)request();else prev=0
+ if(playing||tapeOn||wipe||intro>0||z!==targetZ)request();else prev=0
 }
+let tapeOn=false;
 function request(){if(!frame&&live&&!document.hidden)frame=requestAnimationFrame(tick)}
 function sync(){
  play.innerHTML=icon(playing?'M6 4h4v16H6z M14 4h4v16h-4z':'M6 3 21 12 6 21Z');
@@ -542,7 +581,7 @@ function sync(){
  request()
 }
 function reset(){
- az=i===1?2.18:(i===3?.55:.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
+ home=null;az=i===1?2.18:(i===3?(clip==='w028'?MEMO_AZ:.55):.35);el=i===1?.125:(i===3?.22:.106);targetZ=1;request()
 }
 let propToken=0;
 // playback waits for the piece to arrive; the next and previous arrows never do
@@ -561,8 +600,15 @@ async function go(k){
  if(n===i&&live&&c)setClip(c);else if(n!==i||c!==(i===3?clip:''))await openProject(n,false,c);
 }
 function hop(d){if($('#return').hidden)go(at+d)}
+function memoUI(on){
+ // it stands still so the keys are easy to press; the turning button still turns it
+ if(on&&turned===null){turned=playing;playing=false}
+ if(!on&&turned!==null){playing=turned;turned=null;home=null;stage.style.cursor=''}
+ $('#keys').hidden=!on;$('#hint span').textContent=on?'Press the keys, drag to turn':'Drag to orbit'
+}
+function memoReady(){const t=group?.memo;if(t&&!t.begun){t.begun=true;if(!reduced.matches&&!frozen)t.m.press('PLAY')}}
 function setClip(name,first=false){
- clip=name;mark();select.value=name;$('#take').textContent=works[i].clips[name];
+ clip=name;mark();memoUI(i===3&&name==='w028');select.value=name;$('#take').textContent=works[i].clips[name];
  all('#clip-menu button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===name)));
  time=0;intro=first&&!reduced.matches&&!frozen&&playing&&i!==2?1:0;
  if(i===0){
@@ -574,10 +620,10 @@ function setClip(name,first=false){
   duration=12;
   const spec=propSpecs[name];
   if(spec){$('h1').textContent=spec.title;$('#copy').textContent=spec.copy;$('#related').href='/3d/review/#'+name.toUpperCase();}
-  if(propCache.has(name)){group=propCache.get(name);reset();z=1;if(live){draw(0);draw(0)}}
+  if(propCache.has(name)){group=propCache.get(name);memoReady();reset();z=1;if(live){draw(0);draw(0)}}
   else{
    const tok=++propToken;note('Loading '+(spec?.title||name)+'…');
-   loadProp(name).then(loaded=>{if(tok!==propToken||i!==3)return;group=loaded;note('');reset();z=1;if(live){draw(0);draw(0);request()}}).catch(()=>{if(tok===propToken)note('Could not load prop')});
+   loadProp(name).then(loaded=>{if(tok!==propToken||i!==3)return;group=loaded;memoReady();note('');reset();z=1;if(live){draw(0);draw(0);request()}}).catch(()=>{if(tok===propToken)note('Could not load prop')});
   }
  }
  if(frozen&&first)time=clamp(Number(query.get('t'))||0,0,duration);
@@ -592,7 +638,7 @@ function setClean(on){
 }
 function poster(){
  live=false;playing=false;film.pause();film.hidden=true;
- $('#media').hidden=false;$('#poster').hidden=false;$('#poster').src=i===3?'/3d/review/assets/img/'+clip+'-after.jpg':works[i].poster;
+ $('#media').hidden=false;$('#poster').hidden=false;memoUI(false);$('#poster').src=i===3?propSpecs[clip].poster||'/3d/review/assets/img/'+clip+'-after.jpg':works[i].poster;
  $('#poster').alt=['LaBcoon at the pond','Ballcap News anchor studio','',$('h1').textContent][i];
  document.body.classList.add('still','dark');
  for(const el of [stage,modes,joint,$('#clip-menu'),$('.tools'),$('#hint'),$('#expand')])el.hidden=true;
@@ -610,7 +656,7 @@ async function openProject(n,first=false,start=''){
   await effect.finished;iris.style.clipPath=close?'circle(115% at 67% 46%)':'none';effect.cancel();
   if(!close)iris.style.display='none'
  };
- await cover(true);live=false;film.pause();setClean(false);prev=0;wipe=null;mode=0;markMode(0);
+ await cover(true);live=false;memoUI(false);film.pause();setClean(false);prev=0;wipe=null;mode=0;markMode(0);
  i=n;clip=start||Object.keys(works[n].clips)[0];mark();document.body.classList.toggle('turns',n===3);document.body.dataset.work=n;document.body.classList.toggle('dark',n===2);document.body.classList.remove('still');
  const data=works[n];if(n===2)duration=5;$('h1').textContent=data.title;$('#category').innerHTML=icon(data.glyph)+data.type;
  $('#copy').textContent=data.copy;$('#related').href='/'+data.link[1];
@@ -647,15 +693,23 @@ async function openProject(n,first=false,start=''){
 function orbit(dx,dy){
  if(!live||i===2)return;
  if((i===1||i===3)&&playing){playing=false;sync()}
- intro=0;az+=dx;el=clamp(el+dy,.015,1.05);request()
+ home=null;intro=0;az+=dx;el=clamp(el+dy,.015,1.05);request()
 }
+// the recorder's keys: a press that doesn't turn into a drag
+const tapeAt=e=>{const t=memo();if(!t||!live)return null;const b=stage.getBoundingClientRect();return t.hit(e.clientX-b.left,e.clientY-b.top,e.pointerType==='mouse'?2:9)};
+function pressKey(k){const t=memo();if(!t||!live)return;if(!t.front){az+=2*PI*time/duration;time=0;playing=false;home=MEMO_AZ;sync()}t.m.press(k);request()}
+{const NAMES={REC:'Record',PLAY:'Play',STOP:'Stop',REW:'Rewind',FFWD:'Fast forward',PAUSE:'Pause',SPEED:'Tape speed',RESET:'Reset counter'};
+ for(const k in NAMES){const b=document.createElement('button');b.type='button';b.dataset.key=k;b.setAttribute('aria-label',NAMES[k]);b.onclick=()=>pressKey(k);$('#keys').append(b)}}
+function placeKeys(){const t=memo();for(const b of $('#keys').children){const q=t.box(b.dataset.key);if(q)Object.assign(b.style,{left:stage.offsetLeft+q[0]+'px',top:stage.offsetTop+q[1]+'px',width:q[2]+'px',height:q[3]+'px'});if(b.dataset.key!=='RESET')b.setAttribute('aria-pressed',String(b.dataset.key==='SPEED'?t.m.slow:t.m.down(b.dataset.key)))}}
+let held=null;
 function zoom(f){targetZ=clamp(targetZ*f,i&&clip==='detail' ? .8 : .49,1.6);request()}
 let press;
 const pts=new Map();
-stage.onpointerdown=e=>{press=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
+stage.onpointerdown=e=>{held=pts.size||e.button?null:tapeAt(e);if(held){memo().m.tap[held]=.12;request()}press=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
 stage.onpointermove=e=>{
- const p=pts.get(e.pointerId);if(!p)return;
+ const p=pts.get(e.pointerId);if(!p){if(e.pointerType==='mouse')stage.style.cursor=tapeAt(e)?'pointer':'';return}
  const {clientX:x,clientY:y}=e;
+ if(held){if(Math.hypot(x-press[0],y-press[1])<7)return;held=null}
  if(pts.size===1)orbit((p[0]-x)*.009,(y-p[1])*.006);
  if(pts.size===2){
   const [u,v]=[...pts.values()].find(o=>o!==p);
@@ -663,8 +717,9 @@ stage.onpointermove=e=>{
  }
  pts.set(e.pointerId,[x,y])
 };
-stage.onpointercancel=stage.onlostpointercapture=e=>pts.delete(e.pointerId);
+stage.onpointercancel=stage.onlostpointercapture=e=>{if(e.type==='pointercancel')held=null;pts.delete(e.pointerId)};
 stage.onpointerup=e=>{
+ if(held){pressKey(held);held=null}
  if(mode===3&&press&&Math.hypot(e.clientX-press[0],e.clientY-press[1])<5){
   const box=stage.getBoundingClientRect(),d=([name,x,y])=>Math.hypot(x+box.left-e.clientX,y+box.top-e.clientY);
   const hit=screenJoints.sort((a,b)=>d(a)-d(b))[0];
@@ -699,7 +754,7 @@ reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;wipe=nu
 canvas.addEventListener('webglcontextlost',()=>{if(i!==2)poster()});
 const portrait=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:600px)');
 portrait.onchange=()=>{(portrait.matches?$('main'):$('article')).append(modes,$('#expand'));resize()};
-if(query.has('qa'))window.inspectWork=()=>({
+if(query.has('qa'))window.inspectWork=()=>({tape:memo()?.stats,turning:playing&&!!memo(),keyBox:k=>memo()?.box(k),
  live,i,mode,playing,time,duration,az,el,z,clip,frame,wipe:!!wipe,ready:!busy,view:camera.position.toArray(),
  hand:actor?.root.getObjectByName('LeftHand').getWorldPosition(v()).toArray(),
  selected,joints:actor?.bones.length,strands:actor?.fur?.geometry.instanceCount,
