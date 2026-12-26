@@ -48,3 +48,4 @@ h2{font-size:clamp(50px,13.600vw,72px);line-height:.94;letter-spacing:-.05em;fon
 @media(max-width:799px){#next svg{flex:none}#prev:not([hidden])+#next i{width:56px}}
 @media(max-width:385px){#prev:not([hidden])+#next i{width:44px}}
 @media(max-width:345px){#prev:not([hidden])+#next i{display:none}#prev:not([hidden])+#next{padding-left:14px}}
+@media(max-width:410px){#prev:not([hidden])+#next b{font-size:16px}#prev:not([hidden])+#next{gap:8px;padding-right:12px}}

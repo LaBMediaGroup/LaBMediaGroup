@@ -7,12 +7,12 @@ const kind=()=>innerWidth/innerHeight>.95?'d':'p';let K=kind();
 const P=[
  {id:'newsroom',name:'Newsroom',text:'We built the whole Ballcap News set.',arr:{p:14,d:14},rest:{p:46,d:46},on:{p:[38,66],d:[38,66]},f:{p:[.5,.66],d:[.5,.6]}},
  {id:'jib',name:'Camera jib',text:'It booms and swings on its own rig. In clay while we finish it.',arr:{p:102,d:102},rest:{p:128,d:128},on:{p:[114,152],d:[114,152]},f:{p:[.5,.46],d:[.5,.5]}},
- {id:'camera',name:'The camera',text:'Lens, cables and all. Next stop is the studio screen behind it.',arr:{p:166,d:166},rest:{p:188,d:188},on:{p:[174,214],d:[174,214]},f:{p:[.5,.5],d:[.5,.5]}},
- {id:'house',name:'Ranch house',text:'A 1980s house, built inside and out. Night falls, then you go in the window.',arr:{p:316,d:316},rest:{p:338,d:338},on:{p:[326,380],d:[326,380]},f:{p:[.62,.46],d:[.6,.55]}},
- {id:'cabin',name:'The cabin',text:'Built log by log, around a fire.',arr:{p:492,d:540},rest:{p:518,d:564},on:{p:[502,562],d:[550,584]},f:{p:[.5,.56],d:[.62,.6]}},
- {id:'deck90',name:'Deck90',text:'A tape recorder, modeled down to the last screw.',arr:{p:590,d:590},rest:{p:612,d:634},on:{p:[602,1165],d:[616,1165]},f:{p:[.5,.5],d:[.45,.6]}},
+ {id:'camera',name:'Studio camera',text:'The whole CAM 1 rig, from the prompter down to the pedals.',arr:{p:212,d:212},rest:{p:236,d:236},on:{p:[222,264],d:[222,264]},f:{p:[.5,.12],d:[.5,.25]}},
+ {id:'house',name:'Ranch house',text:'A 1980s house, built inside and out. Night falls, then you go in the window.',arr:{p:418,d:418},rest:{p:440,d:440},on:{p:[428,482],d:[428,482]},f:{p:[.62,.46],d:[.6,.55]}},
+ {id:'cabin',name:'The cabin',text:'Built log by log, around a fire.',arr:{p:594,d:642},rest:{p:620,d:666},on:{p:[604,664],d:[652,686]},f:{p:[.5,.56],d:[.62,.6]}},
+ {id:'deck90',name:'Deck90',text:'A tape recorder, modeled down to the last screw.',arr:{p:692,d:692},rest:{p:714,d:736},on:{p:[704,1267],d:[718,1267]},f:{p:[.5,.5],d:[.45,.6]}},
  {id:'workshop',name:'Workshop',href:'/3d/workshop/',light:true,side:.16,f:{p:[.5,.42],d:[.5,.42]}}];
-const S=P.filter(p=>!p.href),rest=k=>S[k].rest[K],arr=k=>S[k].arr[K],N=644,GOP=10;
+const S=P.filter(p=>!p.href),rest=k=>S[k].rest[K],arr=k=>S[k].arr[K],N=746,GOP=10;
 /* where each window sits on the wall, in parts of the screen */
 const LAY={p:[[0,0,1,.27],[0,.27,.5,.18],[.5,.27,.5,.18],[0,.45,.56,.21],[0,.66,1,.18],[.56,.45,.44,.21],[0,.84,1,.16]],d:[[0,0,.5,.58],[.5,0,.25,.33],[.75,0,.25,.33],[.5,.33,.5,.34],[0,.58,.5,.42],[.5,.67,.25,.33],[.75,.67,.25,.33]]};
 const q=new URLSearchParams(location.search).get('view'),net=navigator.connection||{};
@@ -20,9 +20,9 @@ let still=q==='stills'||(q!=='motion'&&(matchMedia('(prefers-reduced-motion: red
 const cl=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,glide=u=>1-Math.pow(1-Math.pow(u,1.6),2.4)/* gets going, then a long settle */,io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 
 /* ---------- pictures ---------- */
-const imgs={},src=(k,f)=>`${BASE}s/${k}${String(f).padStart(3,'0')}.webp?v=2`;
+const imgs={},src=(k,f)=>`${BASE}s/${k}${String(f).padStart(3,'0')}.webp?v=3`;
 function pic(u){if(!imgs[u]){const i=imgs[u]=new Image;i.decoding='async';i.onload=()=>{i.ok=true;dirty=true};i.src=u}return imgs[u]}
-const wallPic=i=>pic(P[i].href?BASE+'s/workshop.webp?v=2':src(K,arr(i))),restPic=i=>pic(src(K,rest(i)));
+const wallPic=i=>pic(P[i].href?BASE+'s/workshop.webp?v=3':src(K,arr(i))),restPic=i=>pic(src(K,rest(i)));
 
 /* ---------- two tracks: a light one that loads first and keeps up, a sharp one laid over it ---------- */
 let T=null,gen=0;const HOLD=/Apple/.test(navigator.vendor);
@@ -33,7 +33,7 @@ class Track{
   out(v){const f=Math.round(v.timestamp/1e4);if(this.dead||!this.want?.has(Math.floor(f/GOP)))return v.close();
     if(HOLD)return this.put(f,v);createImageBitmap(v).then(b=>{v.close();this.dead?b.close():this.put(f,b)},()=>v.close())}
   put(f,b){this.pic.get(f)?.close();this.pic.set(f,b);dirty=true}
-  async part(p){this.asked.add(p);const g=gen;for(let k=0;k<7;k++){try{const r=await fetch(`${BASE}v/${K}/${this.name}${String(p).padStart(3,'0')}.bin?v=2`);if(!r.ok)throw 0;const b=await r.arrayBuffer();if(g!==gen)return;
+  async part(p){this.asked.add(p);const g=gen;for(let k=0;k<7;k++){try{const r=await fetch(`${BASE}v/${K}/${this.name}${String(p).padStart(3,'0')}.bin?v=3`);if(!r.ok)throw 0;const b=await r.arrayBuffer();if(g!==gen)return;
         const v=new DataView(b),a=[];for(let o=0;o<b.byteLength;){const n=v.getUint32(o);a.push(new Uint8Array(b,o+4,n));o+=4+n}this.parts[p]=a;this.got++;dirty=true;return}
       catch{if(g!==gen)return;await new Promise(r=>setTimeout(r,400*(k+1)))}}this.asked.delete(p)}
   has(g){return!!this.parts[Math.floor(g/this.per)]}
@@ -52,7 +52,7 @@ class Track{
 }
 function plain(why){if(still)return;still=true;gen++;console.info('fly: stills',why||'');if(T)for(const t of [T.l,T.h])t.stop();T=null;track();if(mode==='scene'){at=near(cur);cur=rest(at)}dirty=true}
 async function load(){if(still)return;const g=++gen;if(T)for(const t of [T.l,T.h])t.stop();T=null;let m;
-  for(let k=0;;k++){try{const r=await fetch(`${BASE}v/${K}/info.json?v=2`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
+  for(let k=0;;k++){try{const r=await fetch(`${BASE}v/${K}/info.json?v=3`);if(!r.ok)throw 0;m=await r.json();break}catch{if(g!==gen)return;if(k>4)return plain('info');await new Promise(r=>setTimeout(r,500*(k+1)))}}
   if(g!==gen)return;const t={l:new Track('l',m.l,3),h:new Track('h',m.h,1)};
   try{for(const x of [t.l,t.h])if(!(await VideoDecoder.isConfigSupported(x.cfg)).supported)return plain('format')}catch(e){return plain(e)}
   if(g!==gen||still)return;T=t;dirty=true;
